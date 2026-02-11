@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing & Packages — STILLE</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #f4f5f6;
+  --silver: #e8eaec;
+  --concrete: #d0d3d6;
+  --steel: #a0a5ab;
+  --graphite: #6b7078;
+  --carbon: #3d4148;
+  --obsidian: #1c1f24;
+  --ice: #8fb5c8;
+  --ice-deep: #5d94ad;
+  --ice-wash: #d8e6ed;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--carbon);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--white);
+  border-bottom: 2px solid var(--steel);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 64px;
+}
+.nav-brand {
+  font-weight: 600; font-size: 18px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--obsidian); text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-weight: 500; font-size: 12px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--graphite); text-decoration: none;
+  position: relative; padding-bottom: 4px;
+}
+.nav-links a:hover { color: var(--obsidian); }
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: var(--ice);
+}
+.nav-links a.active { color: var(--obsidian); }
+
+/* LAYOUT */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+.divider { width: 100%; height: 2px; background: var(--steel); }
+
+/* PAGE HEADER */
+.page-header {
+  padding: 144px 0 64px;
+  background: var(--ice-wash);
+  background-image:
+    linear-gradient(var(--steel) 1px, transparent 1px),
+    linear-gradient(90deg, var(--steel) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.page-header h1 {
+  font-weight: 600; font-size: 48px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--obsidian); margin-bottom: 16px;
+}
+.page-header p {
+  font-weight: 300; font-size: 15px; line-height: 1.7;
+  color: var(--graphite); max-width: 560px;
+}
+
+/* PRICING TABLE SECTION */
+.pricing-section { padding: 80px 0; }
+.pricing-section + .pricing-section {
+  border-top: 2px solid var(--steel);
+}
+
+.category-label {
+  font-weight: 500; font-size: 20px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--obsidian); margin-bottom: 32px;
+}
+
+.pricing-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+
+.pricing-table thead th {
+  font-weight: 500; font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--graphite);
+  text-align: left; padding: 0 0 12px;
+  border-bottom: 2px solid var(--steel);
+}
+.pricing-table thead th:last-child { text-align: right; }
+.pricing-table thead th:nth-child(2) { text-align: center; }
+
+.pricing-table tbody tr { border-bottom: 2px solid var(--silver); }
+.pricing-table tbody tr:last-child { border-bottom: 2px solid var(--steel); }
+
+.pricing-table td {
+  padding: 16px 0; vertical-align: middle;
+}
+.pricing-table td:first-child {
+  font-weight: 400; font-size: 15px; color: var(--carbon);
+}
+.pricing-table td:nth-child(2) {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px; color: var(--steel); text-align: center;
+}
+.pricing-table td:last-child {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700; font-size: 16px; color: var(--obsidian);
+  text-align: right;
+}
+
+.pricing-note {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px; color: var(--graphite);
+  margin-top: 8px;
+}
+
+/* MEMBERSHIP CARDS */
+.memberships-section {
+  padding: 80px 0;
+  background: var(--concrete);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(0,0,0,0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(0,0,0,0.02) 0%, transparent 50%);
+}
+.memberships-section .category-label { margin-bottom: 40px; }
+
+.membership-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px;
+}
+
+.membership-card {
+  background: var(--white);
+  border: 2px solid var(--steel);
+  padding: 40px 32px;
+  display: flex; flex-direction: column;
+}
+.membership-card.featured {
+  border-color: var(--ice);
+  background: var(--ice-wash);
+}
+
+.membership-tier {
+  font-weight: 500; font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--graphite); margin-bottom: 8px;
+}
+.membership-price {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700; font-size: 40px; color: var(--obsidian);
+  margin-bottom: 4px;
+}
+.membership-price span {
+  font-weight: 400; font-size: 14px; color: var(--graphite);
+}
+.membership-desc {
+  font-weight: 300; font-size: 14px; line-height: 1.6;
+  color: var(--graphite); margin-bottom: 32px;
+}
+
+.membership-features {
+  list-style: none; margin-bottom: 32px; flex: 1;
+}
+.membership-features li {
+  font-size: 14px; font-weight: 400; color: var(--carbon);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--silver);
+}
+.membership-features li:last-child { border-bottom: none; }
+
+.membership-cta {
+  display: block; text-align: center;
+  padding: 14px 36px;
+  background: var(--obsidian); color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-weight: 500; font-size: 13px; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+}
+.membership-cta:hover { background: var(--carbon); }
+.membership-card.featured .membership-cta {
+  background: var(--ice); color: var(--obsidian);
+}
+.membership-card.featured .membership-cta:hover {
+  background: var(--ice-deep); color: var(--white);
+}
+
+/* SERIES DISCOUNTS */
+.series-section { padding: 80px 0; }
+.series-section .category-label { margin-bottom: 32px; }
+
+.series-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  margin-bottom: 32px;
+}
+
+.series-card {
+  background: var(--ice-wash);
+  border-left: 4px solid var(--ice);
+  padding: 32px;
+}
+.series-card-name {
+  font-weight: 500; font-size: 16px; color: var(--obsidian);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+.series-card-details {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px; color: var(--graphite);
+  margin-bottom: 12px;
+}
+.series-card-price {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700; font-size: 28px; color: var(--obsidian);
+}
+.series-card-price .original {
+  font-weight: 400; font-size: 14px; color: var(--steel);
+  text-decoration: line-through; margin-left: 12px;
+}
+.series-card-savings {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px; color: var(--ice-deep);
+  margin-top: 8px;
+}
+
+/* POLICIES */
+.policies-section {
+  padding: 64px 0;
+  background: var(--silver);
+}
+.policies-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px;
+}
+.policy-item h3 {
+  font-weight: 500; font-size: 12px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--obsidian); margin-bottom: 12px;
+}
+.policy-item p {
+  font-weight: 300; font-size: 14px; line-height: 1.7; color: var(--graphite);
+}
+
+/* FOOTER */
+footer {
+  background: var(--obsidian); padding: 64px 0 32px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px;
+  margin-bottom: 48px;
+}
+.footer-col h3 {
+  font-weight: 500; font-size: 12px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--white); margin-bottom: 16px;
+}
+.footer-col p, .footer-col a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px; line-height: 1.8; color: var(--ice);
+  text-decoration: none;
+}
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  border-top: 1px solid var(--carbon);
+  padding-top: 24px;
+  display: flex; justify-content: space-between;
+}
+.footer-bottom span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px; color: var(--graphite);
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .container { padding: 0 32px; }
+  nav { padding: 0 32px; }
+  .membership-grid { grid-template-columns: 1fr; max-width: 480px; }
+  .series-grid { grid-template-columns: 1fr; }
+  .policies-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .container { padding: 0 20px; }
+  nav { padding: 0 20px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 11px; }
+  .page-header h1 { font-size: 32px; }
+  .membership-price { font-size: 32px; }
+  .policies-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">STILLE</a>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Services</a>
+    <a href="#">Practitioners</a>
+    <a href="#" class="active">Pricing</a>
+    <a href="#">Book Now</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<section class="page-header">
+  <div class="container">
+    <h1>PRICING</h1>
+    <p>Transparent, structured pricing. Every session is calibrated to duration and modality. Series packages and memberships offer sustained commitment at reduced rates.</p>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- MASSAGE SERVICES -->
+<section class="pricing-section">
+  <div class="container">
+    <h2 class="category-label">MASSAGE THERAPY</h2>
+    <table class="pricing-table">
+      <thead>
+        <tr><th>Service</th><th>Duration</th><th>Price</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Swedish Massage</td><td>60 min</td><td>$120</td></tr>
+        <tr><td>Swedish Massage</td><td>90 min</td><td>$170</td></tr>
+        <tr><td>Deep Tissue</td><td>60 min</td><td>$140</td></tr>
+        <tr><td>Deep Tissue</td><td>90 min</td><td>$195</td></tr>
+        <tr><td>Myofascial Release</td><td>60 min</td><td>$150</td></tr>
+        <tr><td>Myofascial Release</td><td>90 min</td><td>$210</td></tr>
+        <tr><td>Sports Recovery</td><td>60 min</td><td>$145</td></tr>
+        <tr><td>Prenatal Massage</td><td>60 min</td><td>$130</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SPECIALTY TREATMENTS -->
+<section class="pricing-section">
+  <div class="container">
+    <h2 class="category-label">SPECIALTY TREATMENTS</h2>
+    <table class="pricing-table">
+      <thead>
+        <tr><th>Service</th><th>Duration</th><th>Price</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Hot Stone Therapy</td><td>75 min</td><td>$175</td></tr>
+        <tr><td>Hot Stone Therapy</td><td>90 min</td><td>$215</td></tr>
+        <tr><td>Aromatherapy Massage</td><td>60 min</td><td>$140</td></tr>
+        <tr><td>Lymphatic Drainage</td><td>60 min</td><td>$155</td></tr>
+        <tr><td>Thai Massage</td><td>90 min</td><td>$185</td></tr>
+        <tr><td>Craniosacral Therapy</td><td>60 min</td><td>$160</td></tr>
+        <tr><td>Cupping Therapy</td><td>45 min</td><td>$95</td></tr>
+        <tr><td>Reflexology</td><td>45 min</td><td>$90</td></tr>
+      </tbody>
+    </table>
+    <p class="pricing-note">* Add-on cupping or aromatherapy to any session: +$35</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MEMBERSHIPS -->
+<section class="memberships-section">
+  <div class="container">
+    <h2 class="category-label">MEMBERSHIPS</h2>
+    <div class="membership-grid">
+
+      <div class="membership-card">
+        <div class="membership-tier">FOUNDATION</div>
+        <div class="membership-price">$109<span>/mo</span></div>
+        <p class="membership-desc">One 60-minute session per month at a sustained rate.</p>
+        <ul class="membership-features">
+          <li>1× 60-min massage monthly</li>
+          <li>10% off additional sessions</li>
+          <li>Online booking priority</li>
+          <li>No contract — cancel anytime</li>
+        </ul>
+        <a href="#" class="membership-cta">Select</a>
+      </div>
+
+      <div class="membership-card featured">
+        <div class="membership-tier">STRUCTURE</div>
+        <div class="membership-price">$199<span>/mo</span></div>
+        <p class="membership-desc">Two sessions monthly. Our most popular commitment level.</p>
+        <ul class="membership-features">
+          <li>2× 60-min massages monthly</li>
+          <li>15% off additional sessions</li>
+          <li>Free upgrade to 75 min (1×/mo)</li>
+          <li>Priority practitioner booking</li>
+          <li>Complimentary cupping add-on</li>
+        </ul>
+        <a href="#" class="membership-cta">Select</a>
+      </div>
+
+      <div class="membership-card">
+        <div class="membership-tier">PRACTICE</div>
+        <div class="membership-price">$379<span>/mo</span></div>
+        <p class="membership-desc">Unlimited commitment for those who make bodywork a discipline.</p>
+        <ul class="membership-features">
+          <li>4× 60-min massages monthly</li>
+          <li>20% off all specialty treatments</li>
+          <li>Free upgrade to 90 min (2×/mo)</li>
+          <li>Dedicated practitioner pairing</li>
+          <li>All add-ons complimentary</li>
+          <li>Guest pass (1×/quarter)</li>
+        </ul>
+        <a href="#" class="membership-cta">Select</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERIES DISCOUNTS -->
+<section class="series-section">
+  <div class="container">
+    <h2 class="category-label">SERIES PACKAGES</h2>
+    <div class="series-grid">
+
+      <div class="series-card">
+        <div class="series-card-name">5-Session Series</div>
+        <div class="series-card-details">5× 60-min Swedish or Deep Tissue</div>
+        <div class="series-card-price">$560 <span class="original">$620</span></div>
+        <div class="series-card-savings">Save $60 — $112/session</div>
+      </div>
+
+      <div class="series-card">
+        <div class="series-card-name">10-Session Series</div>
+        <div class="series-card-details">10× 60-min Swedish or Deep Tissue</div>
+        <div class="series-card-price">$1,040 <span class="original">$1,240</span></div>
+        <div class="series-card-savings">Save $200 — $104/session</div>
+      </div>
+
+      <div class="series-card">
+        <div class="series-card-name">5-Session Specialty</div>
+        <div class="series-card-details">5× 60-min any specialty treatment</div>
+        <div class="series-card-price">$680 <span class="original">$775</span></div>
+        <div class="series-card-savings">Save $95 — $136/session</div>
+      </div>
+
+      <div class="series-card">
+        <div class="series-card-name">Couples Series</div>
+        <div class="series-card-details">4× 60-min dual sessions (8 total)</div>
+        <div class="series-card-price">$880 <span class="original">$960</span></div>
+        <div class="series-card-savings">Save $80 — $110/person/session</div>
+      </div>
+
+    </div>
+    <p class="pricing-note">* Series valid for 12 months from purchase. Non-transferable. All modalities subject to availability.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- POLICIES -->
+<section class="policies-section">
+  <div class="container">
+    <div class="policies-grid">
+      <div class="policy-item">
+        <h3>CANCELLATION</h3>
+        <p>24-hour notice required. Late cancellations are charged at 50% of the session rate. No-shows are charged in full.</p>
+      </div>
+      <div class="policy-item">
+        <h3>PAYMENT</h3>
+        <p>All major credit cards accepted. Membership billing on the 1st of each month. HSA/FSA cards accepted with valid prescription.</p>
+      </div>
+      <div class="policy-item">
+        <h3>GRATUITY</h3>
+        <p>Gratuity is not included in listed prices and is always at the client's discretion. We suggest 18–20% for exceptional service.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>STILLE</h3>
+        <p>Nordic therapeutic bodywork.<br>Precision. Structure. Stillness.</p>
+      </div>
+      <div class="footer-col">
+        <h3>HOURS</h3>
+        <p>Mon – Fri: 07:00 – 21:00<br>Sat – Sun: 09:00 – 18:00</p>
+      </div>
+      <div class="footer-col">
+        <h3>CONTACT</h3>
+        <p>
+          <a href="#">hello@stille.com</a><br>
+          <a href="#">+1 (406) 555-0192</a><br>
+          412 Granite Avenue, Bozeman MT
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 STILLE</span>
+      <span>All rights reserved</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

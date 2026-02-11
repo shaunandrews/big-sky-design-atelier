@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — CHROMATIC INK</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --off-white: #f7f7f7;
+  --cream: #f2f0ec;
+  --black: #0a0a0a;
+  --dark-gray: #2a2a2a;
+  --mid-gray: #7a7a7a;
+  --light-gray: #d0d0d0;
+  --grid-line: #0a0a0a;
+  --magenta: #ff00ff;
+  --cyan: #00ffff;
+  --electric-green: #39ff14;
+  --orange: #ff6600;
+  --violet: #8b00ff;
+  --acid-yellow: #ccff00;
+  --deep-blue: #0000ff;
+  --gradient-psychedelic-1: linear-gradient(135deg, #ff00ff, #00ffff, #39ff14, #ff1493);
+  --gradient-psychedelic-2: linear-gradient(270deg, #ff6600, #8b00ff, #00ffff, #ff00ff);
+  --gradient-conic: conic-gradient(from 0deg at 50% 50%, #ff00ff, #00ffff, #39ff14, #ff6600, #8b00ff, #ccff00, #0000ff, #ff00ff);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--black);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grid overlay */
+.grid-visible {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent calc(100% / 12 - 1px),
+    var(--grid-line) calc(100% / 12 - 1px),
+    var(--grid-line) calc(100% / 12)
+  );
+  background-size: 100% 100%;
+  opacity: 0.06;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 72px;
+  background: var(--white);
+  border-bottom: 1px solid var(--grid-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--black);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links a.active {
+  border-bottom: 2px solid;
+  border-image: var(--gradient-psychedelic-1) 1;
+  padding-bottom: 2px;
+}
+
+/* MAIN */
+main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+  position: relative;
+  z-index: 1;
+}
+
+/* PAGE HEADER */
+.page-header {
+  padding-top: 152px;
+  padding-bottom: 64px;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.page-header h1 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--black);
+}
+
+/* TWO COLUMN */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 80px 0;
+}
+
+/* INFO COLUMN */
+.info-column {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.info-section h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--black);
+  margin-bottom: 24px;
+}
+
+.info-section h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+
+.info-section p,
+.info-section address {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--dark-gray);
+  font-style: normal;
+  max-width: 65ch;
+}
+
+.info-section a {
+  color: var(--dark-gray);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.info-section a:hover {
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* HOURS TABLE */
+.hours-table {
+  width: 100%;
+  max-width: 360px;
+  border-collapse: collapse;
+}
+
+.hours-table td {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dark-gray);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.hours-table tr:last-child td {
+  border-bottom: none;
+}
+
+.hours-table td:first-child {
+  font-weight: 700;
+  color: var(--black);
+  width: 50%;
+}
+
+.hours-table td:last-child {
+  text-align: right;
+}
+
+/* CONTACT DETAILS */
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-detail {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.contact-detail .label {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mid-gray);
+  min-width: 96px;
+}
+
+.contact-detail .value {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--dark-gray);
+}
+
+/* POLICIES */
+.policies {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.policy-item h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--black);
+  margin-bottom: 6px;
+}
+
+.policy-item p {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dark-gray);
+  max-width: 55ch;
+}
+
+/* MAP PLACEHOLDER */
+.map-placeholder {
+  background: conic-gradient(from 0deg at 50% 50%, #ff00ff, #00ffff, #39ff14, #ff6600, #8b00ff, #ccff00, #0000ff, #ff00ff);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.map-placeholder .find-us {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  text-shadow: 0 2px 40px rgba(0,0,0,0.3);
+  z-index: 1;
+}
+
+/* GRADIENT DIVIDER */
+.gradient-divider {
+  height: 4px;
+  background: var(--gradient-psychedelic-1);
+  border: none;
+}
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  color: var(--white);
+  border-top: 2px solid;
+  border-image: var(--gradient-psychedelic-1) 1;
+  padding: 80px 48px 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-grid {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.footer-col h4 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+
+.footer-col p,
+.footer-col a,
+.footer-col li {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  line-height: 1.8;
+  list-style: none;
+}
+
+.footer-col a:hover {
+  color: var(--white);
+}
+
+.footer-bottom {
+  max-width: 1440px;
+  margin: 48px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* RESPONSIVE 1024 */
+@media (max-width: 1024px) {
+  nav { padding: 0 32px; }
+  main { padding: 0 32px; }
+  footer { padding: 80px 32px 48px; }
+  .page-header h1 { font-size: 3rem; }
+  .map-placeholder .find-us { font-size: 3rem; }
+}
+
+/* RESPONSIVE 768 */
+@media (max-width: 768px) {
+  nav { padding: 0 24px; }
+  .nav-links { gap: 20px; }
+  .nav-links a { font-size: 12px; letter-spacing: 0.08em; }
+  main { padding: 0 24px; }
+  .page-header h1 { font-size: 2.25rem; }
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .map-placeholder {
+    aspect-ratio: 4/3;
+  }
+  .map-placeholder .find-us { font-size: 2.5rem; }
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px 24px;
+  }
+  footer { padding: 64px 24px 40px; }
+}
+</style>
+</head>
+<body>
+
+<div class="grid-visible"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">CHROMATIC INK</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="artists.html">Artists</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="flash.html">Flash</a></li>
+    <li><a href="booking.html">Booking</a></li>
+    <li><a href="aftercare.html">Aftercare</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="page-header">
+    <h1>Contact</h1>
+  </section>
+
+  <section class="contact-grid">
+    <div class="info-column">
+
+      <!-- Location -->
+      <div class="info-section">
+        <h2>Location</h2>
+        <address>
+          247 Wythe Avenue, 2nd Floor<br>
+          Brooklyn, NY 11249
+        </address>
+      </div>
+
+      <!-- Hours -->
+      <div class="info-section">
+        <h2>Hours</h2>
+        <table class="hours-table">
+          <tr><td>Mon — Fri</td><td>11:00 am — 9:00 pm</td></tr>
+          <tr><td>Saturday</td><td>10:00 am — 8:00 pm</td></tr>
+          <tr><td>Sunday</td><td>12:00 pm — 6:00 pm</td></tr>
+        </table>
+      </div>
+
+      <!-- Contact Details -->
+      <div class="info-section">
+        <h2>Get in Touch</h2>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <span class="label">Phone</span>
+            <span class="value"><a href="tel:+17185551247">(718) 555-1247</a></span>
+          </div>
+          <div class="contact-detail">
+            <span class="label">Email</span>
+            <span class="value"><a href="mailto:hello@chromaticink.com">hello@chromaticink.com</a></span>
+          </div>
+          <div class="contact-detail">
+            <span class="label">Instagram</span>
+            <span class="value"><a href="https://instagram.com/chromaticink" target="_blank">@chromaticink</a></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Policies -->
+      <div class="info-section">
+        <h2>Policies</h2>
+        <div class="policies">
+          <div class="policy-item">
+            <h3>Age Requirement</h3>
+            <p>You must be 18 years or older with a valid government-issued photo ID. No exceptions. We do not tattoo minors regardless of parental consent.</p>
+          </div>
+          <div class="policy-item">
+            <h3>Walk-ins & Appointments</h3>
+            <p>Walk-ins are accepted for flash designs only, subject to artist availability. All custom work requires a consultation and scheduled appointment. Book through our website or DM us on Instagram.</p>
+          </div>
+          <div class="policy-item">
+            <h3>Parking</h3>
+            <p>Street parking is available along Wythe Avenue and surrounding blocks. Metered spots on N 3rd Street. The nearest garage is at 100 Kent Avenue, a 4-minute walk from the studio.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Map Placeholder -->
+    <div class="map-placeholder">
+      <span class="find-us">FIND US</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Chromatic Ink</h4>
+      <p>Swiss precision meets psychedelic expression. Every piece is a collision of order and chaos, permanently rendered in skin.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="artists.html">Artists</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="flash.html">Flash</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="aftercare.html">Aftercare</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>247 Wythe Avenue, 2nd Floor<br>Brooklyn, NY 11249</p>
+      <p style="margin-top: 16px;">(718) 555-1247<br>hello@chromaticink.com</p>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <p>Mon — Fri: 11am — 9pm<br>Saturday: 10am — 8pm<br>Sunday: 12pm — 6pm</p>
+      <p style="margin-top: 16px;">@chromaticink</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Chromatic Ink. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>

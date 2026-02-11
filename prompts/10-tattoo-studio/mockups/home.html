@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEEDLEWERK — Tattoo Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F5F5F5;
+  --bg-card: #FAFAFA;
+  --text-primary: #0A0A0A;
+  --text-secondary: #3D3D3D;
+  --text-muted: #8A8A8A;
+  --text-caption: #B0B0B0;
+  --border: #E0E0E0;
+  --border-strong: #0A0A0A;
+  --divider: #D4D4D4;
+  --gradient-acid: linear-gradient(135deg, #FF00FF, #00FFFF, #FFFF00);
+  --gradient-neon: linear-gradient(90deg, #FF2D95, #7B2DFF, #00D4FF);
+  --gradient-heat: linear-gradient(180deg, #FF4500, #FF00FF, #4400FF);
+  --gradient-lysergic: linear-gradient(270deg, #00FF88, #FF00FF, #FFD700, #00CCFF);
+  --max-width: 1440px;
+  --content-width: 1200px;
+  --section-padding: 120px;
+  --section-padding-mobile: 64px;
+  --grid-gap: 24px;
+  --grid-gap-mobile: 16px;
+  --page-margin: 48px;
+  --page-margin-mobile: 20px;
+}
+
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Inter', sans-serif; color: var(--text-primary); background: var(--bg-primary); line-height: 1.6; }
+a { text-decoration: none; color: inherit; }
+
+/* ─── NAV ─── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: 72px; background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--page-margin);
+  max-width: var(--max-width); margin: 0 auto;
+}
+/* full-width border trick */
+.nav-wrap {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--max-width); margin: 0 auto;
+  height: 72px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--page-margin);
+}
+.nav-logo {
+  font-family: 'Inter', sans-serif; font-weight: 800; font-size: 18px;
+  text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-primary);
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px;
+  text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-primary);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+}
+.nav-links a:hover {
+  text-shadow: 2px 0 #FF00FF, -2px 0 #00FFFF;
+  letter-spacing: 0.2em;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 80vh; display: flex; align-items: center;
+  padding-top: 72px; position: relative; overflow: hidden;
+  background: var(--bg-primary);
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 24px 24px; opacity: 0.03;
+}
+.hero-inner {
+  max-width: var(--content-width); margin: 0 auto; width: 100%;
+  padding: 0 var(--page-margin);
+  display: grid; grid-template-columns: 5fr 7fr; gap: var(--grid-gap);
+  align-items: center; position: relative; z-index: 1;
+}
+.hero-text { display: flex; flex-direction: column; gap: 24px; }
+.hero h1 {
+  font-family: 'Inter', sans-serif; font-weight: 900; font-size: 72px;
+  text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.0;
+  color: var(--text-primary);
+}
+.hero-subtitle {
+  font-family: 'Inter', sans-serif; font-weight: 300; font-size: 20px;
+  letter-spacing: 0.02em; line-height: 1.6; color: var(--text-secondary);
+  max-width: 440px;
+}
+.btn-primary {
+  display: inline-block;
+  background: var(--text-primary); color: var(--bg-primary);
+  font-family: 'Inter', sans-serif; font-weight: 700; font-size: 14px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  padding: 16px 40px; border: 2px solid var(--text-primary);
+  cursor: pointer; transition: all 0.3s; align-self: flex-start;
+}
+.btn-primary:hover {
+  background: transparent; color: var(--text-primary);
+  border-image: var(--gradient-neon) 1;
+  text-shadow: 2px 0 #FF00FF, -2px 0 #00FFFF;
+}
+.hero-visual {
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.hero-circle {
+  width: 420px; height: 420px; border-radius: 50%;
+  background: linear-gradient(-45deg, #FF00FF, #00FFFF, #FFFF00, #FF2D95, #7B2DFF);
+  background-size: 400% 400%;
+  animation: gradient-flow 8s ease infinite;
+}
+@keyframes gradient-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ─── SECTION DIVIDER ─── */
+.section-divider {
+  height: 3px;
+  background: var(--gradient-acid);
+  background-size: 200% 100%;
+  animation: gradient-shift 4s ease infinite;
+}
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ─── MANIFESTO ─── */
+.manifesto {
+  padding: var(--section-padding) var(--page-margin);
+  max-width: var(--content-width); margin: 0 auto;
+}
+.manifesto-text {
+  font-family: 'Inter', sans-serif; font-weight: 300; font-size: 20px;
+  line-height: 1.6; letter-spacing: 0.02em; color: var(--text-secondary);
+  max-width: 600px;
+}
+.manifesto-text strong {
+  font-weight: 700; color: var(--text-primary);
+}
+
+/* ─── ARTISTS ─── */
+.artists {
+  padding: var(--section-padding) var(--page-margin);
+  max-width: var(--content-width); margin: 0 auto;
+}
+.artists h2 {
+  font-family: 'Inter', sans-serif; font-weight: 800; font-size: 48px;
+  text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.1;
+  margin-bottom: 64px;
+}
+.artists-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gap);
+}
+.artist-card {
+  position: relative; border: 2px solid var(--border);
+  padding: 0; transition: all 0.3s; background: var(--bg-primary);
+}
+.artist-card::after {
+  content: ''; position: absolute; inset: -2px;
+  background: var(--gradient-neon); z-index: -1;
+  opacity: 0; transition: opacity 0.4s;
+}
+.artist-card:hover { border-color: transparent; box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+.artist-card:hover::after { opacity: 1; }
+
+.artist-placeholder {
+  width: 100%; aspect-ratio: 4/3; position: relative; overflow: hidden;
+}
+.artist-placeholder::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(10,10,10,0.03) 3px, rgba(10,10,10,0.03) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(10,10,10,0.03) 3px, rgba(10,10,10,0.03) 4px);
+  background-size: 4px 4px;
+}
+/* Each card gets a distinct geometric gradient accent */
+.artist-card:nth-child(1) .artist-placeholder {
+  background: linear-gradient(135deg, rgba(255,0,255,0.06), rgba(0,255,255,0.06));
+}
+.artist-card:nth-child(1) .artist-placeholder::after {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  width: 80px; height: 80px; transform: translate(-50%, -50%);
+  background: var(--gradient-acid); border-radius: 50%;
+  opacity: 0.12;
+}
+.artist-card:nth-child(2) .artist-placeholder {
+  background: linear-gradient(90deg, rgba(255,45,149,0.06), rgba(123,45,255,0.06));
+}
+.artist-card:nth-child(2) .artist-placeholder::after {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  width: 80px; height: 80px; transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--gradient-neon);
+  opacity: 0.12;
+}
+.artist-card:nth-child(3) .artist-placeholder {
+  background: linear-gradient(180deg, rgba(255,69,0,0.06), rgba(68,0,255,0.06));
+}
+.artist-card:nth-child(3) .artist-placeholder::after {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  width: 0; height: 0; transform: translate(-50%, -50%);
+  border-left: 45px solid transparent; border-right: 45px solid transparent;
+  border-bottom: 78px solid rgba(123,45,255,0.12);
+}
+
+.artist-info { padding: 24px; }
+.artist-info h3 {
+  font-family: 'Inter', sans-serif; font-weight: 700; font-size: 24px;
+  text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1;
+  margin-bottom: 8px;
+}
+.artist-info .specialty {
+  font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ─── BOOKING CTA ─── */
+.booking-cta {
+  padding: var(--section-padding) var(--page-margin);
+  text-align: center;
+  max-width: var(--content-width); margin: 0 auto;
+}
+.booking-cta h2 {
+  font-family: 'Inter', sans-serif; font-weight: 800; font-size: 48px;
+  text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.1;
+  margin-bottom: 16px;
+}
+.booking-cta p {
+  font-family: 'Inter', sans-serif; font-weight: 300; font-size: 20px;
+  letter-spacing: 0.02em; color: var(--text-secondary); line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  border-top: 1px solid var(--border); background: var(--bg-primary);
+  padding: 80px var(--page-margin) 0;
+}
+.footer-inner {
+  max-width: var(--content-width); margin: 0 auto;
+}
+.footer-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gap);
+  margin-bottom: 64px;
+}
+.footer-col h4 {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-primary);
+  margin-bottom: 20px; line-height: 1.4;
+}
+.footer-col p, .footer-col a, .footer-col li {
+  font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted);
+  line-height: 2.2;
+}
+.footer-col ul { list-style: none; }
+.footer-col a:hover {
+  text-shadow: 2px 0 #FF00FF, -2px 0 #00FFFF;
+}
+.footer-studio {
+  font-family: 'Inter', sans-serif; font-weight: 800; font-size: 48px;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-caption);
+  margin-bottom: 32px; line-height: 1.1;
+}
+.footer-copyright {
+  font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-caption);
+  padding: 24px 0;
+}
+.footer-gradient {
+  height: 3px;
+  background: var(--gradient-acid);
+  background-size: 200% 100%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .hero h1 { font-size: 56px; }
+  .hero-circle { width: 320px; height: 320px; }
+  .nav-links { gap: 20px; }
+  .nav-links a { font-size: 12px; }
+  .artists h2, .booking-cta h2 { font-size: 36px; }
+  .footer-studio { font-size: 36px; }
+}
+
+@media (max-width: 768px) {
+  :root { --page-margin: 20px; }
+  .nav-links { display: none; }
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-text { align-items: center; }
+  .hero-subtitle { max-width: 100%; }
+  .btn-primary { align-self: center; }
+  .hero-visual { margin-top: 48px; }
+  .hero-circle { width: 240px; height: 240px; }
+  .hero h1 { font-size: 42px; }
+  .artists-grid { grid-template-columns: 1fr; }
+  .artists h2, .booking-cta h2 { font-size: 32px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-studio { font-size: 28px; }
+  .manifesto, .artists, .booking-cta {
+    padding: var(--section-padding-mobile) var(--page-margin);
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav class="nav-inner">
+    <a href="home.html" class="nav-logo">Needlewerk</a>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="artists.html">Artists</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="flash.html">Flash</a></li>
+      <li><a href="booking.html">Booking</a></li>
+      <li><a href="aftercare.html">Aftercare</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>Needle&shy;werk</h1>
+      <p class="hero-subtitle">Precision ink. Swiss grids meet psychedelic energy. Every line deliberate, every shade earned.</p>
+      <a href="booking.html" class="btn-primary">Book a Session</a>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-circle"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider"></div>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <p class="manifesto-text">
+    We believe tattoos are architecture on skin. <strong>Every line is load-bearing.</strong> Our studio operates at the intersection of mathematical precision and raw creative energy — where the grid meets the hallucination, where Müller-Brockmann shakes hands with the underground. No trends. No shortcuts. Only permanent marks made with permanent intention.
+  </p>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider"></div>
+
+<!-- ARTISTS -->
+<section class="artists">
+  <h2>Featured Artists</h2>
+  <div class="artists-grid">
+    <div class="artist-card">
+      <div class="artist-placeholder"></div>
+      <div class="artist-info">
+        <h3>Katrin Voss</h3>
+        <p class="specialty">Geometric &middot; Blackwork</p>
+      </div>
+    </div>
+    <div class="artist-card">
+      <div class="artist-placeholder"></div>
+      <div class="artist-info">
+        <h3>Yuto Tanaka</h3>
+        <p class="specialty">Neo-Traditional &middot; Color</p>
+      </div>
+    </div>
+    <div class="artist-card">
+      <div class="artist-placeholder"></div>
+      <div class="artist-info">
+        <h3>Lena Strauss</h3>
+        <p class="specialty">Fineline &middot; Ornamental</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider"></div>
+
+<!-- BOOKING CTA -->
+<section class="booking-cta">
+  <h2>Your Skin Deserves Precision</h2>
+  <p>Consultations are free. Deposits secure your session. Walk-ins welcome when chairs are open.</p>
+  <a href="booking.html" class="btn-primary">Book a Session</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-studio">Needlewerk</div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>127 Halsted Ave, Studio 4<br>Brooklyn, NY 11205</p>
+        <p style="margin-top:8px">hello@needlewerk.com<br>+1 (718) 555-0199</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="artists.html">Artists</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="flash.html">Flash</a></li>
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="aftercare.html">Aftercare</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <p>Tue – Sat: 11:00 – 20:00<br>Sun – Mon: Closed</p>
+        <p style="margin-top:8px">Walk-ins: Tue – Fri<br>18+ Only &middot; Valid ID Required</p>
+      </div>
+    </div>
+    <div class="footer-gradient"></div>
+    <p class="footer-copyright">&copy; 2026 Needlewerk. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

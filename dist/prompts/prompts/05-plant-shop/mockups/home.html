@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHLOROPHYLL_DB — Home</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   VARIABLES
+   ═══════════════════════════════════════ */
+:root {
+  --black:          #0a0a0a;
+  --dark-green:     #0d1a0d;
+  --panel-bg:       #0f150f;
+  --terminal-bg:    #0a120a;
+  --green-bright:   #00ff41;
+  --green-mid:      #00cc33;
+  --green-dim:      #338033;
+  --green-ghost:    #1a3d1a;
+  --glitch-magenta: #ff00ff;
+  --glitch-cyan:    #00ffff;
+  --amber:          #ffaa00;
+  --white:          #e0ffe0;
+  --scanline:       rgba(0, 255, 65, 0.03);
+}
+
+/* ═══════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--green-mid);
+  background: var(--black);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ═══════════════════════════════════════
+   SCANLINE OVERLAY (full page)
+   ═══════════════════════════════════════ */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    var(--scanline) 2px,
+    var(--scanline) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ═══════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.glow {
+  text-shadow:
+    0 0 4px var(--green-bright),
+    0 0 8px rgba(0, 255, 65, 0.4),
+    0 0 16px rgba(0, 255, 65, 0.15);
+}
+
+/* Corruption bar divider */
+.corruption-bar {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--green-bright) 0%,
+    var(--green-bright) 30%,
+    var(--glitch-magenta) 31%,
+    var(--glitch-magenta) 35%,
+    transparent 36%,
+    transparent 40%,
+    var(--green-bright) 41%,
+    var(--green-bright) 70%,
+    var(--glitch-cyan) 71%,
+    var(--glitch-cyan) 75%,
+    var(--green-bright) 76%
+  );
+  margin: 0;
+}
+
+/* Glitch effect */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+}
+.glitch::before {
+  color: var(--glitch-magenta);
+  clip-path: inset(20% 0 50% 0);
+  transform: translateX(-3px);
+  opacity: 0.7;
+}
+.glitch::after {
+  color: var(--glitch-cyan);
+  clip-path: inset(60% 0 10% 0);
+  transform: translateX(3px);
+  opacity: 0.7;
+}
+
+/* Glitch animation variant for hero */
+.glitch-animated {
+  position: relative;
+  display: inline-block;
+}
+.glitch-animated::before,
+.glitch-animated::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+}
+.glitch-animated::before {
+  color: var(--glitch-magenta);
+  animation: glitch-clip-1 3s infinite linear alternate-reverse;
+  transform: translateX(-3px);
+  opacity: 0.7;
+}
+.glitch-animated::after {
+  color: var(--glitch-cyan);
+  animation: glitch-clip-2 3s infinite linear alternate-reverse;
+  transform: translateX(3px);
+  opacity: 0.7;
+}
+
+@keyframes glitch-clip-1 {
+  0%   { clip-path: inset(15% 0 60% 0); }
+  20%  { clip-path: inset(40% 0 20% 0); }
+  40%  { clip-path: inset(80% 0 5% 0); }
+  60%  { clip-path: inset(10% 0 70% 0); }
+  80%  { clip-path: inset(50% 0 30% 0); }
+  100% { clip-path: inset(25% 0 45% 0); }
+}
+@keyframes glitch-clip-2 {
+  0%   { clip-path: inset(60% 0 10% 0); }
+  20%  { clip-path: inset(5% 0 80% 0); }
+  40%  { clip-path: inset(30% 0 40% 0); }
+  60%  { clip-path: inset(70% 0 15% 0); }
+  80%  { clip-path: inset(20% 0 55% 0); }
+  100% { clip-path: inset(45% 0 25% 0); }
+}
+
+/* Blink cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor::after {
+  content: '█';
+  animation: blink 1s step-end infinite;
+  color: var(--green-bright);
+  margin-left: 4px;
+}
+
+/* ═══════════════════════════════════════
+   1. BOOT SEQUENCE
+   ═══════════════════════════════════════ */
+.boot-sequence {
+  background: var(--terminal-bg);
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--green-ghost);
+  padding-top: 72px; /* clear fixed nav */
+}
+.boot-sequence p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--green-dim);
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+.boot-sequence .boot-ok { color: var(--green-mid); }
+.boot-sequence .boot-warn { color: var(--amber); }
+
+/* ═══════════════════════════════════════
+   2. NAVIGATION
+   ═══════════════════════════════════════ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--black);
+  border-bottom: 1px solid var(--green-ghost);
+  height: 56px;
+  display: flex;
+  align-items: center;
+}
+.nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.nav-brand {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--green-bright);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green-dim);
+  text-decoration: none;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+.nav-links a:hover {
+  color: var(--green-bright);
+  text-shadow: 0 0 4px var(--green-bright), 0 0 8px rgba(0,255,65,0.4);
+}
+.nav-links a.active {
+  color: var(--green-bright);
+  border-bottom: 1px solid var(--green-bright);
+  padding-bottom: 2px;
+}
+
+/* ═══════════════════════════════════════
+   3. HERO
+   ═══════════════════════════════════════ */
+.hero {
+  padding: 80px 0 96px;
+  position: relative;
+  background: var(--black);
+  text-align: center;
+}
+.hero-brand {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: clamp(36px, 6vw, 72px);
+  color: var(--green-bright);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 8px var(--green-bright),
+    0 0 16px rgba(0,255,65,0.5),
+    0 0 32px rgba(0,255,65,0.2);
+  margin-bottom: 40px;
+}
+
+.ascii-plant {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--green-dim);
+  white-space: pre;
+  margin: 32px auto;
+  display: inline-block;
+  text-align: left;
+}
+
+.hero-subtitle {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  color: var(--green-mid);
+  margin-top: 32px;
+}
+.hero-subtitle p {
+  margin: 4px 0;
+}
+.hero-subtitle .prompt {
+  color: var(--green-dim);
+}
+.hero-subtitle .ok {
+  color: var(--green-bright);
+}
+
+/* ═══════════════════════════════════════
+   4. RECENTLY_CATALOGED
+   ═══════════════════════════════════════ */
+.section {
+  padding: 80px 0;
+}
+.section-alt {
+  background: var(--dark-green);
+}
+
+.section-header {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--green-mid);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 48px;
+}
+
+.plant-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.plant-card {
+  border: 1px solid var(--green-ghost);
+  background: var(--panel-bg);
+  padding: 24px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.plant-card:hover {
+  border-color: var(--green-bright);
+  box-shadow: 0 0 12px rgba(0,255,65,0.1);
+}
+
+.card-taxonomy {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--green-dim);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.card-name {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--green-bright);
+  margin-bottom: 4px;
+}
+
+.card-common {
+  font-size: 13px;
+  color: var(--green-mid);
+  margin-bottom: 16px;
+}
+
+.card-meta {
+  font-size: 11px;
+  color: var(--green-dim);
+  letter-spacing: 0.05em;
+  line-height: 1.8;
+  margin-bottom: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--green-ghost);
+  border-bottom: 1px solid var(--green-ghost);
+}
+
+.card-price {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+
+.card-record {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--green-ghost);
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════
+   5. SYSTEM_NOTICES
+   ═══════════════════════════════════════ */
+.notices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.notice {
+  border: 1px solid var(--green-ghost);
+  background: var(--panel-bg);
+  padding: 20px 24px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.notice-tag {
+  font-weight: 700;
+  margin-right: 8px;
+}
+.notice-tag.warn { color: var(--amber); }
+.notice-tag.info { color: var(--green-bright); }
+.notice-tag.notice-type { color: var(--green-mid); }
+
+.notice-text { color: var(--green-mid); }
+.notice-timestamp {
+  display: block;
+  font-size: 10px;
+  color: var(--green-ghost);
+  letter-spacing: 0.2em;
+  margin-top: 8px;
+}
+
+/* ═══════════════════════════════════════
+   6. FOOTER
+   ═══════════════════════════════════════ */
+.footer {
+  border-top: 1px solid var(--green-ghost);
+  padding: 64px 0 32px;
+  background: var(--black);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin-bottom: 48px;
+}
+.footer-col-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--green-dim);
+  margin-bottom: 16px;
+}
+.footer-col a {
+  display: block;
+  color: var(--green-dim);
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 2;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--green-bright); }
+.footer-col p {
+  font-size: 13px;
+  color: var(--green-dim);
+  line-height: 2;
+}
+.footer-bottom {
+  text-align: center;
+  font-size: 11px;
+  color: var(--green-ghost);
+  letter-spacing: 0.15em;
+  padding-top: 32px;
+  border-top: 1px solid var(--green-ghost);
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════ */
+@media (max-width: 768px) {
+  .plant-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .nav-links {
+    gap: 16px;
+  }
+  .nav-links a {
+    font-size: 11px;
+  }
+  .hero-brand {
+    letter-spacing: 0.1em;
+  }
+  .ascii-plant {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .plant-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav-links {
+    gap: 12px;
+  }
+  .nav-links a {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  .hero {
+    padding: 48px 0 64px;
+  }
+  .section {
+    padding: 48px 0;
+  }
+  .ascii-plant {
+    font-size: 8px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════ -->
+<nav class="nav">
+  <div class="container">
+    <a href="#" class="nav-brand glitch" data-text="CHLOROPHYLL_DB">CHLOROPHYLL_DB</a>
+    <ul class="nav-links">
+      <li><a href="#" class="active">HOME</a></li>
+      <li><a href="#">/CATALOG</a></li>
+      <li><a href="#">/ABOUT</a></li>
+      <li><a href="#">/LOCATE</a></li>
+      <li><a href="#">/COMM</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     BOOT SEQUENCE
+     ═══════════════════════════════════════ -->
+<div class="boot-sequence">
+  <div class="container">
+    <p>[BOOT] Loading CHLOROPHYLL_DB v4.7.2...</p>
+    <p>[BOOT] Mounting /catalog/specimens...</p>
+    <p class="boot-ok">[OK] Specimen catalog online</p>
+    <p class="boot-ok">[OK] Taxonomy index loaded — 1,247 records</p>
+    <p class="boot-ok">[OK] Environmental sensors nominal</p>
+    <p class="boot-warn">[WARN] Data integrity: 94.7% — some records corrupted</p>
+    <p class="boot-warn">[WARN] 3 specimens flagged for review</p>
+    <p class="boot-ok">[OK] System ready. Welcome, operator.</p>
+  </div>
+</div>
+
+<div class="corruption-bar"></div>
+
+<!-- ═══════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <h1 class="hero-brand glitch-animated glow" data-text="CHLOROPHYLL_DB">CHLOROPHYLL_DB</h1>
+
+    <div class="ascii-plant" aria-hidden="true">
+                    ╭─╮
+                   ╱   ╲
+                  ╱  ╭╮  ╲
+                 │  ╱  ╲  │
+                 │ ╱ ╭╮ ╲ │
+                ╱  │╱  ╲│  ╲
+               ╱   ╱    ╲   ╲
+              │  ╱╱  ╭╮  ╲╲  │
+              │ ╱   ╱  ╲   ╲ │
+             ╱  │  │ ╭╮ │  │  ╲
+            ╱   │  │╱  ╲│  │   ╲
+           │    ╲  ╱    ╲  ╱    │
+           │     ╲╱  ──  ╲╱     │
+            ╲     │ ╱  ╲ │     ╱
+             ╲    │╱    ╲│    ╱
+              ╲   ╱      ╲   ╱
+               ╲ ╱   ╭╮   ╲ ╱
+                ╲   ╱  ╲   ╱
+                 ╲ ╱    ╲ ╱
+                  ╲  ──  ╱
+                   ╲    ╱
+                    ╲  ╱
+                     ╲╱
+                     ││
+                     ││
+                 ════╧╧════
+    </div>
+
+    <div class="hero-subtitle">
+      <p><span class="prompt">&gt;</span> INITIALIZING CATALOG... <span class="ok">[OK]</span></p>
+      <p><span class="prompt">&gt;</span> 1,247 specimens cataloged | 847 days uptime</p>
+      <p class="cursor"><span class="prompt">&gt;</span> READY</p>
+    </div>
+  </div>
+</section>
+
+<div class="corruption-bar"></div>
+
+<!-- ═══════════════════════════════════════
+     RECENTLY_CATALOGED
+     ═══════════════════════════════════════ -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-header">&gt; ls /catalog/recently_cataloged --sort:date</h2>
+
+    <div class="plant-grid">
+
+      <!-- Card 1 -->
+      <div class="plant-card">
+        <div class="card-taxonomy">FAMILY: ARACEAE // GENUS: MONSTERA</div>
+        <div class="card-name">M. deliciosa</div>
+        <div class="card-common">Swiss Cheese Plant</div>
+        <div class="card-meta">
+          LIGHT: indirect<br>
+          WATER: weekly<br>
+          DIFFICULTY: low<br>
+          SIZE: 45–60cm
+        </div>
+        <div class="card-price">$48.00</div>
+        <div class="card-record">REC#00847 | CATALOGED: 2026.02.09 | ✓ VERIFIED</div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="plant-card">
+        <div class="card-taxonomy">FAMILY: MARANTACEAE // GENUS: CALATHEA</div>
+        <div class="card-name">C. orbifolia</div>
+        <div class="card-common">Round-Leaf Calathea</div>
+        <div class="card-meta">
+          LIGHT: low-indirect<br>
+          WATER: 2x weekly<br>
+          DIFFICULTY: moderate<br>
+          SIZE: 30–45cm
+        </div>
+        <div class="card-price">$36.00</div>
+        <div class="card-record">REC#00851 | CATALOGED: 2026.02.10 | ✓ VERIFIED</div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="plant-card">
+        <div class="card-taxonomy">FAMILY: CACTACEAE // GENUS: OPUNTIA</div>
+        <div class="card-name">O. microdasys</div>
+        <div class="card-common">Bunny Ears Cactus</div>
+        <div class="card-meta">
+          LIGHT: direct<br>
+          WATER: biweekly<br>
+          DIFFICULTY: low<br>
+          SIZE: 15–25cm
+        </div>
+        <div class="card-price">$22.00</div>
+        <div class="card-record">REC#00853 | CATALOGED: 2026.02.10 | [DATA_CORRUPT]</div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="plant-card">
+        <div class="card-taxonomy">FAMILY: ARACEAE // GENUS: PHILODENDRON</div>
+        <div class="card-name">P. gloriosum</div>
+        <div class="card-common">Velvet Philodendron</div>
+        <div class="card-meta">
+          LIGHT: indirect<br>
+          WATER: weekly<br>
+          DIFFICULTY: moderate<br>
+          SIZE: 35–50cm
+        </div>
+        <div class="card-price">$64.00</div>
+        <div class="card-record">REC#00855 | CATALOGED: 2026.02.11 | ✓ VERIFIED</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="corruption-bar"></div>
+
+<!-- ═══════════════════════════════════════
+     SYSTEM_NOTICES
+     ═══════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-header">&gt; cat /system/notices --active</h2>
+
+    <div class="notices-list">
+      <div class="notice">
+        <span class="notice-tag notice-type">[NOTICE]</span>
+        <span class="notice-text">Winter dormancy protocols active — reduce watering frequency by 40% for deciduous specimens. Tropical catalog unaffected. Review care schedules at /catalog/care-matrix.</span>
+        <span class="notice-timestamp">ISSUED: 2026.01.15 | PRIORITY: STANDARD | EXPIRES: 2026.03.21</span>
+      </div>
+      <div class="notice">
+        <span class="notice-tag warn">[WARN]</span>
+        <span class="notice-text">Overwatering detected in 23% of user-submitted care reports. Soil moisture exceeding threshold by avg 34%. Recommend calibration of watering intervals. Run --diagnose for specimen-specific guidance.</span>
+        <span class="notice-timestamp">ISSUED: 2026.02.03 | PRIORITY: HIGH | AUTO-RESOLVED: PENDING</span>
+      </div>
+      <div class="notice">
+        <span class="notice-tag info">[INFO]</span>
+        <span class="notice-text">New shipment: tropical specimens arriving 2026.02.15. Batch includes 12 Araceae, 8 Marantaceae, 5 Orchidaceae. Pre-catalog reservations open at /comm/reserve.</span>
+        <span class="notice-timestamp">ISSUED: 2026.02.10 | PRIORITY: STANDARD | BATCH: TRP-2026-0215</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="corruption-bar"></div>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-col">
+        <div class="footer-col-title">// NAVIGATION</div>
+        <a href="#">HOME</a>
+        <a href="#">/CATALOG</a>
+        <a href="#">/ABOUT</a>
+        <a href="#">/LOCATE</a>
+        <a href="#">/COMM</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">// LOCATION_DATA</div>
+        <p>NODE: PRIMARY</p>
+        <p>ADDR: 1247 Greenhouse Ave</p>
+        <p>ZONE: Portland, OR 97214</p>
+        <p>HOURS: 09:00–18:00 UTC-8</p>
+        <p>STATUS: OPERATIONAL</p>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">// SYSTEM_STATUS</div>
+        <p>UPTIME: 847d 12h 33m</p>
+        <p>RECORDS: 1,247</p>
+        <p>INTEGRITY: 94.7%</p>
+        <p>LAST_BACKUP: 2026.02.11</p>
+        <p>VERSION: 4.7.2-stable</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 CHLOROPHYLL_DB // ALL RECORDS CLASSIFIED
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

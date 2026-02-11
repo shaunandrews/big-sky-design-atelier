@@ -154,6 +154,97 @@ Create a homeware website using Italian Radical Design movement provocation. Ett
 
 ---
 
+---
+
+## Prompt 10: Tattoo Studio — Swiss International × Psychedelia
+
+Create a tattoo studio website where Swiss International Typographic Style collides with psychedelic art. Müller-Brockmann's mathematical grids and Helvetica precision, but filled with swirling gradients, optical illusions, and lysergic color shifts. The tension between absolute order and hallucinogenic chaos — every element perfectly placed, every color vibrating.
+
+**Pages:**
+- **Home** — Grid-locked hero with undulating gradient fills, studio philosophy as typographic manifesto, featured artist spotlight, immediate booking CTA
+- **Artists** — Photographer-style portraits in strict grid, each artist's specialty and style described in clinical Swiss typography, portfolio preview thumbnails
+- **Portfolio** — Gallery organized by style (blackwork, color realism, geometric, traditional) in rigid columns, but images bleed and overlap at hover/scroll
+- **Flash** — Available flash designs displayed as specimens in a collector's grid, pricing tiers, walk-in availability
+- **Booking** — Consultation request form, deposit info, preparation guidelines, aftercare preview
+- **Aftercare** — Detailed healing instructions, product recommendations, touch-up policy
+- **Contact** — Location with hours, parking, age policy, walk-in vs appointment guidance
+
+---
+
+## Prompt 11: Independent Bookshop — Bauhaus Pedagogical
+
+Create a bookshop website through the lens of Bauhaus pedagogy. Albers' color theory as the navigation system, Kandinsky's point-line-plane as layout logic. Books treated as geometric objects — spines as vertical lines, covers as color planes, typography as architecture. The shop as classroom, every page a lesson in form.
+
+**Pages:**
+- **Home** — Geometric book compositions as hero, staff picks in Albers color-study format, current reading groups, events calendar preview, newsletter signup
+- **Browse** — Catalog organized by Bauhaus principles (color = genre, shape = format, size = length), filterable, each book card a geometric study
+- **Staff Picks** — Curated selections with extended reviews, each pick framed as a design exercise with color and form rationale
+- **Events** — Author readings, book clubs, workshops displayed as a Bauhaus curriculum schedule, past event archive
+- **About** — Shop history, philosophy of curation, the team as faculty, community partnerships
+- **Visit** — Location, hours, café menu (if applicable), neighborhood guide, accessibility info
+- **Contact** — General inquiries, book orders, event proposals, press
+
+---
+
+## Prompt 12: Bakery / Pâtisserie — Mexican Muralism × Folk Art
+
+Create a bakery website channeling Mexican muralism's monumental scale and folk art's handcrafted warmth. Rivera's social realism applied to bread-making — bakers as heroic figures, ingredients as cultural artifacts. Saturated terracotta, cobalt, and marigold. Hand-painted papel picado borders, Talavera tile patterns, oversized ingredient illustrations rendered as murals. Community bread-making as communal ritual.
+
+**Pages:**
+- **Home** — Mural-scale hero with illustrated baker figures, daily bread board, seasonal specials in decorative tile frames, bakery hours and location
+- **Breads & Pastries** — Full catalog organized by tradition (pan dulce, sourdough, viennoiserie, seasonal), each item with ingredient illustration and origin story
+- **Custom Orders** — Wedding cakes, celebration cakes, catering trays with visual examples, lead times, consultation booking
+- **Our Story** — Family history told as mural narrative, sourcing philosophy, community connections, the oven as cultural hearth
+- **Classes** — Bread-making workshops, seasonal baking classes, private group sessions, gift certificates
+- **Wholesale** — Restaurant and café partnerships, minimum orders, delivery schedule, sample request
+- **Visit** — Location with hand-illustrated map, hours, what's baking today, café seating
+
+---
+
+## Prompt 13: Dog Groomer — De Stijl / Mondrian
+
+Create a dog grooming website as a De Stijl composition. Primary colors (red, yellow, blue) in rigid black grids — every layout a Mondrian painting. Dogs abstracted into geometric forms. Rietveld's furniture logic applied to page structure. Playful irreverence constrained by severe mathematical rules. The absurdity of applying Neo-Plasticism to poodle haircuts is the entire point.
+
+**Pages:**
+- **Home** — Mondrian grid hero with service highlights as colored blocks, happy dogs in geometric frames, immediate booking prominence, trust signals
+- **Services** — Grooming packages (bath & brush, full groom, breed-specific, puppy intro) in primary-color grid cards, pricing tiers, add-ons
+- **Gallery** — Before/after grid in strict Mondrian compositions, breed showcase, seasonal styles (holiday bandanas, creative grooming)
+- **Meet the Team** — Groomer profiles in geometric portrait frames, certifications, specialties, personal dog photos
+- **Book** — Online scheduling with service and groomer selection, pet profile creation, first-visit questionnaire
+- **Contact** — Location, hours, parking, what to bring, cancellation policy, emergency grooming availability
+
+---
+
+## Prompt 14: Vintage Record Shop — Saul Bass × Film Noir
+
+Create a record shop website through Saul Bass's title sequence aesthetic crossed with film noir atmosphere. Bold cut-paper shapes, dramatic diagonals, limited palette (black, cream, vermillion). Every album displayed like a movie poster. Vertigo spirals as loading states, Anatomy of a Murder's dismembered typography as section headers. High contrast, deep shadows, typographic drama. The shop as cinema.
+
+**Pages:**
+- **Home** — Cinematic hero with diagonal cut-paper composition, new arrivals as "now showing" marquee, featured genre spotlight, store playlist embed
+- **Shop** — Vinyl catalog filterable by genre, decade, format (LP, 45, 78), condition; each record in dramatic poster-card treatment with bold typography
+- **New Arrivals** — Recently stocked records in "coming attractions" format, pre-orders, limited editions with countdown urgency
+- **Sell & Trade** — Bring-in guidelines, grading standards, what we're looking for, appointment booking for large collections
+- **Events** — In-store listening parties, DJ nights, Record Store Day plans, artist signings — all styled as film screening schedules
+- **About** — Shop origin story as film noir narrative, the collector's philosophy, press features
+- **Contact** — Location, hours, phone for holds, want-list submissions, wholesale inquiries
+
+---
+
+## Prompt 15: Tailor / Alterations — Constructivist Propaganda
+
+Create a bespoke tailoring website as Constructivist propaganda. Rodchenko photomontage, El Lissitzky's dynamic diagonals, revolutionary red and black on cream. Tailoring reframed as political manifesto — every hem a declaration, every suit a revolution. Diagonal text, photographic cutouts of fabric and thread, bold geometric shapes. The atelier as movement headquarters.
+
+**Pages:**
+- **Home** — Propaganda poster hero with diagonal composition, services as revolutionary declarations, "Join the Movement" CTA, featured transformation
+- **Services** — Bespoke suiting, alterations, repairs, bridal/formal — each presented as a manifesto point with bold typography and diagonal layouts
+- **Process** — The consultation-to-fitting journey told as a campaign timeline, fabric selection as material revolution, fitting stages documented
+- **Fabrics** — Material library organized by weight, weave, and occasion, sourcing philosophy, swatch request
+- **Pricing** — Transparent tier system (alterations, made-to-measure, full bespoke), what's included at each level, turnaround times
+- **About** — Tailor's training and philosophy as biographical propaganda, the workshop, the tools, the tradition
+- **Contact** — Appointment booking, location, hours, rush service availability, corporate accounts
+
+---
+
 ## Next Steps
 
 Once the two days are complete, outcomes reviewed with @pablohoneyhoney and @evilluendas. Annotation questions:

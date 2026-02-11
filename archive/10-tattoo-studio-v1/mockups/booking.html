@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Session — CHROMATIC INK</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --off-white: #f7f7f7;
+  --cream: #f2f0ec;
+  --black: #0a0a0a;
+  --dark-gray: #2a2a2a;
+  --mid-gray: #7a7a7a;
+  --light-gray: #d0d0d0;
+  --grid-line: #0a0a0a;
+  --magenta: #ff00ff;
+  --cyan: #00ffff;
+  --hot-pink: #ff1493;
+  --electric-green: #39ff14;
+  --gradient-psychedelic-1: linear-gradient(135deg, #ff00ff, #00ffff, #39ff14, #ff1493);
+  --gradient-psychedelic-2: linear-gradient(270deg, #ff6600, #8b00ff, #00ffff, #ff00ff);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--dark-gray);
+  background: var(--white);
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  background: var(--white);
+  border-bottom: 1px solid var(--grid-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  z-index: 1000;
+}
+
+.logo {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.nav-links { display: flex; gap: 32px; list-style: none; }
+
+.nav-links a {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--black);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links a.active {
+  border-bottom: 2px solid;
+  border-image: var(--gradient-psychedelic-1) 1;
+}
+
+/* ── MAIN WRAPPER ── */
+.page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+  position: relative;
+}
+
+/* Visible grid overlay */
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 48px; right: 48px; bottom: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent calc(100% / 12 - 1px),
+    var(--grid-line) calc(100% / 12 - 1px),
+    var(--grid-line) calc(100% / 12)
+  );
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+  padding: 152px 0 64px;
+  border-bottom: 1px solid var(--grid-line);
+  position: relative;
+  z-index: 1;
+}
+
+.page-header h1 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 3.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  color: var(--black);
+}
+
+.page-header .subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--mid-gray);
+  margin-top: 16px;
+}
+
+/* ── CONTENT LAYOUT ── */
+.content {
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: 48px;
+  padding: 64px 0 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── FORM ── */
+.form-section { }
+
+.form-group {
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mid-gray);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--black);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--grid-line);
+  padding: 12px 0;
+  outline: none;
+  transition: border-image 0.3s ease;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230a0a0a' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+  padding-right: 24px;
+  cursor: pointer;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-bottom: 2px solid;
+  border-image: var(--gradient-psychedelic-1) 1;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.form-note {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: var(--mid-gray);
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--light-gray);
+  margin-bottom: 40px;
+}
+
+.form-note strong {
+  color: var(--black);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Submit button */
+.btn-primary {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  background: var(--black);
+  border: none;
+  padding: 20px 48px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+  background: var(--gradient-psychedelic-1);
+  transform: translateY(-2px);
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  border-left: 1px solid var(--grid-line);
+  padding-left: 48px;
+}
+
+.sidebar-block {
+  margin-bottom: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.sidebar-block:last-child {
+  border-bottom: none;
+}
+
+.sidebar-block h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--black);
+  margin-bottom: 24px;
+}
+
+.deposit-info {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--dark-gray);
+}
+
+.deposit-info .highlight {
+  font-weight: 700;
+  color: var(--black);
+  font-size: 14px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.deposit-info dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+}
+
+.deposit-info dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mid-gray);
+}
+
+.deposit-info dd {
+  font-weight: 700;
+  color: var(--black);
+  text-align: right;
+}
+
+.prep-list {
+  list-style: none;
+  counter-reset: prep;
+}
+
+.prep-list li {
+  counter-increment: prep;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dark-gray);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--light-gray);
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.prep-list li::before {
+  content: counter(prep, decimal-leading-zero);
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mid-gray);
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.expect-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--dark-gray);
+}
+
+.expect-text p + p { margin-top: 12px; }
+
+/* ── SECTION DIVIDER ── */
+.gradient-divider {
+  height: 4px;
+  background: var(--gradient-psychedelic-1);
+  border: none;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black);
+  color: var(--white);
+  border-top: 2px solid;
+  border-image: var(--gradient-psychedelic-1) 1;
+}
+
+.footer-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 64px 48px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+}
+
+.footer-col h4 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+
+.footer-col p,
+.footer-col a,
+.footer-col li {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  line-height: 2;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  list-style: none;
+}
+
+.footer-col a:hover { color: var(--white); }
+
+.footer-col .studio-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  nav { padding: 0 32px; }
+  .page { padding: 0 32px; }
+  .page::before { left: 32px; right: 32px; }
+  .content { gap: 32px; }
+  .sidebar { padding-left: 32px; }
+  .footer-inner { padding: 48px 32px; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 0 24px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 12px; letter-spacing: 0.08em; }
+  .page { padding: 0 24px; }
+  .page::before { left: 24px; right: 24px; }
+  .page-header h1 { font-size: 2.2rem; }
+  .content {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .sidebar {
+    border-left: none;
+    border-top: 1px solid var(--grid-line);
+    padding-left: 0;
+    padding-top: 48px;
+  }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    padding: 48px 24px;
+    gap: 32px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">Chromatic Ink</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="artists.html">Artists</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="flash.html">Flash</a></li>
+    <li><a href="booking.html" class="active">Booking</a></li>
+    <li><a href="aftercare.html">Aftercare</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <h1>Book a Session</h1>
+    <p class="subtitle">Consultation Request Form</p>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- FORM -->
+    <div class="form-section">
+      <form action="#" method="post">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@email.com" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 (000) 000-0000">
+          </div>
+          <div class="form-group">
+            <label for="artist">Artist Preference</label>
+            <select id="artist" name="artist">
+              <option value="" disabled selected>Select an artist</option>
+              <option value="kai">Kai Nakamura</option>
+              <option value="elena">Elena Vasquez</option>
+              <option value="marcus">Marcus Webb</option>
+              <option value="priya">Priya Sharma</option>
+              <option value="any">No Preference</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="style">Tattoo Style</label>
+            <select id="style" name="style">
+              <option value="" disabled selected>Select a style</option>
+              <option value="blackwork">Blackwork</option>
+              <option value="color-realism">Color Realism</option>
+              <option value="geometric">Geometric</option>
+              <option value="traditional">Traditional</option>
+              <option value="neo-traditional">Neo-Traditional</option>
+              <option value="fine-line">Fine Line</option>
+              <option value="watercolor">Watercolor</option>
+              <option value="japanese">Japanese</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="size">Approximate Size</label>
+            <select id="size" name="size">
+              <option value="" disabled selected>Select size</option>
+              <option value="small">Small — Under 3"</option>
+              <option value="medium">Medium — 3" to 6"</option>
+              <option value="large">Large — 6" to 12"</option>
+              <option value="xlarge">Extra Large — 12"+</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="placement">Placement</label>
+          <input type="text" id="placement" name="placement" placeholder="e.g., Inner forearm, left side">
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description &amp; Ideas</label>
+          <textarea id="description" name="description" placeholder="Describe your tattoo concept in detail — themes, imagery, elements, meaning, any specific references..."></textarea>
+        </div>
+
+        <div class="form-note">
+          <strong>Reference Images</strong>
+          Please email reference images, sketches, or inspiration photos to <strong style="display:inline; font-size: 12px;">studio@chromaticink.com</strong> with your name in the subject line. We'll match them to your consultation request.
+        </div>
+
+        <button type="submit" class="btn-primary">Submit Consultation Request</button>
+
+      </form>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-block">
+        <h3>Deposit &amp; Pricing</h3>
+        <div class="deposit-info">
+          <span class="highlight">50% deposit required to book</span>
+          <dl>
+            <dt>Small</dt>
+            <dd>$150 – $350</dd>
+            <dt>Medium</dt>
+            <dd>$350 – $800</dd>
+            <dt>Large</dt>
+            <dd>$800 – $2,000</dd>
+            <dt>Extra Large</dt>
+            <dd>$2,000+</dd>
+            <dt>Hourly Rate</dt>
+            <dd>$200 / hr</dd>
+            <dt>Minimum</dt>
+            <dd>$150</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <h3>Preparation Guidelines</h3>
+        <ol class="prep-list">
+          <li>Hydrate well in the 24 hours before your appointment</li>
+          <li>Avoid alcohol and blood thinners for 48 hours prior</li>
+          <li>Eat a substantial meal 1–2 hours before your session</li>
+          <li>Wear comfortable, loose clothing with easy access to the area</li>
+          <li>Shave the tattoo area the morning of your appointment</li>
+        </ol>
+      </div>
+
+      <div class="sidebar-block">
+        <h3>What to Expect</h3>
+        <div class="expect-text">
+          <p>Your consultation begins with a one-on-one design review with your artist. We'll discuss placement, sizing, and any adjustments to the concept.</p>
+          <p>On session day, your artist will apply a stencil for your approval before any ink touches skin. Sessions include scheduled breaks. Plan for 30 minutes beyond your estimated time.</p>
+          <p>A detailed aftercare kit and instructions are provided at the end of every session.</p>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+</div>
+
+<!-- GRADIENT DIVIDER -->
+<div class="gradient-divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <p class="studio-name">Chromatic Ink</p>
+      <p>Where Swiss precision<br>meets psychedelic soul.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="artists.html">Artists</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="flash.html">Flash</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="aftercare.html">Aftercare</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>studio@chromaticink.com</p>
+      <p>+1 (212) 555-0199</p>
+      <p>247 Ink Street<br>Brooklyn, NY 11211</p>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <p>Tue – Sat: 11:00 – 20:00</p>
+      <p>Sun: 12:00 – 18:00</p>
+      <p>Mon: Closed</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

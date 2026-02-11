@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — CHROMATIC INK</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --off-white: #f7f7f7;
+  --cream: #f2f0ec;
+  --black: #0a0a0a;
+  --dark-gray: #2a2a2a;
+  --mid-gray: #7a7a7a;
+  --light-gray: #d0d0d0;
+  --grid-line: #0a0a0a;
+  --magenta: #ff00ff;
+  --cyan: #00ffff;
+  --hot-pink: #ff1493;
+  --electric-green: #39ff14;
+  --orange: #ff6600;
+  --violet: #8b00ff;
+  --acid-yellow: #ccff00;
+  --deep-blue: #0000ff;
+  --gradient-psychedelic-1: linear-gradient(135deg, #ff00ff, #00ffff, #39ff14, #ff1493);
+  --gradient-psychedelic-2: linear-gradient(270deg, #ff6600, #8b00ff, #00ffff, #ff00ff);
+  --gradient-psychedelic-3: linear-gradient(45deg, #ccff00, #0000ff, #ff00ff, #ff6600);
+  --gradient-radial: radial-gradient(circle, #ff00ff, #00ffff, #39ff14, #0000ff);
+  --gradient-conic: conic-gradient(from 0deg, #ff00ff, #00ffff, #39ff14, #ff6600, #8b00ff, #ff00ff);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--black);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  background: var(--white);
+  border-bottom: 1px solid var(--grid-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  z-index: 1000;
+}
+
+.logo {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--black);
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-links a:hover {
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links a.active {
+  border-bottom: 2px solid;
+  border-image: var(--gradient-psychedelic-1) 1;
+  padding-bottom: 4px;
+}
+
+/* MAIN */
+main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+  padding-top: 72px;
+}
+
+/* PAGE HEADER */
+.page-header {
+  padding: 80px 0 48px;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.page-header h1 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--black);
+}
+
+/* FILTER BAR */
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.filter-btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--black);
+  background: transparent;
+  color: var(--black);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.filter-btn:hover {
+  border-color: transparent;
+  border-image: none;
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  border: 1px solid transparent;
+  background-image: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Gradient border on hover using outline trick */
+.filter-btn::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  padding: 1px;
+  background: var(--gradient-psychedelic-1);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.filter-btn:hover::before {
+  opacity: 1;
+}
+
+.filter-btn.active {
+  background: var(--black);
+  color: var(--white);
+  -webkit-text-fill-color: var(--white);
+}
+
+/* GALLERY SECTION */
+.gallery-section {
+  position: relative;
+  padding: 64px 0 80px;
+}
+
+/* Visible grid overlay */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent calc(100% / 12 - 1px),
+      var(--grid-line) calc(100% / 12 - 1px),
+      var(--grid-line) calc(100% / 12)
+    );
+  opacity: 0.04;
+  z-index: 0;
+}
+
+/* GALLERY GRID */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* PORTFOLIO CARD */
+.card {
+  border: 1px solid var(--grid-line);
+  background: var(--white);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: transparent;
+  border-image: var(--gradient-psychedelic-1) 1;
+}
+
+.card-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg at 50% 50%, #ff00ff, #00ffff, #39ff14, #ff6600, #8b00ff, #ccff00, #0000ff, #ff00ff);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .card-image::after {
+  opacity: 0.35;
+}
+
+.card-text {
+  padding: 24px;
+}
+
+.card-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: var(--black);
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.card:hover .card-title {
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-artist {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--mid-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Gradient placeholders — each unique */
+.grad-1 { background: linear-gradient(135deg, #ff00ff, #00ffff, #39ff14, #ff1493); }
+.grad-2 { background: linear-gradient(270deg, #ff6600, #8b00ff, #00ffff, #ff00ff); }
+.grad-3 { background: linear-gradient(45deg, #ccff00, #0000ff, #ff00ff, #ff6600); }
+.grad-4 { background: radial-gradient(circle, #ff00ff, #00ffff, #39ff14, #0000ff); }
+.grad-5 { background: conic-gradient(from 0deg, #ff00ff, #00ffff, #39ff14, #ff6600, #8b00ff, #ff00ff); }
+.grad-6 { background: linear-gradient(180deg, #ff1493, #39ff14, #8b00ff); }
+.grad-7 { background: linear-gradient(315deg, #0000ff, #ccff00, #ff00ff); }
+.grad-8 { background: radial-gradient(ellipse at top left, #ff6600, #00ffff, #ff00ff, #39ff14); }
+.grad-9 { background: linear-gradient(90deg, #8b00ff, #ff1493, #00ffff, #ccff00); }
+.grad-10 { background: conic-gradient(from 90deg, #39ff14, #ff00ff, #0000ff, #ff6600, #00ffff, #39ff14); }
+.grad-11 { background: linear-gradient(225deg, #00ffff, #ff6600, #8b00ff, #ccff00); }
+.grad-12 { background: radial-gradient(circle at bottom right, #ff00ff, #ccff00, #0000ff, #ff1493); }
+.grad-13 { background: linear-gradient(160deg, #39ff14, #ff00ff, #00ffff, #ff6600); }
+.grad-14 { background: repeating-linear-gradient(45deg, #ff1493 0px, #ff1493 4px, #39ff14 4px, #39ff14 8px); }
+.grad-15 { background: linear-gradient(0deg, #0000ff, #ff00ff, #ccff00, #00ffff); }
+
+/* GRADIENT DIVIDER */
+.gradient-divider {
+  height: 4px;
+  background: var(--gradient-psychedelic-1);
+  width: 100%;
+}
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  color: var(--white);
+  border-top: 2px solid;
+  border-image: var(--gradient-psychedelic-1) 1;
+}
+
+.footer-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 64px 48px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.footer-heading {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+  color: var(--white);
+}
+
+.footer-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+.footer-text a {
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-text a:hover {
+  color: var(--white);
+}
+
+.footer-brand {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+
+.footer-tagline {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  main { padding: 0 32px; padding-top: 72px; }
+  nav { padding: 0 32px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { padding: 48px 32px; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+}
+
+@media (max-width: 768px) {
+  main { padding: 0 24px; padding-top: 72px; }
+  nav { padding: 0 24px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 12px; }
+  .page-header h1 { font-size: 2rem; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .filter-bar { gap: 8px; }
+  .filter-btn { padding: 8px 16px; font-size: 12px; }
+  .footer-inner { grid-template-columns: 1fr; padding: 40px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Chromatic Ink</a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Artists</a></li>
+    <li><a href="#" class="active">Portfolio</a></li>
+    <li><a href="#">Flash</a></li>
+    <li><a href="#">Booking</a></li>
+    <li><a href="#">Aftercare</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <h1>Portfolio</h1>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <button class="filter-btn active">All</button>
+    <button class="filter-btn">Blackwork</button>
+    <button class="filter-btn">Color Realism</button>
+    <button class="filter-btn">Geometric</button>
+    <button class="filter-btn">Traditional</button>
+    <button class="filter-btn">Japanese</button>
+  </div>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+    <div class="grid-overlay"></div>
+    <div class="gallery-grid">
+
+      <div class="card">
+        <div class="card-image grad-1"></div>
+        <div class="card-text">
+          <div class="card-title">Serpentine Geometry</div>
+          <div class="card-artist">By Mika Soren</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image grad-2"></div>
+        <div class="card-text">
+          <div class="card-title">Floral Blackwork Sleeve</div>
+          <div class="card-artist">By Juno Vex</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image grad-3"></div>
+        <div class="card-text">
+          <div class="card-title">Neo-Traditional Rose</div>
+          <div class="card-artist">By Arlo Finch</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image grad-4"></div>
+        <div class="card-text">
+          <div class="card-title">Koi & Chrysanthemum</div>
+          <div class="card-artist">By Rei Tanaka</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image grad-5"></div>
+        <div class="card-text">
+          <div class="card-title">Sacred Geometry Mandala</div>
+          <div class="card-artist">By Mika Soren</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image grad-6"></div>
+        <div class="card-text">
+          <div class="card-title">Photorealist Eye</div>
+          <div class="card-artist">By Arlo Finch</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image grad-7"></div>
+        <div class="card-text">
+          <div class="card-title">Dotwork Constellation</div>
+          <div class="card-artist">By Juno Vex</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image grad-8"></div>
+        <div class="card-text">
+          <div class="card-title">Japanese Dragon Half-Sleeve</div>
+          <div class="card-artist">By Rei Tanaka</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image grad-9"></div>
+        <div class="card-text">
+          <div class="card-title">Minimalist Line Portrait</div>
+          <div class="card-artist">By Mika Soren</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image grad-10"></div>
+        <div class="card-text">
+          <div class="card-title">American Traditional Eagle</div>
+          <div class="card-artist">By Arlo Finch</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image grad-11"></div>
+        <div class="card-text">
+          <div class="card-title">Botanical Forearm Wrap</div>
+          <div class="card-artist">By Juno Vex</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image grad-12"></div>
+        <div class="card-text">
+          <div class="card-title">Oni Mask Back Piece</div>
+          <div class="card-artist">By Rei Tanaka</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image grad-13"></div>
+        <div class="card-text">
+          <div class="card-title">Geometric Wolf</div>
+          <div class="card-artist">By Mika Soren</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image grad-14"></div>
+        <div class="card-text">
+          <div class="card-title">Color Realism Hummingbird</div>
+          <div class="card-artist">By Arlo Finch</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image grad-15"></div>
+        <div class="card-text">
+          <div class="card-title">Blackwork Ornamental Band</div>
+          <div class="card-artist">By Juno Vex</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Chromatic Ink</div>
+      <div class="footer-tagline">Swiss precision. Psychedelic soul.</div>
+    </div>
+    <div>
+      <div class="footer-heading">Navigate</div>
+      <div class="footer-text">
+        <a href="#">Home</a><br>
+        <a href="#">Artists</a><br>
+        <a href="#">Portfolio</a><br>
+        <a href="#">Flash</a><br>
+        <a href="#">Booking</a><br>
+        <a href="#">Aftercare</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <div class="footer-text">
+        312 Haight Street<br>
+        San Francisco, CA 94117<br><br>
+        <a href="#">hello@chromaticink.com</a><br>
+        (415) 555-0187
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Hours</div>
+      <div class="footer-text">
+        Tue — Fri: 11am — 8pm<br>
+        Saturday: 10am — 6pm<br>
+        Sunday: 12pm — 5pm<br>
+        Monday: Closed
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

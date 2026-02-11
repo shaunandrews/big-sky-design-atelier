@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — STILLE</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --white: #f4f5f6;
+  --silver: #e8eaec;
+  --concrete: #d0d3d6;
+  --steel: #a0a5ab;
+  --graphite: #6b7078;
+  --carbon: #3d4148;
+  --obsidian: #1c1f24;
+  --ice: #8fb5c8;
+  --ice-deep: #5d94ad;
+  --ice-wash: #d8e6ed;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--carbon);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 2px solid var(--steel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 64px;
+}
+
+.nav-brand {
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.15em;
+  color: var(--obsidian);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nav-links { display: flex; gap: 32px; }
+
+.nav-links a {
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-links a:hover { color: var(--obsidian); border-bottom-color: var(--ice); }
+.nav-links a.active { color: var(--obsidian); border-bottom-color: var(--ice); }
+
+/* HERO */
+.hero {
+  margin-top: 64px;
+  background: var(--ice-wash);
+  padding: 80px 48px;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--steel) 1px, transparent 1px),
+    linear-gradient(90deg, var(--steel) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.06;
+}
+
+.hero h1 {
+  font-weight: 600;
+  font-size: 40px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--obsidian);
+  position: relative;
+}
+
+.hero p {
+  margin-top: 16px;
+  color: var(--graphite);
+  font-size: 15px;
+  position: relative;
+}
+
+/* DIVIDER */
+.divider { width: 100%; height: 2px; background: var(--steel); }
+
+/* MAIN CONTENT */
+h2 {
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--obsidian);
+  margin-bottom: 32px;
+}
+
+/* TWO COLUMN GRID */
+.contact-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+
+/* FORM */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+label {
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+input, select, textarea {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: 15px;
+  color: var(--carbon);
+  background: var(--white);
+  border: 2px solid var(--steel);
+  padding: 14px 16px;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--ice);
+}
+
+textarea { resize: vertical; min-height: 120px; }
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7078' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.btn-send {
+  display: inline-block;
+  background: var(--ice);
+  color: var(--obsidian);
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  padding: 16px 48px;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 8px;
+}
+
+.btn-send:hover { background: var(--ice-deep); color: var(--white); }
+
+/* DETAILS SIDE */
+.details-section { margin-bottom: 48px; }
+
+.details-section h3 {
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--obsidian);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--steel);
+}
+
+.hours-list {
+  list-style: none;
+}
+
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--silver);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+}
+
+.hours-list .day {
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--carbon);
+}
+
+.hours-list .time {
+  color: var(--graphite);
+}
+
+.detail-item {
+  margin-bottom: 16px;
+}
+
+.detail-item .detail-label {
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  margin-bottom: 4px;
+}
+
+.detail-item p, .detail-item a {
+  font-size: 15px;
+  color: var(--carbon);
+  line-height: 1.6;
+}
+
+.detail-item a {
+  text-decoration: none;
+  color: var(--ice-deep);
+  transition: color 0.2s;
+}
+
+.detail-item a:hover { color: var(--ice); }
+
+/* GEOMETRIC LOCATION BLOCK */
+.location-block {
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 280px;
+  border: 4px solid var(--steel);
+  position: relative;
+  background: var(--silver);
+  margin-top: 8px;
+}
+
+.location-block::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--steel) 1px, transparent 1px),
+    linear-gradient(90deg, var(--steel) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.3;
+}
+
+.location-block::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--ice);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 4px var(--ice-wash), 0 0 0 6px var(--ice);
+}
+
+/* DARK CONTACT BAR */
+.contact-bar {
+  background: var(--obsidian);
+  padding: 48px;
+}
+
+.contact-bar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  text-align: center;
+}
+
+.contact-bar-item .bar-label {
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin-bottom: 8px;
+}
+
+.contact-bar-item a, .contact-bar-item p {
+  font-size: 16px;
+  color: var(--ice);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.contact-bar-item a:hover { color: var(--white); }
+.contact-bar-item p { color: var(--white); font-size: 15px; }
+
+/* FOOTER */
+footer {
+  background: var(--obsidian);
+  border-top: 2px solid var(--carbon);
+  color: var(--white);
+  padding: 64px 48px 32px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+
+.footer-col h4 {
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ice);
+  margin-bottom: 16px;
+}
+
+.footer-col p, .footer-col a {
+  font-size: 14px;
+  color: var(--steel);
+  line-height: 1.8;
+}
+
+.footer-col a { text-decoration: none; transition: color 0.2s; display: block; }
+.footer-col a:hover { color: var(--ice); }
+
+.footer-mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 48px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--carbon);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--graphite);
+  text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+  .contact-bar-inner { grid-template-columns: 1fr; gap: 24px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+}
+
+@media (max-width: 640px) {
+  nav { padding: 0 24px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 11px; }
+  .hero { padding: 56px 24px; }
+  .hero h1 { font-size: 28px; }
+  .contact-grid { padding: 56px 24px; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-bar { padding: 32px 24px; }
+  footer { padding: 48px 24px 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">STILLE</a>
+  <div class="nav-links">
+    <a href="services.html">Services</a>
+    <a href="practitioners.html">Practitioners</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="book.html">Book</a>
+    <a href="contact.html" class="active">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Contact</h1>
+  <p>Reach us by form, phone, or visit. We respond within one business day.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- TWO-COLUMN GRID -->
+<div class="contact-grid">
+
+  <!-- LEFT: FORM -->
+  <div>
+    <h2>Send a Message</h2>
+    <form>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" name="fname" placeholder="First name">
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" name="lname" placeholder="Last name">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="email@example.com">
+      </div>
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <select id="subject" name="subject">
+          <option value="">Select a topic</option>
+          <option>Booking Inquiry</option>
+          <option>Membership</option>
+          <option>Gift Cards</option>
+          <option>Feedback</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="How can we help?"></textarea>
+      </div>
+      <button class="btn-send" type="submit">Send Message</button>
+    </form>
+  </div>
+
+  <!-- RIGHT: DETAILS -->
+  <div>
+    <div class="details-section">
+      <h3>Hours</h3>
+      <ul class="hours-list">
+        <li><span class="day">Monday</span><span class="time">09:00 – 20:00</span></li>
+        <li><span class="day">Tuesday</span><span class="time">09:00 – 20:00</span></li>
+        <li><span class="day">Wednesday</span><span class="time">09:00 – 20:00</span></li>
+        <li><span class="day">Thursday</span><span class="time">09:00 – 20:00</span></li>
+        <li><span class="day">Friday</span><span class="time">09:00 – 20:00</span></li>
+        <li><span class="day">Saturday</span><span class="time">09:00 – 18:00</span></li>
+        <li><span class="day">Sunday</span><span class="time">10:00 – 16:00</span></li>
+      </ul>
+    </div>
+
+    <div class="details-section">
+      <h3>Location</h3>
+      <div class="detail-item">
+        <p>42 Granite Lane<br>Minneapolis, MN 55401</p>
+      </div>
+      <div class="location-block"></div>
+    </div>
+
+    <div class="details-section">
+      <h3>Direct</h3>
+      <div class="detail-item">
+        <div class="detail-label">Email</div>
+        <a href="mailto:hello@stille.com">hello@stille.com</a>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Phone</div>
+        <a href="tel:+15551200">+1 (555) 012-0040</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- DARK CONTACT BAR -->
+<section class="contact-bar">
+  <div class="contact-bar-inner">
+    <div class="contact-bar-item">
+      <div class="bar-label">Email</div>
+      <a href="mailto:hello@stille.com">hello@stille.com</a>
+    </div>
+    <div class="contact-bar-item">
+      <div class="bar-label">Phone</div>
+      <a href="tel:+15551200">+1 (555) 012-0040</a>
+    </div>
+    <div class="contact-bar-item">
+      <div class="bar-label">Book Online</div>
+      <a href="book.html">Schedule Appointment →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>STILLE</h4>
+      <p>Nordic-inspired therapeutic bodywork.<br>Precision. Stillness. Recovery.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <p class="footer-mono">MON – FRI &nbsp; 09:00 – 20:00<br>SAT &nbsp; 09:00 – 18:00<br>SUN &nbsp; 10:00 – 16:00</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <a href="services.html">Services</a>
+      <a href="practitioners.html">Practitioners</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="book.html">Book Now</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 STILLE. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

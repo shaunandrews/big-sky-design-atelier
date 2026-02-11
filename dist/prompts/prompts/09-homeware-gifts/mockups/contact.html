@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact the Collective — OGGETTO</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FFFFFF;
+  --off-white: #F5F0EB;
+  --cream: #FFF8E7;
+  --black: #1A1A1A;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A48;
+  --text-muted: #8A8A82;
+  --memphis-pink: #FF6B9D;
+  --memphis-blue: #3D5AFE;
+  --memphis-yellow: #FFD600;
+  --memphis-green: #00E5A0;
+  --memphis-red: #FF5252;
+  --memphis-coral: #FF8A65;
+  --memphis-purple: #B388FF;
+  --border-light: #E0DCD6;
+  --border-bold: #1A1A1A;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--text-primary);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+/* ─── NAV ─── */
+.nav {
+  background: var(--white);
+  border-bottom: 3px solid var(--black);
+  padding: 0 60px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 100;
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.nav-links a:nth-child(1):hover { color: var(--memphis-pink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 3px; text-decoration-color: var(--memphis-pink); }
+.nav-links a:nth-child(2):hover { color: var(--memphis-blue); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 3px; text-decoration-color: var(--memphis-blue); }
+.nav-links a:nth-child(3):hover { color: var(--memphis-yellow); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 3px; text-decoration-color: var(--memphis-yellow); }
+.nav-links a:nth-child(4):hover { color: var(--memphis-green); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 3px; text-decoration-color: var(--memphis-green); }
+.nav-links a:nth-child(5):hover { color: var(--memphis-coral); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 3px; text-decoration-color: var(--memphis-coral); }
+.nav-links a.nav-accent {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+.nav-links a.active {
+  background: var(--memphis-purple);
+  color: var(--white);
+  padding: 6px 14px;
+  transform: rotate(-2deg);
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 85vh;
+  background-color: var(--memphis-purple);
+  background-image:
+    radial-gradient(circle, var(--memphis-pink) 2px, transparent 2px),
+    radial-gradient(circle, var(--memphis-blue) 1.5px, transparent 1.5px),
+    radial-gradient(circle, var(--memphis-yellow) 2.5px, transparent 2.5px),
+    radial-gradient(circle, var(--memphis-green) 1px, transparent 1px);
+  background-size: 80px 80px, 60px 70px, 90px 90px, 50px 60px;
+  background-position: 0 0, 30px 40px, 15px 20px, 45px 10px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 80px 60px;
+}
+.hero-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  line-height: 1;
+  max-width: 800px;
+}
+.hero h1 span {
+  display: block;
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 3rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--memphis-yellow);
+  margin-top: 16px;
+}
+
+/* Floating geometry */
+.geo-circle-hero {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: var(--memphis-pink);
+  opacity: 0.6;
+  top: 10%;
+  right: 8%;
+  z-index: 1;
+}
+.geo-triangle-hero {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 120px solid transparent;
+  border-right: 120px solid transparent;
+  border-bottom: 200px solid var(--memphis-yellow);
+  bottom: 10%;
+  right: 20%;
+  z-index: 1;
+  transform: rotate(15deg);
+}
+.geo-rect-hero {
+  position: absolute;
+  width: 180px;
+  height: 80px;
+  background: var(--memphis-green);
+  top: 60%;
+  left: 55%;
+  z-index: 1;
+  transform: rotate(-8deg);
+}
+
+/* ─── CONTACT FORM SECTION ─── */
+.contact-section {
+  padding: 100px 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.manifesto {
+  position: relative;
+  padding-top: 40px;
+}
+.manifesto-label {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  display: block;
+}
+.manifesto h2 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  margin-bottom: 32px;
+}
+.manifesto h2 em {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--memphis-purple);
+}
+.manifesto p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  max-width: 480px;
+}
+.manifesto-geo {
+  width: 100px;
+  height: 100px;
+  background: var(--memphis-yellow);
+  border: 3px solid var(--black);
+  border-radius: 50%;
+  position: absolute;
+  bottom: -20px;
+  right: 40px;
+}
+
+.contact-form-wrap {
+  background: var(--off-white);
+  border: 3px solid var(--black);
+  padding: 48px;
+  position: relative;
+}
+.contact-form-wrap::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 100%;
+  height: 100%;
+  border: 3px solid var(--memphis-purple);
+  z-index: -1;
+}
+
+.form-group { margin-bottom: 24px; }
+.form-group label {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  color: var(--text-primary);
+  background: var(--white);
+  border: 3px solid var(--black);
+  outline: none;
+  transition: all 0.2s ease;
+}
+.form-group input:focus {
+  border-color: var(--memphis-pink);
+  box-shadow: 4px 4px 0 var(--memphis-pink);
+}
+.form-group select:focus {
+  border-color: var(--memphis-blue);
+  box-shadow: 4px 4px 0 var(--memphis-blue);
+}
+.form-group textarea {
+  resize: vertical;
+  min-height: 160px;
+}
+.form-group textarea:focus {
+  border-color: var(--memphis-green);
+  box-shadow: 4px 4px 0 var(--memphis-green);
+}
+.form-group select {
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231A1A1A' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+.btn-submit {
+  background: var(--black);
+  color: var(--memphis-yellow);
+  border: 3px solid var(--black);
+  padding: 16px 48px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+}
+.btn-submit:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--memphis-purple);
+}
+.btn-submit:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+/* ─── DIVIDER ─── */
+.divider-zigzag {
+  height: 32px;
+  background: linear-gradient(135deg, var(--memphis-yellow) 25%, transparent 25%) -16px 0,
+              linear-gradient(225deg, var(--memphis-yellow) 25%, transparent 25%) -16px 0,
+              linear-gradient(315deg, var(--memphis-yellow) 25%, transparent 25%),
+              linear-gradient(45deg, var(--memphis-yellow) 25%, transparent 25%);
+  background-size: 32px 32px;
+  background-color: var(--black);
+}
+
+/* ─── LOCATION / INFO ─── */
+.location-section {
+  background: var(--off-white);
+  padding: 120px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.location-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+  position: relative;
+  z-index: 2;
+}
+.location-block { position: relative; }
+.location-label {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.location-block .typo-art {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+.location-block:nth-child(1) .typo-art { color: var(--memphis-purple); }
+.location-block:nth-child(2) .typo-art { color: var(--memphis-coral); }
+.location-block:nth-child(3) .typo-art { color: var(--memphis-blue); }
+
+.location-block .typo-art span {
+  display: block;
+}
+.location-block:nth-child(2) .typo-art span:nth-child(even) {
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+/* Rotated label */
+.location-section .rotated-label {
+  position: absolute;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--memphis-purple);
+  opacity: 0.08;
+  transform: rotate(-90deg);
+  transform-origin: left bottom;
+  left: 60px;
+  bottom: 40px;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+/* Floating geometry in location */
+.geo-halfcircle-loc {
+  position: absolute;
+  width: 200px;
+  height: 100px;
+  background: var(--memphis-pink);
+  border-radius: 200px 200px 0 0;
+  top: 40px;
+  right: 80px;
+  z-index: 1;
+  opacity: 0.4;
+}
+
+/* ─── DIVIDER 2 ─── */
+.divider-line {
+  height: 3px;
+  background: var(--black);
+  position: relative;
+}
+.divider-line::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  background: var(--memphis-red);
+  border-radius: 50%;
+  border: 3px solid var(--black);
+}
+
+/* ─── SOCIAL LINKS ─── */
+.social-section {
+  padding: 100px 60px;
+  background: var(--white);
+  text-align: center;
+}
+.social-section h2 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 56px;
+}
+.social-grid {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 180px;
+  border: 3px solid var(--black);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--black);
+  transition: all 0.2s ease;
+  position: relative;
+}
+.social-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--black);
+  color: var(--white);
+}
+.social-btn:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+.social-btn:nth-child(1) { background: var(--memphis-pink); border-radius: 50%; }
+.social-btn:nth-child(2) { background: var(--memphis-blue); color: var(--white); }
+.social-btn:nth-child(3) { background: var(--memphis-yellow); clip-path: polygon(50% 0%, 100% 100%, 0% 100%); width: 200px; height: 200px; padding-top: 40px; }
+.social-btn:nth-child(4) { background: var(--memphis-green); border-radius: 0 50% 50% 0; }
+.social-btn:nth-child(5) { background: var(--memphis-coral); transform: rotate(3deg); }
+.social-btn:nth-child(5):hover { transform: rotate(3deg) translate(-2px, -2px); }
+
+/* ─── FOOTER ─── */
+.footer {
+  background: var(--black);
+  padding: 80px 60px 48px;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+  position: relative;
+  z-index: 2;
+}
+.footer h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+.footer p, .footer a {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  line-height: 2;
+}
+.footer a:hover { color: var(--memphis-yellow); }
+.footer-links { list-style: none; }
+.footer-links li a { display: block; }
+
+.footer-brand {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 3rem;
+  color: var(--memphis-yellow);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.footer-newsletter { display: flex; gap: 0; margin-top: 8px; }
+.footer-newsletter input {
+  flex: 1;
+  padding: 12px 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  background: var(--white);
+  border: 3px solid var(--white);
+  color: var(--black);
+  outline: none;
+}
+.footer-newsletter input:focus { border-color: var(--memphis-green); }
+.footer-newsletter button {
+  padding: 12px 20px;
+  background: var(--memphis-pink);
+  border: 3px solid var(--memphis-pink);
+  color: var(--white);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.footer-newsletter button:hover {
+  background: var(--memphis-yellow);
+  border-color: var(--memphis-yellow);
+  color: var(--black);
+}
+
+.footer-bottom {
+  max-width: 1400px;
+  margin: 48px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.footer-bottom p {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.4);
+}
+
+/* Footer geometric decorations */
+.footer .geo-footer-1 {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border: 3px solid var(--memphis-purple);
+  opacity: 0.3;
+  border-radius: 50%;
+  top: -60px;
+  right: 120px;
+  z-index: 1;
+  animation: spin 30s linear infinite;
+}
+.footer .geo-footer-2 {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: var(--memphis-blue);
+  opacity: 0.15;
+  bottom: 40px;
+  left: 80px;
+  z-index: 1;
+  transform: rotate(45deg);
+}
+.footer .geo-footer-3 {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 60px solid transparent;
+  border-right: 60px solid transparent;
+  border-bottom: 100px solid var(--memphis-green);
+  opacity: 0.12;
+  top: 60px;
+  left: 40%;
+  z-index: 1;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1200px) {
+  .hero h1 { font-size: 4.5rem; }
+  .location-inner { gap: 32px; }
+}
+@media (max-width: 900px) {
+  .nav { padding: 0 32px; }
+  .nav-links { gap: 20px; }
+  .hero { min-height: 70vh; padding: 60px 32px; }
+  .hero h1 { font-size: 3.5rem; }
+  .hero h1 span { font-size: 2rem; }
+  .contact-section { grid-template-columns: 1fr; gap: 48px; padding: 80px 32px; }
+  .location-inner { grid-template-columns: 1fr; gap: 56px; }
+  .location-section { padding: 80px 32px; }
+  .social-section { padding: 80px 32px; }
+  .social-btn { width: 140px; height: 140px; }
+  .social-btn:nth-child(3) { width: 160px; height: 160px; }
+  .footer-inner { grid-template-columns: repeat(2, 1fr); }
+  .footer { padding: 60px 32px 40px; }
+  .geo-circle-hero { width: 200px; height: 200px; }
+}
+@media (max-width: 600px) {
+  .nav { padding: 0 24px; }
+  .nav-links a { font-size: 0.7rem; }
+  .nav-links { gap: 12px; }
+  .hero { min-height: 60vh; padding: 48px 24px; }
+  .hero h1 { font-size: 2.5rem; }
+  .hero h1 span { font-size: 1.4rem; }
+  .contact-section { padding: 60px 24px; }
+  .contact-form-wrap { padding: 32px 24px; }
+  .contact-form-wrap::before { display: none; }
+  .location-section { padding: 60px 24px; }
+  .location-block .typo-art { font-size: 1.6rem; }
+  .social-section { padding: 60px 24px; }
+  .social-grid { gap: 16px; }
+  .social-btn { width: 120px; height: 120px; font-size: 0.7rem; }
+  .social-btn:nth-child(3) { width: 130px; height: 130px; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer { padding: 48px 24px 32px; }
+  .geo-circle-hero { width: 120px; height: 120px; }
+  .geo-triangle-hero { border-left-width: 60px; border-right-width: 60px; border-bottom-width: 100px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">OGGETTO</a>
+  <div class="nav-links">
+    <a href="new-in.html">New In</a>
+    <a href="textiles.html">Textiles</a>
+    <a href="lighting.html">Lighting</a>
+    <a href="tabletop.html">Tabletop</a>
+    <a href="decorative.html">Decorative</a>
+    <a href="blog.html" class="nav-accent">Blog</a>
+    <a href="contact.html" class="active">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Contact the Collective <span>We don't solve problems — we provoke conversations</span></h1>
+  </div>
+  <div class="geo-circle-hero"></div>
+  <div class="geo-triangle-hero"></div>
+  <div class="geo-rect-hero"></div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="contact-section">
+  <div class="manifesto">
+    <span class="manifesto-label">Our Manifesto</span>
+    <h2>Design is not <em>decoration.</em> It is a <em>declaration.</em></h2>
+    <p>Every object in your home is a political act. Every color choice is a manifesto. Every purchase is a vote for the world you want to live in.</p>
+    <p>We built OGGETTO because we were tired of beige. Tired of "tasteful." Tired of interiors that whisper when they should scream.</p>
+    <p>Write to us. Challenge us. Tell us what provokes you. We answer every message — because dialogue is design.</p>
+    <div class="manifesto-geo"></div>
+  </div>
+  <div class="contact-form-wrap">
+    <form>
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name">
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <select id="subject" name="subject">
+          <option value="">Select a topic...</option>
+          <option value="order">Order Inquiry</option>
+          <option value="collaboration">Collaboration</option>
+          <option value="press">Press &amp; Media</option>
+          <option value="wholesale">Wholesale</option>
+          <option value="provocation">General Provocation</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" placeholder="What's on your mind?"></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Send Provocation</button>
+    </form>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider-zigzag"></div>
+
+<!-- LOCATION / INFO -->
+<section class="location-section">
+  <span class="rotated-label">Find Us</span>
+  <div class="geo-halfcircle-loc"></div>
+  <div class="location-inner">
+    <div class="location-block">
+      <p class="location-label">Visit the Studio</p>
+      <p class="typo-art">
+        <span>Via Manzoni 42,</span>
+        <span>20121 Milano,</span>
+        <span>Italia</span>
+      </p>
+    </div>
+    <div class="location-block">
+      <p class="location-label">Opening Hours</p>
+      <p class="typo-art">
+        <span>Tuesday — Saturday</span>
+        <span>10:00 — 19:00</span>
+        <span>Sunday by appointment</span>
+        <span>Monday — closed</span>
+      </p>
+    </div>
+    <div class="location-block">
+      <p class="location-label">Write to Us</p>
+      <p class="typo-art">
+        <span>hello@oggetto.it</span>
+        <span>press@oggetto.it</span>
+        <span>+39 02 7600 1234</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider-line"></div>
+
+<!-- SOCIAL LINKS -->
+<section class="social-section">
+  <h2>Follow the Collective</h2>
+  <div class="social-grid">
+    <a href="#" class="social-btn">Instagram</a>
+    <a href="#" class="social-btn">Pinterest</a>
+    <a href="#" class="social-btn">TikTok</a>
+    <a href="#" class="social-btn">LinkedIn</a>
+    <a href="#" class="social-btn">Are.na</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="geo-footer-1"></div>
+  <div class="geo-footer-2"></div>
+  <div class="geo-footer-3"></div>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">OGGETTO</div>
+      <p>Italian Radical Design for the contemporary home. Objects that provoke, delight, and refuse to be ignored.</p>
+    </div>
+    <div>
+      <h3>Shop</h3>
+      <ul class="footer-links">
+        <li><a href="new-in.html">New In</a></li>
+        <li><a href="textiles.html">Textiles</a></li>
+        <li><a href="lighting.html">Lighting</a></li>
+        <li><a href="tabletop.html">Tabletop</a></li>
+        <li><a href="decorative.html">Decorative</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Connect</h3>
+      <ul class="footer-links">
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Pinterest</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Newsletter</h3>
+      <p style="margin-bottom: 16px;">Dispatches from the collective. No spam — only provocation.</p>
+      <div class="footer-newsletter">
+        <input type="email" placeholder="Your email">
+        <button>Join</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 OGGETTO. All objects reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

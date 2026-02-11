@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Atelier — AURUM BOTANICA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cormorant+SC:wght@300;400;600;700&family=Raleway:wght@300;400;500;600&family=Cormorant+Infant:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --cream: #faf8f3;
+  --warm-white: #f5f0e8;
+  --gold: #b8860b;
+  --gold-light: #d4a843;
+  --gold-pale: #e8d5a3;
+  --gold-dark: #8b6508;
+  --black: #1a1715;
+  --dark-brown: #3d3529;
+  --mid-brown: #7a6f5f;
+  --light-brown: #c4b89a;
+  --sage: #6b7c5e;
+  --sage-light: #8fa67a;
+  --rose: #a65d6a;
+  --rose-light: #c98490;
+  --ivory: #f0ead6;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  color: var(--dark-brown);
+  line-height: 1.8;
+  background: var(--white);
+}
+
+/* === SECESSION BAND === */
+.secession-band {
+  height: 32px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold) 0px, var(--gold) 16px,
+    transparent 16px, transparent 24px,
+    var(--gold-pale) 24px, var(--gold-pale) 28px,
+    transparent 28px, transparent 32px
+  );
+  opacity: 0.6;
+}
+
+/* === NAVIGATION === */
+nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--gold-pale);
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand-name {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: 0.15em;
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 20%, var(--gold-light) 40%, var(--gold) 60%, var(--gold-dark) 80%, var(--gold) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dark-brown);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a.active {
+  color: var(--gold-dark);
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 2px;
+}
+
+/* === UTILITY === */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+.gold-leaf {
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 20%, var(--gold-light) 40%, var(--gold) 60%, var(--gold-dark) 80%, var(--gold) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-title {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 2.2rem;
+  letter-spacing: 0.15em;
+  text-align: center;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+
+/* === ORNATE FRAME === */
+.ornate-frame {
+  position: relative;
+  border: 2px solid var(--gold);
+  padding: 48px;
+  margin: 24px;
+}
+.ornate-frame::before,
+.ornate-frame::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--gold);
+}
+.ornate-frame::before { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+.ornate-frame::after { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+
+/* Extra corners via wrapper */
+.ornate-frame .corner-tr,
+.ornate-frame .corner-bl {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--gold);
+}
+.ornate-frame .corner-tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
+.ornate-frame .corner-bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
+
+/* === BOTANICAL BORDER === */
+.botanical-border {
+  position: relative;
+  border: 1px solid var(--gold-pale);
+  padding: 48px;
+}
+.botanical-border::before {
+  content: '❧';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--white);
+  padding: 0 16px;
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+.botanical-border::after {
+  content: '❧';
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  background: var(--white);
+  padding: 0 16px;
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+.botanical-border.on-cream::before,
+.botanical-border.on-cream::after { background: var(--cream); }
+.botanical-border.on-warm::before,
+.botanical-border.on-warm::after { background: var(--warm-white); }
+
+/* === SPIRAL DIVIDER === */
+.spiral-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 60px 32px;
+  color: var(--gold);
+}
+.spiral-divider::before,
+.spiral-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-pale), var(--gold), var(--gold-pale), transparent);
+}
+.spiral {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+.spiral::before {
+  content: '';
+  position: absolute;
+  top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border: 2px solid var(--gold-light);
+  border-radius: 50%;
+}
+.spiral::after {
+  content: '';
+  position: absolute;
+  top: 16px; left: 16px; right: 16px; bottom: 16px;
+  border: 2px solid var(--gold-pale);
+  border-radius: 50%;
+}
+
+/* ============================
+   HERO SECTION
+   ============================ */
+.hero {
+  padding: 120px 32px;
+  background: var(--cream);
+}
+.hero .ornate-frame {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 80px 64px;
+  text-align: center;
+  background: var(--white);
+}
+.hero-title {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 700;
+  font-size: 4rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 48px;
+}
+.hero-manifesto {
+  font-family: 'Cormorant Infant', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 2;
+  color: var(--dark-brown);
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ============================
+   FOUNDER SECTION
+   ============================ */
+.founder-section {
+  padding: 100px 32px;
+  background: var(--white);
+}
+.founder-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.founder-portrait {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.portrait-frame {
+  width: 240px;
+  height: 300px;
+  border-radius: 50% / 45%;
+  border: 3px solid var(--gold);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--cream) 0%, var(--warm-white) 100%);
+}
+.portrait-frame::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50% / 45%;
+  border: 1px solid var(--gold-pale);
+}
+.portrait-frame::after {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  border-radius: 50% / 45%;
+  border: 1px dashed var(--gold-pale);
+}
+.portrait-inner {
+  width: 180px;
+  height: 230px;
+  border-radius: 50% / 45%;
+  border: 1px solid var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.portrait-inner::before {
+  content: '✾';
+  font-size: 3rem;
+  color: var(--gold-pale);
+}
+/* Decorative spirals around portrait */
+.portrait-decor {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--gold-light);
+  border-radius: 50%;
+}
+.portrait-decor.top { top: -30px; left: 50%; transform: translateX(-50%); }
+.portrait-decor.bottom { bottom: -30px; left: 50%; transform: translateX(-50%); }
+.portrait-decor.left { left: -30px; top: 50%; transform: translateY(-50%); }
+.portrait-decor.right { right: -30px; top: 50%; transform: translateY(-50%); }
+.portrait-decor::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--gold-pale);
+  border-radius: 50%;
+}
+
+.founder-text .section-title { text-align: left; margin-bottom: 24px; }
+.founder-story {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+.founder-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--black);
+}
+.founder-title-role {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mid-brown);
+  margin-bottom: 20px;
+}
+.founder-quote {
+  font-family: 'Cormorant Infant', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--mid-brown);
+  border-left: 2px solid var(--gold-pale);
+  padding-left: 20px;
+}
+
+/* ============================
+   PRINCIPLES SECTION
+   ============================ */
+.principles-section {
+  padding: 100px 32px;
+  background: var(--cream);
+}
+.principles-grid {
+  max-width: 1000px;
+  margin: 48px auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.principle-card {
+  position: relative;
+  border: 2px solid var(--gold);
+  padding: 40px;
+  background: var(--white);
+  text-align: center;
+}
+.principle-card::before,
+.principle-card::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--gold);
+}
+.principle-card::before { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+.principle-card::after { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+.principle-card.centered {
+  grid-column: 1 / -1;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.principle-number {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.principle-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+.principle-hedera {
+  color: var(--gold);
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+.principle-desc {
+  font-size: 0.95rem;
+  color: var(--mid-brown);
+  line-height: 1.7;
+}
+
+/* ============================
+   STUDIO SECTION
+   ============================ */
+.studio-section {
+  padding: 100px 32px;
+  background: var(--warm-white);
+  background-image: radial-gradient(circle, var(--gold-pale) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.studio-intro {
+  max-width: 700px;
+  margin: 0 auto 48px;
+  text-align: center;
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+.studio-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.studio-card {
+  background: var(--white);
+  position: relative;
+  border: 2px solid var(--gold);
+  padding: 48px 40px;
+}
+.studio-card::before,
+.studio-card::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--gold);
+}
+.studio-card::before { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+.studio-card::after { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+.studio-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--black);
+  margin-bottom: 16px;
+  text-align: center;
+  letter-spacing: 0.06em;
+}
+.studio-card p {
+  font-size: 0.95rem;
+  color: var(--mid-brown);
+  line-height: 1.8;
+  text-align: center;
+}
+/* Architectural arch detail */
+.studio-card .arch {
+  width: 60px;
+  height: 30px;
+  border: 2px solid var(--gold-pale);
+  border-bottom: none;
+  border-radius: 60px 60px 0 0;
+  margin: 0 auto 24px;
+}
+
+/* ============================
+   PROCESS TIMELINE
+   ============================ */
+.process-section {
+  padding: 100px 32px;
+  background: var(--white);
+}
+.timeline {
+  max-width: 1000px;
+  margin: 48px auto 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+}
+/* Gold connecting line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 36px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(to right, var(--gold-pale), var(--gold), var(--gold), var(--gold-pale));
+}
+.timeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 160px;
+  position: relative;
+  z-index: 1;
+}
+.timeline-node {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: var(--white);
+  position: relative;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+.timeline-node::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 2px solid var(--gold-light);
+  border-radius: 50%;
+}
+.timeline-node::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--gold-pale);
+  border-radius: 50%;
+}
+.timeline-frame {
+  border: 1px solid var(--gold);
+  padding: 20px 16px;
+  text-align: center;
+  position: relative;
+  background: var(--white);
+}
+.timeline-frame::before,
+.timeline-frame::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--gold);
+}
+.timeline-frame::before { top: 4px; left: 4px; border-right: none; border-bottom: none; }
+.timeline-frame::after { bottom: 4px; right: 4px; border-left: none; border-top: none; }
+.timeline-frame .step-name {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: var(--black);
+  margin-bottom: 4px;
+}
+.timeline-frame .step-num {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mid-brown);
+}
+
+/* ============================
+   PRESS SECTION
+   ============================ */
+.press-section {
+  padding: 100px 32px;
+  background: var(--cream);
+}
+.press-grid {
+  max-width: 1100px;
+  margin: 48px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.press-quote {
+  position: relative;
+  border: 1px solid var(--gold-pale);
+  padding: 40px 32px;
+  background: var(--white);
+  text-align: center;
+}
+.press-quote::before {
+  content: '❧';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--cream);
+  padding: 0 12px;
+  color: var(--gold);
+  font-size: 1.3rem;
+}
+.press-quote::after {
+  content: '❧';
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  background: var(--cream);
+  padding: 0 12px;
+  color: var(--gold);
+  font-size: 1.3rem;
+}
+.press-text {
+  font-family: 'Cormorant Infant', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--dark-brown);
+  margin-bottom: 24px;
+}
+.press-source {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+/* ============================
+   FOOTER
+   ============================ */
+.footer-band {
+  height: 32px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold) 0px, var(--gold) 16px,
+    transparent 16px, transparent 24px,
+    var(--gold-pale) 24px, var(--gold-pale) 28px,
+    transparent 28px, transparent 32px
+  );
+  opacity: 0.4;
+}
+footer {
+  background: var(--warm-white);
+  padding: 64px 32px 32px;
+}
+.footer-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  border: 1px solid var(--gold-pale);
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+  text-align: center;
+}
+.footer-col h4 {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+.footer-col a {
+  display: block;
+  font-family: 'Cormorant SC', serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--dark-brown);
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--gold); }
+.footer-brand {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+}
+.footer-bottom {
+  max-width: 1000px;
+  margin: 24px auto 0;
+  text-align: center;
+  border-top: 1px solid var(--gold-pale);
+  padding-top: 20px;
+  font-size: 0.8rem;
+  color: var(--mid-brown);
+  letter-spacing: 0.04em;
+}
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+@media (max-width: 1024px) {
+  .founder-grid { grid-template-columns: 1fr; justify-items: center; }
+  .founder-text .section-title { text-align: center; }
+  .founder-story, .founder-quote { text-align: center; }
+  .founder-quote { border-left: none; padding-left: 0; border-top: 2px solid var(--gold-pale); padding-top: 16px; }
+  .founder-name, .founder-title-role { text-align: center; }
+}
+
+@media (max-width: 768px) {
+  .hero-title { font-size: 2.5rem; letter-spacing: 0.1em; }
+  .hero .ornate-frame { padding: 48px 32px; margin: 0 16px; }
+  .hero-manifesto { font-size: 1.15rem; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.75rem; letter-spacing: 0.1em; }
+  .principles-grid { grid-template-columns: 1fr; }
+  .principle-card.centered { max-width: 100%; }
+  .studio-grid { grid-template-columns: 1fr; }
+  .timeline { flex-direction: column; align-items: center; gap: 24px; }
+  .timeline::before {
+    top: 0; bottom: 0; left: 50%; right: auto;
+    width: 2px; height: 100%;
+  }
+  .timeline-step { flex-direction: row; width: auto; gap: 16px; }
+  .timeline-node { margin-bottom: 0; }
+  .press-grid { grid-template-columns: 1fr; max-width: 500px; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .ornate-frame { padding: 32px; margin: 16px; }
+  .section-title { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- SECESSION BAND -->
+<div class="secession-band"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand-name">AURUM BOTANICA</div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Botanical Garden</a></li>
+      <li><a href="#" class="active">Our Atelier</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="ornate-frame">
+    <span class="corner-tr"></span>
+    <span class="corner-bl"></span>
+    <h1 class="hero-title gold-leaf">OUR ATELIER</h1>
+    <p class="hero-manifesto">
+      In the tradition of the Viennese Secession — where every surface was an opportunity for beauty — we approach skincare as decorative art. Each formula composed, not merely mixed. Each bottle a vessel of botanical craft. We believe that ornamentation is not superfluous but essential; that the ritual of beauty deserves objects as considered as the ingredients within them. This is our manifesto: to create with the devotion of artisans, the precision of chemists, and the soul of artists.
+    </p>
+  </div>
+</section>
+
+<!-- SPIRAL DIVIDER -->
+<div class="spiral-divider"><div class="spiral"></div></div>
+
+<!-- FOUNDER SECTION -->
+<section class="founder-section">
+  <div class="container">
+    <div class="botanical-border">
+      <div class="founder-grid">
+        <div class="founder-portrait">
+          <div class="portrait-frame">
+            <span class="portrait-decor top"></span>
+            <span class="portrait-decor bottom"></span>
+            <span class="portrait-decor left"></span>
+            <span class="portrait-decor right"></span>
+            <div class="portrait-inner"></div>
+          </div>
+        </div>
+        <div class="founder-text">
+          <h2 class="section-title">THE FOUNDER</h2>
+          <p class="founder-story">
+            Elara Bergmann grew up between her grandmother's herb garden in the Wachau Valley and the gilded halls of the Belvedere. She trained in cosmetic chemistry in Paris before returning to Vienna, where she founded Aurum Botanica in a converted Jugendstil apothecary. Her vision was singular: to reunite the science of skincare with the decorative arts tradition of her homeland.
+          </p>
+          <p class="founder-name">Elara Bergmann</p>
+          <p class="founder-title-role">Founder &amp; Master Formulator</p>
+          <blockquote class="founder-quote">
+            "I wanted to create something that belonged as much in a Secessionist vitrine as on a bathroom shelf. Beauty should be uncompromising — in what it contains, in how it performs, and in how it presents itself to the world."
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPIRAL DIVIDER -->
+<div class="spiral-divider"><div class="spiral"></div></div>
+
+<!-- PRINCIPLES SECTION -->
+<section class="principles-section">
+  <h2 class="section-title">OUR PRINCIPLES</h2>
+  <div class="principles-grid">
+
+    <div class="principle-card">
+      <div class="principle-number gold-leaf">I</div>
+      <div class="principle-name">Ornamentation Is Truth</div>
+      <div class="principle-hedera">❧</div>
+      <p class="principle-desc">We don't hide behind minimalism. Every detail — from formula to packaging — is an act of intentional craft. Ornament reveals care, not excess.</p>
+    </div>
+
+    <div class="principle-card">
+      <div class="principle-number gold-leaf">II</div>
+      <div class="principle-name">Botanical Provenance</div>
+      <div class="principle-hedera">❧</div>
+      <p class="principle-desc">Every ingredient is traceable to its field. We know the soil, the season, the hands that harvested. Provenance is our promise.</p>
+    </div>
+
+    <div class="principle-card">
+      <div class="principle-number gold-leaf">III</div>
+      <div class="principle-name">Small-Batch Devotion</div>
+      <div class="principle-hedera">❧</div>
+      <p class="principle-desc">Never more than 200 units per formulation. Each batch is a limited edition, made with the attention that scale cannot sustain.</p>
+    </div>
+
+    <div class="principle-card">
+      <div class="principle-number gold-leaf">IV</div>
+      <div class="principle-name">Ritual Over Routine</div>
+      <div class="principle-hedera">❧</div>
+      <p class="principle-desc">Skincare as ceremony. We design products that slow you down, that invite presence, that transform a daily act into a moment of intention.</p>
+    </div>
+
+    <div class="principle-card centered">
+      <div class="principle-number gold-leaf">V</div>
+      <div class="principle-name">The Gesamtkunstwerk</div>
+      <div class="principle-hedera">❧</div>
+      <p class="principle-desc">Total artwork, from formula to packaging. Every element of the Aurum Botanica experience is designed as a unified whole — nothing incidental, nothing unconsidered.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SPIRAL DIVIDER -->
+<div class="spiral-divider"><div class="spiral"></div></div>
+
+<!-- STUDIO SECTION -->
+<section class="studio-section">
+  <div class="container">
+    <h2 class="section-title">THE JUGENDSTIL APOTHECARY</h2>
+    <p class="studio-intro">
+      Our atelier occupies a converted apothecary in Vienna's 7th district — Neubau, the creative heart of the city. Behind a façade of wrought-iron botanical panels and etched glass, we formulate, test, and hand-fill every product that bears the Aurum Botanica name. The space itself is our manifesto made material.
+    </p>
+    <div class="studio-grid">
+      <div class="studio-card">
+        <div class="arch"></div>
+        <h3>The Formulation Room</h3>
+        <p>Marble countertops beneath brass pendant lamps. Rows of amber apothecary jars line the walls, each labeled in gold script. Here, Elara and her team of three chemists compose each formula by hand — weighing, blending, and testing with the patience of perfumers composing a fragrance.</p>
+      </div>
+      <div class="studio-card">
+        <div class="arch"></div>
+        <h3>The Consultation Salon</h3>
+        <p>A private room appointed in sage velvet and Secession-era mirrors, where clients receive bespoke skin consultations. Tea is served in gold-rimmed porcelain. Each appointment concludes with a personalized ritual card — a hand-written prescription for beauty as the Secessionists understood it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPIRAL DIVIDER -->
+<div class="spiral-divider"><div class="spiral"></div></div>
+
+<!-- PROCESS TIMELINE -->
+<section class="process-section">
+  <div class="container">
+    <h2 class="section-title">FROM CONCEPT TO CRAFT</h2>
+    <div class="timeline">
+
+      <div class="timeline-step">
+        <div class="timeline-node"></div>
+        <div class="timeline-frame">
+          <div class="step-name">Research</div>
+          <div class="step-num">Step I</div>
+        </div>
+      </div>
+
+      <div class="timeline-step">
+        <div class="timeline-node"></div>
+        <div class="timeline-frame">
+          <div class="step-name">Formulate</div>
+          <div class="step-num">Step II</div>
+        </div>
+      </div>
+
+      <div class="timeline-step">
+        <div class="timeline-node"></div>
+        <div class="timeline-frame">
+          <div class="step-name">Test</div>
+          <div class="step-num">Step III</div>
+        </div>
+      </div>
+
+      <div class="timeline-step">
+        <div class="timeline-node"></div>
+        <div class="timeline-frame">
+          <div class="step-name">Produce</div>
+          <div class="step-num">Step IV</div>
+        </div>
+      </div>
+
+      <div class="timeline-step">
+        <div class="timeline-node"></div>
+        <div class="timeline-frame">
+          <div class="step-name">Package</div>
+          <div class="step-num">Step V</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SPIRAL DIVIDER -->
+<div class="spiral-divider"><div class="spiral"></div></div>
+
+<!-- PRESS QUOTES -->
+<section class="press-section">
+  <h2 class="section-title">IN THE PRESS</h2>
+  <div class="press-grid">
+
+    <div class="press-quote">
+      <p class="press-text">"Aurum Botanica doesn't make skincare — they compose it. Every jar feels like an artifact from a more beautiful timeline, where craft never surrendered to commerce."</p>
+      <p class="press-source">— Vogue Austria</p>
+    </div>
+
+    <div class="press-quote">
+      <p class="press-text">"In an industry addicted to stripping back, Bergmann doubles down on ornamentation. The result is unexpectedly radical — skincare that insists on being art."</p>
+      <p class="press-source">— Monocle</p>
+    </div>
+
+    <div class="press-quote">
+      <p class="press-text">"The Jugendstil apothecary in Vienna's 7th is worth the pilgrimage alone. What happens inside — small-batch formulations of uncommon beauty — justifies the devotion."</p>
+      <p class="press-source">— Wallpaper*</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer-band"></div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-brand gold-leaf">AURUM BOTANICA</div>
+      <p style="font-size:0.85rem;color:var(--mid-brown);line-height:1.6;">Botanical skincare as decorative art.<br>Vienna, Austria.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <a href="#">Home</a>
+      <a href="#">Shop All</a>
+      <a href="#">Botanical Garden</a>
+      <a href="#">Our Atelier</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="#">Journal</a>
+      <a href="#">Instagram</a>
+      <a href="#">Consultations</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    ❧ &nbsp; © 2026 Aurum Botanica. All rights reserved. &nbsp; ❧
+  </div>
+</footer>
+
+</body>
+</html>

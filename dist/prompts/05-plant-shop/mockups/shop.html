@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHLOROPHYLL_DB // CATALOG</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #0a0a0a;
+  --dark-green: #0d1a0d;
+  --panel-bg: #0f150f;
+  --terminal-bg: #0a120a;
+  --green-bright: #00ff41;
+  --green-mid: #00cc33;
+  --green-dim: #338033;
+  --green-ghost: #1a3d1a;
+  --glitch-magenta: #ff00ff;
+  --glitch-cyan: #00ffff;
+  --amber: #ffaa00;
+  --white: #e0ffe0;
+  --scanline: rgba(0, 255, 65, 0.03);
+}
+
+body {
+  background: var(--black);
+  color: var(--green-mid);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 100vh;
+  position: relative;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, var(--scanline) 2px, var(--scanline) 4px);
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.glow {
+  text-shadow: 0 0 4px var(--green-bright), 0 0 8px rgba(0,255,65,0.4), 0 0 16px rgba(0,255,65,0.15);
+}
+
+.glitch {
+  position: relative;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+}
+.glitch::before {
+  color: var(--glitch-magenta);
+  clip-path: inset(20% 0 50% 0);
+  transform: translateX(-3px);
+  opacity: 0.7;
+}
+.glitch::after {
+  color: var(--glitch-cyan);
+  clip-path: inset(60% 0 10% 0);
+  transform: translateX(3px);
+  opacity: 0.7;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor::after {
+  content: '█';
+  animation: blink 1s step-end infinite;
+  color: var(--green-bright);
+  margin-left: 4px;
+}
+
+.corruption-bar {
+  height: 2px;
+  background: linear-gradient(90deg, var(--green-bright) 0%, var(--green-bright) 30%, var(--glitch-magenta) 31%, var(--glitch-magenta) 35%, transparent 36%, transparent 40%, var(--green-bright) 41%, var(--green-bright) 70%, var(--glitch-cyan) 71%, var(--glitch-cyan) 75%, var(--green-bright) 76%);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--black);
+  border-bottom: 1px solid var(--green-ghost);
+  padding: 16px 0;
+}
+nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--green-bright);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green-dim);
+  text-decoration: none;
+  padding-bottom: 4px;
+  transition: color 0.2s;
+}
+.nav-links a:hover {
+  color: var(--green-bright);
+}
+.nav-links a.active {
+  color: var(--green-bright);
+  border-bottom: 1px solid var(--green-bright);
+}
+
+/* ── MAIN ── */
+main {
+  padding-top: 80px;
+}
+
+/* ── BREADCRUMB ── */
+.breadcrumb {
+  padding: 24px 0 16px;
+  color: var(--green-dim);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  background: var(--terminal-bg);
+  border: 1px solid var(--green-ghost);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.filter-prompt {
+  color: var(--green-bright);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.filter-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.flag {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--green-dim);
+  color: var(--green-dim);
+  font-size: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+}
+.flag:hover {
+  color: var(--green-bright);
+  border-color: var(--green-bright);
+  text-shadow: 0 0 4px var(--green-bright);
+}
+
+/* ── RESULTS HEADER ── */
+.results-header {
+  color: var(--green-dim);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--green-ghost);
+  margin-bottom: 24px;
+}
+
+/* ── CARD GRID ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.card {
+  border: 1px solid var(--green-ghost);
+  background: var(--panel-bg);
+  padding: 20px;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card:hover {
+  border-color: var(--green-bright);
+  box-shadow: 0 0 12px rgba(0,255,65,0.08);
+}
+
+.card-taxonomy {
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--green-dim);
+  line-height: 1.4;
+}
+
+.card-name {
+  font-size: 16px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--green-bright);
+  line-height: 1.3;
+}
+
+.card-common {
+  font-size: 13px;
+  color: var(--green-mid);
+}
+.card-common.corrupt {
+  color: var(--glitch-magenta);
+}
+
+.card-meta {
+  font-size: 11px;
+  color: var(--green-dim);
+  letter-spacing: 0.05em;
+}
+
+.card-price {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Space Mono', monospace;
+  color: var(--amber);
+}
+
+.card-record {
+  font-size: 10px;
+  color: var(--green-dim);
+  letter-spacing: 0.05em;
+  margin-top: auto;
+}
+
+.card-integrity {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.integrity-ok { color: var(--green-dim); }
+.integrity-warn { color: var(--glitch-magenta); }
+
+/* ── PAGINATION ── */
+.pagination {
+  border-top: 1px solid var(--green-ghost);
+  padding: 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--green-dim);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 48px;
+}
+.pagination span {
+  color: var(--green-bright);
+}
+.pagination a {
+  color: var(--green-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.pagination a:hover {
+  color: var(--green-bright);
+  text-shadow: 0 0 4px var(--green-bright);
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--green-ghost);
+  padding: 48px 0;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin-bottom: 32px;
+}
+.footer-col h4 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green-mid);
+  margin-bottom: 16px;
+}
+.footer-col p, .footer-col a {
+  font-size: 12px;
+  color: var(--green-dim);
+  text-decoration: none;
+  display: block;
+  line-height: 2;
+}
+.footer-col a:hover { color: var(--green-bright); }
+.footer-bottom {
+  padding-top: 24px;
+  border-top: 1px solid var(--green-ghost);
+  font-size: 11px;
+  color: var(--green-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.footer-bottom .corruption-bar { margin-bottom: 16px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .nav-links { gap: 16px; }
+}
+@media (max-width: 480px) {
+  .card-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .brand { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="brand glitch glow" data-text="CHLOROPHYLL_DB">CHLOROPHYLL_DB</div>
+    <ul class="nav-links">
+      <li><a href="#">/HOME</a></li>
+      <li><a href="#" class="active">/CATALOG</a></li>
+      <li><a href="#">/ABOUT</a></li>
+      <li><a href="#">/LOCATE</a></li>
+      <li><a href="#">/CONTACT</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">/root/catalog/all</div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <div class="filter-prompt"><span style="color:var(--green-dim)">&gt;</span> QUERY: <span class="cursor"></span></div>
+      <div class="filter-flags">
+        <span class="flag">--light:low</span>
+        <span class="flag">--light:medium</span>
+        <span class="flag">--light:bright</span>
+        <span class="flag">--size:small</span>
+        <span class="flag">--size:medium</span>
+        <span class="flag">--size:large</span>
+        <span class="flag">--pet-safe:true</span>
+        <span class="flag">--air-purify:true</span>
+      </div>
+    </div>
+
+    <!-- RESULTS HEADER -->
+    <div class="results-header">
+      SHOWING RECORDS 1-16 OF 287 &nbsp;│&nbsp; SORT: --family ASC &nbsp;│&nbsp; PAGE 1/18
+    </div>
+
+    <!-- CARD GRID -->
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: ARACEAE // GENUS: MONSTERA</div>
+        <div class="card-name">Monstera deliciosa</div>
+        <div class="card-common">Swiss Cheese Plant</div>
+        <div class="card-meta">LIGHT: indirect | H2O: weekly | DIFF: ●○○</div>
+        <div class="card-price">$45.00</div>
+        <div class="card-record">REC#00847 | SCAN: 2026.02.11</div>
+        <div class="card-integrity integrity-ok">INTEGRITY: 98.2%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: ARACEAE // GENUS: PHILODENDRON</div>
+        <div class="card-name">Philodendron erubescens</div>
+        <div class="card-common">Pink Princess</div>
+        <div class="card-meta">LIGHT: indirect | H2O: weekly | DIFF: ●●○</div>
+        <div class="card-price">$128.00</div>
+        <div class="card-record">REC#01204 | SCAN: 2026.02.10</div>
+        <div class="card-integrity integrity-ok">INTEGRITY: 96.7%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: MORACEAE // GENUS: FICUS</div>
+        <div class="card-name">Ficus lyrata</div>
+        <div class="card-common">Fiddle Leaf Fig</div>
+        <div class="card-meta">LIGHT: bright | H2O: weekly | DIFF: ●●●</div>
+        <div class="card-price">$62.00</div>
+        <div class="card-record">REC#00319 | SCAN: 2026.02.09</div>
+        <div class="card-integrity integrity-ok">INTEGRITY: 94.1%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: ASPARAGACEAE // GENUS: SANSEVIERIA</div>
+        <div class="card-name">Sansevieria trifasciata</div>
+        <div class="card-common corrupt">[DATA_CORRUPT]</div>
+        <div class="card-meta">LIGHT: low | H2O: biweekly | DIFF: ●○○</div>
+        <div class="card-price">$22.00</div>
+        <div class="card-record">REC#00112 | SCAN: 2026.02.07</div>
+        <div class="card-integrity integrity-warn">INTEGRITY: 73.1%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: ARACEAE // GENUS: EPIPREMNUM</div>
+        <div class="card-name">Pothos aureum</div>
+        <div class="card-common">Golden Pothos</div>
+        <div class="card-meta">LIGHT: low | H2O: weekly | DIFF: ●○○</div>
+        <div class="card-price">$18.00</div>
+        <div class="card-record">REC#00053 | SCAN: 2026.02.11</div>
+        <div class="card-integrity integrity-ok">INTEGRITY: 99.4%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: MARANTACEAE // GENUS: CALATHEA</div>
+        <div class="card-name">Calathea orbifolia</div>
+        <div class="card-common">Round-Leaf Calathea</div>
+        <div class="card-meta">LIGHT: indirect | H2O: frequent | DIFF: ●●●</div>
+        <div class="card-price">$55.00</div>
+        <div class="card-record">REC#00621 | SCAN: 2026.02.10</div>
+        <div class="card-integrity integrity-ok">INTEGRITY: 91.8%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: ARACEAE // GENUS: ALOCASIA</div>
+        <div class="card-name">Alocasia zebrina</div>
+        <div class="card-common">Zebra Plant</div>
+        <div class="card-meta">LIGHT: indirect | H2O: weekly | DIFF: ●●○</div>
+        <div class="card-price">$48.00</div>
+        <div class="card-record">REC#00739 | SCAN: 2026.02.08</div>
+        <div class="card-integrity integrity-ok">INTEGRITY: 95.3%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: URTICACEAE // GENUS: PILEA</div>
+        <div class="card-name">Pilea peperomioides</div>
+        <div class="card-common">Chinese Money Plant</div>
+        <div class="card-meta">LIGHT: indirect | H2O: weekly | DIFF: ●○○</div>
+        <div class="card-price">$15.00</div>
+        <div class="card-record">REC#00288 | SCAN: 2026.02.11</div>
+        <div class="card-integrity integrity-ok">INTEGRITY: 99.1%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: STRELITZIACEAE // GENUS: STRELITZIA</div>
+        <div class="card-name">Strelitzia nicolai</div>
+        <div class="card-common">Giant White Bird of Paradise</div>
+        <div class="card-meta">LIGHT: bright | H2O: weekly | DIFF: ●●○</div>
+        <div class="card-price">$89.00</div>
+        <div class="card-record">REC#01087 | SCAN: 2026.02.06</div>
+        <div class="card-integrity integrity-ok">INTEGRITY: 97.0%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: ARACEAE // GENUS: ZAMIOCULCAS</div>
+        <div class="card-name">Zamioculcas zamiifolia</div>
+        <div class="card-common">ZZ Plant</div>
+        <div class="card-meta">LIGHT: low | H2O: biweekly | DIFF: ●○○</div>
+        <div class="card-price">$28.00</div>
+        <div class="card-record">REC#00194 | SCAN: 2026.02.11</div>
+        <div class="card-integrity integrity-ok">INTEGRITY: 99.8%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: APOCYNACEAE // GENUS: HOYA</div>
+        <div class="card-name">Hoya carnosa</div>
+        <div class="card-common">Wax Plant</div>
+        <div class="card-meta">LIGHT: indirect | H2O: biweekly | DIFF: ●○○</div>
+        <div class="card-price">$32.00</div>
+        <div class="card-record">REC#00455 | SCAN: 2026.02.09</div>
+        <div class="card-integrity integrity-ok">INTEGRITY: 96.4%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: MARANTACEAE // GENUS: MARANTA</div>
+        <div class="card-name">Maranta leuconeura</div>
+        <div class="card-common">Prayer Plant</div>
+        <div class="card-meta">LIGHT: low | H2O: frequent | DIFF: ●●○</div>
+        <div class="card-price">$24.00</div>
+        <div class="card-record">REC#00567 | SCAN: 2026.02.10</div>
+        <div class="card-integrity integrity-warn">INTEGRITY: 81.6%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: BEGONIACEAE // GENUS: BEGONIA</div>
+        <div class="card-name">Begonia maculata</div>
+        <div class="card-common">Polka Dot Begonia</div>
+        <div class="card-meta">LIGHT: indirect | H2O: weekly | DIFF: ●●○</div>
+        <div class="card-price">$38.00</div>
+        <div class="card-record">REC#00681 | SCAN: 2026.02.08</div>
+        <div class="card-integrity integrity-ok">INTEGRITY: 93.5%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: ASPLENIACEAE // GENUS: ASPLENIUM</div>
+        <div class="card-name">Asplenium nidus</div>
+        <div class="card-common">Bird's Nest Fern</div>
+        <div class="card-meta">LIGHT: indirect | H2O: frequent | DIFF: ●●○</div>
+        <div class="card-price">$26.00</div>
+        <div class="card-record">REC#00403 | SCAN: 2026.02.11</div>
+        <div class="card-integrity integrity-ok">INTEGRITY: 97.9%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: COMMELINACEAE // GENUS: TRADESCANTIA</div>
+        <div class="card-name">Tradescantia zebrina</div>
+        <div class="card-common">Wandering Dude</div>
+        <div class="card-meta">LIGHT: bright | H2O: weekly | DIFF: ●○○</div>
+        <div class="card-price">$14.00</div>
+        <div class="card-record">REC#00091 | SCAN: 2026.02.11</div>
+        <div class="card-integrity integrity-ok">INTEGRITY: 99.6%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-taxonomy">FAMILY: ARACEAE // GENUS: EPIPREMNUM</div>
+        <div class="card-name">Epipremnum pinnatum</div>
+        <div class="card-common">Dragon Tail Plant</div>
+        <div class="card-meta">LIGHT: indirect | H2O: weekly | DIFF: ●○○</div>
+        <div class="card-price">$35.00</div>
+        <div class="card-record">REC#00762 | SCAN: 2026.02.07</div>
+        <div class="card-integrity integrity-ok">INTEGRITY: 95.0%</div>
+      </div>
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+      <div>RECORDS: 1-16 OF 287</div>
+      <div>
+        <a href="#">◀ PREV</a> &nbsp;│&nbsp; <span>PAGE 1/18</span> &nbsp;│&nbsp; <a href="#">NEXT ▶</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="corruption-bar"></div>
+    <div class="footer-grid" style="margin-top:32px;">
+      <div class="footer-col">
+        <h4>// NAVIGATION</h4>
+        <a href="#">/HOME</a>
+        <a href="#">/CATALOG</a>
+        <a href="#">/ABOUT</a>
+        <a href="#">/LOCATE</a>
+        <a href="#">/CONTACT</a>
+      </div>
+      <div class="footer-col">
+        <h4>// LOCATION</h4>
+        <p>NODE: 127 BOTANICAL AVE</p>
+        <p>SECTOR: PORTLAND, OR 97201</p>
+        <p>HOURS: 0900-1800 LOCAL</p>
+        <p>STATUS: OPERATIONAL</p>
+      </div>
+      <div class="footer-col">
+        <h4>// SYSTEM_STATUS</h4>
+        <p>UPTIME: 847d 12h 33m</p>
+        <p>RECORDS: 1,247 specimens</p>
+        <p>DB_VERSION: 4.2.1</p>
+        <p>LAST_BACKUP: 2026.02.11</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="corruption-bar"></div>
+      <p style="margin-top:16px;">© 2026 CHLOROPHYLL_DB // ALL RECORDS CLASSIFIED</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

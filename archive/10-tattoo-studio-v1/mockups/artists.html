@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artists — CHROMATIC INK</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --off-white: #f7f7f7;
+  --cream: #f2f0ec;
+  --black: #0a0a0a;
+  --dark-gray: #2a2a2a;
+  --mid-gray: #7a7a7a;
+  --light-gray: #d0d0d0;
+  --grid-line: #0a0a0a;
+  --magenta: #ff00ff;
+  --cyan: #00ffff;
+  --hot-pink: #ff1493;
+  --electric-green: #39ff14;
+  --orange: #ff6600;
+  --violet: #8b00ff;
+  --acid-yellow: #ccff00;
+  --deep-blue: #0000ff;
+  --gradient-psychedelic-1: linear-gradient(135deg, #ff00ff, #00ffff, #39ff14, #ff1493);
+  --gradient-psychedelic-2: linear-gradient(270deg, #ff6600, #8b00ff, #00ffff, #ff00ff);
+  --gradient-psychedelic-3: linear-gradient(45deg, #ccff00, #0000ff, #ff00ff, #ff6600);
+  --gradient-radial: radial-gradient(circle, #ff00ff, #00ffff, #39ff14, #0000ff);
+  --gradient-conic: conic-gradient(from 0deg, #ff00ff, #00ffff, #39ff14, #ff6600, #8b00ff, #ff00ff);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--black);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: var(--white);
+  border-bottom: 1px solid var(--grid-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--black);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links a.active {
+  border-bottom: 2px solid;
+  border-image: var(--gradient-psychedelic-1) 1;
+  padding-bottom: 2px;
+}
+
+/* MAIN WRAPPER */
+.page-wrapper {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+  position: relative;
+}
+
+/* VISIBLE GRID OVERLAY */
+.grid-overlay {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1440px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent calc(100% / 12 - 1px),
+      var(--grid-line) calc(100% / 12 - 1px),
+      var(--grid-line) calc(100% / 12)
+    );
+  opacity: 0.06;
+}
+
+/* PAGE HEADER */
+.page-header {
+  padding-top: 152px;
+  padding-bottom: 64px;
+  position: relative;
+  z-index: 2;
+}
+
+.page-header h1 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 4.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 0.95;
+  color: var(--black);
+}
+
+.page-header .subtitle {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--mid-gray);
+  margin-top: 16px;
+}
+
+/* GRADIENT DIVIDER */
+.gradient-divider {
+  height: 4px;
+  background: var(--gradient-psychedelic-1);
+  margin-bottom: 64px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ARTIST GRID */
+.artist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding-bottom: 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.artist-card {
+  border: 1px solid var(--grid-line);
+  background: var(--white);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.artist-card:hover {
+  border: 1px solid;
+  border-image: var(--gradient-psychedelic-1) 1;
+}
+
+.artist-card:hover .artist-name {
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.artist-card:hover .artist-portrait::after {
+  opacity: 1;
+}
+
+.artist-portrait {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.artist-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 3px,
+      rgba(255, 0, 255, 0.3) 3px,
+      rgba(255, 0, 255, 0.3) 4px
+    ),
+    repeating-linear-gradient(
+      87deg,
+      transparent 0px,
+      transparent 3px,
+      rgba(0, 255, 255, 0.3) 3px,
+      rgba(0, 255, 255, 0.3) 4px
+    );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.artist-info {
+  padding: 24px;
+}
+
+.artist-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.artist-tag {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mid-gray);
+  margin-bottom: 12px;
+}
+
+.artist-desc {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dark-gray);
+}
+
+/* INDIVIDUAL GRADIENT PORTRAITS */
+.artist-card:nth-child(1) .artist-portrait { background: linear-gradient(135deg, #ff00ff, #00ffff, #39ff14, #ff1493); }
+.artist-card:nth-child(2) .artist-portrait { background: linear-gradient(270deg, #ff6600, #8b00ff, #00ffff, #ff00ff); }
+.artist-card:nth-child(3) .artist-portrait { background: linear-gradient(45deg, #ccff00, #0000ff, #ff00ff, #ff6600); }
+.artist-card:nth-child(4) .artist-portrait { background: radial-gradient(circle, #ff00ff, #00ffff, #39ff14, #0000ff); }
+.artist-card:nth-child(5) .artist-portrait { background: conic-gradient(from 0deg, #ff00ff, #00ffff, #39ff14, #ff6600, #8b00ff, #ff00ff); }
+.artist-card:nth-child(6) .artist-portrait { background: linear-gradient(180deg, #ff1493, #39ff14, #8b00ff, #00ffff); }
+.artist-card:nth-child(7) .artist-portrait { background: linear-gradient(315deg, #0000ff, #ccff00, #ff00ff, #ff6600, #00ffff); }
+.artist-card:nth-child(8) .artist-portrait { background: radial-gradient(ellipse at 30% 70%, #ff6600, #8b00ff, #00ffff, #39ff14, #ff00ff); }
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  color: var(--white);
+  border-top: 2px solid;
+  border-image: var(--gradient-psychedelic-1) 1;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 64px 48px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.footer-col h4 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+
+.footer-col p,
+.footer-col a,
+.footer-col li {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  line-height: 1.8;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col a:hover {
+  color: var(--white);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .page-header h1 { font-size: 3.5rem; }
+  .artist-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 0 24px; }
+  .page-wrapper { padding: 0 24px; }
+  .page-header h1 { font-size: 2.5rem; }
+  .artist-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; padding: 48px 24px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="grid-overlay"></div>
+
+<nav>
+  <a href="#" class="nav-logo">Chromatic Ink</a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#" class="active">Artists</a></li>
+    <li><a href="#">Portfolio</a></li>
+    <li><a href="#">Flash</a></li>
+    <li><a href="#">Booking</a></li>
+    <li><a href="#">Aftercare</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="page-wrapper">
+  <header class="page-header">
+    <h1>Artists</h1>
+    <p class="subtitle">Eight resident artists — each a specialist, all under one roof</p>
+  </header>
+
+  <div class="gradient-divider"></div>
+
+  <section class="artist-grid">
+
+    <article class="artist-card">
+      <div class="artist-portrait"></div>
+      <div class="artist-info">
+        <h3 class="artist-name">Marcus Veil</h3>
+        <p class="artist-tag">Blackwork</p>
+        <p class="artist-desc">Heavy saturated coverage and intricate negative-space compositions. Thirteen years refining the interplay between solid black and skin.</p>
+      </div>
+    </article>
+
+    <article class="artist-card">
+      <div class="artist-portrait"></div>
+      <div class="artist-info">
+        <h3 class="artist-name">Elena Soto</h3>
+        <p class="artist-tag">Color Realism</p>
+        <p class="artist-desc">Photographic precision in pigment. Portraits, botanicals, and wildlife rendered with a painter's eye for light and color temperature.</p>
+      </div>
+    </article>
+
+    <article class="artist-card">
+      <div class="artist-portrait"></div>
+      <div class="artist-info">
+        <h3 class="artist-name">Kai Lindström</h3>
+        <p class="artist-tag">Geometric</p>
+        <p class="artist-desc">Sacred geometry, tessellations, and mathematical precision. Every line measured, every angle intentional. Clean work for structured minds.</p>
+      </div>
+    </article>
+
+    <article class="artist-card">
+      <div class="artist-portrait"></div>
+      <div class="artist-info">
+        <h3 class="artist-name">Rosa Delgado</h3>
+        <p class="artist-tag">Traditional</p>
+        <p class="artist-desc">Bold outlines, saturated color, time-tested iconography. American traditional with respect for the lineage and a steady, confident hand.</p>
+      </div>
+    </article>
+
+    <article class="artist-card">
+      <div class="artist-portrait"></div>
+      <div class="artist-info">
+        <h3 class="artist-name">Takeshi Mori</h3>
+        <p class="artist-tag">Japanese</p>
+        <p class="artist-desc">Full sleeves and bodysuits in the Irezumi tradition. Waves, dragons, and peonies composed with classical Japanese spatial logic.</p>
+      </div>
+    </article>
+
+    <article class="artist-card">
+      <div class="artist-portrait"></div>
+      <div class="artist-info">
+        <h3 class="artist-name">Ava Chen</h3>
+        <p class="artist-tag">Neo-Traditional</p>
+        <p class="artist-desc">Classic subject matter through a contemporary lens. Rich color palettes, illustrative detail, and a sense of narrative in every piece.</p>
+      </div>
+    </article>
+
+    <article class="artist-card">
+      <div class="artist-portrait"></div>
+      <div class="artist-info">
+        <h3 class="artist-name">Dmitri Volkov</h3>
+        <p class="artist-tag">Dotwork</p>
+        <p class="artist-desc">Thousands of individual points building form and texture. Mandalas, ornamental patterns, and stippled portraits with meditative patience.</p>
+      </div>
+    </article>
+
+    <article class="artist-card">
+      <div class="artist-portrait"></div>
+      <div class="artist-info">
+        <h3 class="artist-name">Lena Barrow</h3>
+        <p class="artist-tag">Watercolor</p>
+        <p class="artist-desc">Soft bleeds, splatter effects, and translucent color washes that defy what skin can hold. Painterly work without hard boundaries.</p>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Chromatic Ink</h4>
+      <p>Where Swiss precision meets psychedelic expression. Every line intentional, every color alive.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Artists</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Flash</a></li>
+        <li><a href="#">Booking</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>742 Ink Street, Suite 3<br>Portland, OR 97209</p>
+      <p style="margin-top: 8px;">hello@chromaticink.com<br>(503) 555-0142</p>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <p>Tue — Sat: 11:00 — 20:00<br>Sun: 12:00 — 18:00<br>Mon: Closed</p>
+      <p style="margin-top: 8px;">Walk-ins welcome<br>Consultations by appt</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual References — Mood Board</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.6;
+  }
+
+  header {
+    padding: 80px 60px 40px;
+    border-bottom: 2px solid #1a1a1a;
+    margin-bottom: 60px;
+  }
+
+  header h1 {
+    font-size: 3rem;
+    font-weight: 400;
+    color: #1a1a1a;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  header p {
+    font-size: 1.1rem;
+    color: #888880;
+    max-width: 680px;
+    font-style: italic;
+  }
+
+  section {
+    padding: 0 60px 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 40px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #d4d0c8;
+  }
+
+  .section-header h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #1a1a1a;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .section-header .count {
+    font-size: 0.85rem;
+    color: #888880;
+    font-style: italic;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    gap: 40px;
+  }
+
+  .card {
+    background: #f8f6f2;
+    border: 2px solid #d4d0c8;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .card:hover {
+    border-color: #1a1a1a;
+  }
+
+  .card img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .card-caption {
+    padding: 20px 24px;
+  }
+
+  .card-caption .url {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.75rem;
+    color: #888880;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    word-break: break-all;
+  }
+
+  .card-caption .url:hover {
+    color: #1a1a1a;
+    text-decoration: underline;
+  }
+
+  .card-caption .note {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  .card-caption .note strong {
+    color: #1a1a1a;
+  }
+
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: #1a1a1a;
+    margin: 0 60px 60px;
+  }
+
+  footer {
+    padding: 60px;
+    border-top: 1px solid #d4d0c8;
+    color: #888880;
+    font-size: 0.8rem;
+    font-style: italic;
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    header, section { padding-left: 24px; padding-right: 24px; }
+    header h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Nordic Spa — References</h1>
+  <p>Stark simplicity, almost monochromatic. Shades of gray with a single pale blue accent. Brutal honesty about white space. Geometric severity softened only by subtle organic textures.</p>
+</header>
+
+<section>
+  <div class="section-header">
+    <h2>Nordic / Scandinavian Design</h2>
+    <span class="count">5 references</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <img src="references/01-aman-resorts.jpg" alt="Aman Resorts homepage">
+      <div class="card-caption">
+        <a class="url" href="https://www.aman.com/" target="_blank">aman.com</a>
+        <p class="note"><strong>Restrained luxury as identity.</strong> Extreme whitespace, centered typography, no visual noise. The site breathes. Perfect model for how little you need when the brand is confident.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/02-strom-spa.jpg" alt="Strøm Nordic Spa">
+      <div class="card-caption">
+        <a class="url" href="https://www.stromspa.com/en/" target="_blank">stromspa.com</a>
+        <p class="note"><strong>Nordic spa done right.</strong> Muted earth tones, architectural photography, generous margins. The Scandinavian wellness ethos expressed through thoughtful digital design.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/03-minimalist-nordic.jpg" alt="Minimalist Nordic">
+      <div class="card-caption">
+        <a class="url" href="https://minimalistnordic.com/" target="_blank">minimalistnordic.com</a>
+        <p class="note"><strong>Scandinavian product aesthetic.</strong> Clean grid, neutral palette, letting objects speak. Reference for the product-as-hero approach with zero embellishment.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/04-nor-plunge.jpg" alt="NÖR Plunge">
+      <div class="card-caption">
+        <a class="url" href="https://norplunge.com/" target="_blank">norplunge.com</a>
+        <p class="note"><strong>Nordic wellness brand.</strong> Direct, functional layout. The cold-water therapy angle brings an austerity that aligns with our geometric severity direction.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/13-norm-architects.jpg" alt="Norm Architects">
+      <div class="card-caption">
+        <a class="url" href="https://www.normcph.com/" target="_blank">normcph.com</a>
+        <p class="note"><strong>Architectural minimalism as web language.</strong> Copenhagen studio with a portfolio site that embodies soft minimalism — muted grays, natural materials, spatial awareness. Key reference for the intersection of architecture and spa.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-header">
+    <h2>Spa / Wellness with Strong Design</h2>
+    <span class="count">3 references</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <img src="references/07-six-senses.jpg" alt="Six Senses">
+      <div class="card-caption">
+        <a class="url" href="https://www.sixsenses.com/" target="_blank">sixsenses.com</a>
+        <p class="note"><strong>Wellness hospitality at scale.</strong> Clean hero imagery, restrained navigation, earthy palette. Shows how a large wellness brand maintains intimacy through design restraint.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/06-conduit.jpg" alt="The Conduit">
+      <div class="card-caption">
+        <a class="url" href="https://www.theconduit.com/" target="_blank">theconduit.com</a>
+        <p class="note"><strong>Members-club exclusivity.</strong> Dark, atmospheric, minimal content above the fold. The sense of withholding information creates intrigue — relevant for a spa that values privacy.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/14-kettal.jpg" alt="Kettal">
+      <div class="card-caption">
+        <a class="url" href="https://www.kettal.com/" target="_blank">kettal.com</a>
+        <p class="note"><strong>Outdoor furniture as spatial design.</strong> Relevant for the organic/architectural crossover — how physical environments are presented digitally with clean lines and natural textures.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-header">
+    <h2>Monochromatic / Gray Palette</h2>
+    <span class="count">4 references</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <img src="references/08-kinfolk.jpg" alt="Kinfolk Magazine">
+      <div class="card-caption">
+        <a class="url" href="https://www.kinfolk.com/" target="_blank">kinfolk.com</a>
+        <p class="note"><strong>Editorial minimalism benchmark.</strong> Near-monochromatic, serif typography, vast white space. The gold standard for "less is more" in digital editorial. Our pale blue accent would live where their warm tones do.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/09-aesop.jpg" alt="Aesop">
+      <div class="card-caption">
+        <a class="url" href="https://www.aesop.com/" target="_blank">aesop.com</a>
+        <p class="note"><strong>Grayscale with material warmth.</strong> Signature amber as single accent against concrete and white. Proof that monochromatic + one accent color creates instant brand recognition. Direct parallel to our gray + pale blue strategy.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/10-byredo.jpg" alt="Byredo">
+      <div class="card-caption">
+        <a class="url" href="https://www.byredo.com/" target="_blank">byredo.com</a>
+        <p class="note"><strong>Stark black-on-white commerce.</strong> Sans-serif severity, grid discipline, almost brutal simplicity. Reference for how geometric severity can still feel luxurious when the typography is right.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/11-everlane.jpg" alt="Everlane">
+      <div class="card-caption">
+        <a class="url" href="https://www.everlane.com/" target="_blank">everlane.com</a>
+        <p class="note"><strong>Transparent minimalism.</strong> Neutral palette, clean grid, functional typography. Demonstrates how restraint in color and layout builds trust and clarity.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-header">
+    <h2>Organic Texture / Material</h2>
+    <span class="count">2 references</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <img src="references/12-muuto.jpg" alt="Muuto">
+      <div class="card-caption">
+        <a class="url" href="https://www.muuto.com/" target="_blank">muuto.com</a>
+        <p class="note"><strong>Scandinavian materiality.</strong> Wood, stone, textile textures presented against clean white layouts. Key reference for how organic textures soften geometric severity without compromising the minimal grid.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/15-vipp.jpg" alt="Vipp">
+      <div class="card-caption">
+        <a class="url" href="https://www.vipp.com/" target="_blank">vipp.com</a>
+        <p class="note"><strong>Industrial meets organic.</strong> Concrete, steel, stone — raw materials against a crisp digital layout. The tension between hard surfaces and soft light is exactly the "geometric severity softened by organic textures" we're after.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<footer>
+  <p>Compiled February 11, 2026 — Big Sky Design Atelier / Nordic Spa</p>
+</footer>
+
+</body>
+</html>

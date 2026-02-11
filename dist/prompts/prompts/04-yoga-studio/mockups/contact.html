@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Us — Soft Riot Yoga</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #F5F0E6;
+  --bg-white: #FFFDF7;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A4A;
+  --text-muted: #8A8577;
+  --riso-coral: #E8385D;
+  --riso-blue: #2D5BE3;
+  --riso-yellow: #F5C542;
+  --riso-coral-light: #FCEEF1;
+  --riso-blue-light: #EBF0FC;
+  --riso-yellow-light: #FDF6E0;
+  --riso-overlap: #8B3FA0;
+  --border: #D4CFC3;
+  --border-heavy: #1A1A1A;
+  --max-width: 1200px;
+  --section-padding: 80px;
+  --gutter: 24px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: multiply;
+}
+
+/* Registration marks */
+body::after {
+  content: '⊕';
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  font-size: 14px;
+  color: var(--riso-coral);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.reg-mark-tr { position: fixed; top: 16px; right: 16px; font-size: 14px; color: var(--riso-blue); opacity: 0.4; pointer-events: none; z-index: 10; }
+.reg-mark-bl { position: fixed; bottom: 16px; left: 16px; font-size: 14px; color: var(--riso-coral); opacity: 0.4; pointer-events: none; z-index: 10; }
+.reg-mark-br { position: fixed; bottom: 16px; right: 16px; font-size: 14px; color: var(--riso-blue); opacity: 0.4; pointer-events: none; z-index: 10; }
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ─── NAV ─── */
+nav {
+  padding: 20px 0;
+  border-bottom: 2px solid var(--border-heavy);
+  position: relative;
+}
+nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+.logo span { color: var(--riso-coral); }
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  color: var(--text-primary);
+  position: relative;
+}
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: -3px;
+  right: -3px;
+  height: 4px;
+  background: var(--riso-coral);
+  transform: rotate(-0.5deg);
+}
+.nav-links a:hover { color: var(--riso-coral); }
+
+/* ─── PAGE HEADER ─── */
+.page-header {
+  padding: 100px 0 60px;
+  position: relative;
+  text-align: center;
+}
+.page-header h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  position: relative;
+  display: inline-block;
+  color: var(--text-primary);
+}
+.page-header h1::before {
+  content: 'FIND US';
+  position: absolute;
+  top: 3px;
+  left: -3px;
+  color: var(--riso-blue);
+  opacity: 0.45;
+  z-index: -1;
+}
+.page-header h1::after {
+  content: 'FIND US';
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  color: var(--riso-coral);
+  opacity: 0.35;
+  z-index: -1;
+}
+.page-header .subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 16px;
+  letter-spacing: 0.05em;
+  transform: rotate(-1.5deg);
+  display: inline-block;
+}
+/* Halftone circle deco */
+.header-deco {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--riso-coral) 1px, transparent 1px);
+  background-size: 5px 5px;
+  opacity: 0.2;
+  top: 40px;
+  right: 10%;
+  z-index: -1;
+}
+.header-deco-2 {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--riso-blue) 1px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.15;
+  bottom: 0;
+  left: 8%;
+  z-index: -1;
+}
+
+/* ─── STUDIO INFO ─── */
+.studio-info {
+  padding: 0 0 var(--section-padding);
+}
+.studio-info .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.info-left {}
+.address-block {
+  margin-bottom: 40px;
+}
+.address-block .label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.address-block .address {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.address-block .address span {
+  color: var(--riso-coral);
+}
+
+/* Hours grid */
+.hours-grid {
+  border: 3px solid var(--border-heavy);
+  margin-bottom: 32px;
+}
+.hours-grid .hours-header {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 10px 14px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+}
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-top: 2px solid var(--border-heavy);
+  font-size: 0.85rem;
+}
+.hours-row:nth-child(even) {
+  background: var(--riso-yellow-light);
+}
+.hours-row .day {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+.hours-row .time {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.contact-details {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  line-height: 2;
+}
+.contact-details a {
+  color: var(--riso-blue);
+  text-decoration: none;
+}
+.contact-details a:hover { text-decoration: underline; }
+
+/* ─── ZINE MAP ─── */
+.map-wrapper {
+  position: relative;
+}
+.zine-map {
+  width: 100%;
+  aspect-ratio: 1 / 0.85;
+  border: 3px solid var(--border-heavy);
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,0,0,0.06) 39px, rgba(0,0,0,0.06) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,0,0,0.06) 39px, rgba(0,0,0,0.06) 40px),
+    var(--bg-white);
+  position: relative;
+  overflow: hidden;
+}
+/* Tape marks */
+.tape {
+  position: absolute;
+  width: 60px;
+  height: 22px;
+  background: var(--riso-yellow);
+  opacity: 0.45;
+  z-index: 5;
+}
+.tape-tl { top: -4px; left: 20px; transform: rotate(-8deg); }
+.tape-tr { top: -4px; right: 20px; transform: rotate(5deg); }
+.tape-bl { bottom: -4px; left: 30px; transform: rotate(3deg); }
+.tape-br { bottom: -4px; right: 25px; transform: rotate(-6deg); }
+
+/* Streets */
+.street {
+  position: absolute;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+.street-h {
+  height: 1px;
+  background: var(--text-muted);
+  opacity: 0.4;
+  position: absolute;
+}
+.street-v {
+  width: 1px;
+  background: var(--text-muted);
+  opacity: 0.4;
+  position: absolute;
+}
+
+.street-elm-label { top: 45%; left: 8%; transform: rotate(-90deg); transform-origin: left center; }
+.street-elm-line { top: 10%; left: 18%; width: 1px; height: 80%; background: var(--text-muted); opacity: 0.35; position: absolute; }
+
+.street-oak-label { top: 45%; right: 18%; transform: rotate(-90deg); transform-origin: left center; }
+.street-oak-line { top: 10%; right: 28%; width: 1px; height: 80%; background: var(--text-muted); opacity: 0.35; position: absolute; }
+
+.street-main-label { bottom: 28%; left: 25%; }
+.street-main-line { bottom: 32%; left: 5%; width: 90%; height: 1px; background: var(--text-muted); opacity: 0.35; position: absolute; }
+
+.street-3rd-label { top: 22%; left: 30%; }
+.street-3rd-line { top: 26%; left: 5%; width: 90%; height: 1px; background: var(--text-muted); opacity: 0.35; position: absolute; }
+
+/* Studio dot */
+.studio-marker {
+  position: absolute;
+  top: 38%;
+  left: 42%;
+  z-index: 4;
+  text-align: center;
+}
+.studio-dot {
+  width: 28px;
+  height: 28px;
+  background: var(--riso-coral);
+  border-radius: 50%;
+  margin: 0 auto 6px;
+  position: relative;
+}
+.studio-dot::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 2px dashed var(--riso-coral);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.studio-marker-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--riso-coral);
+  white-space: nowrap;
+}
+
+/* Park deco */
+.map-park {
+  position: absolute;
+  bottom: 10%;
+  right: 10%;
+  width: 80px;
+  height: 60px;
+  border: 1px dashed var(--text-muted);
+  opacity: 0.3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.5rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  transform: rotate(2deg);
+}
+
+/* Compass */
+.map-compass {
+  position: absolute;
+  top: 12%;
+  right: 10%;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  opacity: 0.5;
+}
+.map-compass::after {
+  content: '↑';
+  display: block;
+  font-size: 1rem;
+  text-align: center;
+  line-height: 1;
+  margin-bottom: -4px;
+}
+
+/* Halftone block deco */
+.map-halftone {
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle, var(--riso-blue) 1px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.2;
+}
+
+.map-buildings {
+  position: absolute;
+  top: 30%;
+  right: 35%;
+  width: 35px;
+  height: 18px;
+  border: 1.5px solid var(--text-muted);
+  opacity: 0.25;
+}
+.map-buildings::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 10px;
+  width: 15px;
+  height: 12px;
+  border: 1.5px solid var(--text-muted);
+}
+
+/* ─── TORN PAPER EDGE ─── */
+.torn-edge {
+  height: 20px;
+  background: var(--bg-primary);
+  position: relative;
+  margin: 0;
+}
+.torn-edge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background:
+    linear-gradient(135deg, var(--bg-primary) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(225deg, var(--bg-primary) 33.33%, transparent 33.33%) 0 0;
+  background-size: 20px 20px;
+  background-position: top;
+}
+
+/* ─── GETTING HERE ─── */
+.getting-here {
+  padding: var(--section-padding) 0 60px;
+  border-top: 3px solid var(--border-heavy);
+}
+.getting-here h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 32px;
+}
+.transport-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.transport-item {
+  padding: 20px;
+  border: 2px solid var(--border);
+  background: var(--bg-white);
+}
+.transport-item .icon {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+.transport-item h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.transport-item p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ─── CONTACT FORM (Zine tear-out) ─── */
+.contact-form-section {
+  padding: var(--section-padding) 0;
+  position: relative;
+}
+.form-tearout {
+  max-width: 700px;
+  margin: 0 auto;
+  border: 3px dashed var(--text-primary);
+  padding: 48px 40px;
+  position: relative;
+  background: var(--bg-white);
+}
+/* Scissors */
+.form-tearout::before {
+  content: '✂ - - - - - - - - - - - - cut here - - - - - - - - - - - - ✂';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bg-primary);
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.form-tearout::after {
+  content: '✂ - - - - - - - - - - - - cut here - - - - - - - - - - - - ✂';
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bg-primary);
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.form-header {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  position: relative;
+  display: inline-block;
+}
+.form-header::before {
+  content: 'WRITE TO US';
+  position: absolute;
+  top: 2px;
+  left: -2px;
+  color: var(--riso-coral);
+  opacity: 0.35;
+  z-index: -1;
+}
+.form-subheader {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+.form-group {
+  margin-bottom: 24px;
+}
+.form-group label {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  background: var(--bg-primary);
+  border: 3px solid var(--border-heavy);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--riso-coral);
+}
+.form-group textarea {
+  height: 120px;
+  resize: vertical;
+}
+.stamp-btn {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 16px 40px;
+  background: var(--riso-coral);
+  color: white;
+  border: 3px solid var(--border-heavy);
+  cursor: pointer;
+  transform: rotate(-1.5deg);
+  transition: all 0.2s;
+  display: inline-block;
+  position: relative;
+}
+.stamp-btn:hover {
+  background: var(--riso-blue);
+  transform: rotate(0.5deg);
+}
+/* Stamp double border */
+.stamp-btn::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 2px solid rgba(255,255,255,0.4);
+  pointer-events: none;
+}
+
+/* Postage stamp deco */
+.form-postage {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 56px;
+  height: 68px;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background:
+    radial-gradient(circle, var(--riso-blue) 1px, transparent 1px);
+  background-size: 5px 5px;
+  opacity: 0.5;
+}
+.form-postage::after {
+  content: '✦';
+  font-size: 1.2rem;
+  color: var(--riso-coral);
+  opacity: 1;
+  position: absolute;
+}
+
+/* ─── PRIVATE SESSIONS ─── */
+.private-sessions {
+  padding: 60px 0 var(--section-padding);
+  border-top: 3px solid var(--border-heavy);
+}
+.private-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.private-inner h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+.private-inner p {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.private-inner a {
+  color: var(--riso-blue);
+  text-decoration: none;
+  font-weight: 700;
+}
+.private-inner a:hover { text-decoration: underline; }
+
+.price-stamp {
+  text-align: center;
+  padding: 32px;
+  border: 4px solid var(--border-heavy);
+  transform: rotate(2deg);
+  position: relative;
+  background: var(--bg-white);
+}
+.price-stamp::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 2px solid var(--border-heavy);
+  pointer-events: none;
+}
+.price-stamp .from {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+.price-stamp .price {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 3rem;
+  color: var(--riso-coral);
+  line-height: 1.1;
+}
+.price-stamp .per {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ─── SOCIAL LINKS ─── */
+.social-links {
+  padding: 60px 0;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.social-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 3px solid var(--border-heavy);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: var(--text-primary);
+  background: var(--bg-white);
+  transition: all 0.2s;
+  position: relative;
+}
+.social-badge:hover {
+  background: var(--riso-coral);
+  color: white;
+  transform: rotate(-1deg);
+}
+.social-badge::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1.5px solid var(--border);
+  pointer-events: none;
+}
+.social-badge:hover::after { border-color: rgba(255,255,255,0.3); }
+.social-badge .badge-icon { font-size: 1.1rem; }
+
+/* Newsletter mini */
+.newsletter-mini {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.newsletter-mini input {
+  padding: 12px 14px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  border: 3px solid var(--border-heavy);
+  background: var(--bg-white);
+  outline: none;
+  width: 200px;
+  border-right: none;
+}
+.newsletter-mini input:focus { border-color: var(--riso-blue); }
+.newsletter-mini button {
+  padding: 12px 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 3px solid var(--border-heavy);
+  background: var(--riso-blue);
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.newsletter-mini button:hover { background: var(--riso-coral); }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 3px solid var(--border-heavy);
+  padding: 48px 0;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  position: relative;
+}
+footer::before {
+  content: '— THE BACK PAGE —';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--text-primary);
+  padding: 0 16px;
+}
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  line-height: 1.8;
+  color: #9E9A8E;
+}
+.footer-inner a {
+  color: var(--riso-coral);
+  text-decoration: none;
+}
+.footer-inner a:hover { text-decoration: underline; }
+.footer-col h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--bg-primary);
+  margin-bottom: 8px;
+}
+.footer-colophon {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding-top: 24px;
+  border-top: 1px solid #333;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: #6E6A5E;
+}
+
+/* ─── HALFTONE DECOS ─── */
+.deco-circle-1 {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--riso-coral) 1px, transparent 1px);
+  background-size: 6px 6px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+.deco-circle-2 {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--riso-blue) 1px, transparent 1px);
+  background-size: 5px 5px;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .studio-info .container {
+    grid-template-columns: 1fr;
+  }
+  .transport-grid {
+    grid-template-columns: 1fr;
+  }
+  .private-inner {
+    grid-template-columns: 1fr;
+  }
+  .price-stamp { transform: rotate(0); }
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+  .page-header h1 {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.75rem; }
+  .form-tearout { padding: 32px 24px; }
+  .social-links { flex-direction: column; align-items: center; }
+}
+
+@media (max-width: 480px) {
+  .nav-links { display: none; }
+  .form-tearout::before,
+  .form-tearout::after {
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+  }
+  .newsletter-mini input { width: 150px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Registration marks -->
+<div class="reg-mark-tr">⊕</div>
+<div class="reg-mark-bl">⊕</div>
+<div class="reg-mark-br">⊕</div>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <a href="#" class="logo">Soft Riot <span>✦</span> Yoga</a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Schedule</a></li>
+      <li><a href="#">Classes</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Teachers</a></li>
+      <li><a href="#" class="active">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container" style="position:relative;">
+    <div class="header-deco"></div>
+    <div class="header-deco-2"></div>
+    <h1>Find Us</h1>
+    <div class="subtitle">we saved you a spot on the mat ✦</div>
+  </div>
+</section>
+
+<!-- STUDIO INFO -->
+<section class="studio-info">
+  <div class="container">
+    <div class="info-left">
+      <div class="address-block">
+        <div class="label">Studio Location</div>
+        <div class="address">
+          247 Elm Street<br>
+          <span>Portland</span>, OR 97201
+        </div>
+      </div>
+
+      <div class="hours-grid">
+        <div class="hours-header">Studio Hours</div>
+        <div class="hours-row">
+          <span class="day">Monday</span>
+          <span class="time">6:00 AM — 9:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Tuesday</span>
+          <span class="time">6:00 AM — 9:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Wednesday</span>
+          <span class="time">6:00 AM — 9:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Thursday</span>
+          <span class="time">6:00 AM — 9:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Friday</span>
+          <span class="time">6:00 AM — 9:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Saturday</span>
+          <span class="time">8:00 AM — 6:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Sunday</span>
+          <span class="time">8:00 AM — 6:00 PM</span>
+        </div>
+      </div>
+
+      <div class="contact-details">
+        ☎ <a href="tel:+15035551234">(503) 555-1234</a><br>
+        ✉ <a href="mailto:hello@softriotyoga.com">hello@softriotyoga.com</a>
+      </div>
+    </div>
+
+    <!-- ZINE MAP -->
+    <div class="map-wrapper">
+      <div class="zine-map">
+        <div class="tape tape-tl"></div>
+        <div class="tape tape-tr"></div>
+        <div class="tape tape-bl"></div>
+        <div class="tape tape-br"></div>
+
+        <!-- Grid streets -->
+        <div class="street-elm-line"></div>
+        <span class="street street-elm-label">Elm St</span>
+
+        <div class="street-oak-line"></div>
+        <span class="street street-oak-label">Oak St</span>
+
+        <div class="street-main-line"></div>
+        <span class="street street-main-label">Main Ave</span>
+
+        <div class="street-3rd-line"></div>
+        <span class="street street-3rd-label">3rd Ave</span>
+
+        <!-- Studio marker -->
+        <div class="studio-marker">
+          <div class="studio-dot"></div>
+          <div class="studio-marker-label">You Are Here ✦</div>
+        </div>
+
+        <!-- Decorative -->
+        <div class="map-park">park</div>
+        <div class="map-compass">N</div>
+        <div class="map-halftone"></div>
+        <div class="map-buildings"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GETTING HERE -->
+<section class="getting-here">
+  <div class="container">
+    <h2>Getting Here ✦</h2>
+    <div class="transport-grid">
+      <div class="transport-item">
+        <div class="icon">🚗</div>
+        <h3>Parking</h3>
+        <p>Free street parking on Elm & Oak. The lot behind the building (enter from 3rd Ave) has 12 spots — first come, first served. Meters on Main are free after 6 PM.</p>
+      </div>
+      <div class="transport-item">
+        <div class="icon">🚌</div>
+        <h3>Transit</h3>
+        <p>Bus lines 14 and 54 stop at Elm & Main — half a block away. The Blue Line MAX stop at Pioneer Square is a 10-minute walk.</p>
+      </div>
+      <div class="transport-item">
+        <div class="icon">🚲</div>
+        <h3>Bike</h3>
+        <p>Covered bike rack right outside the front door. BIKETOWN station on the corner of Oak & 3rd. We love two-wheeled arrivals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="contact-form-section">
+  <div class="container">
+    <div class="form-tearout">
+      <div class="form-postage"></div>
+      <div class="form-header">Write To Us</div>
+      <div class="form-subheader">Questions, love letters, class suggestions — we read everything.</div>
+
+      <form action="#" method="post">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="First & last">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Your Message</label>
+          <textarea placeholder="What's on your mind?"></textarea>
+        </div>
+        <button type="submit" class="stamp-btn">Send It ✦</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVATE SESSIONS -->
+<section class="private-sessions">
+  <div class="container">
+    <div class="private-inner">
+      <div>
+        <h2>Looking for 1-on-1?</h2>
+        <p>Private sessions are perfect for working through injuries, deepening your practice, or just having the room to yourself for an hour. Our teachers tailor every session to your body and goals — no generic sequences.</p>
+        <p>Available mornings, evenings, and weekends. <a href="mailto:hello@softriotyoga.com">Email us</a> or mention it at the front desk to book.</p>
+      </div>
+      <div class="price-stamp">
+        <div class="from">Starting at</div>
+        <div class="price">$85</div>
+        <div class="per">/ session</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL LINKS -->
+<div class="social-links">
+  <a href="#" class="social-badge">
+    <span class="badge-icon">📸</span> @softriotyoga
+  </a>
+  <div class="newsletter-mini">
+    <input type="email" placeholder="Get the zine (email)">
+    <button>Subscribe ✦</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Soft Riot Yoga</h4>
+      247 Elm Street<br>
+      Portland, OR 97201<br>
+      (503) 555-1234<br>
+      <a href="mailto:hello@softriotyoga.com">hello@softriotyoga.com</a>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <a href="#">Home</a><br>
+      <a href="#">Schedule</a><br>
+      <a href="#">Classes & Workshops</a><br>
+      <a href="#">Pricing</a><br>
+      <a href="#">Teachers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <a href="#">Instagram</a><br>
+      <a href="#">Newsletter Archive</a><br>
+      <a href="#">Community Board</a><br>
+      <a href="#">Teacher Training</a>
+    </div>
+    <div class="footer-colophon">
+      Soft Riot Yoga ✦ Est. 2024 ✦ Printed on recycled pixels ✦ Portland, OR<br>
+      Made with sweat, love & a risograph that jams every third print ✦ Issue No. 006 — Contact
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

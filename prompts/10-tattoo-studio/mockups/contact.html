@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEEDLEWERK — Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F5F5F5;
+  --bg-card: #FAFAFA;
+  --text-primary: #0A0A0A;
+  --text-secondary: #3D3D3D;
+  --text-muted: #8A8A8A;
+  --text-caption: #B0B0B0;
+  --border: #E0E0E0;
+  --border-strong: #0A0A0A;
+  --divider: #D4D4D4;
+  --gradient-acid: linear-gradient(135deg, #FF00FF, #00FFFF, #FFFF00);
+  --gradient-neon: linear-gradient(90deg, #FF2D95, #7B2DFF, #00D4FF);
+  --gradient-heat: linear-gradient(180deg, #FF4500, #FF00FF, #4400FF);
+  --gradient-lysergic: linear-gradient(270deg, #00FF88, #FF00FF, #FFD700, #00CCFF);
+  --max-width: 1440px;
+  --content-width: 1200px;
+  --section-padding: 120px;
+  --section-padding-mobile: 64px;
+  --grid-gap: 24px;
+  --grid-gap-mobile: 16px;
+  --page-margin: 48px;
+  --page-margin-mobile: 20px;
+}
+
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Inter', sans-serif; color: var(--text-primary); background: var(--bg-primary); line-height: 1.6; }
+a { text-decoration: none; color: inherit; }
+
+/* ─── NAV ─── */
+.nav-wrap {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--max-width); margin: 0 auto;
+  height: 72px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--page-margin);
+}
+.nav-logo {
+  font-family: 'Inter', sans-serif; font-weight: 800; font-size: 18px;
+  text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-primary);
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px;
+  text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-primary);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.nav-links a:hover {
+  text-shadow: 2px 0 #FF00FF, -2px 0 #00FFFF;
+  letter-spacing: 0.2em;
+}
+
+/* ─── PAGE HEADER ─── */
+.page-header {
+  padding-top: calc(72px + var(--section-padding));
+  padding-bottom: var(--section-padding);
+  padding-left: var(--page-margin);
+  padding-right: var(--page-margin);
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+.page-header h1 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 72px;
+  line-height: 1.0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+
+/* ─── SECTION DIVIDER ─── */
+.section-divider {
+  height: 3px;
+  background: var(--gradient-acid);
+  background-size: 200% 100%;
+  animation: gradient-shift 4s ease infinite;
+}
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ─── MAIN CONTENT ─── */
+.content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--page-margin) var(--section-padding);
+}
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gap);
+}
+.col-info { grid-column: 1 / 7; }
+.col-map-form { grid-column: 7 / 13; }
+
+/* ─── LABELS ─── */
+.label {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* ─── INFO BLOCKS ─── */
+.info-block {
+  margin-bottom: 48px;
+}
+.info-block p,
+.info-block a {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+.info-block a {
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.3s;
+}
+.info-block a:hover {
+  border-color: var(--text-primary);
+}
+
+.address-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ─── HOURS TABLE ─── */
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.hours-table tr {
+  border-bottom: 1px solid var(--border);
+}
+.hours-table tr:last-child {
+  border-bottom: none;
+}
+.hours-table td {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 10px 0;
+  color: var(--text-primary);
+}
+.hours-table td:last-child {
+  text-align: right;
+  color: var(--text-secondary);
+}
+
+/* ─── POLICIES ─── */
+.policy {
+  margin-bottom: 32px;
+}
+.policy-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.policy p {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+}
+
+/* ─── MAP PLACEHOLDER (THE PSYCHEDELIC SQUARE) ─── */
+.map-square {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(-45deg, #FF00FF, #00FFFF, #FFFF00, #FF2D95, #7B2DFF);
+  background-size: 400% 400%;
+  animation: gradient-flow 8s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 48px;
+}
+@keyframes gradient-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.map-square-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 48px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bg-primary);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── CONTACT FORM ─── */
+.contact-form { display: flex; flex-direction: column; gap: 24px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+.form-group input,
+.form-group textarea {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 2px solid var(--border);
+  border-radius: 0;
+  padding: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+  -webkit-appearance: none;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--text-primary);
+}
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+.btn-primary {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 16px 40px;
+  border: 2px solid var(--text-primary);
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.3s;
+  align-self: flex-start;
+}
+.btn-primary:hover {
+  background: transparent;
+  color: var(--text-primary);
+  border-image: var(--gradient-neon) 1;
+  text-shadow: 2px 0 #FF00FF, -2px 0 #00FFFF;
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: var(--section-padding) var(--page-margin) 48px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+  margin-bottom: 64px;
+}
+.footer-col-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.footer-col p,
+.footer-col a {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  line-height: 2;
+}
+.footer-col a {
+  display: block;
+  transition: all 0.3s;
+}
+.footer-col a:hover {
+  text-shadow: 2px 0 #FF00FF, -2px 0 #00FFFF;
+  letter-spacing: 0.16em;
+}
+.footer-studio {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+.footer-divider {
+  height: 3px;
+  background: var(--gradient-acid);
+  background-size: 200% 100%;
+  animation: gradient-shift 4s ease infinite;
+  margin-bottom: 24px;
+}
+.footer-copy {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-caption);
+}
+
+/* ─── RESPONSIVE: TABLET (1024px) ─── */
+@media (max-width: 1024px) {
+  .page-header h1 { font-size: 56px; }
+  .map-square-text { font-size: 36px; }
+  .footer-studio { font-size: 36px; }
+  .nav-links { gap: 24px; }
+  .nav-links a { font-size: 12px; }
+}
+
+/* ─── RESPONSIVE: MOBILE (768px) ─── */
+@media (max-width: 768px) {
+  :root {
+    --page-margin: var(--page-margin-mobile);
+    --grid-gap: var(--grid-gap-mobile);
+  }
+  .page-header {
+    padding-top: calc(72px + var(--section-padding-mobile));
+    padding-bottom: var(--section-padding-mobile);
+  }
+  .page-header h1 { font-size: 40px; }
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+  .col-info { grid-column: 1 / -1; }
+  .col-map-form { grid-column: 1 / -1; }
+  .map-square-text { font-size: 28px; }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .footer-studio { font-size: 28px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 11px; letter-spacing: 0.1em; }
+  .content { padding-bottom: var(--section-padding-mobile); }
+  .footer { padding: var(--section-padding-mobile) var(--page-margin-mobile) 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─── -->
+<nav class="nav-wrap">
+  <div class="nav-inner">
+    <a href="home.html" class="nav-logo">Needlewerk</a>
+    <ul class="nav-links">
+      <li><a href="artists.html">Artists</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="flash.html">Flash</a></li>
+      <li><a href="booking.html">Booking</a></li>
+      <li><a href="aftercare.html">Aftercare</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ─── PAGE HEADER ─── -->
+<header class="page-header">
+  <h1>Contact</h1>
+</header>
+
+<!-- ─── SECTION DIVIDER ─── -->
+<div class="section-divider"></div>
+
+<!-- ─── MAIN CONTENT ─── -->
+<section class="content" style="padding-top: var(--section-padding);">
+  <div class="two-col">
+
+    <!-- LEFT: INFO COLUMN (6 cols) -->
+    <div class="col-info">
+
+      <!-- Address -->
+      <div class="info-block">
+        <span class="label">Address</span>
+        <p class="address-text">247 Wythe Ave,<br>Brooklyn NY 11249</p>
+      </div>
+
+      <!-- Hours -->
+      <div class="info-block">
+        <span class="label">Hours</span>
+        <table class="hours-table">
+          <tr><td>Mon–Fri</td><td>11:00–21:00</td></tr>
+          <tr><td>Sat</td><td>10:00–20:00</td></tr>
+          <tr><td>Sun</td><td>12:00–18:00</td></tr>
+        </table>
+      </div>
+
+      <!-- Phone -->
+      <div class="info-block">
+        <span class="label">Phone</span>
+        <p><a href="tel:+17185551247">+1 (718) 555-1247</a></p>
+      </div>
+
+      <!-- Email -->
+      <div class="info-block">
+        <span class="label">Email</span>
+        <p><a href="mailto:studio@needlewerk.com">studio@needlewerk.com</a></p>
+      </div>
+
+      <!-- Instagram -->
+      <div class="info-block">
+        <span class="label">Instagram</span>
+        <p><a href="#">@needlewerk</a></p>
+      </div>
+
+      <!-- ─── POLICIES ─── -->
+      <div class="info-block" style="margin-top: 64px;">
+        <span class="label">Policies</span>
+
+        <div class="policy">
+          <div class="policy-title">Age Policy</div>
+          <p>You must be 18 or older with valid government-issued photo ID. No exceptions. No parental consent forms accepted.</p>
+        </div>
+
+        <div class="policy">
+          <div class="policy-title">Walk-Ins</div>
+          <p>Walk-ins accepted for flash designs only, subject to artist availability. All custom work requires a consultation booking.</p>
+        </div>
+
+        <div class="policy">
+          <div class="policy-title">Parking</div>
+          <p>Street parking available on Wythe Ave and surrounding blocks. Metered spots on N 3rd St. No dedicated studio parking — we recommend the subway (L train to Bedford Ave).</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: MAP + FORM COLUMN (6 cols) -->
+    <div class="col-map-form">
+
+      <!-- Map Placeholder: The Psychedelic Square -->
+      <div class="map-square">
+        <span class="map-square-text">Find Us</span>
+      </div>
+
+      <!-- Contact Form -->
+      <form class="contact-form" onsubmit="return false;">
+        <span class="label">Send a Message</span>
+
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Send Message</button>
+      </form>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-col-label">Contact</div>
+      <p>247 Wythe Ave</p>
+      <p>Brooklyn NY 11249</p>
+      <p style="margin-top: 8px;">+1 (718) 555-1247</p>
+      <p>studio@needlewerk.com</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-label">Navigate</div>
+      <a href="artists.html">Artists</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="flash.html">Flash</a>
+      <a href="booking.html">Booking</a>
+      <a href="aftercare.html">Aftercare</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-label">Hours</div>
+      <p>Mon–Fri 11:00–21:00</p>
+      <p>Sat 10:00–20:00</p>
+      <p>Sun 12:00–18:00</p>
+      <p style="margin-top: 8px;">@needlewerk</p>
+    </div>
+  </div>
+  <div class="footer-studio">Needlewerk</div>
+  <div class="footer-divider"></div>
+  <p class="footer-copy">© 2026 Needlewerk Tattoo Studio. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

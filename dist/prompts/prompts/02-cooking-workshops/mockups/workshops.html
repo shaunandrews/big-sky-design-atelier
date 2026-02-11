@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>workshops — shun (旬)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Karla:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #ffffff;
+      --warm-white: #faf8f5;
+      --stone: #f2efe9;
+      --ink: #2c2c2a;
+      --charcoal: #4a4a46;
+      --earth: #8a8680;
+      --sand: #c4bfb6;
+      --bamboo: #a69478;
+      --miso: #c8a96e;
+      --clay: #8b7355;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.8;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+    }
+
+    .logo {
+      font-family: 'Cormorant', serif;
+      font-weight: 400;
+      font-size: 22px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .logo span {
+      font-size: 14px;
+      color: var(--earth);
+      margin-left: 6px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      font-family: 'Karla', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      text-decoration: none;
+      color: var(--earth);
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+      transition: color 0.3s ease;
+    }
+
+    nav ul a:hover { color: var(--ink); }
+
+    nav ul a.active {
+      color: var(--ink);
+      border-bottom: 1px solid var(--bamboo);
+      padding-bottom: 2px;
+    }
+
+    /* MAIN */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .narrow {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding-top: 160px;
+      padding-bottom: 80px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-family: 'Cormorant', serif;
+      font-weight: 300;
+      font-size: 48px;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    .page-header p {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 16px;
+      color: var(--earth);
+      margin-bottom: 40px;
+    }
+
+    .divider-thin {
+      width: 60px;
+      height: 1px;
+      background: var(--sand);
+      margin: 0 auto;
+    }
+
+    /* FILTERS */
+    .filters {
+      text-align: center;
+      padding: 40px 0 80px;
+    }
+
+    .filters a {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: var(--earth);
+      text-decoration: none;
+      text-transform: lowercase;
+      letter-spacing: 0.04em;
+      margin: 0 12px;
+      padding-bottom: 2px;
+      transition: color 0.3s ease;
+    }
+
+    .filters a:hover { color: var(--ink); }
+
+    .filters a.active {
+      color: var(--ink);
+      border-bottom: 1px solid var(--bamboo);
+    }
+
+    .filters .sep {
+      color: var(--sand);
+      margin: 0 4px;
+      font-size: 13px;
+    }
+
+    /* WORKSHOP GRID */
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 120px;
+    }
+
+    .workshop-card {
+      background: var(--stone);
+      border: 1px solid var(--sand);
+      padding: 40px;
+      transition: border-color 0.3s ease;
+    }
+
+    .workshop-card:hover {
+      border-color: var(--bamboo);
+    }
+
+    .workshop-card h3 {
+      font-family: 'Cormorant', serif;
+      font-weight: 500;
+      font-size: 22px;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .workshop-meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 300;
+      font-size: 13px;
+      color: var(--earth);
+      margin-bottom: 8px;
+    }
+
+    .workshop-level {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      color: var(--earth);
+      text-transform: lowercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 20px;
+    }
+
+    .workshop-desc {
+      font-family: 'Cormorant', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    .workshop-price {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 400;
+      font-size: 14px;
+      color: var(--ink);
+      margin-top: 24px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--sand);
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      color: var(--earth);
+      line-height: 2;
+    }
+
+    footer .footer-logo {
+      font-family: 'Cormorant', serif;
+      font-weight: 400;
+      font-size: 18px;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    footer svg {
+      display: block;
+      margin: 24px auto 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .workshop-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .workshop-card { padding: 32px; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 20px 24px; }
+      nav ul { gap: 20px; }
+      .container { padding: 0 24px; }
+      .page-header { padding-top: 120px; padding-bottom: 60px; }
+      .page-header h1 { font-size: 36px; }
+      .workshop-grid { grid-template-columns: 1fr; gap: 20px; }
+      .workshop-card { padding: 28px; }
+      .filters a { margin: 0 8px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">SHUN <span>旬</span></a>
+    <ul>
+      <li><a href="index.html">home</a></li>
+      <li><a href="workshops.html" class="active">workshops</a></li>
+      <li><a href="kitchen.html">the kitchen</a></li>
+      <li><a href="about.html">about</a></li>
+      <li><a href="book.html">book a class</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>workshops</h1>
+      <p>learn by doing, one technique at a time</p>
+      <div class="divider-thin"></div>
+    </div>
+
+    <div class="filters">
+      <a href="#" class="active">all</a>
+      <span class="sep">·</span>
+      <a href="#">knife skills</a>
+      <span class="sep">·</span>
+      <a href="#">pasta</a>
+      <span class="sep">·</span>
+      <a href="#">fermentation</a>
+      <span class="sep">·</span>
+      <a href="#">seasonal</a>
+      <span class="sep">·</span>
+      <a href="#">beginner</a>
+    </div>
+
+    <div class="workshop-grid">
+
+      <div class="workshop-card">
+        <h3>Knife Skills Fundamentals</h3>
+        <div class="workshop-meta">mar 8 · sat · 10am–1pm</div>
+        <div class="workshop-level">beginner</div>
+        <div class="workshop-desc">The foundation of every great dish</div>
+        <div class="workshop-price">$95</div>
+      </div>
+
+      <div class="workshop-card">
+        <h3>Spring Fermentation</h3>
+        <div class="workshop-meta">mar 15 · sat · 9am–1pm</div>
+        <div class="workshop-level">intermediate</div>
+        <div class="workshop-desc">Miso, kimchi, and the patience of transformation</div>
+        <div class="workshop-price">$120</div>
+      </div>
+
+      <div class="workshop-card">
+        <h3>Handmade Pasta</h3>
+        <div class="workshop-meta">mar 22 · sat · 10am–1:30pm</div>
+        <div class="workshop-level">all levels</div>
+        <div class="workshop-desc">Flour, egg, water, time</div>
+        <div class="workshop-price">$110</div>
+      </div>
+
+      <div class="workshop-card">
+        <h3>Japanese Home Cooking</h3>
+        <div class="workshop-meta">mar 29 · sat · 10am–2pm</div>
+        <div class="workshop-level">all levels</div>
+        <div class="workshop-desc">Dashi, rice, pickles — the quiet essentials</div>
+        <div class="workshop-price">$130</div>
+      </div>
+
+      <div class="workshop-card">
+        <h3>Sourdough Intensive</h3>
+        <div class="workshop-meta">apr 5 · sat · 9am–3pm</div>
+        <div class="workshop-level">intermediate</div>
+        <div class="workshop-desc">Understanding your starter</div>
+        <div class="workshop-price">$150</div>
+      </div>
+
+      <div class="workshop-card">
+        <h3>Spring Vegetables</h3>
+        <div class="workshop-meta">apr 12 · sat · 10am–1pm</div>
+        <div class="workshop-level">beginner</div>
+        <div class="workshop-desc">What the market gives us this week</div>
+        <div class="workshop-price">$95</div>
+      </div>
+
+      <div class="workshop-card">
+        <h3>Fish Butchery</h3>
+        <div class="workshop-meta">apr 19 · sat · 10am–2pm</div>
+        <div class="workshop-level">advanced</div>
+        <div class="workshop-desc">Respect starts with the first cut</div>
+        <div class="workshop-price">$160</div>
+      </div>
+
+      <div class="workshop-card">
+        <h3>Weekend Bread</h3>
+        <div class="workshop-meta">apr 26 · sat · 9am–1pm</div>
+        <div class="workshop-level">all levels</div>
+        <div class="workshop-desc">The rhythm of slow dough</div>
+        <div class="workshop-price">$115</div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-logo">SHUN <span style="color: var(--earth);">旬</span></div>
+      <p>
+        412 cedar street, studio 2b<br>
+        tuesday–saturday · 9am–5pm<br>
+        hello@shun.kitchen
+      </p>
+      <svg width="24" height="32" viewBox="0 0 24 32" fill="none" stroke="#8a8680" stroke-width="1.2">
+        <path d="M12 2 C12 2 8 8 8 14 C8 18 10 22 12 26 C14 22 16 18 16 14 C16 8 12 2 12 2Z"/>
+        <line x1="12" y1="26" x2="12" y2="30"/>
+      </svg>
+    </div>
+  </footer>
+
+</body>
+</html>

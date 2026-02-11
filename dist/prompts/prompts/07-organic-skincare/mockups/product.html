@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose Damascena Night Elixir — AURUM BOTANICA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cormorant+SC:wght@300;400;600;700&family=Raleway:wght@300;400;500;600&family=Cormorant+Infant:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --white: #ffffff;
+  --cream: #faf8f3;
+  --warm-white: #f5f0e8;
+  --gold: #b8860b;
+  --gold-light: #d4a843;
+  --gold-pale: #e8d5a3;
+  --gold-dark: #8b6508;
+  --black: #1a1715;
+  --dark-brown: #3d3529;
+  --mid-brown: #7a6f5f;
+  --light-brown: #c4b89a;
+  --sage: #6b7c5e;
+  --sage-light: #8fa67a;
+  --rose: #a65d6a;
+  --rose-light: #c98490;
+  --ivory: #f0ead6;
+}
+
+body {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  color: var(--dark-brown);
+  line-height: 1.8;
+  background: var(--white);
+}
+
+.gold-leaf {
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 20%, var(--gold-light) 40%, var(--gold) 60%, var(--gold-dark) 80%, var(--gold) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Secession Band ── */
+.secession-band {
+  height: 32px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0px, var(--gold) 16px, transparent 16px, transparent 24px, var(--gold-pale) 24px, var(--gold-pale) 28px, transparent 28px, transparent 32px);
+  opacity: 0.6;
+}
+
+/* ── Navigation ── */
+.nav {
+  border-bottom: 1px solid var(--gold-pale);
+  background: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 1.6rem;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dark-brown);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 40px;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--mid-brown);
+}
+.breadcrumb a {
+  color: var(--gold);
+  text-decoration: none;
+}
+.breadcrumb a:hover { color: var(--gold-dark); }
+.breadcrumb span { margin: 0 8px; color: var(--gold-pale); }
+
+/* ── Ornate Frame ── */
+.ornate-frame {
+  position: relative;
+  border: 2px solid var(--gold);
+  padding: 48px;
+  margin: 24px;
+}
+.ornate-frame::before, .ornate-frame::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--gold);
+}
+.ornate-frame::before { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+.ornate-frame::after { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+
+/* Extra corners via wrapper */
+.ornate-extra { position: relative; }
+.ornate-extra::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--gold);
+  border-left: none;
+  border-bottom: none;
+}
+.ornate-extra::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: -40px;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--gold);
+  border-right: none;
+  border-top: none;
+}
+
+/* ── Spiral Divider ── */
+.spiral-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px 0;
+  color: var(--gold);
+}
+.spiral-divider::before, .spiral-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-pale), var(--gold), var(--gold-pale), transparent);
+}
+.spiral {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+.spiral::before {
+  content: '';
+  position: absolute;
+  top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border: 2px solid var(--gold-light);
+  border-radius: 50%;
+}
+.spiral::after {
+  content: '';
+  position: absolute;
+  top: 16px; left: 16px; right: 16px; bottom: 16px;
+  border: 2px solid var(--gold-pale);
+  border-radius: 50%;
+}
+
+/* ── Botanical Border ── */
+.botanical-border {
+  position: relative;
+  border: 1px solid var(--gold-pale);
+  padding: 48px;
+}
+.botanical-border::before {
+  content: '❧';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--white);
+  padding: 0 16px;
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+.botanical-border::after {
+  content: '❧';
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  background: var(--white);
+  padding: 0 16px;
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+.botanical-border.on-cream::before,
+.botanical-border.on-cream::after { background: var(--cream); }
+
+/* ── Corner Flourish ── */
+.corner-flourish { position: relative; }
+.corner-flourish::before {
+  content: '';
+  position: absolute;
+  top: -4px; left: -4px;
+  width: 40px; height: 40px;
+  border-top: 3px solid var(--gold);
+  border-left: 3px solid var(--gold);
+  border-top-left-radius: 8px;
+}
+.corner-flourish::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; right: -4px;
+  width: 40px; height: 40px;
+  border-bottom: 3px solid var(--gold);
+  border-right: 3px solid var(--gold);
+  border-bottom-right-radius: 8px;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-block;
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  border: none;
+}
+.btn-primary {
+  background: var(--gold);
+  color: var(--white);
+}
+.btn-primary:hover {
+  background: var(--gold-dark);
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  background: transparent;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+}
+.btn-secondary:hover {
+  background: var(--gold);
+  color: var(--white);
+}
+
+/* ── Sections ── */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+
+/* ══════════════════════════════════════
+   PRODUCT HERO
+   ══════════════════════════════════════ */
+.product-hero {
+  padding: 40px 40px 80px;
+}
+.product-hero .ornate-frame {
+  padding: 60px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* ── CSS Product Illustration ── */
+.product-illustration {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  background: var(--cream);
+  border: 1px solid var(--gold-pale);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The elixir bottle — abstract Secession form */
+.elixir-vessel {
+  position: relative;
+  width: 200px;
+  height: 320px;
+}
+
+/* Bottle body */
+.vessel-body {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 200px;
+  background: linear-gradient(135deg, var(--gold-pale) 0%, var(--ivory) 30%, var(--gold-pale) 70%, var(--gold-light) 100%);
+  border: 2px solid var(--gold);
+  border-radius: 8px 8px 24px 24px;
+}
+.vessel-body::before {
+  content: '';
+  position: absolute;
+  top: 20px; left: 20px; right: 20px; bottom: 20px;
+  border: 1px solid var(--gold);
+  border-radius: 4px 4px 16px 16px;
+}
+.vessel-body::after {
+  content: 'AB';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Cormorant SC', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+/* Bottle neck */
+.vessel-neck {
+  position: absolute;
+  bottom: 200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--gold-pale), var(--ivory));
+  border: 2px solid var(--gold);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+}
+.vessel-neck::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: -46px;
+  width: 140px;
+  height: 20px;
+  background: linear-gradient(to right, transparent, var(--gold-pale) 30%, var(--gold-pale) 70%, transparent);
+  border-top: 2px solid var(--gold);
+  border-radius: 0;
+}
+
+/* Dropper cap */
+.vessel-cap {
+  position: absolute;
+  bottom: 258px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 30px;
+  background: var(--gold);
+  border-radius: 6px 6px 2px 2px;
+}
+.vessel-cap::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  background: var(--gold);
+  border-radius: 50% 50% 2px 2px;
+}
+.vessel-cap::after {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 16px;
+  background: var(--gold-light);
+}
+
+/* Decorative label on bottle */
+.vessel-label {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  text-align: center;
+}
+.vessel-label::before {
+  content: '✦';
+  display: block;
+  color: var(--gold);
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+.vessel-label::after {
+  content: '✦';
+  display: block;
+  color: var(--gold);
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+.vessel-label span {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  display: block;
+  line-height: 1.4;
+}
+
+/* Background rose shapes */
+.rose-bg {
+  position: absolute;
+}
+.rose-bg-1 {
+  top: 30px; right: 20px;
+  width: 80px; height: 80px;
+  border: 2px solid var(--rose-light);
+  border-radius: 50% 0 50% 0;
+  transform: rotate(45deg);
+  opacity: 0.3;
+}
+.rose-bg-1::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: 10px; right: 10px; bottom: 10px;
+  border: 1px solid var(--rose-light);
+  border-radius: 50% 0 50% 0;
+}
+.rose-bg-2 {
+  top: 50px; left: 15px;
+  width: 60px; height: 60px;
+  border: 2px solid var(--gold-pale);
+  border-radius: 0 50% 0 50%;
+  transform: rotate(20deg);
+  opacity: 0.4;
+}
+.rose-bg-3 {
+  bottom: 40px; right: 30px;
+  width: 50px; height: 50px;
+  border: 2px solid var(--gold-pale);
+  border-radius: 50%;
+  opacity: 0.3;
+}
+.rose-bg-3::before {
+  content: '';
+  position: absolute;
+  top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border: 1px solid var(--gold-pale);
+  border-radius: 50%;
+}
+.rose-bg-4 {
+  bottom: 30px; left: 20px;
+  width: 40px; height: 70px;
+  border: 1px solid var(--sage);
+  border-radius: 50%;
+  transform: rotate(-20deg);
+  opacity: 0.25;
+}
+
+/* Large decorative rose behind vessel */
+.deco-rose {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+.deco-rose .petal {
+  position: absolute;
+  border-radius: 50% 0 50% 0;
+  border: 1.5px solid;
+}
+.deco-rose .petal:nth-child(1) {
+  width: 100px; height: 100px;
+  top: 30px; left: 80px;
+  border-color: var(--rose-light);
+  transform: rotate(0deg);
+  opacity: 0.2;
+}
+.deco-rose .petal:nth-child(2) {
+  width: 100px; height: 100px;
+  top: 50px; left: 100px;
+  border-color: var(--rose-light);
+  transform: rotate(72deg);
+  opacity: 0.18;
+}
+.deco-rose .petal:nth-child(3) {
+  width: 100px; height: 100px;
+  top: 80px; left: 90px;
+  border-color: var(--rose-light);
+  transform: rotate(144deg);
+  opacity: 0.16;
+}
+.deco-rose .petal:nth-child(4) {
+  width: 100px; height: 100px;
+  top: 70px; left: 60px;
+  border-color: var(--rose-light);
+  transform: rotate(216deg);
+  opacity: 0.18;
+}
+.deco-rose .petal:nth-child(5) {
+  width: 100px; height: 100px;
+  top: 40px; left: 55px;
+  border-color: var(--rose-light);
+  transform: rotate(288deg);
+  opacity: 0.2;
+}
+
+/* Secession geometric accents in illustration */
+.geo-accent {
+  position: absolute;
+  border: 1px solid var(--gold-pale);
+  opacity: 0.3;
+}
+.geo-accent-1 {
+  top: 15px; left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 0;
+  border-top: 1px solid var(--gold-pale);
+}
+.geo-accent-2 {
+  bottom: 15px; left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 0;
+  border-top: 1px solid var(--gold-pale);
+}
+.geo-accent-3 {
+  top: 10px; left: 10px;
+  width: 20px; height: 20px;
+  border-right: none; border-bottom: none;
+}
+.geo-accent-4 {
+  top: 10px; right: 10px;
+  width: 20px; height: 20px;
+  border-left: none; border-bottom: none;
+}
+.geo-accent-5 {
+  bottom: 10px; left: 10px;
+  width: 20px; height: 20px;
+  border-right: none; border-top: none;
+}
+.geo-accent-6 {
+  bottom: 10px; right: 10px;
+  width: 20px; height: 20px;
+  border-left: none; border-top: none;
+}
+
+.elixir-vessel { z-index: 1; }
+
+/* ── Product Info ── */
+.product-info { display: flex; flex-direction: column; gap: 20px; }
+.product-category {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid-brown);
+}
+.product-name {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 2.4rem;
+  letter-spacing: 0.08em;
+  color: var(--black);
+  line-height: 1.2;
+}
+.product-price {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+}
+.product-desc {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--dark-brown);
+}
+.product-size {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--mid-brown);
+  letter-spacing: 0.04em;
+  padding: 12px 0;
+  border-top: 1px solid var(--gold-pale);
+  border-bottom: 1px solid var(--gold-pale);
+}
+.product-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+
+/* ══════════════════════════════════════
+   INGREDIENT SPOTLIGHT
+   ══════════════════════════════════════ */
+.ingredients-section { background: var(--cream); }
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 2.2rem;
+  text-align: center;
+  color: var(--black);
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+.section-subtitle {
+  font-family: 'Cormorant Infant', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  text-align: center;
+  color: var(--mid-brown);
+  margin-bottom: 48px;
+}
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.ingredient-card {
+  background: var(--white);
+  padding: 36px 24px;
+  text-align: center;
+  position: relative;
+  border: 1px solid var(--gold-pale);
+  transition: border-color 0.3s;
+}
+.ingredient-card:hover { border-color: var(--gold); }
+
+/* CSS botanical mini-illustrations */
+.botanical-illus {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  position: relative;
+}
+/* Rose */
+.illus-rose .petal-mini {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--rose);
+  border-radius: 50% 0 50% 0;
+}
+.illus-rose .petal-mini:nth-child(1) { top: 10px; left: 25px; transform: rotate(0deg); }
+.illus-rose .petal-mini:nth-child(2) { top: 20px; left: 35px; transform: rotate(72deg); }
+.illus-rose .petal-mini:nth-child(3) { top: 30px; left: 28px; transform: rotate(144deg); }
+.illus-rose .petal-mini:nth-child(4) { top: 25px; left: 15px; transform: rotate(216deg); }
+.illus-rose .petal-mini:nth-child(5) { top: 14px; left: 18px; transform: rotate(288deg); }
+.illus-rose .center-dot {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px; height: 10px;
+  background: var(--rose-light);
+  border-radius: 50%;
+}
+
+/* Jojoba — leaf shape */
+.illus-jojoba .leaf {
+  position: absolute;
+  border: 1.5px solid var(--sage);
+  border-radius: 50%;
+}
+.illus-jojoba .leaf:nth-child(1) { width: 24px; height: 44px; top: 10px; left: 28px; transform: rotate(-15deg); }
+.illus-jojoba .leaf:nth-child(2) { width: 24px; height: 44px; top: 14px; left: 18px; transform: rotate(15deg); }
+.illus-jojoba .leaf:nth-child(3) { width: 20px; height: 36px; top: 20px; left: 38px; transform: rotate(-30deg); }
+.illus-jojoba .stem {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 24px;
+  background: var(--sage);
+}
+
+/* Frankincense — resin drops */
+.illus-frank .drop {
+  position: absolute;
+  border: 1.5px solid var(--gold);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+}
+.illus-frank .drop:nth-child(1) { width: 28px; height: 28px; top: 12px; left: 26px; }
+.illus-frank .drop:nth-child(2) { width: 20px; height: 20px; top: 32px; left: 16px; opacity: 0.6; }
+.illus-frank .drop:nth-child(3) { width: 16px; height: 16px; top: 38px; left: 42px; opacity: 0.4; }
+.illus-frank .drop:nth-child(4) { width: 22px; height: 22px; top: 6px; left: 44px; opacity: 0.5; }
+
+/* Vitamin E — sun/star */
+.illus-vite .ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+}
+.illus-vite .ring:nth-child(1) { width: 40px; height: 40px; }
+.illus-vite .ring:nth-child(2) { width: 56px; height: 56px; border-color: var(--gold-light); }
+.illus-vite .ring:nth-child(3) { width: 72px; height: 72px; border-color: var(--gold-pale); }
+.illus-vite .ray {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 1px; height: 36px;
+  background: var(--gold-pale);
+  transform-origin: top center;
+}
+.illus-vite .ray:nth-child(4) { transform: rotate(0deg); }
+.illus-vite .ray:nth-child(5) { transform: rotate(45deg); }
+.illus-vite .ray:nth-child(6) { transform: rotate(90deg); }
+.illus-vite .ray:nth-child(7) { transform: rotate(135deg); }
+.illus-vite .ray:nth-child(8) { transform: rotate(180deg); }
+.illus-vite .ray:nth-child(9) { transform: rotate(225deg); }
+.illus-vite .ray:nth-child(10) { transform: rotate(270deg); }
+.illus-vite .ray:nth-child(11) { transform: rotate(315deg); }
+
+.ingredient-latin {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--dark-brown);
+  margin-bottom: 4px;
+}
+.ingredient-common {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid-brown);
+  margin-bottom: 12px;
+}
+.ingredient-benefit {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--dark-brown);
+  line-height: 1.6;
+}
+
+/* ══════════════════════════════════════
+   USAGE RITUAL
+   ══════════════════════════════════════ */
+.ritual-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.ritual-step {
+  text-align: center;
+  padding: 40px 24px;
+  position: relative;
+  border: 1px solid var(--gold-pale);
+  background: var(--white);
+}
+.ritual-number {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 700;
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+.ritual-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+.ritual-desc {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--mid-brown);
+  line-height: 1.6;
+}
+/* Connector arrows between steps */
+.ritual-step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  font-size: 1.2rem;
+  z-index: 2;
+}
+
+/* ══════════════════════════════════════
+   FULL INGREDIENTS
+   ══════════════════════════════════════ */
+.inci-section { background: var(--cream); }
+.inci-title {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+.inci-list {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 300;
+  line-height: 2;
+  color: var(--mid-brown);
+}
+
+/* ══════════════════════════════════════
+   REVIEWS
+   ══════════════════════════════════════ */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.review-card {
+  padding: 40px 32px;
+  text-align: center;
+  position: relative;
+  border: 1px solid var(--gold-pale);
+  background: var(--white);
+}
+.review-stars {
+  color: var(--gold);
+  font-size: 1rem;
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+}
+.review-text {
+  font-family: 'Cormorant Infant', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--dark-brown);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.review-hedera {
+  color: var(--gold);
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+.review-author {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  color: var(--mid-brown);
+}
+
+/* ══════════════════════════════════════
+   RELATED PRODUCTS
+   ══════════════════════════════════════ */
+.related-section { background: var(--cream); }
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.product-card {
+  background: var(--white);
+  padding: 40px 32px;
+  text-align: center;
+  position: relative;
+  border: 1px solid var(--gold-pale);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.product-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 4px 20px rgba(184, 134, 11, 0.08);
+}
+.card-swatch {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-pale);
+}
+.card-category {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid-brown);
+  margin-bottom: 8px;
+}
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--dark-brown);
+  margin-bottom: 4px;
+}
+.card-hedera {
+  color: var(--gold);
+  font-size: 0.8rem;
+  margin: 8px 0;
+}
+.card-price {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+/* ══════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════ */
+.footer { background: var(--warm-white); }
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+  text-align: center;
+}
+.footer-brand {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+}
+.footer-tagline {
+  font-family: 'Cormorant Infant', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--mid-brown);
+}
+.footer-heading {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+.footer-links {
+  list-style: none;
+}
+.footer-links li { margin-bottom: 8px; }
+.footer-links a {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--mid-brown);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  text-align: center;
+  padding-top: 32px;
+  margin-top: 32px;
+  border-top: 1px solid var(--gold-pale);
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--mid-brown);
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .product-illustration { max-width: 400px; margin: 0 auto; }
+  .ingredients-grid { grid-template-columns: repeat(2, 1fr); }
+  .ritual-grid { grid-template-columns: repeat(2, 1fr); }
+  .ritual-step:nth-child(2)::after { display: none; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .related-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .ornate-frame { padding: 32px; margin: 16px; }
+  .product-hero .ornate-frame { padding: 32px; }
+  .section { padding: 60px 24px; }
+  .product-name { font-size: 1.8rem; }
+  .ingredients-grid { grid-template-columns: 1fr; }
+  .ritual-grid { grid-template-columns: 1fr; }
+  .ritual-step::after { display: none !important; }
+  .related-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.7rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ SECESSION BAND + NAV ═══ -->
+<div class="secession-band"></div>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand gold-leaf">AURUM BOTANICA</a>
+    <ul class="nav-links">
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Botanical Garden</a></li>
+      <li><a href="#">Our Atelier</a></li>
+      <li><a href="#">Rituals</a></li>
+      <li><a href="#">Cart (0)</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══ BREADCRUMB ═══ -->
+<div class="breadcrumb">
+  <a href="#">Home</a><span>›</span><a href="#">Collection</a><span>›</span>Rose Damascena Night Elixir
+</div>
+
+<!-- ═══ PRODUCT HERO ═══ -->
+<section class="product-hero section">
+  <div class="ornate-frame">
+    <div class="ornate-extra">
+      <div class="hero-grid">
+
+        <!-- CSS Product Illustration -->
+        <div class="product-illustration">
+          <!-- Background decorative elements -->
+          <div class="rose-bg rose-bg-1"></div>
+          <div class="rose-bg rose-bg-2"></div>
+          <div class="rose-bg rose-bg-3"></div>
+          <div class="rose-bg rose-bg-4"></div>
+
+          <!-- Large decorative rose -->
+          <div class="deco-rose">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+          </div>
+
+          <!-- Geometric accents -->
+          <div class="geo-accent geo-accent-1"></div>
+          <div class="geo-accent geo-accent-2"></div>
+          <div class="geo-accent geo-accent-3"></div>
+          <div class="geo-accent geo-accent-4"></div>
+          <div class="geo-accent geo-accent-5"></div>
+          <div class="geo-accent geo-accent-6"></div>
+
+          <!-- The bottle -->
+          <div class="elixir-vessel">
+            <div class="vessel-cap"></div>
+            <div class="vessel-neck"></div>
+            <div class="vessel-body"></div>
+            <div class="vessel-label">
+              <span>Rose Damascena</span>
+              <span>Night Elixir</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-info">
+          <div class="product-category">Facial Elixir</div>
+          <h1 class="product-name">Rose Damascena Night Elixir</h1>
+          <div class="product-price gold-leaf">€62</div>
+          <p class="product-desc">
+            A precious nocturnal elixir distilled from Bulgarian Rosa Damascena, blended with cold-pressed jojoba and sacred frankincense. This concentrated botanical serum works through the night to restore, nourish, and illuminate — awakening skin to its most luminous self by morning.
+          </p>
+          <div class="product-size">30ml ❧ Facial Elixir</div>
+          <div class="product-actions">
+            <button class="btn btn-primary">Add to Ritual</button>
+            <button class="btn btn-secondary">Add to Wishlist</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SPIRAL DIVIDER ═══ -->
+<div class="spiral-divider" style="max-width:1200px;margin:0 auto;padding:0 40px;">
+  <div class="spiral"></div>
+</div>
+
+<!-- ═══ INGREDIENT SPOTLIGHT ═══ -->
+<section class="ingredients-section">
+  <div class="section" style="padding-top:80px;padding-bottom:80px;">
+    <div class="section-title">Key Botanicals</div>
+    <div class="section-subtitle">The sacred ingredients within</div>
+    <div class="ingredients-grid">
+
+      <!-- Rosa Damascena -->
+      <div class="ingredient-card corner-flourish">
+        <div class="botanical-illus illus-rose">
+          <div class="petal-mini"></div>
+          <div class="petal-mini"></div>
+          <div class="petal-mini"></div>
+          <div class="petal-mini"></div>
+          <div class="petal-mini"></div>
+          <div class="center-dot"></div>
+        </div>
+        <div class="ingredient-latin">Rosa Damascena</div>
+        <div class="ingredient-common">Damask Rose</div>
+        <div class="ingredient-benefit">Deep hydration and cellular renewal. Rich in vitamins A and C, this queen of flowers restores luminosity.</div>
+      </div>
+
+      <!-- Jojoba -->
+      <div class="ingredient-card corner-flourish">
+        <div class="botanical-illus illus-jojoba">
+          <div class="leaf"></div>
+          <div class="leaf"></div>
+          <div class="leaf"></div>
+          <div class="stem"></div>
+        </div>
+        <div class="ingredient-latin">Simmondsia Chinensis</div>
+        <div class="ingredient-common">Jojoba Oil</div>
+        <div class="ingredient-benefit">Mirrors skin's natural sebum. Balances oil production while delivering profound moisture without heaviness.</div>
+      </div>
+
+      <!-- Frankincense -->
+      <div class="ingredient-card corner-flourish">
+        <div class="botanical-illus illus-frank">
+          <div class="drop"></div>
+          <div class="drop"></div>
+          <div class="drop"></div>
+          <div class="drop"></div>
+        </div>
+        <div class="ingredient-latin">Boswellia Sacra</div>
+        <div class="ingredient-common">Frankincense</div>
+        <div class="ingredient-benefit">Sacred resin revered for millennia. Promotes cellular regeneration and smooths the appearance of fine lines.</div>
+      </div>
+
+      <!-- Vitamin E -->
+      <div class="ingredient-card corner-flourish">
+        <div class="botanical-illus illus-vite">
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ray"></div>
+          <div class="ray"></div>
+          <div class="ray"></div>
+          <div class="ray"></div>
+          <div class="ray"></div>
+          <div class="ray"></div>
+          <div class="ray"></div>
+          <div class="ray"></div>
+        </div>
+        <div class="ingredient-latin">Tocopherol</div>
+        <div class="ingredient-common">Vitamin E</div>
+        <div class="ingredient-benefit">Powerful antioxidant shield. Protects against environmental stress and preserves the elixir's botanical potency.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SPIRAL DIVIDER ═══ -->
+<div class="spiral-divider" style="max-width:1200px;margin:0 auto;padding:40px;">
+  <div class="spiral"></div>
+</div>
+
+<!-- ═══ USAGE RITUAL ═══ -->
+<section class="section">
+  <div class="section-title">The Evening Ritual</div>
+  <div class="section-subtitle">A ceremony of restoration, performed nightly</div>
+  <div class="ritual-grid">
+
+    <div class="ritual-step corner-flourish">
+      <div class="ritual-number gold-leaf">I</div>
+      <div class="ritual-title">Cleanse</div>
+      <div class="ritual-desc">Begin with a gentle botanical cleanser to prepare the skin as a clean canvas for absorption.</div>
+    </div>
+
+    <div class="ritual-step corner-flourish">
+      <div class="ritual-number gold-leaf">II</div>
+      <div class="ritual-title">Tone</div>
+      <div class="ritual-desc">Mist with rose hydrosol to balance pH and open pathways for the elixir's botanicals.</div>
+    </div>
+
+    <div class="ritual-step corner-flourish">
+      <div class="ritual-number gold-leaf">III</div>
+      <div class="ritual-title">Apply 3–4 Drops</div>
+      <div class="ritual-desc">Dispense onto fingertips. Warm between palms to activate the aromatic essence.</div>
+    </div>
+
+    <div class="ritual-step corner-flourish">
+      <div class="ritual-number gold-leaf">IV</div>
+      <div class="ritual-title">Press Gently</div>
+      <div class="ritual-desc">Press palms to face and décolletage. Allow the elixir to absorb fully as you breathe deeply.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ FULL INGREDIENTS ═══ -->
+<section class="inci-section">
+  <div class="section">
+    <div class="botanical-border on-cream" style="max-width:800px;margin:0 auto;">
+      <div class="inci-title">Full Ingredients (INCI)</div>
+      <div class="inci-list">
+        Simmondsia Chinensis (Jojoba) Seed Oil, Rosa Damascena Flower Oil, Argania Spinosa (Argan) Kernel Oil, Tocopherol (Vitamin E), Boswellia Sacra (Frankincense) Oil, Rosa Canina (Rosehip) Fruit Oil, Lavandula Angustifolia (Lavender) Oil, Pelargonium Graveolens (Geranium) Flower Oil, Helichrysum Italicum Flower Oil, Daucus Carota Sativa (Carrot) Seed Oil, Citrus Aurantium Bergamia (Bergamot) Fruit Oil*, Rosmarinus Officinalis (Rosemary) Leaf Extract, Limonene**, Linalool**, Citronellol**, Geraniol**
+        <br><br>
+        <span style="font-size:0.7rem;">* Expressed, bergaptene-free &nbsp;&nbsp; ** Naturally occurring in essential oils</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SPIRAL DIVIDER ═══ -->
+<div class="spiral-divider" style="max-width:1200px;margin:0 auto;padding:40px;">
+  <div class="spiral"></div>
+</div>
+
+<!-- ═══ REVIEWS ═══ -->
+<section class="section">
+  <div class="section-title">Testimonials</div>
+  <div class="section-subtitle">Words from our ritual devotees</div>
+  <div class="reviews-grid">
+
+    <div class="review-card botanical-border">
+      <div class="review-stars">✦ ✦ ✦ ✦ ✦</div>
+      <div class="review-text">"I wake to skin that glows as if lit from within. This elixir is not skincare — it is alchemy."</div>
+      <div class="review-hedera">❧</div>
+      <div class="review-author">Isabelle M., Vienna</div>
+    </div>
+
+    <div class="review-card botanical-border">
+      <div class="review-stars">✦ ✦ ✦ ✦ ✦</div>
+      <div class="review-text">"The scent alone is transformative — roses and frankincense, like a garden at dusk. My evening ritual is now sacred."</div>
+      <div class="review-hedera">❧</div>
+      <div class="review-author">Clara von W., Salzburg</div>
+    </div>
+
+    <div class="review-card botanical-border">
+      <div class="review-stars">✦ ✦ ✦ ✦ ✦</div>
+      <div class="review-text">"After three weeks, the fine lines around my eyes softened visibly. Exquisite formulation, exquisite results."</div>
+      <div class="review-hedera">❧</div>
+      <div class="review-author">Marguerite S., Paris</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ RELATED PRODUCTS ═══ -->
+<section class="related-section">
+  <div class="section">
+    <div class="section-title">Complete the Ritual</div>
+    <div class="section-subtitle">Companion botanicals for your evening ceremony</div>
+    <div class="related-grid">
+
+      <div class="product-card corner-flourish">
+        <div class="card-swatch" style="background:linear-gradient(135deg, var(--ivory), var(--gold-pale));"></div>
+        <div class="card-category">Facial Cleanser</div>
+        <div class="card-title">Chamomile Cleansing Balm</div>
+        <div class="card-hedera">❧</div>
+        <div class="card-price gold-leaf">€38</div>
+      </div>
+
+      <div class="product-card corner-flourish">
+        <div class="card-swatch" style="background:linear-gradient(135deg, #f0e6e8, var(--rose-light));"></div>
+        <div class="card-category">Facial Mist</div>
+        <div class="card-title">Rose Hydrosol Toning Mist</div>
+        <div class="card-hedera">❧</div>
+        <div class="card-price gold-leaf">€28</div>
+      </div>
+
+      <div class="product-card corner-flourish">
+        <div class="card-swatch" style="background:linear-gradient(135deg, #e8ede5, var(--sage-light));"></div>
+        <div class="card-category">Eye Serum</div>
+        <div class="card-title">Neroli Eye Restoration Serum</div>
+        <div class="card-hedera">❧</div>
+        <div class="card-price gold-leaf">€54</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="secession-band"></div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="ornate-frame" style="padding:40px;">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand gold-leaf">AURUM BOTANICA</div>
+          <div class="footer-tagline">Where botanical science meets gilded artistry</div>
+        </div>
+        <div>
+          <div class="footer-heading">The Atelier</div>
+          <ul class="footer-links">
+            <li><a href="#">Our Philosophy</a></li>
+            <li><a href="#">Ingredients</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Client Care</div>
+          <ul class="footer-links">
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Ritual Guide</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      ❧ &nbsp; © 2026 Aurum Botanica. All rights reserved. &nbsp; ❧
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

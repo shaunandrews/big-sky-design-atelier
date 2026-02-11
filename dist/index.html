@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Atelier</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-card: #fafafa;
+      --text: #111111;
+      --text-secondary: #666666;
+      --text-muted: #999999;
+      --border: #e0e0e0;
+      --border-hover: #111111;
+      --accent: #666666;
+      --preview-bg: #f5f5f5;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-hover: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111111;
+        --bg-card: #1a1a1a;
+        --text: #e8e8e8;
+        --text-secondary: #999999;
+        --text-muted: #666666;
+        --border: #2a2a2a;
+        --border-hover: #e8e8e8;
+        --accent: #999999;
+        --preview-bg: #0d0d0d;
+        --shadow: 0 1px 3px rgba(0,0,0,0.2);
+        --shadow-hover: 0 4px 12px rgba(0,0,0,0.4);
+      }
+    }
+
+    [data-theme="dark"] {
+      --bg: #111111;
+      --bg-card: #1a1a1a;
+      --text: #e8e8e8;
+      --text-secondary: #999999;
+      --text-muted: #666666;
+      --border: #2a2a2a;
+      --border-hover: #e8e8e8;
+      --accent: #999999;
+      --preview-bg: #0d0d0d;
+      --shadow: 0 1px 3px rgba(0,0,0,0.2);
+      --shadow-hover: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    [data-theme="light"] {
+      --bg: #ffffff;
+      --bg-card: #fafafa;
+      --text: #111111;
+      --text-secondary: #666666;
+      --text-muted: #999999;
+      --border: #e0e0e0;
+      --border-hover: #111111;
+      --accent: #666666;
+      --preview-bg: #f5f5f5;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-hover: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      padding: 2rem 2rem 0;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .header-left h1 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .header-left .subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.7rem;
+      padding: 0.3rem 0.6rem;
+      font-family: inherit;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .theme-toggle:hover {
+      color: var(--text);
+      border-color: var(--text-secondary);
+    }
+
+    .content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .prompt-group {
+      margin-bottom: 3rem;
+    }
+
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .prompt-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: capitalize;
+      color: var(--text);
+    }
+
+    .prompt-divider {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .prompt-count {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .prompt-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .prompt-actions a {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.2rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      transition: all 0.2s;
+    }
+
+    .prompt-actions a:hover {
+      color: var(--text);
+      border-color: var(--text-secondary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+      color: inherit;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      display: block;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-preview {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--preview-bg);
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-preview iframe {
+      width: 1280px;
+      height: 800px;
+      border: none;
+      transform-origin: top left;
+      pointer-events: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .card-info {
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: capitalize;
+    }
+
+    .card-file {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+    }
+
+    .meta {
+      padding: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-left">
+      <h1>Design Atelier</h1>
+      <p class="subtitle">9 prompts · 58 pages</p>
+    </div>
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">Dark</button>
+  </div>
+
+  <div class="content">
+    
+      <div class="prompt-group">
+        <div class="prompt-header">
+          <h2 class="prompt-title">hair salon</h2>
+          <div class="prompt-divider"></div>
+          <span class="prompt-count">8 pages</span>
+        </div>
+        <div class="grid">
+          
+            <a href="/prompts/01-hair-salon/research/references.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/01-hair-salon/research/references.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">Research & References</span>
+                <span class="card-file">references.html</span>
+              </div>
+            </a>
+          
+          
+            <a href="/prompts/01-hair-salon/mockups/home.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/01-hair-salon/mockups/home.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">home</span>
+                <span class="card-file">home.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/01-hair-salon/mockups/services.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/01-hair-salon/mockups/services.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">services</span>
+                <span class="card-file">services.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/01-hair-salon/mockups/portfolio.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/01-hair-salon/mockups/portfolio.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">portfolio</span>
+                <span class="card-file">portfolio.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/01-hair-salon/mockups/shop.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/01-hair-salon/mockups/shop.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">shop</span>
+                <span class="card-file">shop.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/01-hair-salon/mockups/booking.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/01-hair-salon/mockups/booking.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">booking</span>
+                <span class="card-file">booking.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/01-hair-salon/mockups/contact.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/01-hair-salon/mockups/contact.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">contact</span>
+                <span class="card-file">contact.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/01-hair-salon/mockups/stylists.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/01-hair-salon/mockups/stylists.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">stylists</span>
+                <span class="card-file">stylists.html</span>
+              </div>
+            </a>
+          
+        </div>
+      </div>
+    
+      <div class="prompt-group">
+        <div class="prompt-header">
+          <h2 class="prompt-title">cooking workshops</h2>
+          <div class="prompt-divider"></div>
+          <span class="prompt-count">9 pages</span>
+        </div>
+        <div class="grid">
+          
+            <a href="/prompts/02-cooking-workshops/research/references.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/02-cooking-workshops/research/references.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">Research & References</span>
+                <span class="card-file">references.html</span>
+              </div>
+            </a>
+          
+          
+            <a href="/prompts/02-cooking-workshops/mockups/home.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/02-cooking-workshops/mockups/home.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">home</span>
+                <span class="card-file">home.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/02-cooking-workshops/mockups/about.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/02-cooking-workshops/mockups/about.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">about</span>
+                <span class="card-file">about.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/02-cooking-workshops/mockups/book.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/02-cooking-workshops/mockups/book.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">book</span>
+                <span class="card-file">book.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/02-cooking-workshops/mockups/contact.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/02-cooking-workshops/mockups/contact.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">contact</span>
+                <span class="card-file">contact.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/02-cooking-workshops/mockups/faq.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/02-cooking-workshops/mockups/faq.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">faq</span>
+                <span class="card-file">faq.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/02-cooking-workshops/mockups/gift-certificates.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/02-cooking-workshops/mockups/gift-certificates.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">gift certificates</span>
+                <span class="card-file">gift-certificates.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/02-cooking-workshops/mockups/kitchen.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/02-cooking-workshops/mockups/kitchen.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">kitchen</span>
+                <span class="card-file">kitchen.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/02-cooking-workshops/mockups/workshops.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/02-cooking-workshops/mockups/workshops.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">workshops</span>
+                <span class="card-file">workshops.html</span>
+              </div>
+            </a>
+          
+        </div>
+      </div>
+    
+      <div class="prompt-group">
+        <div class="prompt-header">
+          <h2 class="prompt-title">massage spa</h2>
+          <div class="prompt-divider"></div>
+          <span class="prompt-count">7 pages</span>
+        </div>
+        <div class="grid">
+          
+            <a href="/prompts/03-massage-spa/research/references.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/03-massage-spa/research/references.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">Research & References</span>
+                <span class="card-file">references.html</span>
+              </div>
+            </a>
+          
+          
+            <a href="/prompts/03-massage-spa/mockups/home.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/03-massage-spa/mockups/home.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">home</span>
+                <span class="card-file">home.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/03-massage-spa/mockups/services.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/03-massage-spa/mockups/services.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">services</span>
+                <span class="card-file">services.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/03-massage-spa/mockups/book.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/03-massage-spa/mockups/book.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">book</span>
+                <span class="card-file">book.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/03-massage-spa/mockups/contact.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/03-massage-spa/mockups/contact.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">contact</span>
+                <span class="card-file">contact.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/03-massage-spa/mockups/pricing.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/03-massage-spa/mockups/pricing.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">pricing</span>
+                <span class="card-file">pricing.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/03-massage-spa/mockups/practitioners.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/03-massage-spa/mockups/practitioners.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">practitioners</span>
+                <span class="card-file">practitioners.html</span>
+              </div>
+            </a>
+          
+        </div>
+      </div>
+    
+      <div class="prompt-group">
+        <div class="prompt-header">
+          <h2 class="prompt-title">yoga studio</h2>
+          <div class="prompt-divider"></div>
+          <span class="prompt-count">7 pages</span>
+        </div>
+        <div class="grid">
+          
+            <a href="/prompts/04-yoga-studio/research/references.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/04-yoga-studio/research/references.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">Research & References</span>
+                <span class="card-file">references.html</span>
+              </div>
+            </a>
+          
+          
+            <a href="/prompts/04-yoga-studio/mockups/home.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/04-yoga-studio/mockups/home.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">home</span>
+                <span class="card-file">home.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/04-yoga-studio/mockups/contact.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/04-yoga-studio/mockups/contact.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">contact</span>
+                <span class="card-file">contact.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/04-yoga-studio/mockups/pricing.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/04-yoga-studio/mockups/pricing.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">pricing</span>
+                <span class="card-file">pricing.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/04-yoga-studio/mockups/classes.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/04-yoga-studio/mockups/classes.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">classes</span>
+                <span class="card-file">classes.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/04-yoga-studio/mockups/schedule.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/04-yoga-studio/mockups/schedule.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">schedule</span>
+                <span class="card-file">schedule.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/04-yoga-studio/mockups/teachers.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/04-yoga-studio/mockups/teachers.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">teachers</span>
+                <span class="card-file">teachers.html</span>
+              </div>
+            </a>
+          
+        </div>
+      </div>
+    
+      <div class="prompt-group">
+        <div class="prompt-header">
+          <h2 class="prompt-title">plant shop</h2>
+          <div class="prompt-divider"></div>
+          <span class="prompt-count">6 pages</span>
+        </div>
+        <div class="grid">
+          
+            <a href="/prompts/05-plant-shop/research/references.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/05-plant-shop/research/references.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">Research & References</span>
+                <span class="card-file">references.html</span>
+              </div>
+            </a>
+          
+          
+            <a href="/prompts/05-plant-shop/mockups/home.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/05-plant-shop/mockups/home.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">home</span>
+                <span class="card-file">home.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/05-plant-shop/mockups/about.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/05-plant-shop/mockups/about.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">about</span>
+                <span class="card-file">about.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/05-plant-shop/mockups/shop.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/05-plant-shop/mockups/shop.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">shop</span>
+                <span class="card-file">shop.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/05-plant-shop/mockups/contact.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/05-plant-shop/mockups/contact.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">contact</span>
+                <span class="card-file">contact.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/05-plant-shop/mockups/visit.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/05-plant-shop/mockups/visit.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">visit</span>
+                <span class="card-file">visit.html</span>
+              </div>
+            </a>
+          
+        </div>
+      </div>
+    
+      <div class="prompt-group">
+        <div class="prompt-header">
+          <h2 class="prompt-title">ceramics studio</h2>
+          <div class="prompt-divider"></div>
+          <span class="prompt-count">9 pages</span>
+        </div>
+        <div class="grid">
+          
+            <a href="/prompts/06-ceramics-studio/research/references.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/06-ceramics-studio/research/references.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">Research & References</span>
+                <span class="card-file">references.html</span>
+              </div>
+            </a>
+          
+          
+            <a href="/prompts/06-ceramics-studio/mockups/home.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/06-ceramics-studio/mockups/home.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">home</span>
+                <span class="card-file">home.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/06-ceramics-studio/mockups/about.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/06-ceramics-studio/mockups/about.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">about</span>
+                <span class="card-file">about.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/06-ceramics-studio/mockups/shop.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/06-ceramics-studio/mockups/shop.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">shop</span>
+                <span class="card-file">shop.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/06-ceramics-studio/mockups/contact.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/06-ceramics-studio/mockups/contact.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">contact</span>
+                <span class="card-file">contact.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/06-ceramics-studio/mockups/home-objects.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/06-ceramics-studio/mockups/home-objects.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">home objects</span>
+                <span class="card-file">home-objects.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/06-ceramics-studio/mockups/planters.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/06-ceramics-studio/mockups/planters.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">planters</span>
+                <span class="card-file">planters.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/06-ceramics-studio/mockups/tableware.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/06-ceramics-studio/mockups/tableware.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">tableware</span>
+                <span class="card-file">tableware.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/06-ceramics-studio/mockups/vessels.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/06-ceramics-studio/mockups/vessels.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">vessels</span>
+                <span class="card-file">vessels.html</span>
+              </div>
+            </a>
+          
+        </div>
+      </div>
+    
+      <div class="prompt-group">
+        <div class="prompt-header">
+          <h2 class="prompt-title">organic skincare</h2>
+          <div class="prompt-divider"></div>
+          <span class="prompt-count">6 pages</span>
+        </div>
+        <div class="grid">
+          
+            <a href="/prompts/07-organic-skincare/research/references.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/07-organic-skincare/research/references.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">Research & References</span>
+                <span class="card-file">references.html</span>
+              </div>
+            </a>
+          
+          
+            <a href="/prompts/07-organic-skincare/mockups/home.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/07-organic-skincare/mockups/home.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">home</span>
+                <span class="card-file">home.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/07-organic-skincare/mockups/shop.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/07-organic-skincare/mockups/shop.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">shop</span>
+                <span class="card-file">shop.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/07-organic-skincare/mockups/atelier.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/07-organic-skincare/mockups/atelier.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">atelier</span>
+                <span class="card-file">atelier.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/07-organic-skincare/mockups/botanical-garden.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/07-organic-skincare/mockups/botanical-garden.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">botanical garden</span>
+                <span class="card-file">botanical-garden.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/07-organic-skincare/mockups/product.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/07-organic-skincare/mockups/product.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">product</span>
+                <span class="card-file">product.html</span>
+              </div>
+            </a>
+          
+        </div>
+      </div>
+    
+      <div class="prompt-group">
+        <div class="prompt-header">
+          <h2 class="prompt-title">coffee roastery</h2>
+          <div class="prompt-divider"></div>
+          <span class="prompt-count">6 pages</span>
+        </div>
+        <div class="grid">
+          
+            <a href="/prompts/08-coffee-roastery/research/references.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/08-coffee-roastery/research/references.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">Research & References</span>
+                <span class="card-file">references.html</span>
+              </div>
+            </a>
+          
+          
+            <a href="/prompts/08-coffee-roastery/mockups/home.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/08-coffee-roastery/mockups/home.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">home</span>
+                <span class="card-file">home.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/08-coffee-roastery/mockups/collection.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/08-coffee-roastery/mockups/collection.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">collection</span>
+                <span class="card-file">collection.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/08-coffee-roastery/mockups/contact.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/08-coffee-roastery/mockups/contact.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">contact</span>
+                <span class="card-file">contact.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/08-coffee-roastery/mockups/faq.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/08-coffee-roastery/mockups/faq.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">faq</span>
+                <span class="card-file">faq.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/08-coffee-roastery/mockups/subscriptions.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/08-coffee-roastery/mockups/subscriptions.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">subscriptions</span>
+                <span class="card-file">subscriptions.html</span>
+              </div>
+            </a>
+          
+        </div>
+      </div>
+    
+      <div class="prompt-group">
+        <div class="prompt-header">
+          <h2 class="prompt-title">homeware gifts</h2>
+          <div class="prompt-divider"></div>
+          <span class="prompt-count">9 pages</span>
+        </div>
+        <div class="grid">
+          
+            <a href="/prompts/09-homeware-gifts/research/references.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/09-homeware-gifts/research/references.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">Research & References</span>
+                <span class="card-file">references.html</span>
+              </div>
+            </a>
+          
+          
+            <a href="/prompts/09-homeware-gifts/mockups/home.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/09-homeware-gifts/mockups/home.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">home</span>
+                <span class="card-file">home.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/09-homeware-gifts/mockups/contact.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/09-homeware-gifts/mockups/contact.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">contact</span>
+                <span class="card-file">contact.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/09-homeware-gifts/mockups/blog.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/09-homeware-gifts/mockups/blog.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">blog</span>
+                <span class="card-file">blog.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/09-homeware-gifts/mockups/decorative.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/09-homeware-gifts/mockups/decorative.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">decorative</span>
+                <span class="card-file">decorative.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/09-homeware-gifts/mockups/lighting.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/09-homeware-gifts/mockups/lighting.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">lighting</span>
+                <span class="card-file">lighting.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/09-homeware-gifts/mockups/new-in.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/09-homeware-gifts/mockups/new-in.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">new in</span>
+                <span class="card-file">new-in.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/09-homeware-gifts/mockups/tabletop.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/09-homeware-gifts/mockups/tabletop.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">tabletop</span>
+                <span class="card-file">tabletop.html</span>
+              </div>
+            </a>
+          
+            <a href="/prompts/09-homeware-gifts/mockups/textiles.html" class="card">
+              <div class="card-preview">
+                <iframe src="/prompts/09-homeware-gifts/mockups/textiles.html" loading="lazy" tabindex="-1" sandbox="allow-same-origin"></iframe>
+              </div>
+              <div class="card-info">
+                <span class="card-name">textiles</span>
+                <span class="card-file">textiles.html</span>
+              </div>
+            </a>
+          
+        </div>
+      </div>
+    
+  </div>
+
+  <div class="meta">localhost:3006 · 192.168.7.229:3006</div>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      document.getElementById('themeBtn').textContent = next === 'dark' ? 'Light' : 'Dark';
+      localStorage.setItem('theme', next);
+    }
+
+    // Scale iframes to fill card width
+    function scaleIframes() {
+      document.querySelectorAll('.card-preview').forEach(container => {
+        const iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        const scale = container.offsetWidth / 1280;
+        iframe.style.transform = 'scale(' + scale + ')';
+      });
+    }
+    scaleIframes();
+    window.addEventListener('resize', scaleIframes);
+
+    // Restore saved preference
+    const saved = localStorage.getItem('theme');
+    if (saved) {
+      document.documentElement.setAttribute('data-theme', saved);
+      document.getElementById('themeBtn').textContent = saved === 'dark' ? 'Light' : 'Dark';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Collection — AURUM BOTANICA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cormorant+SC:wght@300;400;600;700&family=Raleway:wght@300;400;500;600&family=Cormorant+Infant:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --white: #ffffff;
+  --cream: #faf8f3;
+  --warm-white: #f5f0e8;
+  --gold: #b8860b;
+  --gold-light: #d4a843;
+  --gold-pale: #e8d5a3;
+  --gold-dark: #8b6508;
+  --black: #1a1715;
+  --dark-brown: #3d3529;
+  --mid-brown: #7a6f5f;
+  --light-brown: #c4b89a;
+  --sage: #6b7c5e;
+  --rose: #a65d6a;
+  --ivory: #f0ead6;
+}
+
+body {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  color: var(--dark-brown);
+  background: var(--white);
+  line-height: 1.8;
+}
+
+/* ═══════════════════════════════════════
+   SECESSION BAND
+   ═══════════════════════════════════════ */
+.secession-band {
+  height: 32px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold) 0px, var(--gold) 16px,
+    transparent 16px, transparent 24px,
+    var(--gold-pale) 24px, var(--gold-pale) 28px,
+    transparent 28px, transparent 32px
+  );
+  opacity: 0.6;
+}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════ */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 32px;
+}
+
+.nav-wrapper {
+  background: var(--white);
+  border-bottom: 1px solid var(--gold-pale);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 1.6rem;
+  letter-spacing: 0.15em;
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 20%, var(--gold-light) 40%, var(--gold) 60%, var(--gold-dark) 80%, var(--gold) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dark-brown);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-links a.active { color: var(--gold-dark); }
+.nav-links a.active::after { width: 100%; background: var(--gold-dark); }
+
+/* ═══════════════════════════════════════
+   GOLD LEAF TEXT
+   ═══════════════════════════════════════ */
+.gold-leaf {
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 20%, var(--gold-light) 40%, var(--gold) 60%, var(--gold-dark) 80%, var(--gold) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══════════════════════════════════════
+   PAGE HEADER
+   ═══════════════════════════════════════ */
+.page-header {
+  text-align: center;
+  padding: 80px 32px;
+  background: var(--cream);
+}
+
+.page-header-frame {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  border: 2px solid var(--gold);
+  padding: 64px 48px;
+}
+
+.page-header-frame::before,
+.page-header-frame::after {
+  content: '';
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--gold);
+}
+.page-header-frame::before {
+  top: 8px; left: 8px;
+  border-right: none; border-bottom: none;
+}
+.page-header-frame::after {
+  bottom: 8px; right: 8px;
+  border-left: none; border-top: none;
+}
+
+.page-header-inner::before,
+.page-header-inner::after {
+  content: '';
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--gold);
+}
+.page-header-inner::before {
+  top: 8px; right: 8px;
+  border-left: none; border-bottom: none;
+}
+.page-header-inner::after {
+  bottom: 8px; left: 8px;
+  border-right: none; border-top: none;
+}
+
+.page-header h1 {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 3.5rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 16px;
+}
+
+.page-header .subtitle {
+  font-family: 'Cormorant Infant', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--mid-brown);
+}
+
+.page-header .hedera {
+  color: var(--gold);
+  font-size: 1.5rem;
+  display: block;
+  margin: 16px 0;
+}
+
+/* ═══════════════════════════════════════
+   FILTER BAR
+   ═══════════════════════════════════════ */
+.filter-section {
+  padding: 48px 32px;
+  background: var(--white);
+}
+
+.filter-frame {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  border: 1px solid var(--gold-pale);
+  padding: 32px 40px;
+}
+
+.filter-frame::before {
+  content: '❧';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--white);
+  padding: 0 16px;
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+
+.filter-frame::after {
+  content: '❧';
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  background: var(--white);
+  padding: 0 16px;
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filter-btn {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 10px 28px;
+  border: 2px solid var(--gold);
+  background: transparent;
+  color: var(--gold-dark);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.filter-btn:hover {
+  background: var(--gold);
+  color: var(--white);
+}
+
+.filter-btn.active {
+  background: var(--gold);
+  color: var(--white);
+}
+
+/* ═══════════════════════════════════════
+   PRODUCT GRID
+   ═══════════════════════════════════════ */
+.products-section {
+  padding: 64px 32px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+/* PRODUCT CARD */
+.product-card {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--gold-pale);
+  padding: 40px 32px 32px;
+  text-align: center;
+  transition: all 0.4s ease;
+}
+
+.product-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(184, 134, 11, 0.1);
+}
+
+/* Corner flourishes */
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: -3px; left: -3px;
+  width: 36px; height: 36px;
+  border-top: 3px solid var(--gold);
+  border-left: 3px solid var(--gold);
+  border-top-left-radius: 6px;
+  transition: all 0.4s;
+}
+.product-card::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; right: -3px;
+  width: 36px; height: 36px;
+  border-bottom: 3px solid var(--gold);
+  border-right: 3px solid var(--gold);
+  border-bottom-right-radius: 6px;
+  transition: all 0.4s;
+}
+.product-card:hover::before,
+.product-card:hover::after {
+  width: 44px; height: 44px;
+}
+
+.card-corners {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+}
+.card-corners::before {
+  content: '';
+  position: absolute;
+  top: -3px; right: -3px;
+  width: 36px; height: 36px;
+  border-top: 3px solid var(--gold);
+  border-right: 3px solid var(--gold);
+  border-top-right-radius: 6px;
+  transition: all 0.4s;
+}
+.card-corners::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: -3px;
+  width: 36px; height: 36px;
+  border-bottom: 3px solid var(--gold);
+  border-left: 3px solid var(--gold);
+  border-bottom-left-radius: 6px;
+  transition: all 0.4s;
+}
+.product-card:hover .card-corners::before,
+.product-card:hover .card-corners::after {
+  width: 44px; height: 44px;
+}
+
+/* Product illustration area */
+.product-illustration {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 24px;
+  position: relative;
+}
+
+.product-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--dark-brown);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.product-category {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mid-brown);
+  margin-bottom: 12px;
+}
+
+.product-hedera {
+  color: var(--gold);
+  font-size: 1.2rem;
+  display: block;
+  margin: 8px 0;
+}
+
+.product-price {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+}
+
+/* ═══════════════════════════════════════
+   CSS PRODUCT ILLUSTRATIONS — each unique
+   ═══════════════════════════════════════ */
+
+/* 1 — Rose Damascena: concentric rose petals */
+.illus-rose {
+  border-radius: 50%;
+  border: 2px solid var(--gold-pale);
+}
+.illus-rose::before {
+  content: '';
+  position: absolute;
+  top: 15px; left: 15px; right: 15px; bottom: 15px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-light);
+}
+.illus-rose::after {
+  content: '';
+  position: absolute;
+  top: 30px; left: 30px; right: 30px; bottom: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: radial-gradient(circle, var(--gold-pale) 30%, transparent 70%);
+}
+
+/* 2 — Neroli: starburst */
+.illus-neroli {
+  border: 2px solid var(--gold-pale);
+  transform: rotate(45deg);
+  border-radius: 4px;
+}
+.illus-neroli::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: 10px; right: 10px; bottom: 10px;
+  border: 2px solid var(--gold-light);
+  border-radius: 50%;
+}
+.illus-neroli::after {
+  content: '';
+  position: absolute;
+  top: 25px; left: 25px; right: 25px; bottom: 25px;
+  background: var(--gold-pale);
+  border-radius: 50%;
+}
+
+/* 3 — Chamomile: daisy radial */
+.illus-chamomile {
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    var(--gold-pale) 0deg 15deg,
+    transparent 15deg 30deg
+  );
+  border: 2px solid var(--gold-pale);
+}
+.illus-chamomile::after {
+  content: '';
+  position: absolute;
+  top: 35px; left: 35px; right: 35px; bottom: 35px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  border: 2px solid var(--gold);
+}
+
+/* 4 — Lavender: vertical stems */
+.illus-lavender {
+  border: 1px solid var(--gold-pale);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px, transparent 18px,
+    var(--gold-pale) 18px, var(--gold-pale) 20px
+  );
+}
+.illus-lavender::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: 50%;
+  transform: translateX(-50%);
+  width: 2px; height: 80px;
+  background: var(--gold);
+}
+.illus-lavender::after {
+  content: '';
+  position: absolute;
+  top: 16px; left: 50%;
+  transform: translateX(-50%);
+  width: 24px; height: 50px;
+  border-radius: 50% 50% 40% 40%;
+  background: linear-gradient(to bottom, var(--gold-light), var(--gold-pale));
+  opacity: 0.7;
+}
+
+/* 5 — Rosehip: teardrop */
+.illus-rosehip {
+  width: 80px !important;
+  height: 120px;
+  margin: 0 auto 24px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  border: 2px solid var(--gold);
+  background: linear-gradient(180deg, transparent 40%, var(--gold-pale) 100%);
+}
+.illus-rosehip::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-light);
+}
+
+/* 6 — Jasmine: star shape */
+.illus-jasmine {
+  background: conic-gradient(
+    from 0deg,
+    var(--gold-pale) 0deg, transparent 36deg,
+    var(--gold-pale) 72deg, transparent 108deg,
+    var(--gold-pale) 144deg, transparent 180deg,
+    var(--gold-pale) 216deg, transparent 252deg,
+    var(--gold-pale) 288deg, transparent 324deg,
+    var(--gold-pale) 360deg
+  );
+  border-radius: 50%;
+  border: 2px solid var(--gold-pale);
+}
+.illus-jasmine::after {
+  content: '';
+  position: absolute;
+  top: 30px; left: 30px; right: 30px; bottom: 30px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--gold-light);
+}
+
+/* 7 — Calendula: sunburst rings */
+.illus-calendula {
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  background: radial-gradient(circle at center,
+    var(--gold) 10%,
+    transparent 10%,
+    transparent 25%,
+    var(--gold-pale) 25%,
+    var(--gold-pale) 30%,
+    transparent 30%,
+    transparent 45%,
+    var(--gold-pale) 45%,
+    var(--gold-pale) 48%,
+    transparent 48%
+  );
+}
+
+/* 8 — Frankincense: diamond lattice */
+.illus-frankincense {
+  border: 2px solid var(--gold-pale);
+  background:
+    linear-gradient(45deg, var(--gold-pale) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--gold-pale) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--gold-pale) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--gold-pale) 75%);
+  background-size: 30px 30px;
+  background-position: 0 0, 0 15px, 15px -15px, -15px 0px;
+}
+.illus-frankincense::after {
+  content: '';
+  position: absolute;
+  top: 25px; left: 25px; right: 25px; bottom: 25px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+/* 9 — Geranium: overlapping circles */
+.illus-geranium {
+  border: 1px solid var(--gold-pale);
+  border-radius: 8px;
+}
+.illus-geranium::before {
+  content: '';
+  position: absolute;
+  top: 15px; left: 20px;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+}
+.illus-geranium::after {
+  content: '';
+  position: absolute;
+  bottom: 15px; right: 20px;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-light);
+  background: radial-gradient(circle, var(--gold-pale) 20%, transparent 60%);
+}
+
+/* 10 — Helichrysum: honeycomb */
+.illus-helichrysum {
+  border: 2px solid var(--gold-pale);
+  background:
+    radial-gradient(circle farthest-side at 0% 50%, var(--gold-pale) 23.5%, transparent 0) 21px 30px,
+    radial-gradient(circle farthest-side at 0% 50%, var(--gold-light) 24%, transparent 0) 19px 30px,
+    linear-gradient(var(--gold-pale) 14%, transparent 0, transparent 85%, var(--gold-pale) 0) 0 0,
+    linear-gradient(150deg, var(--gold-pale) 24%, var(--cream) 0, var(--cream) 26%, transparent 0, transparent 74%, var(--cream) 0, var(--cream) 76%, var(--gold-pale) 0) 0 0,
+    linear-gradient(30deg, var(--gold-pale) 24%, var(--cream) 0, var(--cream) 26%, transparent 0, transparent 74%, var(--cream) 0, var(--cream) 76%, var(--gold-pale) 0) 0 0,
+    linear-gradient(90deg, var(--cream) 2%, var(--gold-pale) 0, var(--gold-pale) 98%, var(--cream) 0%) 0 0 var(--gold-pale);
+  background-size: 40px 60px;
+}
+
+/* 11 — Ylang Ylang: spiral */
+.illus-ylang {
+  border-radius: 50%;
+  border: 2px solid var(--gold-pale);
+  background: conic-gradient(from 0deg at 50% 50%,
+    var(--gold-pale) 0deg,
+    var(--gold-light) 90deg,
+    var(--gold) 180deg,
+    var(--gold-light) 270deg,
+    var(--gold-pale) 360deg
+  );
+}
+.illus-ylang::before {
+  content: '';
+  position: absolute;
+  top: 20px; left: 20px; right: 20px; bottom: 20px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--gold-light);
+}
+.illus-ylang::after {
+  content: '';
+  position: absolute;
+  top: 40px; left: 40px; right: 40px; bottom: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+}
+
+/* 12 — Bergamot: citrus cross-section */
+.illus-bergamot {
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  background: var(--cream);
+}
+.illus-bergamot::before {
+  content: '';
+  position: absolute;
+  top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--gold-pale) 0deg 30deg,
+    var(--ivory) 30deg 60deg,
+    var(--gold-pale) 60deg 90deg,
+    var(--ivory) 90deg 120deg,
+    var(--gold-pale) 120deg 150deg,
+    var(--ivory) 150deg 180deg,
+    var(--gold-pale) 180deg 210deg,
+    var(--ivory) 210deg 240deg,
+    var(--gold-pale) 240deg 270deg,
+    var(--ivory) 270deg 300deg,
+    var(--gold-pale) 300deg 330deg,
+    var(--ivory) 330deg 360deg
+  );
+}
+.illus-bergamot::after {
+  content: '';
+  position: absolute;
+  top: 45px; left: 45px; right: 45px; bottom: 45px;
+  border-radius: 50%;
+  background: var(--gold-pale);
+  border: 2px solid var(--gold-light);
+}
+
+/* ═══════════════════════════════════════
+   SPIRAL DIVIDER
+   ═══════════════════════════════════════ */
+.spiral-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px 32px;
+  color: var(--gold);
+}
+.spiral-divider::before,
+.spiral-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-pale), var(--gold), var(--gold-pale), transparent);
+}
+.spiral {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+.spiral::before {
+  content: '';
+  position: absolute;
+  top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border: 2px solid var(--gold-light);
+  border-radius: 50%;
+}
+.spiral::after {
+  content: '';
+  position: absolute;
+  top: 16px; left: 16px; right: 16px; bottom: 16px;
+  border: 2px solid var(--gold-pale);
+  border-radius: 50%;
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════ */
+.footer {
+  background: var(--warm-white);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 32px;
+}
+
+.footer-frame {
+  position: relative;
+  border: 1px solid var(--gold-pale);
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.footer-frame::before,
+.footer-frame::after {
+  content: '';
+  position: absolute;
+  width: 24px; height: 24px;
+  border: 2px solid var(--gold);
+}
+.footer-frame::before {
+  top: 6px; left: 6px;
+  border-right: none; border-bottom: none;
+}
+.footer-frame::after {
+  bottom: 6px; right: 6px;
+  border-left: none; border-top: none;
+}
+
+.footer-brand {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 16px;
+}
+
+.footer-text {
+  font-family: 'Cormorant Infant', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--mid-brown);
+  line-height: 1.7;
+}
+
+.footer-hedera {
+  color: var(--gold);
+  font-size: 2rem;
+  align-self: center;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: var(--dark-brown);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 24px 32px;
+  border-top: 1px solid var(--gold-pale);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-bottom p {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  font-size: 0.8rem;
+  color: var(--mid-brown);
+  letter-spacing: 0.05em;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  .page-header h1 { font-size: 2.8rem; }
+}
+
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .nav { flex-direction: column; gap: 16px; }
+  .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .page-header h1 { font-size: 2.2rem; letter-spacing: 0.1em; }
+  .page-header-frame { padding: 40px 24px; }
+  .filter-buttons { gap: 8px; }
+  .filter-btn { padding: 8px 16px; font-size: 0.75rem; }
+  .footer-frame {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .footer-hedera { order: -1; }
+}
+</style>
+</head>
+<body>
+
+<!-- Secession Band -->
+<div class="secession-band"></div>
+
+<!-- Navigation -->
+<div class="nav-wrapper">
+  <nav class="nav">
+    <a href="#" class="brand">AURUM BOTANICA</a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#" class="active">Shop All</a></li>
+      <li><a href="#">Ingredients</a></li>
+      <li><a href="#">Our Atelier</a></li>
+      <li><a href="#">Rituals</a></li>
+    </ul>
+  </nav>
+</div>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="page-header-frame">
+    <div class="page-header-inner">
+      <span class="hedera">❧</span>
+      <h1 class="gold-leaf">THE COLLECTION</h1>
+      <p class="subtitle">Botanical elixirs crafted in the tradition of Viennese gilded artistry</p>
+      <span class="hedera">❧</span>
+    </div>
+  </div>
+</section>
+
+<!-- Filter Bar -->
+<section class="filter-section">
+  <div class="filter-frame">
+    <div class="filter-buttons">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Face</button>
+      <button class="filter-btn">Body</button>
+      <button class="filter-btn">Hair</button>
+      <button class="filter-btn">By Concern</button>
+      <button class="filter-btn">By Ingredient</button>
+    </div>
+  </div>
+</section>
+
+<!-- Product Grid -->
+<section class="products-section">
+  <div class="product-grid">
+
+    <!-- 1: Rose Damascena Night Elixir -->
+    <div class="product-card">
+      <div class="card-corners"></div>
+      <div class="product-illustration illus-rose"></div>
+      <h3 class="product-name">Rose Damascena Night Elixir</h3>
+      <p class="product-category">Facial Elixir</p>
+      <span class="product-hedera">❧</span>
+      <p class="product-price gold-leaf">€62</p>
+    </div>
+
+    <!-- 2: Neroli Brightening Serum -->
+    <div class="product-card">
+      <div class="card-corners"></div>
+      <div class="product-illustration illus-neroli"></div>
+      <h3 class="product-name">Neroli Brightening Serum</h3>
+      <p class="product-category">Facial Serum</p>
+      <span class="product-hedera">❧</span>
+      <p class="product-price gold-leaf">€58</p>
+    </div>
+
+    <!-- 3: Chamomile Cleansing Balm -->
+    <div class="product-card">
+      <div class="card-corners"></div>
+      <div class="product-illustration illus-chamomile"></div>
+      <h3 class="product-name">Chamomile Cleansing Balm</h3>
+      <p class="product-category">Facial Cleanser</p>
+      <span class="product-hedera">❧</span>
+      <p class="product-price gold-leaf">€35</p>
+    </div>
+
+    <!-- 4: Lavender Body Oil -->
+    <div class="product-card">
+      <div class="card-corners"></div>
+      <div class="product-illustration illus-lavender"></div>
+      <h3 class="product-name">Lavender Body Oil</h3>
+      <p class="product-category">Body Ritual</p>
+      <span class="product-hedera">❧</span>
+      <p class="product-price gold-leaf">€44</p>
+    </div>
+
+    <!-- 5: Rosehip Renewal Cream -->
+    <div class="product-card">
+      <div class="card-corners"></div>
+      <div class="product-illustration illus-rosehip"></div>
+      <h3 class="product-name">Rosehip Renewal Cream</h3>
+      <p class="product-category">Facial Moisturiser</p>
+      <span class="product-hedera">❧</span>
+      <p class="product-price gold-leaf">€48</p>
+    </div>
+
+    <!-- 6: Jasmine Hair Elixir -->
+    <div class="product-card">
+      <div class="card-corners"></div>
+      <div class="product-illustration illus-jasmine"></div>
+      <h3 class="product-name">Jasmine Hair Elixir</h3>
+      <p class="product-category">Hair Ritual</p>
+      <span class="product-hedera">❧</span>
+      <p class="product-price gold-leaf">€42</p>
+    </div>
+
+    <!-- 7: Calendula Soothing Toner -->
+    <div class="product-card">
+      <div class="card-corners"></div>
+      <div class="product-illustration illus-calendula"></div>
+      <h3 class="product-name">Calendula Soothing Toner</h3>
+      <p class="product-category">Facial Toner</p>
+      <span class="product-hedera">❧</span>
+      <p class="product-price gold-leaf">€32</p>
+    </div>
+
+    <!-- 8: Frankincense Eye Serum -->
+    <div class="product-card">
+      <div class="card-corners"></div>
+      <div class="product-illustration illus-frankincense"></div>
+      <h3 class="product-name">Frankincense Eye Serum</h3>
+      <p class="product-category">Eye Treatment</p>
+      <span class="product-hedera">❧</span>
+      <p class="product-price gold-leaf">€56</p>
+    </div>
+
+    <!-- 9: Geranium Body Butter -->
+    <div class="product-card">
+      <div class="card-corners"></div>
+      <div class="product-illustration illus-geranium"></div>
+      <h3 class="product-name">Geranium Body Butter</h3>
+      <p class="product-category">Body Ritual</p>
+      <span class="product-hedera">❧</span>
+      <p class="product-price gold-leaf">€38</p>
+    </div>
+
+    <!-- 10: Helichrysum Repair Balm -->
+    <div class="product-card">
+      <div class="card-corners"></div>
+      <div class="product-illustration illus-helichrysum"></div>
+      <h3 class="product-name">Helichrysum Repair Balm</h3>
+      <p class="product-category">Intensive Treatment</p>
+      <span class="product-hedera">❧</span>
+      <p class="product-price gold-leaf">€52</p>
+    </div>
+
+    <!-- 11: Ylang Ylang Hair Mask -->
+    <div class="product-card">
+      <div class="card-corners"></div>
+      <div class="product-illustration illus-ylang"></div>
+      <h3 class="product-name">Ylang Ylang Hair Mask</h3>
+      <p class="product-category">Hair Ritual</p>
+      <span class="product-hedera">❧</span>
+      <p class="product-price gold-leaf">€36</p>
+    </div>
+
+    <!-- 12: Bergamot Hand Cream -->
+    <div class="product-card">
+      <div class="card-corners"></div>
+      <div class="product-illustration illus-bergamot"></div>
+      <h3 class="product-name">Bergamot Hand Cream</h3>
+      <p class="product-category">Body Ritual</p>
+      <span class="product-hedera">❧</span>
+      <p class="product-price gold-leaf">€28</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Spiral Divider -->
+<div class="spiral-divider">
+  <div class="spiral"></div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="secession-band"></div>
+  <div class="footer-content">
+    <div class="footer-frame">
+      <div>
+        <p class="footer-brand gold-leaf">AURUM BOTANICA</p>
+        <p class="footer-text">Where gilded artistry meets botanical purity. Each formulation is an ornamental act — a Gesamtkunstwerk of skin and nature.</p>
+      </div>
+      <div class="footer-hedera">❧</div>
+      <div>
+        <ul class="footer-links">
+          <li><a href="#">The Collection</a></li>
+          <li><a href="#">The Botanical Garden</a></li>
+          <li><a href="#">Our Atelier</a></li>
+          <li><a href="#">Rituals &amp; Usage</a></li>
+          <li><a href="#">Contact the Atelier</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Aurum Botanica ❧ Vienna ❧ All Rights Reserved</p>
+  </div>
+</footer>
+
+</body>
+</html>

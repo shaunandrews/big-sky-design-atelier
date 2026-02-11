@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEEDLEWERK — Aftercare</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F5F5F5;
+  --bg-card: #FAFAFA;
+  --text-primary: #0A0A0A;
+  --text-secondary: #3D3D3D;
+  --text-muted: #8A8A8A;
+  --text-caption: #B0B0B0;
+  --border: #E0E0E0;
+  --border-strong: #0A0A0A;
+  --divider: #D4D4D4;
+  --gradient-acid: linear-gradient(135deg, #FF00FF, #00FFFF, #FFFF00);
+  --gradient-neon: linear-gradient(90deg, #FF2D95, #7B2DFF, #00D4FF);
+  --gradient-heat: linear-gradient(180deg, #FF4500, #FF00FF, #4400FF);
+  --gradient-lysergic: linear-gradient(270deg, #00FF88, #FF00FF, #FFD700, #00CCFF);
+  --gradient-mono: linear-gradient(135deg, #0A0A0A, #3D3D3D, #8A8A8A);
+  --accent-magenta: #FF00FF;
+  --accent-cyan: #00FFFF;
+  --max-width: 1440px;
+  --content-width: 1200px;
+  --base-unit: 8px;
+  --section-padding: 120px;
+  --section-padding-mobile: 64px;
+  --grid-gap: 24px;
+  --grid-gap-mobile: 16px;
+  --page-margin: 48px;
+  --page-margin-mobile: 20px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--page-margin);
+}
+
+.nav-logo {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.nav-logo span {
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+}
+
+.nav-links a:hover {
+  text-shadow: 2px 0 #FF00FF, -2px 0 #00FFFF;
+  letter-spacing: 0.2em;
+}
+
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-neon);
+  background-size: 200% 100%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* MAIN */
+main {
+  padding-top: 72px;
+}
+
+.container {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+}
+
+.reading-column {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* PAGE HEADER */
+.page-header {
+  padding: var(--section-padding) 0;
+  text-align: center;
+  position: relative;
+}
+
+.page-header h1 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 72px;
+  line-height: 1.0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.page-header .subtitle {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 24px auto 0;
+}
+
+/* SECTION DIVIDER */
+.section-divider {
+  height: 3px;
+  background: var(--gradient-acid);
+  background-size: 200% 100%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* SECTION SPACING */
+.section {
+  padding: var(--section-padding) 0;
+}
+
+.section-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  margin-bottom: 64px;
+}
+
+/* HEALING TIMELINE */
+.timeline {
+  position: relative;
+  padding-left: 64px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--text-primary);
+  transition: background 0.4s;
+}
+
+.timeline:hover::before {
+  background: var(--gradient-neon);
+  background-size: 100% 200%;
+}
+
+.timeline-stage {
+  position: relative;
+  margin-bottom: 64px;
+}
+
+.timeline-stage:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -64px;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--text-primary);
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-primary);
+  z-index: 1;
+  transition: all 0.3s;
+}
+
+.timeline-stage:hover .timeline-marker {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.timeline-timeframe {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.timeline-stage-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.timeline-body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--text-secondary);
+}
+
+.timeline-body ul {
+  list-style: none;
+  margin-top: 12px;
+}
+
+.timeline-body ul li {
+  padding-left: 20px;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.timeline-body ul li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+}
+
+/* DOS AND DONTS */
+.dos-donts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--grid-gap);
+}
+
+.dos-donts-col h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 32px;
+}
+
+.dos-donts-col ul {
+  list-style: none;
+}
+
+.dos-donts-col ul li {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.dos-donts-col ul li:last-child {
+  border-bottom: none;
+}
+
+.marker {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+}
+
+.do-marker { color: var(--text-primary); }
+.dont-marker { color: var(--text-primary); }
+
+/* PRODUCT CARDS */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+}
+
+.product-card {
+  padding: 24px;
+  border: 2px solid var(--border);
+  background: var(--bg-primary);
+  position: relative;
+  transition: all 0.3s;
+}
+
+.product-card::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: var(--gradient-neon);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.product-card:hover {
+  border-color: transparent;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+}
+
+.product-card:hover::after {
+  opacity: 1;
+}
+
+.product-card h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+.product-card p {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.product-recommend {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  line-height: 1.4;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.product-recommend strong {
+  display: block;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+/* TOUCH-UP POLICY */
+.callout-box {
+  border: 2px solid var(--border-strong);
+  padding: 48px;
+}
+
+.callout-box h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+}
+
+.callout-box p {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.callout-box p:last-child {
+  margin-bottom: 0;
+}
+
+.callout-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ANIMATED GRADIENT OVAL */
+.gradient-oval {
+  position: fixed;
+  right: -120px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 300px;
+  height: 420px;
+  border-radius: 50%;
+  background: linear-gradient(-45deg, #FF00FF, #00FFFF, #FFFF00, #FF2D95, #7B2DFF);
+  background-size: 400% 400%;
+  animation: gradient-flow 8s ease infinite;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes gradient-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 80px 0 48px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+  margin-bottom: 64px;
+}
+
+.footer-col {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.footer-col-title {
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.footer-col a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.3s;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.footer-col a:hover {
+  text-shadow: 2px 0 #FF00FF, -2px 0 #00FFFF;
+}
+
+.footer-brand {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.footer-bottom {
+  padding-top: 24px;
+}
+
+.footer-copyright {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-caption);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .page-header h1 { font-size: 56px; }
+  .section-title { font-size: 36px; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .gradient-oval { width: 200px; height: 300px; right: -80px; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 0 var(--page-margin-mobile); }
+  .nav-links { display: none; }
+  .container { padding: 0 var(--page-margin-mobile); }
+  .page-header { padding: var(--section-padding-mobile) 0; }
+  .page-header h1 { font-size: 40px; }
+  .section { padding: var(--section-padding-mobile) 0; }
+  .section-title { font-size: 28px; margin-bottom: 40px; }
+  .dos-donts { grid-template-columns: 1fr; gap: 48px; }
+  .product-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-brand { font-size: 32px; }
+  .callout-box { padding: 24px; }
+  .timeline { padding-left: 48px; }
+  .timeline::before { left: 16px; }
+  .timeline-marker { left: -48px; width: 32px; height: 32px; font-size: 12px; }
+  .gradient-oval { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="home.html" class="nav-logo">NEEDLE<span>W</span>ERK</a>
+  <ul class="nav-links">
+    <li><a href="artists.html">Artists</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="flash.html">Flash</a></li>
+    <li><a href="booking.html">Booking</a></li>
+    <li><a href="aftercare.html" class="active">Aftercare</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- GRADIENT OVAL ACCENT -->
+<div class="gradient-oval"></div>
+
+<main>
+
+  <!-- PAGE HEADER -->
+  <div class="container">
+    <div class="reading-column">
+      <header class="page-header">
+        <h1>Aftercare</h1>
+        <p class="subtitle">Your tattoo is an open wound. Proper healing determines longevity. Follow these instructions precisely.</p>
+      </header>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- HEALING TIMELINE -->
+  <section class="section">
+    <div class="container">
+      <div class="reading-column">
+        <h2 class="section-title">Healing Timeline</h2>
+
+        <div class="timeline">
+
+          <div class="timeline-stage">
+            <div class="timeline-marker">01</div>
+            <div class="timeline-timeframe">Stage 01</div>
+            <div class="timeline-stage-title">Day 1</div>
+            <div class="timeline-body">
+              Remove the bandage after 2–4 hours unless instructed otherwise. Gently wash the tattoo with lukewarm water and a mild, fragrance-free soap. Pat dry with a clean paper towel — never rub.
+              <ul>
+                <li>Apply a thin layer of recommended ointment</li>
+                <li>Do not re-bandage unless directed</li>
+                <li>Expect redness, swelling, and mild oozing</li>
+                <li>Sleep on clean sheets; avoid contact with pets</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-stage">
+            <div class="timeline-marker">02</div>
+            <div class="timeline-timeframe">Stage 02</div>
+            <div class="timeline-stage-title">Days 2–3</div>
+            <div class="timeline-body">
+              Wash the tattoo 2–3 times daily with the same gentle soap. Continue applying a thin layer of ointment after each wash. The area may feel warm and appear slightly swollen.
+              <ul>
+                <li>Switch from ointment to fragrance-free lotion if peeling begins</li>
+                <li>Wear loose, breathable clothing over the area</li>
+                <li>Avoid soaking in water — showers only, brief and lukewarm</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-stage">
+            <div class="timeline-marker">03</div>
+            <div class="timeline-timeframe">Stage 03</div>
+            <div class="timeline-stage-title">Week 1–2</div>
+            <div class="timeline-body">
+              Peeling and flaking will begin. This is normal — your skin is shedding the top layer. The tattoo may appear dull or cloudy. Do not pick, scratch, or peel flaking skin.
+              <ul>
+                <li>Continue washing and moisturizing 2–3 times daily</li>
+                <li>Itching is common; tap gently or apply lotion instead of scratching</li>
+                <li>Avoid direct sunlight on the healing tattoo</li>
+                <li>No swimming pools, hot tubs, saunas, or ocean water</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-stage">
+            <div class="timeline-marker">04</div>
+            <div class="timeline-timeframe">Stage 04</div>
+            <div class="timeline-stage-title">Weeks 3–4</div>
+            <div class="timeline-body">
+              The outer layers of skin have healed but deeper layers are still recovering. The tattoo may still look slightly shiny or feel different in texture compared to surrounding skin.
+              <ul>
+                <li>Continue daily moisturizing</li>
+                <li>You can resume light exercise — keep the area clean</li>
+                <li>Still avoid prolonged sun exposure</li>
+                <li>If any areas look patchy, don't worry — assess after full healing</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-stage">
+            <div class="timeline-marker">05</div>
+            <div class="timeline-timeframe">Stage 05</div>
+            <div class="timeline-stage-title">Month 2+</div>
+            <div class="timeline-body">
+              Your tattoo is fully healed. The skin should feel normal again. Colors have settled into their permanent tones. Now is the time to assess if any touch-up work is needed.
+              <ul>
+                <li>Apply SPF 50+ sunscreen whenever the tattoo is exposed to sun</li>
+                <li>Maintain regular moisturizing for long-term vibrancy</li>
+                <li>Contact us if you notice any areas needing touch-up</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- DO'S AND DON'TS -->
+  <section class="section">
+    <div class="container">
+      <div class="reading-column">
+        <h2 class="section-title">Do's &amp; Don'ts</h2>
+
+        <div class="dos-donts">
+          <div class="dos-donts-col">
+            <h3>Do</h3>
+            <ul>
+              <li><span class="marker do-marker">✓</span>Wash with lukewarm water and fragrance-free soap</li>
+              <li><span class="marker do-marker">✓</span>Pat dry with clean paper towels</li>
+              <li><span class="marker do-marker">✓</span>Apply thin layers of recommended moisturizer</li>
+              <li><span class="marker do-marker">✓</span>Wear loose, breathable clothing</li>
+              <li><span class="marker do-marker">✓</span>Sleep on clean sheets</li>
+              <li><span class="marker do-marker">✓</span>Apply SPF 50+ once healed</li>
+              <li><span class="marker do-marker">✓</span>Contact us with any concerns</li>
+            </ul>
+          </div>
+          <div class="dos-donts-col">
+            <h3>Don't</h3>
+            <ul>
+              <li><span class="marker dont-marker">✗</span>Pick, scratch, or peel flaking skin</li>
+              <li><span class="marker dont-marker">✗</span>Submerge in pools, tubs, or ocean</li>
+              <li><span class="marker dont-marker">✗</span>Expose to direct sunlight while healing</li>
+              <li><span class="marker dont-marker">✗</span>Apply alcohol-based products</li>
+              <li><span class="marker dont-marker">✗</span>Let pets near the healing area</li>
+              <li><span class="marker dont-marker">✗</span>Wear tight or abrasive clothing over it</li>
+              <li><span class="marker dont-marker">✗</span>Use petroleum-based products excessively</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- PRODUCT RECOMMENDATIONS -->
+  <section class="section">
+    <div class="container">
+      <div class="reading-column">
+        <h2 class="section-title">Recommended Products</h2>
+      </div>
+
+      <div class="product-grid" style="max-width: 960px; margin: 0 auto;">
+
+        <div class="product-card">
+          <h3>Aquaphor Healing Ointment</h3>
+          <p>A gentle, petroleum-based ointment that creates a protective barrier while allowing the skin to breathe. Use for the first 2–3 days of healing.</p>
+          <div class="product-recommend">
+            <strong>Why We Recommend It</strong>
+            Dermatologist-tested, fragrance-free, and widely available. The gold standard for initial tattoo aftercare across the industry.
+          </div>
+        </div>
+
+        <div class="product-card">
+          <h3>Lubriderm Daily Moisture</h3>
+          <p>A lightweight, fragrance-free lotion for the peeling and long-term moisturizing phases. Non-greasy formula absorbs quickly without clogging pores.</p>
+          <div class="product-recommend">
+            <strong>Why We Recommend It</strong>
+            Clean ingredients, fast absorption, no unnecessary fragrances or dyes. Won't suffocate healing skin during the critical flaking stage.
+          </div>
+        </div>
+
+        <div class="product-card">
+          <h3>Supergoop Unseen Sunscreen SPF 50</h3>
+          <p>An invisible, weightless broad-spectrum SPF 50 that protects healed tattoos from UV degradation without leaving a white cast on ink.</p>
+          <div class="product-recommend">
+            <strong>Why We Recommend It</strong>
+            UV exposure is the number one cause of tattoo fading. This formula is transparent, oil-free, and won't alter the appearance of your work.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- TOUCH-UP POLICY -->
+  <section class="section">
+    <div class="container">
+      <div class="reading-column">
+        <h2 class="section-title">Touch-Up Policy</h2>
+
+        <div class="callout-box">
+          <h3>Free Touch-Ups Within 6 Months</h3>
+          <p>We stand behind every piece we create. If any area of your tattoo heals with patchiness, uneven saturation, or minor fallout, we will touch it up at no additional charge within six months of your original session.</p>
+          <p>Touch-ups are subject to artist availability and must be scheduled via our booking system. Please allow your tattoo to fully heal (minimum 8 weeks) before requesting a touch-up assessment.</p>
+          <p class="callout-meta">This policy does not cover damage caused by improper aftercare, sun exposure, or physical abrasion. Touch-up requests beyond 6 months are subject to standard session rates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-brand">NEEDLEWERK</div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <p>127 Industrial Ave, Studio 4<br>Brooklyn, NY 11222</p>
+        <p style="margin-top: 8px;">hello@needlewerk.com<br>(718) 555-0199</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Navigate</div>
+        <a href="artists.html">Artists</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="flash.html">Flash</a>
+        <a href="booking.html">Booking</a>
+        <a href="aftercare.html">Aftercare</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Hours</div>
+        <p>Tue – Sat: 11:00 – 20:00<br>Sun – Mon: Closed</p>
+        <p style="margin-top: 8px;">By Appointment Only<br>Walk-Ins Subject to Availability</p>
+      </div>
+    </div>
+    <div class="section-divider" style="margin-bottom: 24px;"></div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">&copy; 2026 Needlewerk Tattoo Studio. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

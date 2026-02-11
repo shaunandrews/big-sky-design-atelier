@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flash — CHROMATIC INK</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --off-white: #f7f7f7;
+  --cream: #f2f0ec;
+  --black: #0a0a0a;
+  --dark-gray: #2a2a2a;
+  --mid-gray: #7a7a7a;
+  --light-gray: #d0d0d0;
+  --grid-line: #0a0a0a;
+  --magenta: #ff00ff;
+  --cyan: #00ffff;
+  --hot-pink: #ff1493;
+  --electric-green: #39ff14;
+  --orange: #ff6600;
+  --violet: #8b00ff;
+  --acid-yellow: #ccff00;
+  --deep-blue: #0000ff;
+  --gradient-psychedelic-1: linear-gradient(135deg, #ff00ff, #00ffff, #39ff14, #ff1493);
+  --gradient-psychedelic-2: linear-gradient(270deg, #ff6600, #8b00ff, #00ffff, #ff00ff);
+  --gradient-psychedelic-3: linear-gradient(45deg, #ccff00, #0000ff, #ff00ff, #ff6600);
+  --gradient-radial: radial-gradient(circle, #ff00ff, #00ffff, #39ff14, #0000ff);
+  --gradient-conic: conic-gradient(from 0deg, #ff00ff, #00ffff, #39ff14, #ff6600, #8b00ff, #ff00ff);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--black);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent calc(100% / 12 - 1px),
+      var(--grid-line) calc(100% / 12 - 1px),
+      var(--grid-line) calc(100% / 12)
+    );
+  background-size: 100% 100%;
+  background-attachment: fixed;
+  background-position: center;
+  opacity: 1;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent calc(100% / 12 - 1px),
+      rgba(10,10,10,0.06) calc(100% / 12 - 1px),
+      rgba(10,10,10,0.06) calc(100% / 12)
+    );
+  background-size: 100% 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: var(--white);
+  border-bottom: 1px solid var(--grid-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  z-index: 1000;
+}
+
+.nav-logo {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--black);
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-links a:hover {
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links a.active {
+  border-bottom: 2px solid;
+  border-image: var(--gradient-psychedelic-1) 1;
+  padding-bottom: 2px;
+}
+
+/* BANNER */
+.banner {
+  margin-top: 72px;
+  background: var(--off-white);
+  border-bottom: 1px solid var(--grid-line);
+  padding: 12px 48px;
+  text-align: center;
+}
+
+.banner span {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--mid-gray);
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+  position: relative;
+  z-index: 1;
+}
+
+/* PAGE HEADER */
+.page-header {
+  padding: 80px 0 48px;
+}
+
+.page-header h1 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.page-header p {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--mid-gray);
+  margin-top: 16px;
+}
+
+/* FLASH GRID */
+.flash-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--grid-line);
+  margin-bottom: 80px;
+}
+
+.flash-card {
+  border: 1px solid var(--grid-line);
+  background: var(--white);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flash-card:hover {
+  border-image: var(--gradient-psychedelic-1) 1;
+}
+
+.flash-card:hover .flash-title {
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.flash-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  position: relative;
+}
+
+.flash-info {
+  padding: 20px 24px;
+  border-top: 1px solid var(--grid-line);
+}
+
+.flash-number {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mid-gray);
+  margin-bottom: 4px;
+}
+
+.flash-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.flash-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.flash-price {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--black);
+}
+
+.flash-status {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border: 1px solid;
+}
+
+.flash-status.available {
+  color: var(--electric-green);
+  border-color: var(--electric-green);
+}
+
+.flash-status.claimed {
+  color: var(--mid-gray);
+  border-color: var(--light-gray);
+}
+
+/* Gradient fills for each card */
+.grad-1 { background: var(--gradient-psychedelic-1); }
+.grad-2 { background: var(--gradient-psychedelic-2); }
+.grad-3 { background: var(--gradient-psychedelic-3); }
+.grad-4 { background: var(--gradient-radial); }
+.grad-5 { background: var(--gradient-conic); }
+.grad-6 { background: linear-gradient(180deg, #ff1493, #39ff14, #00ffff); }
+.grad-7 { background: linear-gradient(225deg, #8b00ff, #ff6600, #ccff00); }
+.grad-8 { background: radial-gradient(ellipse at 30% 70%, #0000ff, #ff00ff, #ff6600); }
+.grad-9 { background: conic-gradient(from 90deg, #39ff14, #ff00ff, #00ffff, #ccff00, #39ff14); }
+.grad-10 { background: linear-gradient(315deg, #00ffff, #ff00ff, #ff6600, #0000ff); }
+.grad-11 { background: radial-gradient(circle at 70% 30%, #ccff00, #8b00ff, #ff1493); }
+.grad-12 { background: linear-gradient(60deg, #ff00ff, #0000ff, #39ff14, #ff6600, #00ffff); }
+
+/* SECTION DIVIDER */
+.divider {
+  height: 4px;
+  background: var(--gradient-psychedelic-1);
+  margin-bottom: 80px;
+}
+
+/* PRICING TIERS */
+.pricing-section {
+  margin-bottom: 80px;
+}
+
+.pricing-section h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 48px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--grid-line);
+}
+
+.tier-card {
+  border: 1px solid var(--grid-line);
+  background: var(--white);
+  transition: all 0.3s ease;
+}
+
+.tier-card:hover {
+  border-image: var(--gradient-psychedelic-1) 1;
+}
+
+.tier-header {
+  height: 8px;
+}
+
+.tier-header-1 { background: var(--gradient-psychedelic-1); }
+.tier-header-2 { background: var(--gradient-psychedelic-2); }
+.tier-header-3 { background: var(--gradient-psychedelic-3); }
+
+.tier-body {
+  padding: 32px;
+}
+
+.tier-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mid-gray);
+  margin-bottom: 8px;
+}
+
+.tier-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.tier-price {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--black);
+  margin-bottom: 24px;
+}
+
+.tier-details {
+  list-style: none;
+}
+
+.tier-details li {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--dark-gray);
+  line-height: 1.65;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.tier-details li:last-child {
+  border-bottom: none;
+}
+
+.tier-details li span {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: var(--mid-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* HOW IT WORKS */
+.how-section {
+  margin-bottom: 80px;
+}
+
+.how-section h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 48px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--grid-line);
+}
+
+.step {
+  border: 1px solid var(--grid-line);
+  padding: 40px 32px;
+  transition: all 0.3s ease;
+}
+
+.step:hover {
+  border-image: var(--gradient-psychedelic-1) 1;
+}
+
+.step-number {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1;
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 24px;
+}
+
+.step-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+.step-desc {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--dark-gray);
+  line-height: 1.65;
+}
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  border-top: 2px solid;
+  border-image: var(--gradient-psychedelic-1) 1;
+  padding: 64px 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-grid {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+}
+
+.footer-heading {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+
+.footer-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.8;
+}
+
+.footer-text a {
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-text a:hover {
+  color: var(--white);
+}
+
+.footer-bottom {
+  max-width: 1440px;
+  margin: 48px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .flash-grid { grid-template-columns: repeat(3, 1fr); }
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 0 24px; }
+  .container { padding: 0 24px; }
+  .banner { padding: 12px 24px; }
+  .page-header h1 { font-size: 2.5rem; }
+  .flash-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  footer { padding: 48px 24px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Chromatic Ink</a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Artists</a></li>
+    <li><a href="#">Portfolio</a></li>
+    <li><a href="#" class="active">Flash</a></li>
+    <li><a href="#">Booking</a></li>
+    <li><a href="#">Aftercare</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="banner">
+  <span>Walk-Ins Welcome — Flash Available Today</span>
+</div>
+
+<div class="container">
+
+  <div class="page-header">
+    <h1>Flash</h1>
+    <p>Ready-to-wear designs — No. 001–012 — Current collection</p>
+  </div>
+
+  <div class="flash-grid">
+    <div class="flash-card">
+      <div class="flash-image grad-1"></div>
+      <div class="flash-info">
+        <div class="flash-number">No. 001</div>
+        <div class="flash-title">Serpent Coil</div>
+        <div class="flash-meta">
+          <span class="flash-price">$150</span>
+          <span class="flash-status available">Available</span>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <div class="flash-image grad-2"></div>
+      <div class="flash-info">
+        <div class="flash-number">No. 002</div>
+        <div class="flash-title">Moth Oracle</div>
+        <div class="flash-meta">
+          <span class="flash-price">$200</span>
+          <span class="flash-status available">Available</span>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <div class="flash-image grad-3"></div>
+      <div class="flash-info">
+        <div class="flash-number">No. 003</div>
+        <div class="flash-title">Dagger Rose</div>
+        <div class="flash-meta">
+          <span class="flash-price">$175</span>
+          <span class="flash-status claimed">Claimed</span>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <div class="flash-image grad-4"></div>
+      <div class="flash-info">
+        <div class="flash-number">No. 004</div>
+        <div class="flash-title">Third Eye</div>
+        <div class="flash-meta">
+          <span class="flash-price">$125</span>
+          <span class="flash-status available">Available</span>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <div class="flash-image grad-5"></div>
+      <div class="flash-info">
+        <div class="flash-number">No. 005</div>
+        <div class="flash-title">Celestial Hand</div>
+        <div class="flash-meta">
+          <span class="flash-price">$250</span>
+          <span class="flash-status available">Available</span>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <div class="flash-image grad-6"></div>
+      <div class="flash-info">
+        <div class="flash-number">No. 006</div>
+        <div class="flash-title">Void Skull</div>
+        <div class="flash-meta">
+          <span class="flash-price">$300</span>
+          <span class="flash-status claimed">Claimed</span>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <div class="flash-image grad-7"></div>
+      <div class="flash-info">
+        <div class="flash-number">No. 007</div>
+        <div class="flash-title">Phantom Koi</div>
+        <div class="flash-meta">
+          <span class="flash-price">$350</span>
+          <span class="flash-status available">Available</span>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <div class="flash-image grad-8"></div>
+      <div class="flash-info">
+        <div class="flash-number">No. 008</div>
+        <div class="flash-title">Sacred Geometry</div>
+        <div class="flash-meta">
+          <span class="flash-price">$200</span>
+          <span class="flash-status available">Available</span>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <div class="flash-image grad-9"></div>
+      <div class="flash-info">
+        <div class="flash-number">No. 009</div>
+        <div class="flash-title">Neon Peony</div>
+        <div class="flash-meta">
+          <span class="flash-price">$175</span>
+          <span class="flash-status available">Available</span>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <div class="flash-image grad-10"></div>
+      <div class="flash-info">
+        <div class="flash-number">No. 010</div>
+        <div class="flash-title">Acid Panther</div>
+        <div class="flash-meta">
+          <span class="flash-price">$400</span>
+          <span class="flash-status claimed">Claimed</span>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <div class="flash-image grad-11"></div>
+      <div class="flash-info">
+        <div class="flash-number">No. 011</div>
+        <div class="flash-title">Witch Moth</div>
+        <div class="flash-meta">
+          <span class="flash-price">$150</span>
+          <span class="flash-status available">Available</span>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <div class="flash-image grad-12"></div>
+      <div class="flash-info">
+        <div class="flash-number">No. 012</div>
+        <div class="flash-title">Eclipse Mandala</div>
+        <div class="flash-meta">
+          <span class="flash-price">$225</span>
+          <span class="flash-status available">Available</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="pricing-section">
+    <h2>Pricing Tiers</h2>
+    <div class="pricing-grid">
+      <div class="tier-card">
+        <div class="tier-header tier-header-1"></div>
+        <div class="tier-body">
+          <div class="tier-label">Tier I</div>
+          <div class="tier-name">Small</div>
+          <div class="tier-price">$100–200</div>
+          <ul class="tier-details">
+            <li><span>Size</span><br>2–4 inches</li>
+            <li><span>Session Time</span><br>30–60 minutes</li>
+            <li><span>Includes</span><br>Design, application, aftercare kit</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tier-card">
+        <div class="tier-header tier-header-2"></div>
+        <div class="tier-body">
+          <div class="tier-label">Tier II</div>
+          <div class="tier-name">Medium</div>
+          <div class="tier-price">$200–400</div>
+          <ul class="tier-details">
+            <li><span>Size</span><br>4–7 inches</li>
+            <li><span>Session Time</span><br>1–2 hours</li>
+            <li><span>Includes</span><br>Design, application, aftercare kit, one touch-up</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tier-card">
+        <div class="tier-header tier-header-3"></div>
+        <div class="tier-body">
+          <div class="tier-label">Tier III</div>
+          <div class="tier-name">Large</div>
+          <div class="tier-price">$400+</div>
+          <ul class="tier-details">
+            <li><span>Size</span><br>7+ inches</li>
+            <li><span>Session Time</span><br>2–4 hours</li>
+            <li><span>Includes</span><br>Design, application, aftercare kit, two touch-ups, priority booking</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="how-section">
+    <h2>How It Works</h2>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-number">01</div>
+        <div class="step-title">Choose</div>
+        <div class="step-desc">Browse the current flash collection. Each design is one-of-one — once it's claimed, it's gone.</div>
+      </div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <div class="step-title">Book</div>
+        <div class="step-desc">Reserve your flash with a deposit. Walk-ins welcome for available pieces, subject to artist availability.</div>
+      </div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <div class="step-title">Sit</div>
+        <div class="step-desc">Come in for your session. Flash pieces are pre-drawn — minimal wait, maximum precision.</div>
+      </div>
+      <div class="step">
+        <div class="step-number">04</div>
+        <div class="step-title">Heal</div>
+        <div class="step-desc">Follow our aftercare protocol. Your artist will walk you through everything before you leave.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-heading">Chromatic Ink</div>
+      <div class="footer-text">Swiss precision meets<br>psychedelic expression.<br>Est. 2024</div>
+    </div>
+    <div>
+      <div class="footer-heading">Navigate</div>
+      <div class="footer-text">
+        <a href="#">Home</a><br>
+        <a href="#">Artists</a><br>
+        <a href="#">Portfolio</a><br>
+        <a href="#">Flash</a><br>
+        <a href="#">Booking</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <div class="footer-text">
+        hello@chromatic.ink<br>
+        +1 (555) 420-0099<br>
+        247 Ink Street<br>
+        Brooklyn, NY 11211
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Hours</div>
+      <div class="footer-text">
+        Tue–Sat 11am–8pm<br>
+        Sun 12pm–6pm<br>
+        Mon Closed
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 Chromatic Ink — All rights reserved</div>
+</footer>
+
+</body>
+</html>

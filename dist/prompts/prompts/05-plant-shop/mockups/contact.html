@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHLOROPHYLL_DB // /COMM</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --dark-green: #0d1a0d;
+  --panel-bg: #0f150f;
+  --terminal-bg: #0a120a;
+  --green-bright: #00ff41;
+  --green-mid: #00cc33;
+  --green-dim: #338033;
+  --green-ghost: #1a3d1a;
+  --glitch-magenta: #ff00ff;
+  --glitch-cyan: #00ffff;
+  --amber-warning: #ffaa00;
+  --white: #e0ffe0;
+  --scanline: rgba(0, 255, 65, 0.03);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--black);
+  color: var(--green-mid);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Scanlines */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, var(--scanline) 2px, var(--scanline) 4px);
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Glow */
+.glow {
+  text-shadow: 0 0 4px var(--green-bright), 0 0 8px rgba(0,255,65,0.4), 0 0 16px rgba(0,255,65,0.15);
+}
+
+/* Glitch */
+.glitch { position: relative; display: inline-block; }
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0; top: 0;
+}
+.glitch::before {
+  color: var(--glitch-magenta);
+  clip-path: inset(20% 0 50% 0);
+  transform: translateX(-3px);
+  opacity: 0.7;
+}
+.glitch::after {
+  color: var(--glitch-cyan);
+  clip-path: inset(60% 0 10% 0);
+  transform: translateX(3px);
+  opacity: 0.7;
+}
+
+/* Corruption bar */
+.corruption-bar {
+  height: 2px;
+  background: linear-gradient(90deg, var(--green-bright) 0%, var(--green-bright) 30%, var(--glitch-magenta) 31%, var(--glitch-magenta) 35%, transparent 36%, transparent 40%, var(--green-bright) 41%, var(--green-bright) 70%, var(--glitch-cyan) 71%, var(--glitch-cyan) 75%, var(--green-bright) 76%);
+}
+
+/* Cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Container */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: var(--black);
+  border-bottom: 1px solid var(--green-ghost);
+  z-index: 50;
+  padding: 0 24px;
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+}
+.nav-brand {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--green-bright);
+  letter-spacing: 0.2em;
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  color: var(--green-dim);
+  text-decoration: none;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-links a:hover { color: var(--green-bright); }
+.nav-links a.active {
+  color: var(--green-bright);
+  border-bottom-color: var(--green-bright);
+}
+
+/* ─── MAIN ─── */
+main { padding-top: 96px; padding-bottom: 80px; }
+
+/* Breadcrumb */
+.breadcrumb {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--green-dim);
+  font-size: 14px;
+  margin-bottom: 48px;
+}
+.breadcrumb .cmd { color: var(--green-bright); }
+.breadcrumb .cursor-char {
+  color: var(--green-bright);
+  animation: blink 1s step-end infinite;
+}
+
+/* ─── PROTOCOLS ─── */
+.section-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--green-mid);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.protocols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 80px;
+}
+.protocol-panel {
+  border: 1px solid var(--green-ghost);
+  background: var(--panel-bg);
+  padding: 24px;
+  transition: border-color 0.2s;
+}
+.protocol-panel:hover { border-color: var(--green-dim); }
+.protocol-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--green-dim);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.protocol-value {
+  font-family: 'Space Mono', monospace;
+  font-size: 15px;
+  color: var(--green-bright);
+  margin-bottom: 16px;
+  word-break: break-all;
+}
+.protocol-meta { font-size: 12px; color: var(--green-dim); line-height: 2; }
+.protocol-meta .status-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  background: var(--green-bright);
+  border-radius: 50%;
+  margin-right: 6px;
+  box-shadow: 0 0 4px var(--green-bright);
+  vertical-align: middle;
+}
+
+/* ─── FORM ─── */
+.form-section { margin-bottom: 80px; }
+.form-section .section-title { margin-bottom: 32px; }
+
+.terminal-form .form-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.form-prompt {
+  color: var(--green-dim);
+  white-space: nowrap;
+  font-size: 14px;
+}
+.form-prompt .gt { color: var(--green-bright); margin-right: 4px; }
+.form-prompt .cmd { color: var(--green-mid); }
+.form-prompt .key { color: var(--green-bright); }
+
+.terminal-input,
+.terminal-select {
+  background: var(--terminal-bg);
+  border: 1px solid var(--green-ghost);
+  color: var(--green-bright);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  padding: 8px 12px;
+  flex: 1;
+  min-width: 200px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.terminal-input:focus,
+.terminal-select:focus {
+  border-color: var(--green-bright);
+  box-shadow: 0 0 8px rgba(0,255,65,0.15);
+  caret-color: var(--green-bright);
+}
+.terminal-input::placeholder { color: var(--green-ghost); }
+
+.terminal-select {
+  appearance: none;
+  cursor: pointer;
+}
+.terminal-select option {
+  background: var(--black);
+  color: var(--green-bright);
+}
+
+/* Textarea */
+.textarea-row { flex-direction: column; align-items: flex-start; }
+.terminal-textarea {
+  background: var(--terminal-bg);
+  border: 1px solid var(--green-ghost);
+  color: var(--green-bright);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  padding: 12px;
+  width: 100%;
+  min-height: 160px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  margin-top: 8px;
+}
+.terminal-textarea:focus {
+  border-color: var(--green-bright);
+  box-shadow: 0 0 8px rgba(0,255,65,0.15);
+  caret-color: var(--green-bright);
+}
+.terminal-textarea::placeholder { color: var(--green-ghost); }
+
+/* Submit */
+.submit-row {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.submit-btn {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--amber-warning);
+  color: var(--black);
+  border: none;
+  padding: 12px 32px;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.1s;
+}
+.submit-btn:hover {
+  box-shadow: 0 0 12px rgba(255,170,0,0.4);
+}
+.submit-btn:active { transform: translateY(1px); }
+.progress-bar {
+  color: var(--amber-warning);
+  font-size: 14px;
+  letter-spacing: -1px;
+}
+.exec-label {
+  color: var(--green-dim);
+  font-size: 14px;
+}
+.exec-label .gt { color: var(--green-bright); }
+
+/* ─── MAN PAGE ─── */
+.man-section { margin-bottom: 80px; }
+.man-page {
+  background: var(--terminal-bg);
+  border: 1px solid var(--green-ghost);
+  padding: 40px;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-x: auto;
+}
+.man-header {
+  display: flex;
+  justify-content: space-between;
+  color: var(--white);
+  font-weight: 700;
+  margin-bottom: 32px;
+}
+.man-h2 {
+  color: var(--white);
+  font-weight: 700;
+  margin-top: 32px;
+  margin-bottom: 8px;
+}
+.man-indent {
+  padding-left: 40px;
+  color: var(--green-mid);
+}
+.man-indent-2 { padding-left: 80px; }
+.man-q { color: var(--green-bright); font-weight: 500; margin-top: 16px; }
+.man-a { color: var(--green-mid); padding-left: 40px; margin-bottom: 8px; }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--green-ghost);
+  padding: 48px 0;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+.footer-col-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--green-dim);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.footer-col { font-size: 13px; color: var(--green-dim); line-height: 2; }
+.footer-col a {
+  color: var(--green-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--green-bright); }
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 24px 0;
+  border-top: 1px solid var(--green-ghost);
+  margin-top: 48px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--green-dim);
+  letter-spacing: 0.1em;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .protocols { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 11px; letter-spacing: 0.1em; }
+  .man-page { padding: 24px 16px; }
+  .man-indent { padding-left: 20px; }
+  .man-indent-2 { padding-left: 40px; }
+}
+@media (max-width: 480px) {
+  .nav-inner { flex-direction: column; height: auto; padding: 12px 0; gap: 8px; }
+  .nav-links { gap: 12px; flex-wrap: wrap; justify-content: center; }
+  main { padding-top: 120px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand glitch glow" data-text="CHLOROPHYLL_DB">CHLOROPHYLL_DB</a>
+    <ul class="nav-links">
+      <li><a href="#">/HOME</a></li>
+      <li><a href="#">/CATALOG</a></li>
+      <li><a href="#">/ABOUT</a></li>
+      <li><a href="#">/LOCATE</a></li>
+      <li><a href="#" class="active">/COMM</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <span class="cmd">&gt;</span> open /comm/channel<span class="cursor-char">█</span>
+  </div>
+
+  <!-- SECTION: COMMUNICATION PROTOCOLS -->
+  <div class="section-title">// COMMUNICATION_PROTOCOLS</div>
+  <div class="corruption-bar" style="margin-bottom: 32px;"></div>
+
+  <div class="protocols">
+    <div class="protocol-panel">
+      <div class="protocol-label">PROTOCOL: EMAIL</div>
+      <div class="protocol-value">hello@chlorophyll-db.plant</div>
+      <div class="protocol-meta">
+        <span class="status-dot"></span>STATUS: ACTIVE<br>
+        RESPONSE_TIME: &lt;24h<br>
+        ENCRYPTION: TLS_1.3
+      </div>
+    </div>
+    <div class="protocol-panel">
+      <div class="protocol-label">PROTOCOL: PHONE</div>
+      <div class="protocol-value">+1 (503) 847-2634</div>
+      <div class="protocol-meta">
+        <span class="status-dot"></span>STATUS: ACTIVE<br>
+        HOURS: TUE–SUN 10:00–18:00<br>
+        CODEC: VOICE_ONLY
+      </div>
+    </div>
+    <div class="protocol-panel">
+      <div class="protocol-label">PROTOCOL: SIGNAL</div>
+      <div class="protocol-value">@chlorophyll_db</div>
+      <div class="protocol-meta">
+        <span class="status-dot"></span>STATUS: ACTIVE<br>
+        LATENCY: &lt;1h<br>
+        ENCRYPTION: E2E
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: CONTACT FORM -->
+  <div class="form-section">
+    <div class="section-title">// COMPOSE_TRANSMISSION</div>
+    <div class="corruption-bar" style="margin-bottom: 32px;"></div>
+
+    <form class="terminal-form" action="#" method="post">
+      <div class="form-row">
+        <label class="form-prompt"><span class="gt">&gt;</span> <span class="cmd">SET</span> <span class="key">user.name:</span></label>
+        <input type="text" class="terminal-input" name="name" placeholder="________________" autocomplete="name" required>
+      </div>
+      <div class="form-row">
+        <label class="form-prompt"><span class="gt">&gt;</span> <span class="cmd">SET</span> <span class="key">user.email:</span></label>
+        <input type="email" class="terminal-input" name="email" placeholder="________________" autocomplete="email" required>
+      </div>
+      <div class="form-row">
+        <label class="form-prompt"><span class="gt">&gt;</span> <span class="cmd">SET</span> <span class="key">comm.subject:</span></label>
+        <input type="text" class="terminal-input" name="subject" placeholder="________________" required>
+      </div>
+      <div class="form-row">
+        <label class="form-prompt"><span class="gt">&gt;</span> <span class="cmd">SET</span> <span class="key">comm.type:</span></label>
+        <select class="terminal-select" name="type" required>
+          <option value="">PLANT_QUERY | SPECIAL_REQUEST | CONSULTATION | BUG_REPORT</option>
+          <option value="plant_query">PLANT_QUERY</option>
+          <option value="special_request">SPECIAL_REQUEST</option>
+          <option value="consultation">CONSULTATION</option>
+          <option value="bug_report">BUG_REPORT</option>
+        </select>
+      </div>
+      <div class="form-row textarea-row">
+        <label class="form-prompt"><span class="gt">&gt;</span> <span class="cmd">WRITE</span> <span class="key">comm.message:</span></label>
+        <textarea class="terminal-textarea" name="message" placeholder="Enter transmission content..." required></textarea>
+      </div>
+      <div class="submit-row">
+        <span class="exec-label"><span class="gt">&gt;</span> EXEC send --confirm</span>
+        <span class="progress-bar">████████████</span>
+        <button type="submit" class="submit-btn">TRANSMIT</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- SECTION: MAN PAGE / FAQ -->
+  <div class="man-section">
+    <div class="section-title">// man chlorophyll_db</div>
+    <div class="corruption-bar" style="margin-bottom: 32px;"></div>
+
+    <div class="man-page">
+      <div class="man-header">
+        <span>CHLOROPHYLL_DB(1)</span>
+        <span>User Manual</span>
+        <span>CHLOROPHYLL_DB(1)</span>
+      </div>
+
+      <div class="man-h2">NAME</div>
+      <div class="man-indent">chlorophyll_db — botanical specimen acquisition system</div>
+
+      <div class="man-h2">SYNOPSIS</div>
+      <div class="man-indent">chlorophyll_db [--browse] [--purchase] [--consult] [--identify]</div>
+
+      <div class="man-h2">DESCRIPTION</div>
+      <div class="man-indent">
+        CHLOROPHYLL_DB is a curated botanical specimen repository operating out of
+        Portland, OR. The system provides acquisition, consultation, and identification
+        services for rare and common botanical specimens. All records are maintained
+        with full taxonomic integrity.
+      </div>
+
+      <div class="man-h2">FREQUENTLY ASKED QUERIES</div>
+
+      <div class="man-indent">
+        <div class="man-q">Q: Do you ship specimens?</div>
+        <div class="man-a">
+          A: Affirmative. All specimens are packaged in custom biodegradable containers<br>
+          &nbsp;&nbsp;&nbsp;with moisture-regulation systems. Domestic shipping via USPS Priority.<br>
+          &nbsp;&nbsp;&nbsp;Cold-weather heat packs included NOV–MAR. See --shipping for rates.
+        </div>
+
+        <div class="man-q">Q: Can I return a plant?</div>
+        <div class="man-a">
+          A: Within 14 days if specimen shows signs of pre-existing condition or damage<br>
+          &nbsp;&nbsp;&nbsp;during transit. Photo documentation required. Issue: /comm/channel<br>
+          &nbsp;&nbsp;&nbsp;--type:bug_report with ORDER_ID and specimen images attached.
+        </div>
+
+        <div class="man-q">Q: Do you offer plant consultations?</div>
+        <div class="man-a">
+          A: Yes. Book via /comm/channel --type:consultation. Sessions are 30 min,<br>
+          &nbsp;&nbsp;&nbsp;in-person or video. Topics include habitat optimization, pest diagnosis,<br>
+          &nbsp;&nbsp;&nbsp;and specimen selection for specific environments. Fee: $35/session.
+        </div>
+
+        <div class="man-q">Q: Do you sell gift cards?</div>
+        <div class="man-a">
+          A: CHLOROPHYLL_DB access tokens (gift cards) are available in $25, $50,<br>
+          &nbsp;&nbsp;&nbsp;$100, and custom denominations. Digital delivery or physical card<br>
+          &nbsp;&nbsp;&nbsp;printed on seed paper. Run: --purchase --gift-token [AMOUNT]
+        </div>
+
+        <div class="man-q">Q: Is wholesale available?</div>
+        <div class="man-a">
+          A: Bulk acquisition supported for orders &gt;20 specimens. Contact via<br>
+          &nbsp;&nbsp;&nbsp;/comm/channel --type:special_request with QUANTITY and SPECIES_LIST.<br>
+          &nbsp;&nbsp;&nbsp;Volume discounts applied at 20+, 50+, and 100+ thresholds.
+        </div>
+
+        <div class="man-q">Q: Do you offer workshops?</div>
+        <div class="man-a">
+          A: Monthly workshops at the physical node. Topics rotate: propagation<br>
+          &nbsp;&nbsp;&nbsp;techniques, terrarium construction, kokedama, seasonal care protocols.<br>
+          &nbsp;&nbsp;&nbsp;Schedule posted at /events. Registration required. Capacity: 12.
+        </div>
+
+        <div class="man-q">Q: Can you identify an unknown specimen?</div>
+        <div class="man-a">
+          A: Plant identification service available. Submit 3+ high-resolution images<br>
+          &nbsp;&nbsp;&nbsp;(leaf, stem, whole plant) via /comm/channel --type:plant_query.<br>
+          &nbsp;&nbsp;&nbsp;Response within 48h. Complex specimens may require physical inspection.
+        </div>
+
+        <div class="man-q">Q: Do you take custom orders?</div>
+        <div class="man-a">
+          A: Sourcing requests accepted for specimens not currently in the catalog.<br>
+          &nbsp;&nbsp;&nbsp;Lead time varies: 1–8 weeks depending on species rarity and supplier<br>
+          &nbsp;&nbsp;&nbsp;availability. 50% deposit required. No guarantee on high-rarity taxa.
+        </div>
+      </div>
+
+      <div class="man-h2">SEE ALSO</div>
+      <div class="man-indent">/catalog(1), /locate(1), /about(1)</div>
+
+      <div style="margin-top: 32px;">
+        <div class="man-header">
+          <span>CHLOROPHYLL_DB</span>
+          <span>2026-02-11</span>
+          <span>CHLOROPHYLL_DB(1)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-col-title">NAVIGATION</div>
+      <a href="#">/HOME</a><br>
+      <a href="#">/CATALOG</a><br>
+      <a href="#">/ABOUT</a><br>
+      <a href="#">/LOCATE</a><br>
+      <a href="#">/COMM</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">PHYSICAL_NODE</div>
+      2847 SE Hawthorne Blvd<br>
+      Portland, OR 97214<br>
+      TUE–SUN 10:00–18:00<br>
+      MON: MAINTENANCE_MODE
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">SYSTEM_STATUS</div>
+      UPTIME: 847d 12h 33m<br>
+      RECORDS: 1,247 specimens<br>
+      INTEGRITY: 97.3%<br>
+      LAST_BACKUP: 2026.02.10
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 CHLOROPHYLL_DB // ALL RECORDS CLASSIFIED
+  </div>
+</footer>
+
+</body>
+</html>

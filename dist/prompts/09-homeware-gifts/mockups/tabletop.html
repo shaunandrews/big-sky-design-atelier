@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TABLETOP — OGGETTO</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FFFFFF;
+  --off-white: #F5F0EB;
+  --cream: #FFF8E7;
+  --black: #1A1A1A;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A48;
+  --text-muted: #8A8A82;
+  --memphis-pink: #FF6B9D;
+  --memphis-blue: #3D5AFE;
+  --memphis-yellow: #FFD600;
+  --memphis-green: #00E5A0;
+  --memphis-red: #FF5252;
+  --memphis-coral: #FF8A65;
+  --memphis-purple: #B388FF;
+  --border-light: #E0DCD6;
+  --border-bold: #1A1A1A;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--text-primary);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+/* ========== NAV ========== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 3px solid var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  height: 72px;
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--black);
+  transition: all 0.2s ease;
+  padding: 4px 0;
+}
+
+.nav-links a:hover {
+  color: var(--memphis-blue);
+  border-bottom: 3px solid var(--memphis-blue);
+  padding-bottom: 1px;
+}
+
+.nav-links li:nth-child(2) a:hover { color: var(--memphis-pink); border-color: var(--memphis-pink); }
+.nav-links li:nth-child(4) a:hover { color: var(--memphis-yellow); border-color: var(--memphis-yellow); }
+
+.nav-links .nav-active a {
+  background: var(--memphis-blue);
+  color: var(--white);
+  padding: 4px 12px;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+.nav-links .nav-blog a {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 85vh;
+  background-color: var(--memphis-blue);
+  background-image: radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px);
+  background-size: 24px 24px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 120px 60px 80px;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 700px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 0.9;
+  margin-bottom: 24px;
+}
+
+.hero-sub {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 1.75rem;
+  color: var(--memphis-yellow);
+  margin-bottom: 40px;
+}
+
+.hero-cta {
+  display: inline-block;
+  background: var(--black);
+  color: var(--memphis-yellow);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 16px 32px;
+  border: 3px solid var(--black);
+  transition: all 0.2s ease;
+}
+
+.hero-cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--white);
+}
+
+/* Geometric decorations */
+.hero-plate {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 4px solid var(--white);
+  right: 10%;
+  top: 20%;
+  z-index: 1;
+}
+
+.hero-plate::before {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: var(--memphis-yellow);
+  opacity: 0.6;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hero-cup {
+  position: absolute;
+  width: 100px;
+  height: 120px;
+  background: var(--memphis-pink);
+  border-radius: 0 0 50px 50px;
+  right: 25%;
+  bottom: 15%;
+  z-index: 1;
+}
+
+.hero-cup::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 50px;
+  border: 4px solid var(--memphis-pink);
+  border-radius: 0 20px 20px 0;
+  right: -34px;
+  top: 20px;
+}
+
+.hero-triangle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 80px solid transparent;
+  border-right: 80px solid transparent;
+  border-bottom: 140px solid var(--memphis-green);
+  opacity: 0.5;
+  left: 60%;
+  top: 10%;
+  z-index: 1;
+  transform: rotate(15deg);
+}
+
+.hero-rect {
+  position: absolute;
+  width: 60px;
+  height: 200px;
+  background: var(--memphis-coral);
+  opacity: 0.4;
+  right: 5%;
+  bottom: 25%;
+  z-index: 0;
+  transform: rotate(-8deg);
+}
+
+/* ========== SUBCATEGORY NAV ========== */
+.subcat-nav {
+  background: var(--white);
+  border-bottom: 3px solid var(--black);
+  padding: 0 60px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.subcat-nav a {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-primary);
+  padding: 24px 32px;
+  border-right: 2px solid var(--border-light);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.subcat-nav a:first-child { border-left: 2px solid var(--border-light); }
+
+.subcat-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: var(--memphis-blue);
+  transition: height 0.2s ease;
+}
+
+.subcat-nav a:hover {
+  color: var(--memphis-blue);
+}
+
+.subcat-nav a:hover::after {
+  height: 4px;
+}
+
+.subcat-nav a.active {
+  background: var(--memphis-blue);
+  color: var(--white);
+}
+
+/* ========== PRODUCT GRID ========== */
+.product-section {
+  padding: 80px 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.product-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+.product-section-head h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.product-count {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.product-card {
+  background: var(--white);
+  border: 3px solid var(--black);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.product-card:hover {
+  border-color: var(--memphis-blue);
+  transform: rotate(1deg);
+  box-shadow: 4px 4px 0 var(--memphis-blue);
+}
+
+.product-img {
+  aspect-ratio: 1;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.product-img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: var(--memphis-blue);
+  mix-blend-mode: overlay;
+  transition: opacity 0.2s ease;
+}
+
+.product-card:hover .product-img::before {
+  opacity: 0.3;
+}
+
+.product-info {
+  padding: 20px;
+}
+
+.product-tag {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--memphis-blue);
+  color: var(--white);
+  padding: 4px 10px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.product-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.product-price {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--memphis-blue);
+}
+
+/* Every 5th card: pattern border */
+.product-card:nth-child(5) {
+  border: none;
+  outline: 12px solid transparent;
+  outline-offset: -12px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 6px,
+      var(--memphis-blue) 6px,
+      var(--memphis-blue) 8px,
+      transparent 8px,
+      transparent 14px,
+      var(--memphis-yellow) 14px,
+      var(--memphis-yellow) 16px
+    );
+  padding: 12px;
+}
+
+.product-card:nth-child(5) .product-img,
+.product-card:nth-child(5) .product-info {
+  background: var(--white);
+}
+
+/* Geometric shapes on some product placeholders */
+.product-card:nth-child(1) .product-img::after {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid var(--memphis-blue);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.product-card:nth-child(2) .product-img::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: var(--memphis-yellow);
+  opacity: 0.4;
+  top: 30%;
+  left: 40%;
+}
+
+.product-card:nth-child(3) .product-img::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 40px solid transparent;
+  border-right: 40px solid transparent;
+  border-bottom: 70px solid var(--memphis-coral);
+  opacity: 0.35;
+  top: 30%;
+  left: 30%;
+}
+
+.product-card:nth-child(4) .product-img::after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 40px;
+  border-radius: 100px 100px 0 0;
+  background: var(--memphis-green);
+  opacity: 0.4;
+  bottom: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.product-card:nth-child(6) .product-img::after {
+  content: '';
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: var(--memphis-purple);
+  opacity: 0.3;
+  top: 20%;
+  right: 20%;
+}
+
+/* ========== ZIGZAG DIVIDER ========== */
+.divider-zigzag {
+  height: 32px;
+  background: linear-gradient(135deg, var(--memphis-yellow) 25%, transparent 25%) -16px 0,
+              linear-gradient(225deg, var(--memphis-yellow) 25%, transparent 25%) -16px 0,
+              linear-gradient(315deg, var(--memphis-yellow) 25%, transparent 25%),
+              linear-gradient(45deg, var(--memphis-yellow) 25%, transparent 25%);
+  background-size: 32px 32px;
+  background-color: var(--black);
+}
+
+/* ========== SETTING INSPIRATION ========== */
+.inspiration {
+  background: var(--off-white);
+  padding: 120px 60px;
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid var(--black);
+  border-bottom: 3px solid var(--black);
+}
+
+.inspiration-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.inspiration-label {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--memphis-blue);
+  margin-bottom: 40px;
+  transform: rotate(-3deg);
+  display: inline-block;
+  background: var(--memphis-blue);
+  color: var(--white);
+  padding: 8px 16px;
+}
+
+.inspiration h2 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 4.5rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--black);
+  max-width: 900px;
+  margin-bottom: 48px;
+}
+
+.inspiration h2 em {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--memphis-blue);
+}
+
+.inspiration-text {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  max-width: 1000px;
+}
+
+.inspiration-text p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.inspiration-quote {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1.4;
+  color: var(--memphis-blue);
+  border-left: 4px solid var(--memphis-blue);
+  padding-left: 24px;
+  margin-top: 16px;
+}
+
+/* Floating geometry in inspiration */
+.inspiration-circle {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 3px solid var(--memphis-blue);
+  opacity: 0.2;
+  right: -40px;
+  top: 10%;
+  z-index: 1;
+}
+
+.inspiration-dot {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--memphis-yellow);
+  opacity: 0.3;
+  right: 15%;
+  bottom: 15%;
+  z-index: 1;
+}
+
+/* ========== COLOR BLOCK TRANSITION ========== */
+.color-block-transition {
+  height: 3px;
+  background: var(--black);
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background: var(--black);
+  padding: 80px 60px 40px;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-col h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  color: var(--memphis-blue);
+}
+
+.footer-col a {
+  display: block;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  transition: color 0.2s ease;
+}
+
+.footer-col a:hover {
+  color: var(--memphis-blue);
+}
+
+.footer-col p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 16px;
+}
+
+.newsletter-form {
+  display: flex;
+  margin-top: 8px;
+}
+
+.newsletter-form input {
+  flex: 1;
+  background: var(--white);
+  border: 3px solid var(--white);
+  padding: 12px 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.newsletter-form input:focus {
+  border-color: var(--memphis-blue);
+}
+
+.newsletter-form button {
+  background: var(--memphis-blue);
+  color: var(--white);
+  border: 3px solid var(--memphis-blue);
+  padding: 12px 24px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.newsletter-form button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--memphis-yellow);
+}
+
+.footer-brand {
+  text-align: center;
+  padding-top: 60px;
+  margin-top: 60px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  position: relative;
+  z-index: 2;
+}
+
+.footer-brand span {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 3rem;
+  letter-spacing: 0.08em;
+  color: var(--memphis-yellow);
+}
+
+.footer-brand p {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.4);
+  margin-top: 12px;
+}
+
+/* Footer geometric decorations */
+.footer-geo-1 {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 2px solid var(--memphis-pink);
+  opacity: 0.15;
+  top: -60px;
+  right: 10%;
+  z-index: 1;
+  animation: footer-spin 30s linear infinite;
+}
+
+.footer-geo-2 {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: var(--memphis-purple);
+  opacity: 0.08;
+  bottom: 20%;
+  left: 5%;
+  z-index: 1;
+  transform: rotate(45deg);
+}
+
+.footer-geo-3 {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 50px solid transparent;
+  border-right: 50px solid transparent;
+  border-bottom: 87px solid var(--memphis-green);
+  opacity: 0.1;
+  top: 30%;
+  right: 3%;
+  z-index: 1;
+}
+
+@keyframes footer-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1200px) {
+  .hero h1 { font-size: 5rem; }
+  .inspiration h2 { font-size: 3.5rem; }
+  .hero-plate { width: 240px; height: 240px; }
+}
+
+@media (max-width: 900px) {
+  .nav { padding: 0 32px; }
+  .nav-links { gap: 16px; }
+  .hero { padding: 100px 32px 60px; min-height: 70vh; }
+  .hero h1 { font-size: 4rem; }
+  .hero-plate, .hero-triangle, .hero-rect { display: none; }
+  .hero-cup { display: none; }
+  .subcat-nav { padding: 0 32px; flex-wrap: wrap; }
+  .subcat-nav a { padding: 16px 20px; font-size: 0.75rem; }
+  .product-section { padding: 60px 32px; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .inspiration { padding: 80px 32px; }
+  .inspiration h2 { font-size: 2.5rem; }
+  .inspiration-text { grid-template-columns: 1fr; gap: 32px; }
+  .footer { padding: 60px 32px 32px; }
+  .footer-inner { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 96px 24px 48px; min-height: 60vh; }
+  .hero h1 { font-size: 3rem; }
+  .hero-sub { font-size: 1.25rem; }
+  .subcat-nav { padding: 0 24px; }
+  .subcat-nav a { padding: 12px 16px; font-size: 0.7rem; }
+  .product-section { padding: 48px 24px; }
+  .product-grid { grid-template-columns: 1fr; }
+  .product-card:nth-child(5) { padding: 8px; }
+  .inspiration { padding: 60px 24px; }
+  .inspiration h2 { font-size: 2rem; }
+  .inspiration-quote { font-size: 1.4rem; }
+  .footer { padding: 48px 24px 24px; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-brand span { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">OGGETTO</a>
+  <ul class="nav-links">
+    <li><a href="new-in.html">New In</a></li>
+    <li><a href="textiles.html">Textiles</a></li>
+    <li><a href="lighting.html">Lighting</a></li>
+    <li class="nav-active"><a href="tabletop.html">Tabletop</a></li>
+    <li><a href="decorative.html">Decorative</a></li>
+    <li class="nav-blog"><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>TABLETOP</h1>
+    <p class="hero-sub">Where every meal becomes a manifesto</p>
+    <a href="#products" class="hero-cta">Shop the Collection</a>
+  </div>
+  <div class="hero-plate"></div>
+  <div class="hero-cup"></div>
+  <div class="hero-triangle"></div>
+  <div class="hero-rect"></div>
+</section>
+
+<!-- SUBCATEGORY NAV -->
+<div class="subcat-nav">
+  <a href="#" class="active">Plates &amp; Bowls</a>
+  <a href="#">Glasses</a>
+  <a href="#">Serving</a>
+  <a href="#">Cutlery</a>
+</div>
+
+<!-- PRODUCT GRID -->
+<section class="product-section" id="products">
+  <div class="product-section-head">
+    <h2>Plates &amp; Bowls</h2>
+    <span class="product-count">24 pieces</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-img"></div>
+      <div class="product-info">
+        <span class="product-tag">Plates</span>
+        <h3 class="product-name">Sottsass Dinner Plate</h3>
+        <p class="product-price">€78</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img"></div>
+      <div class="product-info">
+        <span class="product-tag">Bowls</span>
+        <h3 class="product-name">Memphis Cereal Bowl</h3>
+        <p class="product-price">€54</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img"></div>
+      <div class="product-info">
+        <span class="product-tag">Plates</span>
+        <h3 class="product-name">Geometric Side Plate Set</h3>
+        <p class="product-price">€120</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img"></div>
+      <div class="product-info">
+        <span class="product-tag">Serving</span>
+        <h3 class="product-name">Radical Serving Bowl</h3>
+        <p class="product-price">€145</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img"></div>
+      <div class="product-info">
+        <span class="product-tag">Plates</span>
+        <h3 class="product-name">Zigzag Charger Plate</h3>
+        <p class="product-price">€92</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img"></div>
+      <div class="product-info">
+        <span class="product-tag">Bowls</span>
+        <h3 class="product-name">Confetti Pasta Bowl</h3>
+        <p class="product-price">€68</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ZIGZAG DIVIDER -->
+<div class="divider-zigzag"></div>
+
+<!-- SETTING INSPIRATION -->
+<section class="inspiration">
+  <div class="inspiration-circle"></div>
+  <div class="inspiration-dot"></div>
+  <div class="inspiration-inner">
+    <span class="inspiration-label">Setting Inspiration</span>
+    <h2>The table is not <em>furniture.</em> It is a <em>stage.</em></h2>
+    <div class="inspiration-text">
+      <div>
+        <p>The Italian Radical designers understood something fundamental: every surface is an opportunity for provocation. A dinner plate is not a neutral vessel — it is a declaration of aesthetic intent, a rejection of the beige consensus that dominates bourgeois dining.</p>
+        <p style="margin-top: 16px;">At OGGETTO, we curate tabletop pieces that transform the mundane act of eating into something confrontational, beautiful, and alive with geometric tension.</p>
+      </div>
+      <div>
+        <p class="inspiration-quote">"A plate should make you question whether to eat from it or hang it on the wall."</p>
+        <p style="margin-top: 24px;">From Sottsass to Mendini, the radical tradition insists that domestic objects carry the full weight of design philosophy. Your table setting is your manifesto. Set it accordingly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOR BLOCK TRANSITION -->
+<div class="color-block-transition"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-geo-1"></div>
+  <div class="footer-geo-2"></div>
+  <div class="footer-geo-3"></div>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h3>About</h3>
+      <p>OGGETTO is a collective of radical design enthusiasts committed to bringing the spirit of Italian anti-design into the contemporary home.</p>
+      <a href="#">Our Manifesto</a>
+      <a href="#">The Collective</a>
+    </div>
+    <div class="footer-col">
+      <h3>Shop</h3>
+      <a href="textiles.html">Textiles</a>
+      <a href="lighting.html">Lighting</a>
+      <a href="tabletop.html">Tabletop</a>
+      <a href="decorative.html">Decorative</a>
+      <a href="new-in.html">New In</a>
+    </div>
+    <div class="footer-col">
+      <h3>Connect</h3>
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">hello@oggetto.design</a>
+      <a href="#">+39 02 1234 5678</a>
+    </div>
+    <div class="footer-col">
+      <h3>Newsletter</h3>
+      <p>Dispatches from the radical design front. No beige allowed.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="your@email.com">
+        <button type="submit">Join</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-brand">
+    <span>OGGETTO</span>
+    <p>&copy; 2026 OGGETTO Design Collective. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

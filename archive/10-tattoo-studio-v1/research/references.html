@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual References — Tattoo Studio: Swiss International × Psychedelia</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.6;
+  }
+
+  header {
+    padding: 80px 60px 40px;
+    border-bottom: 2px solid #1a1a1a;
+    margin-bottom: 60px;
+  }
+
+  header h1 {
+    font-size: 3rem;
+    font-weight: 400;
+    color: #1a1a1a;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  header p {
+    font-size: 1.1rem;
+    color: #888880;
+    max-width: 680px;
+    font-style: italic;
+  }
+
+  section {
+    padding: 0 60px 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 40px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #d4d0c8;
+  }
+
+  .section-header h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #1a1a1a;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .section-header .count {
+    font-size: 0.85rem;
+    color: #888880;
+    font-style: italic;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    gap: 40px;
+  }
+
+  .card {
+    background: #f8f6f2;
+    border: 2px solid #d4d0c8;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .card:hover {
+    border-color: #1a1a1a;
+  }
+
+  .card img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .card-caption {
+    padding: 20px 24px;
+  }
+
+  .card-caption .url {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.75rem;
+    color: #888880;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    word-break: break-all;
+  }
+
+  .card-caption .url:hover {
+    color: #1a1a1a;
+    text-decoration: underline;
+  }
+
+  .card-caption .note {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  .card-caption .note strong {
+    color: #1a1a1a;
+  }
+
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: #1a1a1a;
+    margin: 0 60px 60px;
+  }
+
+  footer {
+    padding: 60px;
+    border-top: 1px solid #d4d0c8;
+    color: #888880;
+    font-size: 0.8rem;
+    font-style: italic;
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    header, section { padding-left: 24px; padding-right: 24px; }
+    header h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Tattoo Studio: Swiss × Psychedelia — References</h1>
+  <p>Müller-Brockmann's mathematical grids collide with lysergic color shifts. White canvas, black grid lines, psychedelic gradients bleeding through rigid structure. Order and chaos in perfect tension.</p>
+</header>
+
+<!-- SWISS INTERNATIONAL STYLE -->
+<section>
+  <div class="section-header">
+    <h2>Swiss International Typographic Style</h2>
+    <span class="count">7 references</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <img src="references/style-01-swissincss.jpg" alt="Swiss in CSS homepage">
+      <div class="card-caption">
+        <a class="url" href="https://swissincss.com/" target="_blank">swissincss.com</a>
+        <p class="note"><strong>CSS recreations of classic Swiss posters.</strong> Shows how Müller-Brockmann and Swiss masters translate to web — strict grids, Helvetica, limited color palettes, mathematical precision. Key reference for grid structure.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/style-02-posterhouse-swissgrid.jpg" alt="Poster House Swiss Grid exhibition">
+      <div class="card-caption">
+        <a class="url" href="https://swissgrid.posterhouse.org/" target="_blank">swissgrid.posterhouse.org</a>
+        <p class="note"><strong>The Swiss Grid exhibition online.</strong> Museum-quality presentation of Swiss grid system posters. Note the black-white-red palette dominance, and how the grid itself becomes visible design element.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/style-03-bighuman-swiss.jpg" alt="Big Human Swiss design guide">
+      <div class="card-caption">
+        <a class="url" href="https://www.bighuman.com/blog/guide-to-swiss-design-style" target="_blank">bighuman.com</a>
+        <p class="note"><strong>Comprehensive Swiss design history.</strong> Shows key principles: asymmetric layouts, sans-serif dominance, photography over illustration, mathematical grid proportions. White backgrounds throughout.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/style-05-mew-swiss.jpg" alt="Mew Design Swiss Style guide">
+      <div class="card-caption">
+        <a class="url" href="https://docs.mew.design/blog/swiss-design-style/" target="_blank">docs.mew.design</a>
+        <p class="note"><strong>Swiss grid system breakdown.</strong> Clear examples of modular grids, baseline alignment, and the mathematical relationships between elements. Useful for defining our grid system.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/style-06-ilustromania.jpg" alt="Ilustromania Swiss typography">
+      <div class="card-caption">
+        <a class="url" href="https://www.ilustromania.com/artistic-movements/international-typographic-style" target="_blank">ilustromania.com</a>
+        <p class="note"><strong>International Typographic Style overview.</strong> Good examples of how Swiss design uses bold type as primary visual element — text becomes image. Relevant for our typographic manifesto sections.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/style-07-printmag-swiss.jpg" alt="Print Magazine Swiss Style article">
+      <div class="card-caption">
+        <a class="url" href="https://www.printmag.com/featured/swiss-style-principles-typefaces-designers/" target="_blank">printmag.com</a>
+        <p class="note"><strong>Swiss typefaces and designers.</strong> Covers Helvetica, Univers, Akzidenz-Grotesk. Shows how Swiss designers used extremely limited palettes — often just black and one accent color on white.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/style-08-pixeldarts-swiss.jpg" alt="Pixeldarts Swiss web design guide">
+      <div class="card-caption">
+        <a class="url" href="https://www.pixeldarts.com/post/swiss-style-web-design-a-comprehensive-guide" target="_blank">pixeldarts.com</a>
+        <p class="note"><strong>Swiss Style adapted for modern web.</strong> Practical translation of Swiss principles to responsive web design — grid systems, whitespace ratios, typography hierarchies.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PSYCHEDELIC / GRADIENT ART -->
+<section>
+  <div class="section-header">
+    <h2>Psychedelic &amp; Gradient Art</h2>
+    <span class="count">3 references</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <img src="references/psychedelic-01-retroavangarda.jpg" alt="Retroavangarda psychedelic design history">
+      <div class="card-caption">
+        <a class="url" href="https://www.retroavangarda.com/psychedelic-style-in-graphic-design/" target="_blank">retroavangarda.com</a>
+        <p class="note"><strong>Psychedelic graphic design history.</strong> Key insight: vibrating color is achieved by complementary colors at equal value and intensity. The optical vibration effect is core to our aesthetic.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/psychedelic-02-mew-psychedelic.jpg" alt="Mew Design psychedelic guide">
+      <div class="card-caption">
+        <a class="url" href="https://docs.mew.design/blog/psychedelic-graphic-design-style/" target="_blank">docs.mew.design</a>
+        <p class="note"><strong>Psychedelic color palettes.</strong> Neon pink, cyan, acid green combinations. High-contrast complementary pairs that create optical vibration. Direct palette reference for our gradient system.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/psychedelic-04-stripe-gradients.jpg" alt="Stripe homepage gradients">
+      <div class="card-caption">
+        <a class="url" href="https://stripe.com/" target="_blank">stripe.com</a>
+        <p class="note"><strong>Modern gradient execution at scale.</strong> Stripe's mesh gradients show how psychedelic color can be applied with corporate precision. Multi-stop gradients, smooth transitions, contained within clean layouts.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TATTOO STUDIO WEBSITES -->
+<section>
+  <div class="section-header">
+    <h2>Tattoo Studio Websites</h2>
+    <span class="count">5 references</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <img src="references/industry-01-sitebuilder-tattoo.jpg" alt="Site Builder Report tattoo website collection">
+      <div class="card-caption">
+        <a class="url" href="https://www.sitebuilderreport.com/inspiration/tattoo-websites" target="_blank">sitebuilderreport.com</a>
+        <p class="note"><strong>Curated tattoo website gallery.</strong> Shows the industry standard: dark themes, portfolio-heavy, image grids. Our project deliberately breaks from this dark-theme convention with white Swiss backgrounds.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/industry-02-sliderrev-tattoo.jpg" alt="Slider Revolution tattoo website roundup">
+      <div class="card-caption">
+        <a class="url" href="https://www.sliderrevolution.com/design/tattoo-websites/" target="_blank">sliderrevolution.com</a>
+        <p class="note"><strong>Tattoo website design patterns.</strong> Common elements: hero with large artwork, artist profiles, booking CTAs, portfolio grids. Note how most default to black/dark — our white approach will stand out dramatically.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/industry-03-webflow-tattoo.jpg" alt="Webflow tattoo templates">
+      <div class="card-caption">
+        <a class="url" href="https://webflow.com/made-in-webflow/tattoo" target="_blank">webflow.com/made-in-webflow/tattoo</a>
+        <p class="note"><strong>Professional tattoo site templates.</strong> Shows expected UX patterns: artist spotlight, portfolio by style, booking flow. Useful for information architecture even though we'll subvert the visual language.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/industry-04-slavetotheneedle.jpg" alt="Slave to the Needle tattoo studio">
+      <div class="card-caption">
+        <a class="url" href="https://www.slavetotheneedle.com/" target="_blank">slavetotheneedle.com</a>
+        <p class="note"><strong>Real studio site.</strong> Clean navigation, artist grid, portfolio showcase. Good information hierarchy — but visually conventional. Shows what our Swiss×Psychedelic approach will disrupt.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/industry-05-bangbangnyc.jpg" alt="Bang Bang NYC tattoo studio">
+      <div class="card-caption">
+        <a class="url" href="https://www.bangbangnyc.com/" target="_blank">bangbangnyc.com</a>
+        <p class="note"><strong>High-end tattoo studio.</strong> Bang Bang NYC — celebrity tattoo artist. Shows how premium studios present: minimal, image-forward, refined typography. Closest to the sophistication level we're targeting.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SWISS × PSYCHEDELIC INTERSECTION -->
+<section>
+  <div class="section-header">
+    <h2>Swiss × Psychedelic Intersection</h2>
+    <span class="count">3 references</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <img src="references/intersection-01-stripe.jpg" alt="Stripe press page">
+      <div class="card-caption">
+        <a class="url" href="https://stripe.com/press" target="_blank">stripe.com/press</a>
+        <p class="note"><strong>Gradient meets grid precision.</strong> Stripe's press page shows how vibrant mesh gradients can coexist with Swiss-level typographic precision and grid discipline. A direct precedent for our approach.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/intersection-02-linear.jpg" alt="Linear app homepage">
+      <div class="card-caption">
+        <a class="url" href="https://linear.app/" target="_blank">linear.app</a>
+        <p class="note"><strong>Minimal structure with gradient accents.</strong> Linear shows how clean grid-based layouts can use gradient/glow effects as punctuation. The discipline of the layout contains the chaos of the color.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/intersection-03-swissted.jpg" alt="Swissted concert posters">
+      <div class="card-caption">
+        <a class="url" href="https://www.swissted.com/" target="_blank">swissted.com</a>
+        <p class="note"><strong>Rock posters reimagined in Swiss style.</strong> Swissted takes punk/rock concert posters and redesigns them with Swiss grid principles. Shows the collision of subcultural energy with typographic order — directly analogous to our brief.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- IMAGE SEARCH MOODBOARDS -->
+<section>
+  <div class="section-header">
+    <h2>Image Search Moodboards</h2>
+    <span class="count">8 references</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <img src="references/search-01-google-swiss-posters.jpg" alt="Google Image search: Swiss International Typographic Style poster">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=Swiss+International+Typographic+Style+poster&tbm=isch" target="_blank">Google Images: Swiss International Typographic Style poster</a>
+        <p class="note"><strong>Classic Swiss poster canon.</strong> White/cream backgrounds, black type, mathematical grids, limited accent colors (red, blue). Confirms white-background direction. Note the visible grid lines as design elements.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-02-google-psychedelic-gradient.jpg" alt="Google Image search: psychedelic gradient optical illusion art">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=psychedelic+gradient+optical+illusion+art&tbm=isch" target="_blank">Google Images: psychedelic gradient optical illusion art</a>
+        <p class="note"><strong>Psychedelic gradient vocabulary.</strong> Swirling forms, complementary color pairs, moiré patterns, concentric rings. These patterns will fill our Swiss grid cells — chaos contained within mathematical order.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-03-google-muller-brockmann.jpg" alt="Google Image search: Müller-Brockmann poster design">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=M%C3%BCller-Brockmann+poster+design&tbm=isch" target="_blank">Google Images: Müller-Brockmann poster design</a>
+        <p class="note"><strong>The master's work.</strong> Arced forms, concert posters, mathematical rhythm. Note how Brockmann used geometric forms that already border on optical effects — our psychedelic fills aren't far from his DNA.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-04-google-swiss-psychedelic.jpg" alt="Google Image search: swiss grid psychedelic color">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=swiss+grid+psychedelic+color&tbm=isch" target="_blank">Google Images: swiss grid psychedelic color</a>
+        <p class="note"><strong>The intersection explored.</strong> Rare finds showing Swiss grid structures with intense color. Confirms our concept has precedent but remains largely unexplored — original territory.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-05-google-tattoo-website.jpg" alt="Google Image search: tattoo studio modern website design">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=tattoo+studio+modern+website+design&tbm=isch" target="_blank">Google Images: tattoo studio modern website design</a>
+        <p class="note"><strong>Industry visual conventions.</strong> Dark backgrounds dominate. Our white Swiss approach will be a radical departure — the contrast will make the psychedelic elements even more vivid against white.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-06-google-vibrating-color.jpg" alt="Google Image search: vibrating color optical illusion design">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=vibrating+color+optical+illusion+design&tbm=isch" target="_blank">Google Images: vibrating color optical illusion design</a>
+        <p class="note"><strong>Color vibration techniques.</strong> Complementary pairs at equal saturation/value create perceptual shimmer. Key pairs: magenta/green, orange/blue, red/cyan. These become our gradient anchor colors.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-07-google-helvetica-grid.jpg" alt="Google Image search: swiss design helvetica grid poster modern">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=swiss+design+helvetica+grid+poster+modern&tbm=isch" target="_blank">Google Images: Swiss design Helvetica grid poster modern</a>
+        <p class="note"><strong>Modern Swiss revival.</strong> Contemporary designers applying Swiss grid principles. Shows the enduring appeal of the style and how it translates to digital. Helvetica remains the backbone.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-08-google-moire-opart.jpg" alt="Google Image search: moiré pattern gradient op art">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=moire+pattern+gradient+op+art&tbm=isch" target="_blank">Google Images: moiré pattern gradient op art</a>
+        <p class="note"><strong>Op art and moiré patterns.</strong> Bridget Riley, Victor Vasarely — geometric precision creating perceptual chaos. These CSS-reproducible patterns (repeating lines, concentric circles) will be our psychedelic toolbox.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<footer>
+  <p>Compiled February 11, 2026 — Big Sky Design Atelier, Prompt 10: Tattoo Studio</p>
+</footer>
+
+</body>
+</html>

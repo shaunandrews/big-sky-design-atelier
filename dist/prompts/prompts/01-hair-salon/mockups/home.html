@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHOP SHOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --electric: #0055ff;
+  --electric-dim: #0044cc;
+}
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════
+   NAV
+   ═══════════════════════════════════════ */
+nav {
+  background: var(--black);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  border-bottom: 4px solid var(--black);
+  position: relative;
+  z-index: 100;
+}
+
+.nav-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--electric);
+}
+
+.btn-book-nav {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--electric);
+  color: var(--black);
+  padding: 16px 40px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  top: 20px;
+  z-index: 101;
+}
+
+.btn-book-nav:hover {
+  background: var(--black);
+  color: var(--electric);
+  outline: 4px solid var(--electric);
+}
+
+/* ═══════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 40px 40px;
+  background: var(--white);
+  position: relative;
+}
+
+.hero-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 18vw;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: var(--black);
+  margin: 0;
+}
+
+.hero-tagline {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--electric);
+  margin-top: 40px;
+}
+
+.hero-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--black);
+  margin-top: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ═══════════════════════════════════════
+   TICKER
+   ═══════════════════════════════════════ */
+.ticker {
+  background: var(--black);
+  color: var(--white);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 20px 0;
+  border-top: 4px solid var(--black);
+  border-bottom: 4px solid var(--black);
+}
+
+.ticker-inner {
+  display: inline-block;
+  animation: scroll-left 15s linear infinite;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ticker-inner span {
+  padding: 0 24px;
+}
+
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════════
+   FEATURED WORK
+   ═══════════════════════════════════════ */
+.featured {
+  padding: 80px 40px 40px;
+  background: var(--white);
+}
+
+.featured-heading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 72px;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin-bottom: 60px;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  grid-template-rows: auto auto;
+  gap: 0;
+  position: relative;
+}
+
+.card {
+  border: 4px solid var(--black);
+  padding: 40px;
+  position: relative;
+}
+
+.card-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 42px;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.card-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.card-price {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  margin-top: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card:nth-child(1) {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  background: var(--black);
+  color: var(--white);
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.card:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+  background: var(--white);
+  color: var(--black);
+  margin-left: -20px;
+  z-index: 2;
+}
+
+.card:nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+  background: var(--black);
+  color: var(--white);
+  margin-left: -20px;
+  margin-top: -30px;
+  z-index: 3;
+}
+
+.card:nth-child(4) {
+  grid-column: 1 / 3;
+  grid-row: 3;
+  background: var(--white);
+  color: var(--black);
+  margin-top: -40px;
+  z-index: 1;
+  max-width: 60%;
+}
+
+.card:hover {
+  background: var(--electric);
+  color: var(--black);
+  border-color: var(--electric);
+}
+
+/* ═══════════════════════════════════════
+   BOOKING CTA
+   ═══════════════════════════════════════ */
+.cta {
+  background: var(--black);
+  color: var(--white);
+  padding: 120px 40px;
+  text-align: center;
+  transform: rotate(-2deg);
+  margin: -40px -20px 0;
+  position: relative;
+  z-index: 10;
+}
+
+.cta-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 120px;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+
+.cta-subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-top: 24px;
+  color: var(--white);
+  opacity: 0.7;
+}
+
+.btn-book-cta {
+  display: inline-block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--electric);
+  color: var(--black);
+  padding: 24px 80px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  margin-top: 48px;
+}
+
+.btn-book-cta:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════ */
+footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 80px 40px 40px;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+.footer-col h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+  color: var(--electric);
+}
+
+.footer-col p,
+.footer-col a {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--white);
+}
+
+.footer-col a {
+  color: var(--electric);
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  text-decoration: underline;
+}
+
+.footer-massive {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 15vw;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  color: var(--white);
+  opacity: 0.08;
+  transform: rotate(-2deg);
+  white-space: nowrap;
+  position: relative;
+  left: -2%;
+  margin-bottom: -4vw;
+  line-height: 0.85;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════ */
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; flex-wrap: wrap; gap: 12px; }
+  .nav-links { gap: 16px; }
+  .hero { padding: 60px 20px 40px; }
+  .hero-title { font-size: 22vw; }
+  .hero-tagline { font-size: 28px; }
+  .featured { padding: 60px 20px 20px; }
+  .featured-heading { font-size: 42px; }
+  .featured-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .card:nth-child(1) { grid-column: 1; grid-row: auto; min-height: 250px; }
+  .card:nth-child(2) { grid-column: 1; grid-row: auto; margin-left: 0; margin-top: -20px; }
+  .card:nth-child(3) { grid-column: 1; grid-row: auto; margin-left: 0; margin-top: -20px; }
+  .card:nth-child(4) { grid-column: 1; grid-row: auto; max-width: 100%; margin-top: -20px; }
+  .cta { padding: 80px 20px; margin: -20px -10px 0; }
+  .cta-title { font-size: 60px; }
+  .btn-book-cta { padding: 20px 48px; font-size: 16px; }
+  footer { padding: 60px 20px 20px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">CHOP SHOP</a>
+  <ul class="nav-links">
+    <li><a href="#">SERVICES</a></li>
+    <li><a href="#">WORK</a></li>
+    <li><a href="#">STYLISTS</a></li>
+    <li><a href="#">CONTACT</a></li>
+    <li><a href="#" class="btn-book-nav">BOOK NOW</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 class="hero-title">CHOP<br>SHOP</h1>
+  <p class="hero-tagline">CUT. COLOR. CHAOS.</p>
+  <p class="hero-sub">Hair that doesn't apologize — Brooklyn, NY</p>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>CHOP SHOP</span><span>•</span><span>CUT</span><span>•</span><span>COLOR</span><span>•</span><span>STYLE</span><span>•</span><span>TRANSFORM</span><span>•</span><span>CHOP SHOP</span><span>•</span><span>CUT</span><span>•</span><span>COLOR</span><span>•</span><span>STYLE</span><span>•</span><span>TRANSFORM</span><span>•</span><span>CHOP SHOP</span><span>•</span><span>CUT</span><span>•</span><span>COLOR</span><span>•</span><span>STYLE</span><span>•</span><span>TRANSFORM</span><span>•</span><span>CHOP SHOP</span><span>•</span><span>CUT</span><span>•</span><span>COLOR</span><span>•</span><span>STYLE</span><span>•</span><span>TRANSFORM</span><span>•</span>
+  </div>
+</div>
+
+<!-- FEATURED WORK -->
+<section class="featured">
+  <h2 class="featured-heading">WHAT WE DO</h2>
+  <div class="featured-grid">
+    <div class="card">
+      <h3 class="card-title">THE CUT</h3>
+      <p class="card-desc">Precision cuts that redefine your silhouette. No small talk required. Walk in one person, walk out another.</p>
+      <p class="card-price">FROM $85</p>
+    </div>
+    <div class="card">
+      <h3 class="card-title">COLOR</h3>
+      <p class="card-desc">Full spectrum. Bleach to black. We don't do subtle.</p>
+      <p class="card-price">FROM $150</p>
+    </div>
+    <div class="card">
+      <h3 class="card-title">TRANSFORM</h3>
+      <p class="card-desc">Total reinvention. Cut + color + styling. The full demolition.</p>
+      <p class="card-price">FROM $300</p>
+    </div>
+    <div class="card">
+      <h3 class="card-title">STYLE</h3>
+      <p class="card-desc">Event-ready. Editorial. Whatever you need to not look like everyone else.</p>
+      <p class="card-price">FROM $65</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING CTA -->
+<section class="cta">
+  <h2 class="cta-title">READY?</h2>
+  <p class="cta-subtitle">YOUR HAIR IS BORED. WE CAN FIX THAT.</p>
+  <a href="#" class="btn-book-cta">BOOK NOW</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>LOCATION</h4>
+      <p>247 BEDFORD AVE<br>BROOKLYN, NY 11211</p>
+    </div>
+    <div class="footer-col">
+      <h4>HOURS</h4>
+      <p>TUE–FRI 10:00–20:00<br>SAT 09:00–18:00<br>SUN–MON CLOSED</p>
+    </div>
+    <div class="footer-col">
+      <h4>CONTACT</h4>
+      <p><a href="tel:+17185551234">718.555.1234</a><br><a href="#">@CHOPSHOP</a><br><a href="mailto:HELLO@CHOPSHOP.NYC">HELLO@CHOPSHOP.NYC</a></p>
+    </div>
+  </div>
+  <div class="footer-massive">CHOP SHOP</div>
+</footer>
+
+</body>
+</html>

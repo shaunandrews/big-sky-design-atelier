@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STILLE — Nordic Spa & Restoration</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #f4f5f6;
+  --silver: #e8eaec;
+  --concrete: #d0d3d6;
+  --steel: #a0a5ab;
+  --graphite: #6b7078;
+  --carbon: #3d4148;
+  --obsidian: #1c1f24;
+  --ice: #8fb5c8;
+  --ice-deep: #5d94ad;
+  --ice-wash: #d8e6ed;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--carbon);
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--white);
+  border-bottom: 2px solid var(--steel);
+  height: 64px;
+  display: flex; align-items: center;
+}
+nav .container {
+  display: flex; justify-content: space-between; align-items: center; width: 100%;
+}
+.nav-logo {
+  font-weight: 600; font-size: 16px; letter-spacing: 0.15em;
+  color: var(--obsidian); text-decoration: none; text-transform: uppercase;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-weight: 500; font-size: 12px; letter-spacing: 0.12em;
+  text-transform: uppercase; text-decoration: none; color: var(--graphite);
+  padding-bottom: 4px; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--obsidian); border-bottom-color: var(--ice);
+}
+
+/* HERO */
+.hero {
+  margin-top: 64px;
+  min-height: 70vh;
+  background-color: var(--ice-wash);
+  background-image:
+    linear-gradient(rgba(160,165,171,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160,165,171,0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 80px 32px;
+}
+.hero-inner { max-width: 720px; }
+.hero h1 {
+  font-weight: 600; font-size: 48px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--obsidian); line-height: 1.15;
+  margin-bottom: 20px;
+}
+.hero p {
+  font-weight: 300; font-size: 16px; line-height: 1.7;
+  color: var(--graphite); margin-bottom: 36px; max-width: 520px; margin-left: auto; margin-right: auto;
+}
+.btn-ice {
+  display: inline-block; padding: 14px 36px;
+  background: var(--ice); color: var(--obsidian);
+  font-family: 'Inter', sans-serif; font-weight: 500; font-size: 13px;
+  letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+  border: none; cursor: pointer; transition: background 0.2s;
+}
+.btn-ice:hover { background: var(--ice-deep); color: var(--white); }
+
+/* DIVIDER */
+.divider { width: 100%; height: 2px; background: var(--steel); }
+
+/* SERVICES SECTION */
+.services-section {
+  background-color: var(--silver);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(0,0,0,0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(0,0,0,0.02) 0%, transparent 50%);
+  padding: 80px 0;
+}
+.section-label {
+  font-weight: 500; font-size: 20px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--carbon); text-align: center;
+  margin-bottom: 48px;
+}
+.card-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.card {
+  background: var(--concrete);
+  border: 2px solid var(--steel);
+  padding: 24px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.card:hover { border-color: var(--ice); background: var(--ice-wash); }
+.card h3 { font-weight: 500; font-size: 18px; color: var(--carbon); margin-bottom: 8px; }
+.card .meta {
+  font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--steel);
+  margin-bottom: 12px;
+}
+.card p { font-weight: 300; font-size: 15px; line-height: 1.7; color: var(--graphite); }
+
+/* PHILOSOPHY */
+.philosophy-section { padding: 80px 0; }
+.accent-block {
+  background: var(--ice-wash);
+  border-left: 4px solid var(--ice);
+  padding: 32px 40px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.accent-block h2 {
+  font-weight: 500; font-size: 20px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--carbon); margin-bottom: 16px;
+}
+.accent-block p {
+  font-weight: 300; font-size: 15px; line-height: 1.8; color: var(--graphite);
+}
+
+/* FOOTER */
+footer {
+  background: var(--obsidian);
+  color: var(--white);
+  padding: 64px 0 40px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;
+  margin-bottom: 48px;
+}
+.footer-col h4 {
+  font-weight: 500; font-size: 12px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ice); margin-bottom: 16px;
+}
+.footer-col p, .footer-col a {
+  font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+  line-height: 1.8; color: var(--silver); text-decoration: none;
+}
+.footer-col a:hover { color: var(--ice); }
+.footer-bottom {
+  border-top: 1px solid var(--carbon);
+  padding-top: 24px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--graphite);
+  text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .hero h1 { font-size: 32px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a href="home.html" class="nav-logo">Stille</a>
+    <ul class="nav-links">
+      <li><a href="home.html" class="active">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="#">Practitioners</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Book Now</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>The Art of Quiet Restoration</h1>
+    <p>Nordic-inspired bodywork and thermal therapies in a space designed for silence, stillness, and deep physical renewal.</p>
+    <a href="services.html" class="btn-ice">Explore Treatments</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="services-section">
+  <div class="container">
+    <h2 class="section-label">Featured Treatments</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Deep Tissue Massage</h3>
+        <div class="meta">60 min — $145</div>
+        <p>Focused pressure targeting chronic tension patterns. Restores mobility and releases deep muscular holding.</p>
+      </div>
+      <div class="card">
+        <h3>Nordic Stone Therapy</h3>
+        <div class="meta">90 min — $195</div>
+        <p>Heated basalt and cooled marble stones in alternating application. Thermal contrast therapy for total release.</p>
+      </div>
+      <div class="card">
+        <h3>Restoration Facial</h3>
+        <div class="meta">75 min — $175</div>
+        <p>Clinical-grade botanicals with lymphatic drainage technique. Structured protocol for deep skin renewal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="philosophy-section">
+  <div class="container">
+    <div class="accent-block">
+      <h2>Our Philosophy</h2>
+      <p>At Stille, treatment is architecture. Every session follows a structured protocol — precise pressure sequences, calculated thermal contrasts, measured stillness. We believe restoration happens not through indulgence but through discipline. The body responds to intention, and our practitioners bring decades of focused training to every point of contact.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Location</h4>
+        <p>412 Granite Avenue<br>Suite 200<br>Portland, OR 97201</p>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <p>Mon — Fri: 9:00 — 20:00<br>Sat: 9:00 — 18:00<br>Sun: 10:00 — 16:00</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><a href="#">hello@stille.com</a><br><a href="#">503.555.0140</a><br><a href="#">@stille.spa</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Stille. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>

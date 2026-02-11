@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About the Maker — Earth & Kiln</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FEFDFB;
+  --off-white: #F6F3ED;
+  --cream: #EDE8DF;
+  --black: #2C2825;
+  --dark-gray: #4A4540;
+  --mid-gray: #8A8478;
+  --light-gray: #D4CFC6;
+  --clay: #B8845A;
+  --clay-light: #D4A574;
+  --stone: #9B9488;
+  --ash: #C8C2B8;
+  --earth: #6B5D4F;
+  --cobalt: #2B4B8C;
+  --cobalt-light: #4A6BA8;
+  --cobalt-deep: #1A3366;
+  --gold: #C4A46C;
+  --kiln-warm: #E8B87A;
+  --kiln-cool: #A8978A;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--dark-gray);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--light-gray);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.2em;
+  color: var(--black);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--dark-gray);
+  transition: color 0.2s;
+  padding-bottom: 4px;
+}
+.nav-links a:hover { color: var(--cobalt); }
+.nav-links a.active {
+  color: var(--cobalt);
+  border-bottom: 2px solid var(--cobalt);
+}
+
+/* ─── HERO ─── */
+.hero {
+  background: linear-gradient(180deg, var(--off-white) 0%, #F6F0E6 50%, #EDE5D8 100%);
+  padding: 140px 40px 160px;
+  text-align: center;
+}
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 80px;
+  align-items: center;
+  text-align: left;
+}
+.hero-portrait {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: linear-gradient(160deg, var(--clay-light) 0%, var(--clay) 40%, var(--earth) 100%);
+  border-radius: 4px 12px 2px 8px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 25%, rgba(255,255,255,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 70%, rgba(0,0,0,0.1) 0%, transparent 40%);
+}
+.hero-label {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: 0.04em;
+  color: var(--black);
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--earth);
+  line-height: 1.6;
+  max-width: 480px;
+}
+
+/* ─── SECTIONS ─── */
+.section { padding: 120px 40px; }
+.section-alt {
+  background-color: var(--off-white);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.text-block {
+  max-width: 700px;
+}
+.text-block.centered {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dark-gray);
+  margin-bottom: 40px;
+}
+h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 1.25rem;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+p + p { margin-top: 20px; }
+
+/* ─── DIVIDERS ─── */
+.kintsugi-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 20%, var(--gold) 80%, transparent 100%);
+  margin: 0 auto;
+  max-width: 200px;
+}
+.kintsugi-line-broken {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 15%, transparent 30%, var(--gold) 45%, transparent 55%, var(--gold) 70%, transparent 85%, var(--gold) 95%, transparent 100%);
+  margin: 0 auto;
+  max-width: 300px;
+}
+.wabi-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--clay);
+  transform: rotate(-1deg);
+}
+
+/* ─── JOURNEY ─── */
+.journey-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 80px;
+  align-items: start;
+}
+.journey-grid .text-block p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+.journey-sidebar {
+  padding-top: 16px;
+}
+.journey-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 3rem;
+  color: var(--light-gray);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.journey-milestone {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--earth);
+  margin-bottom: 40px;
+}
+.journey-milestone:last-child { margin-bottom: 0; }
+.journey-milestone span {
+  display: block;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--mid-gray);
+  margin-top: 4px;
+}
+
+/* ─── PHILOSOPHY / MINGEI ─── */
+.philosophy-intro {
+  max-width: 700px;
+  margin: 0 auto 80px;
+  text-align: center;
+}
+.philosophy-intro h2 { margin-bottom: 32px; }
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+.principle {
+  padding: 40px 32px;
+  background: var(--cream);
+  border: 1px solid var(--light-gray);
+  border-radius: 2px 8px 2px 6px;
+}
+.principle-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 2.5rem;
+  color: var(--light-gray);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.principle h3 { margin-bottom: 12px; }
+.principle p {
+  font-size: 15px;
+  color: var(--dark-gray);
+  line-height: 1.7;
+}
+.quote-block {
+  max-width: 640px;
+  margin: 80px auto 0;
+  text-align: center;
+}
+.quote-block blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: var(--earth);
+  margin-bottom: 20px;
+}
+.quote-block cite {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  font-style: normal;
+}
+
+/* ─── STUDIO ─── */
+.studio-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 80px;
+  align-items: start;
+}
+.studio-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+}
+.studio-photo {
+  border-radius: 2px 8px 2px 6px;
+  position: relative;
+  overflow: hidden;
+}
+.studio-photo:nth-child(1) {
+  grid-column: 1 / -1;
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg, var(--kiln-warm) 0%, var(--clay-light) 40%, var(--kiln-cool) 100%);
+}
+.studio-photo:nth-child(2) {
+  aspect-ratio: 1;
+  background: linear-gradient(160deg, var(--cream) 0%, var(--ash) 60%, var(--stone) 100%);
+}
+.studio-photo:nth-child(3) {
+  aspect-ratio: 1;
+  background: linear-gradient(200deg, var(--earth) 0%, var(--clay) 50%, var(--clay-light) 100%);
+  transform: rotate(0.5deg);
+}
+.studio-text h2 { margin-bottom: 32px; }
+.studio-text p { line-height: 1.8; }
+.studio-detail {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--light-gray);
+}
+.studio-detail h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+.studio-detail p {
+  font-size: 15px;
+  color: var(--mid-gray);
+}
+
+/* ─── INFLUENCES ─── */
+.influences-layout {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 80px;
+  align-items: start;
+}
+.influence-list {
+  list-style: none;
+}
+.influence-list li {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--light-gray);
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+.influence-list li:first-child { padding-top: 0; }
+.influence-name {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--black);
+  min-width: 180px;
+}
+.influence-desc {
+  font-size: 15px;
+  color: var(--mid-gray);
+}
+.influences-aside {
+  padding: 40px;
+  background: var(--cream);
+  border-radius: 2px 8px 2px 6px;
+}
+.influences-aside blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--earth);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.influences-aside cite {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  font-style: normal;
+}
+
+/* ─── LOCATION ─── */
+.location-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 80px;
+  align-items: center;
+}
+.location-map {
+  aspect-ratio: 4/3;
+  background: linear-gradient(180deg, var(--cream) 0%, var(--off-white) 40%, var(--light-gray) 100%);
+  border-radius: 4px 12px 2px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.location-map-label {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+}
+.location-info h3 { margin-bottom: 8px; }
+.location-info p { margin-bottom: 24px; }
+.location-info .hours {
+  font-size: 15px;
+  color: var(--mid-gray);
+}
+.location-cta {
+  display: inline-block;
+  margin-top: 16px;
+  background: var(--cobalt);
+  color: var(--white);
+  padding: 14px 32px;
+  border-radius: 2px 6px 2px 4px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.location-cta:hover { background: var(--cobalt-deep); }
+
+/* ─── KILN GRADIENT TRANSITION ─── */
+.kiln-transition {
+  height: 120px;
+  background: linear-gradient(180deg, var(--white) 0%, var(--off-white) 100%);
+}
+.kiln-transition-reverse {
+  height: 120px;
+  background: linear-gradient(180deg, var(--off-white) 0%, var(--white) 100%);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--black);
+  padding: 80px 40px 48px;
+  position: relative;
+}
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 64px;
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-bottom: 16px;
+}
+footer p {
+  font-size: 14px;
+  color: var(--mid-gray);
+  line-height: 1.7;
+}
+footer h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-bottom: 20px;
+}
+.footer-links {
+  list-style: none;
+}
+.footer-links li { margin-bottom: 10px; }
+.footer-links a {
+  font-size: 14px;
+  color: var(--mid-gray);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--ash); }
+.footer-bottom {
+  max-width: 1200px;
+  margin: 48px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 13px;
+  color: var(--mid-gray);
+  text-align: center;
+}
+
+/* ─── RESPONSIVE 768px ─── */
+@media (max-width: 768px) {
+  .nav-inner { padding: 16px 24px; }
+  .nav-links { gap: 20px; }
+  .nav-links a { font-size: 12px; }
+
+  .hero { padding: 100px 24px 120px; }
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    text-align: center;
+  }
+  .hero-portrait {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .hero-tagline { margin: 0 auto; }
+
+  .section { padding: 80px 24px; }
+
+  .journey-grid,
+  .studio-grid,
+  .influences-layout,
+  .location-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .principles {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .influence-list li {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .influence-name { min-width: unset; }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .kiln-transition,
+  .kiln-transition-reverse { height: 64px; }
+}
+
+/* ─── RESPONSIVE 480px ─── */
+@media (max-width: 480px) {
+  .nav-links { gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .nav-inner { flex-direction: column; gap: 12px; }
+
+  .hero { padding: 80px 20px 100px; }
+  .hero h1 { font-size: 2rem; }
+
+  .section { padding: 64px 20px; }
+
+  .studio-photos { grid-template-columns: 1fr; }
+
+  .principle { padding: 28px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="shop.html" class="nav-logo">Earth &amp; Kiln</a>
+    <ul class="nav-links">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="tableware.html">Tableware</a></li>
+      <li><a href="vessels.html">Vessels</a></li>
+      <li><a href="planters.html">Planters</a></li>
+      <li><a href="home-objects.html">Objects</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-portrait"></div>
+    <div>
+      <p class="hero-label">About the Maker</p>
+      <h1>Emi Takahashi</h1>
+      <p class="hero-tagline">"I don't make perfect things. I make honest things — shaped by hand, fired by intuition, meant to be held and used and loved."</p>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<div class="kiln-transition-reverse"></div>
+<section class="section">
+  <div class="section-inner">
+    <div class="journey-grid">
+      <div class="text-block">
+        <h2>The Journey</h2>
+        <p>Emi Takahashi grew up between two worlds — her mother's kitchen in Portland, Oregon, where mismatched ceramic bowls held every meal, and her grandmother's house in Tochigi Prefecture, where tea was served in cups that had been in the family for generations.</p>
+        <p>After studying sculpture at RISD, Emi felt something was missing. Her work was conceptually sharp but emotionally empty. A chance encounter with a Mashiko-ware teabowl at a Brooklyn flea market changed everything. She could feel the maker's hands in the clay. She could see the kiln's breath in the glaze.</p>
+        <p>Within six months, she had sold her apartment, packed two bags, and moved to Mashiko — the pottery village two hours north of Tokyo where Shōji Hamada had established his legendary workshop nearly a century before.</p>
+        <p>For three years, Emi apprenticed under master potter Kenji Furukawa. She learned to wedge clay until her arms ached. She learned to read the kiln by the color of the flame. She learned that a pot thrown in thirty seconds carries the knowledge of ten thousand pots before it.</p>
+        <p>She returned to the Pacific Northwest in 2019 and founded Earth &amp; Kiln — a studio where mingei philosophy meets contemporary life. Every piece is wheel-thrown, hand-glazed, and wood-fired in a kiln she built herself from local brick and Pacific clay.</p>
+      </div>
+      <div class="journey-sidebar">
+        <div class="journey-milestone">
+          <div class="journey-year">2012</div>
+          BFA Sculpture, RISD
+          <span>Providence, Rhode Island</span>
+        </div>
+        <div class="journey-milestone">
+          <div class="journey-year">2016</div>
+          Arrives in Mashiko
+          <span>Tochigi Prefecture, Japan</span>
+        </div>
+        <div class="journey-milestone">
+          <div class="journey-year">2016–19</div>
+          Apprenticeship
+          <span>Under Kenji Furukawa</span>
+        </div>
+        <div class="journey-milestone">
+          <div class="journey-year">2019</div>
+          Earth &amp; Kiln founded
+          <span>Bozeman, Montana</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KINTSUGI DIVIDER -->
+<div style="padding: 0 40px;">
+  <div class="kintsugi-line"></div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="philosophy-intro">
+      <h2>Mingei Philosophy</h2>
+      <p>Mingei — literally "art of the people" — is the belief that true beauty arises from function, humility, and the honest hand of the maker. It's not about perfection. It's about integrity.</p>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <div class="principle-number">01</div>
+        <h3>Function First</h3>
+        <p>Every piece begins with a purpose. A bowl must hold. A cup must warm the hand. Beauty follows naturally from objects made to serve.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-number">02</div>
+        <h3>Anonymous Beauty</h3>
+        <p>The ego of the maker dissolves into the work. No signatures on the front — just the quiet confidence of clay shaped with care and intention.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-number">03</div>
+        <h3>Natural Materials</h3>
+        <p>Local clay. Wood ash glazes. Pigments from stone and earth. The materials speak honestly, and the maker listens.</p>
+      </div>
+    </div>
+    <div class="quote-block">
+      <blockquote>"The beauty of folk craft is born not of the individual but of the whole — of tradition, of nature, of the countless hands that came before."</blockquote>
+      <cite>— Sōetsu Yanagi, The Beauty of Everyday Things</cite>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIO -->
+<div class="kiln-transition-reverse"></div>
+<section class="section">
+  <div class="section-inner">
+    <div class="studio-grid">
+      <div class="studio-photos">
+        <div class="studio-photo"></div>
+        <div class="studio-photo"></div>
+        <div class="studio-photo"></div>
+      </div>
+      <div class="studio-text">
+        <h2>The Studio</h2>
+        <p>Earth &amp; Kiln operates from a converted hay barn on twelve acres outside Bozeman, Montana. The Bridger Mountains fill the north-facing windows. Elk occasionally wander past the kiln shed at dawn.</p>
+        <p>The main studio holds two kick wheels — Emi's primary tools — along with a slab roller, a small electric kiln for bisque firing, and shelves upon shelves of drying work. But the heart of the operation is outside: a wood-fired anagama kiln, built over two summers from hand-formed brick, capable of reaching 2,400°F over a continuous three-day firing.</p>
+        <p>Each firing is an event. Friends and fellow potters take shifts feeding the kiln through the night. The results are never fully predictable — ash lands where it will, flames leave their own marks — and that's exactly the point.</p>
+        <div class="studio-detail">
+          <h3>Firing Schedule</h3>
+          <p>The anagama fires four times per year — once each season. New work is released in the weeks following each firing.</p>
+        </div>
+        <div class="studio-detail">
+          <h3>Studio Visits</h3>
+          <p>Open studio days are held monthly, April through October. Check the contact page for upcoming dates.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BROKEN KINTSUGI DIVIDER -->
+<div style="padding: 0 40px;">
+  <div class="kintsugi-line-broken"></div>
+</div>
+
+<!-- INFLUENCES -->
+<section class="section">
+  <div class="section-inner">
+    <div class="influences-layout">
+      <div>
+        <h2>Influences</h2>
+        <ul class="influence-list">
+          <li>
+            <span class="influence-name">Shōji Hamada</span>
+            <span class="influence-desc">Mashiko master who proved that humble pottery could stand beside any fine art</span>
+          </li>
+          <li>
+            <span class="influence-name">Lucie Rie</span>
+            <span class="influence-desc">Precision and restraint — proof that minimalism can radiate warmth</span>
+          </li>
+          <li>
+            <span class="influence-name">Peter Voulkos</span>
+            <span class="influence-desc">The permission to break rules, to treat clay as a living, rebellious material</span>
+          </li>
+          <li>
+            <span class="influence-name">Marguerite Wildenhain</span>
+            <span class="influence-desc">Bauhaus discipline meets California spirit — function as the foundation of form</span>
+          </li>
+          <li>
+            <span class="influence-name">The Leach Tradition</span>
+            <span class="influence-desc">The bridge between East and West that made mingei philosophy global</span>
+          </li>
+          <li>
+            <span class="influence-name">Montana Itself</span>
+            <span class="influence-desc">The land, the light, the slow pace — every piece carries this landscape</span>
+          </li>
+        </ul>
+      </div>
+      <div class="influences-aside">
+        <blockquote>"True beauty is not created. It is discovered in the ordinary — in the grain of wood, the texture of clay, the quiet rhythm of daily use."</blockquote>
+        <cite>— Sōetsu Yanagi</cite>
+        <div class="wabi-divider" style="margin: 32px 0;"></div>
+        <p style="font-size: 14px; color: var(--mid-gray); line-height: 1.7;">Emi's work sits at the intersection of Japanese folk tradition and the raw, open character of the American West. Each piece is a conversation between these two landscapes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KILN GRADIENT TRANSITION -->
+<div class="kiln-transition"></div>
+
+<!-- LOCATION -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="location-grid">
+      <div class="location-map">
+        <span class="location-map-label">Bozeman, Montana</span>
+      </div>
+      <div class="location-info">
+        <h2>Visit the Studio</h2>
+        <h3>Earth &amp; Kiln Studio</h3>
+        <p>4827 Bridger Canyon Road<br>Bozeman, MT 59715</p>
+        <p class="hours">
+          Open Studio: First Saturday of each month<br>
+          April – October, 10am – 4pm<br>
+          By appointment in winter months
+        </p>
+        <a href="contact.html" class="location-cta">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Earth &amp; Kiln</div>
+      <p>Handmade ceramics from Bozeman, Montana. Each piece wheel-thrown, wood-fired, and made to become part of your daily ritual.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <ul class="footer-links">
+        <li><a href="tableware.html">Tableware</a></li>
+        <li><a href="vessels.html">Vessels &amp; Vases</a></li>
+        <li><a href="planters.html">Planters</a></li>
+        <li><a href="home-objects.html">Home Objects</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Studio</h4>
+      <ul class="footer-links">
+        <li><a href="about.html">About Emi</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html">Studio Visits</a></li>
+        <li><a href="contact.html">Shipping &amp; Returns</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Earth &amp; Kiln. All pieces are one-of-a-kind.
+  </div>
+</footer>
+
+</body>
+</html>

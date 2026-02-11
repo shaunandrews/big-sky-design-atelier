@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>book a class — shun (旬)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Karla:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #ffffff;
+      --warm-white: #faf8f5;
+      --stone: #f2efe9;
+      --ink: #2c2c2a;
+      --charcoal: #4a4a46;
+      --earth: #8a8680;
+      --sand: #c4bfb6;
+      --bamboo: #a69478;
+      --miso: #c8a96e;
+      --clay: #8b7355;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.8;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+    }
+
+    .logo {
+      font-family: 'Cormorant', serif;
+      font-weight: 400;
+      font-size: 22px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .logo span { font-size: 14px; color: var(--earth); margin-left: 6px; }
+
+    nav ul { list-style: none; display: flex; gap: 32px; }
+
+    nav a {
+      font-family: 'Karla', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      text-decoration: none;
+      color: var(--earth);
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+      transition: color 0.3s ease;
+    }
+
+    nav ul a:hover { color: var(--ink); }
+    nav ul a.active { color: var(--ink); border-bottom: 1px solid var(--bamboo); padding-bottom: 2px; }
+
+    /* LAYOUT */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .page-header {
+      padding-top: 160px;
+      padding-bottom: 80px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-family: 'Cormorant', serif;
+      font-weight: 300;
+      font-size: 48px;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    .page-header p {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 16px;
+      color: var(--earth);
+      margin-bottom: 40px;
+    }
+
+    .divider-thin {
+      width: 60px;
+      height: 1px;
+      background: var(--sand);
+      margin: 0 auto;
+    }
+
+    /* BOOKING LAYOUT */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 80px;
+      padding-bottom: 120px;
+    }
+
+    /* FORM */
+    .booking-form { max-width: 560px; }
+
+    .form-group {
+      margin-bottom: 40px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      color: var(--earth);
+      text-transform: lowercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 16px;
+      color: var(--ink);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--sand);
+      padding: 12px 0;
+      outline: none;
+      transition: border-color 0.3s ease;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 0;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-bottom-color: var(--bamboo);
+    }
+
+    .form-group select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%238a8680' stroke-width='1'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 4px center;
+      padding-right: 24px;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+      line-height: 1.6;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      font-family: 'Karla', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: lowercase;
+      color: var(--white);
+      background: var(--ink);
+      border: none;
+      padding: 14px 32px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn-primary:hover { background: var(--charcoal); }
+
+    /* SIDE NOTE */
+    .side-note {
+      padding-top: 16px;
+    }
+
+    .side-note p {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: var(--earth);
+      line-height: 1.9;
+    }
+
+    .side-note .accent-line {
+      width: 1px;
+      height: 40px;
+      background: var(--bamboo);
+      margin-bottom: 32px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--sand);
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      color: var(--earth);
+      line-height: 2;
+    }
+
+    footer .footer-logo {
+      font-family: 'Cormorant', serif;
+      font-weight: 400;
+      font-size: 18px;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    footer svg {
+      display: block;
+      margin: 24px auto 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .booking-layout {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+      .side-note .accent-line { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 20px 24px; }
+      nav ul { gap: 20px; }
+      .container { padding: 0 24px; }
+      .page-header { padding-top: 120px; padding-bottom: 60px; }
+      .page-header h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">SHUN <span>旬</span></a>
+    <ul>
+      <li><a href="index.html">home</a></li>
+      <li><a href="workshops.html">workshops</a></li>
+      <li><a href="kitchen.html">the kitchen</a></li>
+      <li><a href="about.html">about</a></li>
+      <li><a href="book.html" class="active">book a class</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>book a class</h1>
+      <p>small groups, focused attention, seasonal ingredients</p>
+      <div class="divider-thin"></div>
+    </div>
+
+    <div class="booking-layout">
+      <form class="booking-form">
+
+        <div class="form-group">
+          <label>workshop</label>
+          <select>
+            <option value="" disabled selected>select a workshop</option>
+            <option>knife skills fundamentals — mar 8 — $95</option>
+            <option>spring fermentation — mar 15 — $120</option>
+            <option>handmade pasta — mar 22 — $110</option>
+            <option>japanese home cooking — mar 29 — $130</option>
+            <option>sourdough intensive — apr 5 — $150</option>
+            <option>spring vegetables — apr 12 — $95</option>
+            <option>fish butchery — apr 19 — $160</option>
+            <option>weekend bread — apr 26 — $115</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>preferred date</label>
+          <select>
+            <option value="" disabled selected>select a date</option>
+            <option>saturday, march 8</option>
+            <option>saturday, march 15</option>
+            <option>saturday, march 22</option>
+            <option>saturday, march 29</option>
+            <option>saturday, april 5</option>
+            <option>saturday, april 12</option>
+            <option>saturday, april 19</option>
+            <option>saturday, april 26</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>number of guests</label>
+          <select>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>name</label>
+          <input type="text" placeholder="">
+        </div>
+
+        <div class="form-group">
+          <label>email</label>
+          <input type="email" placeholder="">
+        </div>
+
+        <div class="form-group">
+          <label>phone</label>
+          <input type="tel" placeholder="">
+        </div>
+
+        <div class="form-group">
+          <label>dietary notes</label>
+          <textarea placeholder="allergies, restrictions, preferences"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">reserve your place</button>
+
+      </form>
+
+      <aside class="side-note">
+        <div class="accent-line"></div>
+        <p>
+          classes are limited to 6–8 guests. we recommend booking at least two weeks in advance. full refund with 48 hours notice.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-logo">SHUN <span style="color: var(--earth);">旬</span></div>
+      <p>
+        412 cedar street, studio 2b<br>
+        tuesday–saturday · 9am–5pm<br>
+        hello@shun.kitchen
+      </p>
+      <svg width="24" height="32" viewBox="0 0 24 32" fill="none" stroke="#8a8680" stroke-width="1.2">
+        <path d="M12 2 C12 2 8 8 8 14 C8 18 10 22 12 26 C14 22 16 18 16 14 C16 8 12 2 12 2Z"/>
+        <line x1="12" y1="26" x2="12" y2="30"/>
+      </svg>
+    </div>
+  </footer>
+
+</body>
+</html>

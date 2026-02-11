@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHROMATIC INK — Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CHROMATIC INK — Home Page
+   Swiss International × Psychedelia
+   ============================================ */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Backgrounds */
+  --white: #ffffff;
+  --off-white: #f7f7f7;
+  --cream: #f2f0ec;
+
+  /* Text & Structure */
+  --black: #0a0a0a;
+  --dark-gray: #2a2a2a;
+  --mid-gray: #7a7a7a;
+  --light-gray: #d0d0d0;
+  --grid-line: #0a0a0a;
+
+  /* Psychedelic Accents */
+  --magenta: #ff00ff;
+  --cyan: #00ffff;
+  --hot-pink: #ff1493;
+  --electric-green: #39ff14;
+  --orange: #ff6600;
+  --violet: #8b00ff;
+  --acid-yellow: #ccff00;
+  --deep-blue: #0000ff;
+
+  /* Gradient Presets */
+  --gradient-psychedelic-1: linear-gradient(135deg, #ff00ff, #00ffff, #39ff14, #ff1493);
+  --gradient-psychedelic-2: linear-gradient(270deg, #ff6600, #8b00ff, #00ffff, #ff00ff);
+  --gradient-psychedelic-3: linear-gradient(45deg, #ccff00, #0000ff, #ff00ff, #ff6600);
+  --gradient-radial: radial-gradient(circle, #ff00ff, #00ffff, #39ff14, #0000ff);
+  --gradient-conic: conic-gradient(from 0deg at 50% 50%, #ff00ff, #00ffff, #39ff14, #ff6600, #8b00ff, #ccff00, #0000ff, #ff00ff);
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ---- Container ---- */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* ---- Gradient Text Utility ---- */
+.gradient-text {
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   1. NAVIGATION
+   ============================================ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 72px;
+  background: var(--white);
+  border-bottom: 1px solid var(--grid-line);
+  display: flex;
+  align-items: center;
+}
+
+nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.nav-logo {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--black);
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 4px 0;
+}
+
+.nav-links a:hover {
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links a.active {
+  border-bottom: 2px solid;
+  border-image: var(--gradient-psychedelic-1) 1;
+}
+
+/* ============================================
+   2. HERO
+   ============================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 72px;
+  overflow: hidden;
+}
+
+/* Swiss grid overlay */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Conic gradient burst — contained in one grid zone */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 15%;
+  right: 10%;
+  width: 320px;
+  height: 320px;
+  background: var(--gradient-conic);
+  opacity: 0.08;
+  border-radius: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+}
+
+.hero h1 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 24px;
+}
+
+.hero-subtitle {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--mid-gray);
+  margin-bottom: 48px;
+}
+
+.btn-primary {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  background: var(--black);
+  padding: 16px 32px;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+  background: var(--gradient-psychedelic-1);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   3. STUDIO PHILOSOPHY
+   ============================================ */
+.philosophy {
+  padding: 120px 0;
+  position: relative;
+}
+
+.philosophy .container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+.philosophy-content {
+  grid-column: 1 / 9;
+}
+
+.philosophy h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--black);
+  margin-bottom: 40px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--grid-line);
+  display: inline-block;
+}
+
+.philosophy h2:hover {
+  border-image: var(--gradient-psychedelic-1) 1;
+}
+
+.philosophy-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--dark-gray);
+  max-width: 65ch;
+}
+
+.philosophy-text p {
+  margin-bottom: 24px;
+}
+
+.philosophy-text p:last-child {
+  margin-bottom: 0;
+}
+
+.philosophy-meta {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mid-gray);
+  margin-top: 32px;
+}
+
+/* ============================================
+   4. FEATURED ARTIST SPOTLIGHT
+   ============================================ */
+.artist-spotlight {
+  padding: 120px 0;
+  background: var(--off-white);
+  position: relative;
+}
+
+/* Subtle grid lines on this section */
+.artist-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent calc(100% / 12 - 1px),
+      var(--grid-line) calc(100% / 12 - 1px),
+      var(--grid-line) calc(100% / 12)
+    );
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.artist-spotlight .container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.artist-spotlight h2 {
+  grid-column: 1 / -1;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--black);
+  margin-bottom: 40px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--grid-line);
+  display: inline-block;
+}
+
+.artist-card {
+  grid-column: 1 / 7;
+  border: 1px solid var(--grid-line);
+  background: var(--white);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.artist-card:hover {
+  border-image: var(--gradient-psychedelic-1) 1;
+}
+
+/* Moiré overlay on hover */
+.artist-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 3px,
+      rgba(255, 0, 255, 0.3) 3px,
+      rgba(255, 0, 255, 0.3) 4px
+    ),
+    repeating-linear-gradient(
+      87deg,
+      transparent 0px,
+      transparent 3px,
+      rgba(0, 255, 255, 0.3) 3px,
+      rgba(0, 255, 255, 0.3) 4px
+    );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.artist-card:hover::after {
+  opacity: 0.06;
+}
+
+.artist-portrait {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--gradient-psychedelic-2);
+  opacity: 0.7;
+}
+
+.artist-card:hover .artist-portrait {
+  opacity: 1;
+}
+
+.artist-info {
+  grid-column: 8 / 12;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.artist-info h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 0.02em;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+
+.artist-specialty {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mid-gray);
+  margin-bottom: 24px;
+}
+
+.artist-bio {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--dark-gray);
+  max-width: 65ch;
+}
+
+.artist-link {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--black);
+  text-decoration: none;
+  margin-top: 24px;
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--black);
+  transition: all 0.3s ease;
+}
+
+.artist-link:hover {
+  background: var(--gradient-psychedelic-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  border-image: var(--gradient-psychedelic-1) 1;
+}
+
+/* ============================================
+   5. GRADIENT BAND DIVIDER
+   ============================================ */
+.gradient-divider {
+  width: 100%;
+  height: 6px;
+  background: var(--gradient-psychedelic-1);
+}
+
+/* ============================================
+   6. BOOKING CTA BAND
+   ============================================ */
+.booking-cta {
+  padding: 120px 0;
+  text-align: center;
+  position: relative;
+}
+
+/* Grid behind CTA */
+.booking-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.booking-cta .container {
+  position: relative;
+  z-index: 1;
+}
+
+.booking-cta h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 3.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+
+.booking-cta-sub {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--mid-gray);
+  margin-bottom: 40px;
+}
+
+/* ============================================
+   7. FOOTER
+   ============================================ */
+footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 80px 0 48px;
+  border-top: 2px solid;
+  border-image: var(--gradient-psychedelic-1) 1;
+}
+
+footer .container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.footer-col h4 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+
+.footer-col p,
+.footer-col li,
+.footer-col a {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.8;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: var(--white);
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col .studio-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+
+.footer-col .studio-tagline {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+}
+
+.footer-bottom {
+  grid-column: 1 / -1;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.05em;
+}
+
+/* ============================================
+   RESPONSIVE — 1024px
+   ============================================ */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 32px;
+  }
+
+  .hero h1 {
+    font-size: 5rem;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .philosophy-content {
+    grid-column: 1 / 10;
+  }
+
+  .artist-card {
+    grid-column: 1 / 7;
+  }
+
+  .artist-info {
+    grid-column: 7 / 12;
+  }
+
+  .booking-cta h2 {
+    font-size: 2.5rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE — 768px
+   ============================================ */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 3.5rem;
+  }
+
+  .hero::after {
+    width: 200px;
+    height: 200px;
+    top: 10%;
+    right: 5%;
+  }
+
+  .philosophy,
+  .artist-spotlight,
+  .booking-cta {
+    padding: 80px 0;
+  }
+
+  .philosophy-content {
+    grid-column: 1 / -1;
+  }
+
+  .artist-spotlight .container {
+    grid-template-columns: 1fr;
+  }
+
+  .artist-spotlight h2 {
+    grid-column: 1;
+  }
+
+  .artist-card {
+    grid-column: 1;
+  }
+
+  .artist-info {
+    grid-column: 1;
+    padding: 0;
+  }
+
+  .booking-cta h2 {
+    font-size: 2rem;
+  }
+
+  footer .container {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 24px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav>
+  <div class="container">
+    <a href="#" class="nav-logo">Chromatic Ink</a>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">Artists</a></li>
+      <li><a href="#">Portfolio</a></li>
+      <li><a href="#">Flash</a></li>
+      <li><a href="#">Booking</a></li>
+      <li><a href="#">Aftercare</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Chromatic<br>Ink</h1>
+    <p class="hero-subtitle">Precision tattooing &mdash; where Swiss order meets psychedelic color</p>
+    <a href="#" class="btn-primary">Book a Session</a>
+  </div>
+</section>
+
+<!-- ========== STUDIO PHILOSOPHY ========== -->
+<section class="philosophy">
+  <div class="container">
+    <div class="philosophy-content">
+      <h2>Studio Philosophy</h2>
+      <div class="philosophy-text">
+        <p>We believe every tattoo is an act of collision — between the mathematical and the organic, between permanence and chaos, between the grid and the gradient. Our artists approach skin the way Müller-Brockmann approached the poster: with absolute precision, rigorous structure, and an unwavering belief that constraint is the foundation of creative freedom.</p>
+        <p>At Chromatic Ink, we don't choose between clinical technique and wild expression. We demand both. Every line is placed with Swiss precision. Every color is mixed to vibrate. The result is work that holds together at any distance — structured enough to read as design, alive enough to pulse with the energy that made you want it in the first place.</p>
+        <p>This is not a tattoo parlor. This is a design studio that works in skin.</p>
+      </div>
+      <p class="philosophy-meta">Est. 2019 — Brooklyn, New York</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GRADIENT DIVIDER ========== -->
+<div class="gradient-divider"></div>
+
+<!-- ========== FEATURED ARTIST SPOTLIGHT ========== -->
+<section class="artist-spotlight">
+  <div class="container">
+    <h2>Featured Artist</h2>
+    <div class="artist-card">
+      <div class="artist-portrait"></div>
+    </div>
+    <div class="artist-info">
+      <h3>Maren Voss</h3>
+      <p class="artist-specialty">Geometric &times; Psychedelic Color</p>
+      <p class="artist-bio">Maren's work lives at the intersection of sacred geometry and chromatic intensity. Trained in graphic design at Basel before turning to tattoo, she brings a typographer's eye for proportion and a colorist's instinct for vibration. Her pieces are architectural — and they glow.</p>
+      <a href="#" class="artist-link">View Portfolio &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GRADIENT DIVIDER ========== -->
+<div class="gradient-divider"></div>
+
+<!-- ========== BOOKING CTA ========== -->
+<section class="booking-cta">
+  <div class="container">
+    <h2>Ready to Begin?</h2>
+    <p class="booking-cta-sub">Consultations are free &mdash; book yours today</p>
+    <a href="#" class="btn-primary">Book a Session</a>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-col">
+      <p class="studio-name">Chromatic Ink</p>
+      <p class="studio-tagline">Precision tattooing where Swiss order meets psychedelic color. Brooklyn, NY.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Artists</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Flash</a></li>
+        <li><a href="#">Booking</a></li>
+        <li><a href="#">Aftercare</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>142 Wythe Avenue<br>Brooklyn, NY 11249</p>
+      <p style="margin-top: 12px;">hello@chromaticink.com<br>+1 (718) 555-0194</p>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <p>Mon — Fri: 11:00 — 20:00<br>Saturday: 11:00 — 18:00<br>Sunday: Closed</p>
+      <p style="margin-top: 12px;">Walk-ins welcome<br>by availability</p>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Chromatic Ink. All rights reserved. &mdash; Design is the grid. Color is the soul.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
