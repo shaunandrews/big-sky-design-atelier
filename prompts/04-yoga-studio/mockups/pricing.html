@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — Soft Riot Yoga</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #F5F0E6;
+  --bg-white: #FFFDF7;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A4A;
+  --text-muted: #8A8577;
+  --riso-coral: #E8385D;
+  --riso-blue: #2D5BE3;
+  --riso-yellow: #F5C542;
+  --riso-coral-light: #FCEEF1;
+  --riso-blue-light: #EBF0FC;
+  --riso-yellow-light: #FDF6E0;
+  --riso-overlap: #8B3FA0;
+  --border: #D4CFC3;
+  --border-heavy: #1A1A1A;
+  --max-width: 1200px;
+  --section-padding: 80px;
+  --gutter: 24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  pointer-events: none;
+  z-index: 1000;
+  mix-blend-mode: multiply;
+}
+
+/* Registration marks */
+body::after {
+  content: '⊕';
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  font-size: 1rem;
+  color: var(--riso-coral);
+  opacity: 0.3;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ─── NAVIGATION ─── */
+nav {
+  padding: 20px 0;
+  border-bottom: 2px solid var(--border-heavy);
+  position: relative;
+}
+nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  color: var(--text-primary);
+  position: relative;
+}
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: -2px;
+  right: -2px;
+  height: 4px;
+  background: var(--riso-coral);
+}
+
+/* ─── PAGE HEADER ─── */
+.page-header {
+  padding: 80px 0 60px;
+  text-align: center;
+  position: relative;
+}
+.page-header h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 8vw, 5rem);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--riso-coral);
+  position: relative;
+  display: inline-block;
+}
+.page-header h1::before {
+  content: 'HONEST PRICING';
+  position: absolute;
+  top: 2px;
+  left: -3px;
+  color: var(--riso-blue);
+  opacity: 0.4;
+  z-index: -1;
+}
+.page-header .subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-top: 16px;
+  letter-spacing: 0.02em;
+}
+
+/* Registration mark left */
+.page-header::before {
+  content: '◎';
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  opacity: 0.3;
+}
+
+/* ─── SECTIONS ─── */
+section { padding: var(--section-padding) 0; position: relative; }
+.section-divider {
+  border: none;
+  border-top: 2px solid var(--border-heavy);
+  margin: 0;
+}
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+/* ─── DROP-IN ─── */
+.drop-in {
+  text-align: center;
+  padding: 60px 0 40px;
+}
+.drop-in-price {
+  display: inline-block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 7vw, 4.5rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  border: 4px solid var(--border-heavy);
+  padding: 16px 40px;
+  position: relative;
+  transform: rotate(-1deg);
+}
+.drop-in-price::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--border-heavy);
+}
+.first-free {
+  display: inline-block;
+  margin-top: 24px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: var(--riso-coral);
+  color: white;
+  padding: 8px 24px;
+  transform: rotate(2deg);
+  border: 3px solid var(--border-heavy);
+}
+
+/* ─── CLASS PACKAGES ─── */
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--gutter);
+  max-width: 900px;
+  margin: 0 auto;
+}
+.rate-card {
+  background: var(--bg-white);
+  border: 3px solid var(--border-heavy);
+  padding: 32px 28px;
+  text-align: center;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+.rate-card:hover { transform: rotate(0deg) !important; }
+.rate-card:nth-child(1) { transform: rotate(-1.5deg); }
+.rate-card:nth-child(2) { transform: rotate(0.8deg); }
+.rate-card:nth-child(3) { transform: rotate(-0.5deg); }
+.rate-card .card-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.rate-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+.rate-card .price {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 3.2rem;
+  line-height: 1;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.rate-card .per-class {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--riso-coral);
+  margin-bottom: 16px;
+}
+.rate-card .expiry {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+/* ─── UNLIMITED MEMBERSHIPS ─── */
+.memberships-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.membership-card {
+  background: var(--bg-white);
+  border: 3px solid var(--border-heavy);
+  padding: 40px 32px;
+  text-align: center;
+  position: relative;
+}
+.membership-card.featured {
+  border-color: var(--riso-coral);
+  border-width: 4px;
+}
+.membership-card.featured::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: var(--riso-coral);
+}
+.best-value {
+  position: absolute;
+  top: -16px;
+  right: -12px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--riso-coral);
+  border: 3px solid var(--riso-coral);
+  padding: 6px 14px;
+  transform: rotate(6deg);
+  background: var(--bg-primary);
+  z-index: 2;
+}
+.best-value::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--riso-coral);
+}
+.membership-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+}
+.membership-card .price {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 3.8rem;
+  line-height: 1;
+  color: var(--text-primary);
+}
+.membership-card .price-period {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+.membership-card .details {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+/* ─── COMMUNITY PRICING ─── */
+.community {
+  background: var(--riso-yellow-light);
+  position: relative;
+  padding: 80px 0;
+}
+.community::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.community .section-title { color: var(--text-primary); }
+.community-intro {
+  max-width: 640px;
+  margin: 0 auto 40px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.pull-quote {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  color: var(--riso-coral);
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 48px;
+  padding: 24px 32px;
+  border-left: 5px solid var(--riso-coral);
+  transform: rotate(-0.5deg);
+  line-height: 1.4;
+}
+.community-rates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.community-card {
+  background: var(--bg-white);
+  border: 2px solid var(--border-heavy);
+  padding: 28px 24px;
+  text-align: center;
+}
+.community-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+.community-card .price {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--riso-blue);
+}
+.community-card .price-period {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.community-note {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ─── STUDENT/SENIOR ─── */
+.discount-box {
+  max-width: 600px;
+  margin: 0 auto;
+  border: 2px solid var(--border-heavy);
+  padding: 28px 32px;
+  text-align: center;
+  background: var(--bg-white);
+}
+.discount-box h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.discount-box p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 2px solid var(--border-heavy);
+  padding: 40px 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.footer-col { min-width: 180px; }
+.footer-col h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.footer-col p, .footer-col a { color: var(--text-muted); text-decoration: none; }
+.colophon {
+  text-align: center;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+/* Halftone decoration */
+.halftone-deco {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background-image: radial-gradient(circle, var(--riso-coral) 1px, transparent 1px);
+  background-size: 6px 6px;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  :root { --section-padding: 56px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.75rem; }
+  .packages-grid, .memberships-grid, .community-rates { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
+  .rate-card:nth-child(1), .rate-card:nth-child(2), .rate-card:nth-child(3) { transform: none; }
+  .footer-inner { flex-direction: column; }
+}
+@media (max-width: 480px) {
+  :root { --section-padding: 40px; --gutter: 16px; }
+  .logo { font-size: 1.1rem; }
+  .nav-links { gap: 12px; }
+  .drop-in-price { font-size: 2.5rem; padding: 12px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="container">
+    <a href="index.html" class="logo">Soft Riot Yoga</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="pricing.html" class="active">Pricing</a></li>
+      <li><a href="teachers.html">Teachers</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<header class="page-header">
+  <div class="container">
+    <h1 data-text="HONEST PRICING">HONEST PRICING</h1>
+    <p class="subtitle">No hidden fees. No contracts. Just yoga.</p>
+  </div>
+  <!-- Halftone decoration -->
+  <div class="halftone-deco" style="top: -40px; right: 5%; width: 200px; height: 200px;"></div>
+</header>
+
+<hr class="section-divider">
+
+<!-- Drop-in Rates -->
+<section class="drop-in">
+  <div class="container">
+    <div class="drop-in-price">$18 / Drop-In</div>
+    <br>
+    <div class="first-free">★ First Class Free ★</div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- Class Packages -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Class Packages</h2>
+    <div class="packages-grid">
+      <div class="rate-card">
+        <div class="card-label">Starter</div>
+        <h3>5-Class Pack</h3>
+        <div class="price">$75</div>
+        <div class="per-class">$15 / class</div>
+        <div class="expiry">Expires in 2 months</div>
+      </div>
+      <div class="rate-card">
+        <div class="card-label">Popular</div>
+        <h3>10-Class Pack</h3>
+        <div class="price">$140</div>
+        <div class="per-class">$14 / class</div>
+        <div class="expiry">Expires in 4 months</div>
+      </div>
+      <div class="rate-card">
+        <div class="card-label">Committed</div>
+        <h3>20-Class Pack</h3>
+        <div class="price">$250</div>
+        <div class="per-class">$12.50 / class</div>
+        <div class="expiry">Expires in 6 months</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- Unlimited Memberships -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Unlimited Memberships</h2>
+    <div class="memberships-grid">
+      <div class="membership-card">
+        <h3>Monthly Unlimited</h3>
+        <div class="price">$129</div>
+        <div class="price-period">/ month</div>
+        <div class="details">Cancel anytime. No commitment.<br>Includes all regular classes.</div>
+      </div>
+      <div class="membership-card featured">
+        <span class="best-value">Best Value</span>
+        <h3>Annual Unlimited</h3>
+        <div class="price">$109</div>
+        <div class="price-period">/ month (billed annually)</div>
+        <div class="details">$1,308 / year — save $240.<br>All classes + 2 free workshops.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Community Pricing -->
+<section class="community">
+  <div class="container">
+    <h2 class="section-title">Yoga for Everyone</h2>
+    <div class="pull-quote">"We believe cost should never be a barrier to practice."</div>
+    <p class="community-intro">
+      Our community rates exist because yoga belongs to everyone — not just those who can pay full price. This isn't charity. It's our philosophy. No proof required, no questions asked. Take what you need.
+    </p>
+    <div class="community-rates">
+      <div class="community-card">
+        <h3>Community Drop-In</h3>
+        <div class="price">$10</div>
+        <div class="price-period">per class</div>
+      </div>
+      <div class="community-card">
+        <h3>Community Monthly</h3>
+        <div class="price">$79</div>
+        <div class="price-period">/ month unlimited</div>
+      </div>
+    </div>
+    <p class="community-note">Sliding scale available — just ask at the front desk or email us. We'll figure it out together.</p>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- Student / Senior Discount -->
+<section>
+  <div class="container">
+    <div class="discount-box">
+      <h3>Students &amp; Seniors</h3>
+      <p>15% off all packages and memberships with valid ID. Applies to drop-ins too — just mention it at check-in. Combinable with nothing else because we already made it cheap.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Soft Riot Yoga</h4>
+        <p>247 Inkwell Street<br>Portland, OR 97214</p>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <p>Mon–Fri 6:30am–9pm<br>Sat–Sun 8am–6pm</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>hello@softriotyoga.com<br>(503) 555-0142</p>
+      </div>
+    </div>
+    <div class="colophon">✦ Printed on recycled pixels ✦ Est. 2024 ✦ Vol. 1, Issue 4: Pricing ✦</div>
+  </div>
+</footer>
+
+</body>
+</html>

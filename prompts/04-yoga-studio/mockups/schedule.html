@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Schedule — Soft Riot Yoga</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #F5F0E6;
+  --bg-white: #FFFDF7;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A4A;
+  --text-muted: #8A8577;
+  --riso-coral: #E8385D;
+  --riso-blue: #2D5BE3;
+  --riso-yellow: #F5C542;
+  --riso-coral-light: #FCEEF1;
+  --riso-blue-light: #EBF0FC;
+  --riso-yellow-light: #FDF6E0;
+  --riso-overlap: #8B3FA0;
+  --border: #D4CFC3;
+  --border-heavy: #1A1A1A;
+  --max-width: 1200px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Grain overlay on everything */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: multiply;
+}
+
+/* ========== NAV ========== */
+nav {
+  background: var(--bg-primary);
+  border-bottom: 2px solid var(--border-heavy);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+.nav-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding-bottom: 4px;
+  position: relative;
+}
+.nav-links a.active {
+  border-bottom: 4px solid var(--riso-coral);
+  margin-bottom: -4px;
+}
+.nav-links a:hover {
+  color: var(--riso-coral);
+}
+
+/* ========== HEADER ========== */
+.page-header {
+  text-align: center;
+  padding: 80px 40px 40px;
+  position: relative;
+}
+.page-header h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text-primary);
+  position: relative;
+  display: inline-block;
+}
+.page-header h1::before {
+  content: 'WEEKLY SCHEDULE';
+  position: absolute;
+  top: 3px;
+  left: -3px;
+  color: var(--riso-blue);
+  opacity: 0.4;
+  z-index: -1;
+}
+.page-header h1::after {
+  content: 'WEEKLY SCHEDULE';
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  color: var(--riso-coral);
+  opacity: 0.3;
+  z-index: -1;
+}
+.page-subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 16px;
+  letter-spacing: 0.05em;
+}
+
+/* Halftone decorative dot cluster near header */
+.halftone-deco {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background-image: radial-gradient(circle, var(--riso-coral) 1.2px, transparent 1.2px);
+  background-size: 6px 6px;
+  opacity: 0.25;
+  top: 20px;
+  right: 8%;
+  z-index: -1;
+}
+.halftone-deco-2 {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-image: radial-gradient(circle, var(--riso-blue) 1px, transparent 1px);
+  background-size: 5px 5px;
+  opacity: 0.2;
+  top: 60px;
+  left: 5%;
+  z-index: -1;
+}
+
+/* ========== FILTER TABS ========== */
+.filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  padding: 20px 40px 0;
+  flex-wrap: wrap;
+}
+.filter-tabs span {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding-bottom: 6px;
+  cursor: default;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s;
+}
+.filter-tabs span.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--riso-coral);
+}
+.filter-tabs span:hover {
+  color: var(--riso-coral);
+}
+
+/* ========== SCHEDULE WRAPPER ========== */
+.schedule-wrapper {
+  max-width: var(--max-width);
+  margin: 40px auto 0;
+  padding: 0 40px;
+  position: relative;
+}
+
+/* Registration marks */
+.reg-mark {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  z-index: 2;
+}
+.reg-mark::before, .reg-mark::after {
+  content: '';
+  position: absolute;
+  background: var(--text-primary);
+  opacity: 0.2;
+}
+.reg-mark::before {
+  width: 1px;
+  height: 20px;
+  left: 50%;
+  top: 0;
+}
+.reg-mark::after {
+  width: 20px;
+  height: 1px;
+  top: 50%;
+  left: 0;
+}
+.reg-mark-tl { top: -10px; left: 30px; }
+.reg-mark-tr { top: -10px; right: 30px; }
+.reg-mark-bl { bottom: -10px; left: 30px; }
+.reg-mark-br { bottom: -10px; right: 30px; }
+
+/* Reg mark circles */
+.reg-mark-tl::before, .reg-mark-tr::before, .reg-mark-bl::before, .reg-mark-br::before { border-radius: 0; }
+
+/* Tape marks */
+.tape {
+  position: absolute;
+  width: 60px;
+  height: 24px;
+  background: rgba(245, 197, 66, 0.25);
+  border: 1px solid rgba(245, 197, 66, 0.15);
+  z-index: 3;
+}
+.tape-left {
+  top: -12px;
+  left: 60px;
+  transform: rotate(-8deg);
+}
+.tape-right {
+  top: -12px;
+  right: 60px;
+  transform: rotate(5deg);
+}
+
+/* ========== SCHEDULE GRID ========== */
+.schedule-container {
+  position: relative;
+  transform: rotate(-0.5deg);
+  background: var(--bg-white);
+  border: 3px solid var(--border-heavy);
+  margin: 30px 0 60px;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 100px repeat(7, 1fr);
+  width: 100%;
+}
+
+/* Header row */
+.schedule-grid .day-header {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--riso-coral);
+  text-align: center;
+  padding: 16px 8px;
+  border-bottom: 3px solid var(--border-heavy);
+  border-left: 2px solid var(--border-heavy);
+  background: var(--bg-white);
+}
+.schedule-grid .day-header:first-child {
+  border-left: none;
+  color: var(--text-muted);
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 0.7rem;
+}
+
+/* Time label */
+.time-label {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--riso-blue);
+  padding: 16px 10px;
+  border-bottom: 2px solid var(--border-heavy);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.3;
+  background: var(--bg-white);
+}
+
+/* Class cells */
+.class-cell {
+  border-left: 2px solid var(--border-heavy);
+  border-bottom: 2px solid var(--border-heavy);
+  padding: 12px 8px;
+  min-height: 90px;
+  position: relative;
+  background: var(--bg-white);
+}
+.class-cell:hover {
+  background: var(--riso-coral-light);
+}
+.class-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.class-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  margin-top: 3px;
+}
+.class-indicator.vinyasa { background: var(--riso-coral); }
+.class-indicator.yin { background: var(--riso-blue); }
+.class-indicator.restorative { background: var(--riso-yellow); }
+.class-indicator.beginner { background: var(--text-primary); }
+
+.class-teacher {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+.class-level {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+.empty-cell {
+  border-left: 2px solid var(--border-heavy);
+  border-bottom: 2px solid var(--border-heavy);
+  background: var(--bg-white);
+  min-height: 90px;
+}
+
+/* Alternating row tints */
+.schedule-grid .row-even .time-label,
+.schedule-grid .row-even .class-cell,
+.schedule-grid .row-even .empty-cell {
+  background: var(--riso-blue-light);
+}
+
+/* ========== LEGEND ========== */
+.legend {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px 40px;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+}
+
+/* ========== DROP-IN CALLOUT ========== */
+.drop-in {
+  max-width: 480px;
+  margin: 20px auto 80px;
+  padding: 28px 36px;
+  border: 3px solid var(--border-heavy);
+  text-align: center;
+  position: relative;
+  transform: rotate(1.5deg);
+  background: var(--bg-white);
+}
+.drop-in::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 2px solid var(--border-heavy);
+  pointer-events: none;
+}
+.drop-in h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--riso-coral);
+  line-height: 1.1;
+}
+.drop-in p {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+.drop-in .stamp-text {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--bg-white);
+  background: var(--riso-coral);
+  padding: 8px 24px;
+  transform: rotate(-2deg);
+}
+
+/* ========== FOOTER ========== */
+footer {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  padding: 48px 40px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  position: relative;
+}
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+}
+.footer-col h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--riso-coral);
+  margin-bottom: 12px;
+}
+.footer-col p, .footer-col a {
+  color: var(--bg-primary);
+  opacity: 0.7;
+  text-decoration: none;
+}
+.footer-colophon {
+  max-width: var(--max-width);
+  margin: 32px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(245, 240, 230, 0.15);
+  text-align: center;
+  font-size: 0.65rem;
+  opacity: 0.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .schedule-container {
+    overflow-x: auto;
+    transform: rotate(0);
+  }
+  .schedule-grid {
+    min-width: 800px;
+  }
+  nav { flex-direction: column; gap: 16px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 480px) {
+  .page-header { padding: 60px 20px 30px; }
+  .schedule-wrapper { padding: 0 16px; }
+  .legend { gap: 16px; padding: 0 20px 40px; }
+  .filter-tabs { gap: 16px; }
+  .drop-in { margin: 20px 16px 60px; }
+  nav { padding: 16px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a href="#" class="nav-logo">Soft Riot Yoga</a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#" class="active">Schedule</a></li>
+    <li><a href="#">Classes</a></li>
+    <li><a href="#">Pricing</a></li>
+    <li><a href="#">Teachers</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HEADER ===== -->
+<header class="page-header">
+  <div class="halftone-deco"></div>
+  <div class="halftone-deco-2"></div>
+  <h1>Weekly Schedule</h1>
+  <p class="page-subtitle">Feb 10 – Feb 16, 2026 &nbsp;※&nbsp; All classes are drop-in friendly</p>
+</header>
+
+<!-- ===== FILTER TABS ===== -->
+<div class="filter-tabs">
+  <span class="active">All</span>
+  <span>Vinyasa</span>
+  <span>Yin</span>
+  <span>Restorative</span>
+  <span>Beginner</span>
+</div>
+
+<!-- ===== SCHEDULE ===== -->
+<div class="schedule-wrapper">
+  <div class="reg-mark reg-mark-tl"></div>
+  <div class="reg-mark reg-mark-tr"></div>
+  <div class="reg-mark reg-mark-bl"></div>
+  <div class="reg-mark reg-mark-br"></div>
+  <div class="tape tape-left"></div>
+  <div class="tape tape-right"></div>
+
+  <div class="schedule-container">
+    <div class="schedule-grid">
+      <!-- Header Row -->
+      <div class="day-header">Time</div>
+      <div class="day-header">Mon</div>
+      <div class="day-header">Tue</div>
+      <div class="day-header">Wed</div>
+      <div class="day-header">Thu</div>
+      <div class="day-header">Fri</div>
+      <div class="day-header">Sat</div>
+      <div class="day-header">Sun</div>
+
+      <!-- Row 1: 7:00 AM -->
+      <div class="time-label">7:00<br>AM</div>
+      <div class="class-cell">
+        <div class="class-name"><span class="class-indicator vinyasa"></span>Rise &amp; Flow</div>
+        <div class="class-teacher">w/ Mika Chen</div>
+        <div class="class-level">Vinyasa · All Levels</div>
+      </div>
+      <div class="empty-cell"></div>
+      <div class="class-cell">
+        <div class="class-name"><span class="class-indicator vinyasa"></span>Rise &amp; Flow</div>
+        <div class="class-teacher">w/ Mika Chen</div>
+        <div class="class-level">Vinyasa · All Levels</div>
+      </div>
+      <div class="empty-cell"></div>
+      <div class="class-cell">
+        <div class="class-name"><span class="class-indicator vinyasa"></span>Rise &amp; Flow</div>
+        <div class="class-teacher">w/ Jay Morales</div>
+        <div class="class-level">Vinyasa · All Levels</div>
+      </div>
+      <div class="empty-cell"></div>
+      <div class="empty-cell"></div>
+
+      <!-- Row 2: 9:30 AM -->
+      <div class="time-label" style="background:var(--riso-blue-light)">9:30<br>AM</div>
+      <div class="class-cell" style="background:var(--riso-blue-light)">
+        <div class="class-name"><span class="class-indicator beginner"></span>Foundations</div>
+        <div class="class-teacher">w/ Sam Okafor</div>
+        <div class="class-level">Beginner · Intro</div>
+      </div>
+      <div class="class-cell" style="background:var(--riso-blue-light)">
+        <div class="class-name"><span class="class-indicator vinyasa"></span>Power Vinyasa</div>
+        <div class="class-teacher">w/ Jay Morales</div>
+        <div class="class-level">Vinyasa · Intermediate</div>
+      </div>
+      <div class="class-cell" style="background:var(--riso-blue-light)">
+        <div class="class-name"><span class="class-indicator yin"></span>Slow Yin</div>
+        <div class="class-teacher">w/ Priya Devi</div>
+        <div class="class-level">Yin · All Levels</div>
+      </div>
+      <div class="class-cell" style="background:var(--riso-blue-light)">
+        <div class="class-name"><span class="class-indicator vinyasa"></span>Power Vinyasa</div>
+        <div class="class-teacher">w/ Jay Morales</div>
+        <div class="class-level">Vinyasa · Intermediate</div>
+      </div>
+      <div class="class-cell" style="background:var(--riso-blue-light)">
+        <div class="class-name"><span class="class-indicator beginner"></span>Foundations</div>
+        <div class="class-teacher">w/ Sam Okafor</div>
+        <div class="class-level">Beginner · Intro</div>
+      </div>
+      <div class="class-cell" style="background:var(--riso-blue-light)">
+        <div class="class-name"><span class="class-indicator vinyasa"></span>Community Flow</div>
+        <div class="class-teacher">w/ Mika Chen</div>
+        <div class="class-level">Vinyasa · All Levels</div>
+      </div>
+      <div class="class-cell" style="background:var(--riso-blue-light)">
+        <div class="class-name"><span class="class-indicator restorative"></span>Sunday Rest</div>
+        <div class="class-teacher">w/ Priya Devi</div>
+        <div class="class-level">Restorative · All Levels</div>
+      </div>
+
+      <!-- Row 3: 12:00 PM -->
+      <div class="time-label">12:00<br>PM</div>
+      <div class="class-cell">
+        <div class="class-name"><span class="class-indicator yin"></span>Lunchtime Yin</div>
+        <div class="class-teacher">w/ Priya Devi</div>
+        <div class="class-level">Yin · All Levels</div>
+      </div>
+      <div class="empty-cell"></div>
+      <div class="class-cell">
+        <div class="class-name"><span class="class-indicator yin"></span>Lunchtime Yin</div>
+        <div class="class-teacher">w/ Priya Devi</div>
+        <div class="class-level">Yin · All Levels</div>
+      </div>
+      <div class="empty-cell"></div>
+      <div class="class-cell">
+        <div class="class-name"><span class="class-indicator restorative"></span>Restore</div>
+        <div class="class-teacher">w/ Ava Kowalski</div>
+        <div class="class-level">Restorative · Gentle</div>
+      </div>
+      <div class="empty-cell"></div>
+      <div class="class-cell">
+        <div class="class-name"><span class="class-indicator yin"></span>Deep Stretch</div>
+        <div class="class-teacher">w/ Priya Devi</div>
+        <div class="class-level">Yin · All Levels</div>
+      </div>
+
+      <!-- Row 4: 5:30 PM -->
+      <div class="time-label" style="background:var(--riso-blue-light)">5:30<br>PM</div>
+      <div class="class-cell" style="background:var(--riso-blue-light)">
+        <div class="class-name"><span class="class-indicator vinyasa"></span>After Work Flow</div>
+        <div class="class-teacher">w/ Jay Morales</div>
+        <div class="class-level">Vinyasa · All Levels</div>
+      </div>
+      <div class="class-cell" style="background:var(--riso-blue-light)">
+        <div class="class-name"><span class="class-indicator beginner"></span>Yoga 101</div>
+        <div class="class-teacher">w/ Sam Okafor</div>
+        <div class="class-level">Beginner · First-timers</div>
+      </div>
+      <div class="class-cell" style="background:var(--riso-blue-light)">
+        <div class="class-name"><span class="class-indicator vinyasa"></span>After Work Flow</div>
+        <div class="class-teacher">w/ Mika Chen</div>
+        <div class="class-level">Vinyasa · All Levels</div>
+      </div>
+      <div class="class-cell" style="background:var(--riso-blue-light)">
+        <div class="class-name"><span class="class-indicator restorative"></span>Candlelight Restore</div>
+        <div class="class-teacher">w/ Ava Kowalski</div>
+        <div class="class-level">Restorative · Gentle</div>
+      </div>
+      <div class="class-cell" style="background:var(--riso-blue-light)">
+        <div class="class-name"><span class="class-indicator vinyasa"></span>Friday Flow</div>
+        <div class="class-teacher">w/ Jay Morales</div>
+        <div class="class-level">Vinyasa · All Levels</div>
+      </div>
+      <div class="empty-cell" style="background:var(--riso-blue-light)"></div>
+      <div class="empty-cell" style="background:var(--riso-blue-light)"></div>
+
+      <!-- Row 5: 7:30 PM -->
+      <div class="time-label">7:30<br>PM</div>
+      <div class="class-cell">
+        <div class="class-name"><span class="class-indicator yin"></span>Evening Yin</div>
+        <div class="class-teacher">w/ Priya Devi</div>
+        <div class="class-level">Yin · All Levels</div>
+      </div>
+      <div class="class-cell">
+        <div class="class-name"><span class="class-indicator vinyasa"></span>Candlelight Vinyasa</div>
+        <div class="class-teacher">w/ Mika Chen</div>
+        <div class="class-level">Vinyasa · Intermediate</div>
+      </div>
+      <div class="class-cell">
+        <div class="class-name"><span class="class-indicator restorative"></span>Deep Rest</div>
+        <div class="class-teacher">w/ Ava Kowalski</div>
+        <div class="class-level">Restorative · All Levels</div>
+      </div>
+      <div class="class-cell">
+        <div class="class-name"><span class="class-indicator yin"></span>Evening Yin</div>
+        <div class="class-teacher">w/ Priya Devi</div>
+        <div class="class-level">Yin · All Levels</div>
+      </div>
+      <div class="empty-cell"></div>
+      <div class="empty-cell"></div>
+      <div class="empty-cell"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LEGEND ===== -->
+<div class="legend">
+  <div class="legend-item"><span class="legend-swatch" style="background:var(--riso-coral)"></span> Vinyasa</div>
+  <div class="legend-item"><span class="legend-swatch" style="background:var(--riso-blue)"></span> Yin</div>
+  <div class="legend-item"><span class="legend-swatch" style="background:var(--riso-yellow)"></span> Restorative</div>
+  <div class="legend-item"><span class="legend-swatch" style="background:var(--text-primary)"></span> Beginner</div>
+</div>
+
+<!-- ===== DROP-IN CALLOUT ===== -->
+<div class="drop-in">
+  <h3>First Class Free</h3>
+  <p>No commitment. No sign-up fee. Just show up 10 min early with a mat (or borrow one of ours).</p>
+  <span class="stamp-text">Drop in anytime →</span>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Soft Riot Yoga</h4>
+      <p>247 SE Division St, Studio B<br>Portland, OR 97202</p>
+      <p style="margin-top:8px;">hello@softriot.yoga</p>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <p>Mon–Fri: 6:30am–9:00pm<br>Saturday: 9:00am–1:00pm<br>Sunday: 9:00am–12:00pm</p>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <p>Sliding-scale pricing available.<br>Ask about our karma exchange<br>program (work-trade for yoga).</p>
+    </div>
+  </div>
+  <div class="footer-colophon">
+    ✦ Printed on recycled pixels &nbsp;·&nbsp; Est. 2024 &nbsp;·&nbsp; Vol. III, No. 7 &nbsp;·&nbsp; Free / Gratis / Libre ✦
+  </div>
+</footer>
+
+</body>
+</html>

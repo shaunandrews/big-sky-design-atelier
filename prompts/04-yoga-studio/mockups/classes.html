@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classes & Workshops — Soft Riot Yoga</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #F5F0E6;
+  --bg-white: #FFFDF7;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A4A;
+  --text-muted: #8A8577;
+  --riso-coral: #E8385D;
+  --riso-blue: #2D5BE3;
+  --riso-yellow: #F5C542;
+  --riso-coral-light: #FCEEF1;
+  --riso-blue-light: #EBF0FC;
+  --riso-yellow-light: #FDF6E0;
+  --riso-overlap: #8B3FA0;
+  --border: #D4CFC3;
+  --border-heavy: #1A1A1A;
+  --max-width: 1200px;
+  --section-padding: 80px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Grain overlay on everything */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: multiply;
+}
+
+/* ========== NAV ========== */
+nav {
+  background: var(--bg-primary);
+  border-bottom: 2px solid var(--border-heavy);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-primary);
+  padding-bottom: 4px;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--riso-coral); }
+
+.nav-links a.active {
+  border-bottom: 4px solid var(--riso-coral);
+  padding-bottom: 0;
+  margin-bottom: -2px;
+}
+
+/* ========== PAGE HEADER ========== */
+.page-header {
+  padding: 80px 40px 60px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  position: relative;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  position: relative;
+  display: inline-block;
+  color: var(--text-primary);
+}
+
+.page-header h1::before {
+  content: 'CLASSES & WORKSHOPS';
+  position: absolute;
+  top: 3px;
+  left: -3px;
+  color: var(--riso-blue);
+  opacity: 0.4;
+  z-index: -1;
+}
+
+.page-header h1::after {
+  content: 'CLASSES & WORKSHOPS';
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  color: var(--riso-coral);
+  opacity: 0.35;
+  z-index: -1;
+}
+
+/* Halftone decorative circle */
+.halftone-circle {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background-image: radial-gradient(circle, var(--riso-coral) 1.2px, transparent 1.2px);
+  background-size: 6px 6px;
+  opacity: 0.25;
+  z-index: -2;
+}
+
+.halftone-circle.hc1 {
+  top: -40px;
+  right: 60px;
+}
+
+.halftone-circle.hc2 {
+  width: 180px;
+  height: 180px;
+  bottom: -60px;
+  left: 40px;
+  background-image: radial-gradient(circle, var(--riso-blue) 1px, transparent 1px);
+  background-size: 5px 5px;
+  opacity: 0.2;
+}
+
+.page-header .subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 20px;
+}
+
+/* ========== CLASSES SECTION ========== */
+.section-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.classes-section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px var(--section-padding);
+}
+
+/* Collage grid — intentionally messy */
+.class-collage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 32px;
+  position: relative;
+}
+
+/* ========== CLASS CARD ========== */
+.class-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  padding: 36px 28px 28px;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.class-card:hover {
+  z-index: 2;
+}
+
+/* Tape marks */
+.class-card::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  width: 60px;
+  height: 18px;
+  background: rgba(245, 197, 66, 0.35);
+  border: 1px solid rgba(212, 207, 195, 0.4);
+  z-index: 3;
+}
+
+/* Accent stripe */
+.class-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+}
+
+/* Rotations & offsets per card */
+.class-card:nth-child(1) { transform: rotate(-1.2deg); margin-top: 0; }
+.class-card:nth-child(2) { transform: rotate(0.8deg); margin-top: 20px; }
+.class-card:nth-child(3) { transform: rotate(-0.5deg); margin-top: -10px; }
+.class-card:nth-child(4) { transform: rotate(1.5deg); margin-top: -15px; }
+.class-card:nth-child(5) { transform: rotate(-0.8deg); margin-top: 10px; }
+.class-card:nth-child(6) { transform: rotate(1deg); margin-top: -5px; }
+
+.class-card:nth-child(1):hover { transform: rotate(-1.2deg) translateY(-4px); }
+.class-card:nth-child(2):hover { transform: rotate(0.8deg) translateY(-4px); }
+.class-card:nth-child(3):hover { transform: rotate(-0.5deg) translateY(-4px); }
+.class-card:nth-child(4):hover { transform: rotate(1.5deg) translateY(-4px); }
+.class-card:nth-child(5):hover { transform: rotate(-0.8deg) translateY(-4px); }
+.class-card:nth-child(6):hover { transform: rotate(1deg) translateY(-4px); }
+
+/* Accent colors per card */
+.class-card.accent-coral::after { background: var(--riso-coral); }
+.class-card.accent-blue::after { background: var(--riso-blue); }
+.class-card.accent-yellow::after { background: var(--riso-yellow); }
+.class-card.accent-purple::after { background: var(--riso-overlap); }
+.class-card.accent-coral .card-tag { color: var(--riso-coral); border-color: var(--riso-coral); }
+.class-card.accent-blue .card-tag { color: var(--riso-blue); border-color: var(--riso-blue); }
+.class-card.accent-yellow .card-tag { color: #C49A00; border-color: var(--riso-yellow); }
+.class-card.accent-purple .card-tag { color: var(--riso-overlap); border-color: var(--riso-overlap); }
+
+.class-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.class-card .card-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  line-height: 1.65;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.card-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1.5px solid;
+  display: inline-block;
+}
+
+.card-expect {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.card-expect strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* ========== PULL QUOTE ========== */
+.pull-quote {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 60px 60px;
+  text-align: center;
+  position: relative;
+}
+
+.pull-quote blockquote {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--riso-coral);
+  transform: rotate(-1.5deg);
+  display: inline-block;
+  position: relative;
+}
+
+.pull-quote blockquote::before {
+  content: '✦';
+  position: absolute;
+  top: -30px;
+  left: -30px;
+  font-size: 1.5rem;
+  color: var(--riso-blue);
+  opacity: 0.5;
+}
+
+.pull-quote blockquote::after {
+  content: '✦';
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  font-size: 1.2rem;
+  color: var(--riso-yellow);
+  opacity: 0.6;
+}
+
+/* ========== TORN PAPER DIVIDER ========== */
+.torn-edge {
+  height: 40px;
+  background: var(--bg-primary);
+  position: relative;
+  margin: 20px 0;
+}
+
+.torn-edge::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 40px;
+  background: var(--bg-primary);
+  clip-path: polygon(
+    0% 60%, 2% 40%, 4% 55%, 7% 35%, 10% 50%, 13% 30%, 16% 55%, 19% 25%, 22% 50%,
+    25% 35%, 28% 60%, 31% 30%, 34% 50%, 37% 40%, 40% 60%, 43% 25%, 46% 55%,
+    49% 35%, 52% 50%, 55% 30%, 58% 60%, 61% 35%, 64% 55%, 67% 25%, 70% 50%,
+    73% 40%, 76% 60%, 79% 30%, 82% 55%, 85% 35%, 88% 50%, 91% 30%, 94% 55%,
+    97% 40%, 100% 55%, 100% 100%, 0% 100%
+  );
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--text-primary);
+  opacity: 0.06;
+}
+
+/* ========== WORKSHOPS SECTION ========== */
+.workshops-section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 40px var(--section-padding);
+}
+
+.workshop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px;
+}
+
+.workshop-card {
+  background: var(--bg-white);
+  border: 3px solid var(--border-heavy);
+  padding: 40px 32px 32px;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.workshop-card:nth-child(1) { transform: rotate(1deg); }
+.workshop-card:nth-child(2) { transform: rotate(-1.5deg); }
+.workshop-card:nth-child(3) { transform: rotate(-0.7deg); }
+.workshop-card:nth-child(4) { transform: rotate(1.8deg); }
+
+.workshop-card:hover { z-index: 2; }
+.workshop-card:nth-child(1):hover { transform: rotate(1deg) scale(1.02); }
+.workshop-card:nth-child(2):hover { transform: rotate(-1.5deg) scale(1.02); }
+.workshop-card:nth-child(3):hover { transform: rotate(-0.7deg) scale(1.02); }
+.workshop-card:nth-child(4):hover { transform: rotate(1.8deg) scale(1.02); }
+
+.workshop-card .ws-date {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.workshop-card .ws-month {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.workshop-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+  line-height: 1.15;
+}
+
+.workshop-card .ws-details {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+.workshop-card .ws-time {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* Workshop accent corners */
+.workshop-card:nth-child(1) { border-color: var(--riso-coral); }
+.workshop-card:nth-child(1) .ws-date { color: var(--riso-coral); }
+.workshop-card:nth-child(2) { border-color: var(--riso-blue); }
+.workshop-card:nth-child(2) .ws-date { color: var(--riso-blue); }
+.workshop-card:nth-child(3) { border-color: var(--riso-yellow); border-width: 3px; }
+.workshop-card:nth-child(3) .ws-date { color: #C49A00; }
+.workshop-card:nth-child(4) { border-color: var(--riso-overlap); }
+.workshop-card:nth-child(4) .ws-date { color: var(--riso-overlap); }
+
+.btn-stamp {
+  display: inline-block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 10px 22px;
+  background: var(--riso-coral);
+  color: white;
+  border: 3px solid var(--border-heavy);
+  text-decoration: none;
+  transform: rotate(-1deg);
+  transition: background 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+
+.btn-stamp:hover {
+  background: var(--riso-blue);
+  transform: rotate(0deg);
+}
+
+/* ========== TEACHER TRAINING BANNER ========== */
+.tt-banner {
+  max-width: 900px;
+  margin: 20px auto 0;
+  padding: 50px 60px;
+  background: var(--bg-white);
+  border: 4px double var(--border-heavy);
+  outline: 2px solid var(--border-heavy);
+  outline-offset: 6px;
+  position: relative;
+  transform: rotate(-0.8deg);
+  text-align: center;
+}
+
+.tt-banner::before {
+  content: '※ ※ ※';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  letter-spacing: 0.5em;
+}
+
+.tt-banner h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.tt-banner .tt-sub {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--riso-coral);
+  margin-bottom: 20px;
+}
+
+.tt-banner p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 550px;
+  margin: 0 auto 24px;
+}
+
+/* ========== FAQ ========== */
+.faq-section {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--section-padding) 40px;
+}
+
+.faq-item {
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item:last-child { border-bottom: none; }
+
+.faq-item dt {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+  position: relative;
+  padding-left: 24px;
+}
+
+.faq-item dt::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--riso-coral);
+}
+
+.faq-item dd {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  padding-left: 24px;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  border-top: 3px solid var(--border-heavy);
+  padding: 40px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.footer-inner strong {
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.footer-colophon {
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  letter-spacing: 0.05em;
+}
+
+/* ========== DECORATIVE ========== */
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; flex-direction: column; gap: 12px; }
+  .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .page-header { padding: 50px 20px 40px; }
+  .classes-section, .workshops-section, .faq-section { padding-left: 20px; padding-right: 20px; }
+  .class-collage { grid-template-columns: 1fr; gap: 40px; }
+  .class-card:nth-child(n) { margin-top: 0; }
+  .workshop-grid { grid-template-columns: 1fr; }
+  .tt-banner { padding: 40px 24px; margin-left: 20px; margin-right: 20px; transform: rotate(0); }
+  .footer-inner { grid-template-columns: 1fr; gap: 24px; }
+  .pull-quote { padding: 30px 20px 40px; }
+  .halftone-circle { display: none; }
+}
+
+@media (max-width: 480px) {
+  .page-header h1 { font-size: 2rem; }
+  .workshop-card .ws-date { font-size: 2rem; }
+  .workshop-card h3 { font-size: 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ======== NAVIGATION ======== -->
+<nav>
+  <a href="#" class="nav-logo">Soft Riot Yoga</a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Schedule</a></li>
+    <li><a href="#" class="active">Classes</a></li>
+    <li><a href="#">Pricing</a></li>
+    <li><a href="#">Teachers</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ======== PAGE HEADER ======== -->
+<header class="page-header">
+  <div class="halftone-circle hc1"></div>
+  <div class="halftone-circle hc2"></div>
+  <h1>Classes &amp; Workshops</h1>
+  <p class="subtitle">Find your practice ◉ All levels ◉ All bodies</p>
+</header>
+
+<!-- ======== ONGOING CLASSES ======== -->
+<section class="classes-section">
+  <h2 class="section-label">Ongoing Classes</h2>
+
+  <div class="class-collage">
+
+    <!-- VINYASA FLOW -->
+    <div class="class-card accent-coral">
+      <h3>Vinyasa Flow</h3>
+      <p class="card-desc">Move with your breath and get out of your head for an hour. Vinyasa is our bread & butter — dynamic sequences that build heat, strength, and the kind of focus you can't get from a screen. Every class is different because every day you're different.</p>
+      <div class="card-meta">
+        <span class="card-tag">Intermediate</span>
+        <span class="card-tag">60 min</span>
+      </div>
+      <p class="card-expect"><strong>Expect:</strong> Sun salutations, standing flows, creative transitions, savasana you'll actually want to stay in.</p>
+    </div>
+
+    <!-- YIN YOGA -->
+    <div class="class-card accent-blue">
+      <h3>Yin Yoga</h3>
+      <p class="card-desc">Slow way down. Like, way down. Yin holds poses for 3-5 minutes to work into the deep connective tissue most of us completely ignore. It's not lazy — it's the hardest thing you'll do all week: be still with yourself.</p>
+      <div class="card-meta">
+        <span class="card-tag">All Levels</span>
+        <span class="card-tag">75 min</span>
+      </div>
+      <p class="card-expect"><strong>Expect:</strong> Long-held floor poses, bolsters & props galore, dim lights, possibly an existential revelation.</p>
+    </div>
+
+    <!-- RESTORATIVE -->
+    <div class="class-card accent-yellow">
+      <h3>Restorative</h3>
+      <p class="card-desc">This is the yoga equivalent of a weighted blanket. You'll be fully supported by props in gentle shapes designed to activate your parasympathetic nervous system. Translation: your body remembers how to actually relax.</p>
+      <div class="card-meta">
+        <span class="card-tag">All Levels</span>
+        <span class="card-tag">75 min</span>
+      </div>
+      <p class="card-expect"><strong>Expect:</strong> Blanket nests, eye pillows, 4-5 supported poses, permission to do absolutely nothing.</p>
+    </div>
+
+    <!-- BEGINNER FOUNDATIONS -->
+    <div class="class-card accent-blue">
+      <h3>Beginner Foundations</h3>
+      <p class="card-desc">Never done yoga? Start here. No pretzel shapes required. We break down the fundamental poses so you know what you're doing and why. It's a no-judgment zone where "I don't know what I'm doing" is the whole point.</p>
+      <div class="card-meta">
+        <span class="card-tag">Beginner</span>
+        <span class="card-tag">60 min</span>
+      </div>
+      <p class="card-expect"><strong>Expect:</strong> Clear instruction, pose breakdowns, lots of modifications, a warm welcome.</p>
+    </div>
+
+    <!-- PRENATAL -->
+    <div class="class-card accent-purple">
+      <h3>Prenatal</h3>
+      <p class="card-desc">Your body is doing something wild right now — this class meets you where you are. Gentle movement, breath work, and community with others on the same journey. Taught by instructors who specialize in prenatal care.</p>
+      <div class="card-meta">
+        <span class="card-tag">All Trimesters</span>
+        <span class="card-tag">60 min</span>
+      </div>
+      <p class="card-expect"><strong>Expect:</strong> Modified poses, pelvic floor work, breathing techniques, solidarity.</p>
+    </div>
+
+    <!-- COMMUNITY FLOW -->
+    <div class="class-card accent-coral">
+      <h3>Community Flow</h3>
+      <p class="card-desc">Pay what you can, show up as you are. Our Saturday morning class is open to everyone — donation-based, no membership needed. This is yoga the way it should be: accessible, inclusive, and a little sweaty.</p>
+      <div class="card-meta">
+        <span class="card-tag">All Levels</span>
+        <span class="card-tag">60 min</span>
+        <span class="card-tag">Donation</span>
+      </div>
+      <p class="card-expect"><strong>Expect:</strong> Mixed-level flow, community vibes, good music, Saturday morning energy.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======== PULL QUOTE ======== -->
+<div class="pull-quote">
+  <blockquote>"You don't need to touch your toes. You just need to show up."</blockquote>
+</div>
+
+<!-- ======== TORN EDGE ======== -->
+<div class="torn-edge"></div>
+
+<!-- ======== WORKSHOPS ======== -->
+<section class="workshops-section">
+  <h2 class="section-label">Upcoming Workshops</h2>
+
+  <div class="workshop-grid">
+
+    <div class="workshop-card">
+      <div class="ws-date">15</div>
+      <div class="ws-month">March 2026 ◉ Saturday</div>
+      <h3>Intro to Meditation Weekend</h3>
+      <p class="ws-details">Two days of guided meditation, breathwork basics, and building a home practice you'll actually stick with. No incense required (but we won't stop you).</p>
+      <div class="ws-time">Sat–Sun / 10:00 AM – 2:00 PM / $85</div>
+    </div>
+
+    <div class="workshop-card">
+      <div class="ws-date">22</div>
+      <div class="ws-month">March 2026 ◉ Saturday</div>
+      <h3>Partner Yoga Workshop</h3>
+      <p class="ws-details">Bring a friend, partner, or brave stranger. Learn supported poses, build trust through movement, and laugh a lot. Zero experience required from either party.</p>
+      <div class="ws-time">Saturday / 1:00 – 3:30 PM / $45 per person</div>
+    </div>
+
+    <div class="workshop-card">
+      <div class="ws-date">05</div>
+      <div class="ws-month">April 2026 ◉ Sunday</div>
+      <h3>Breathwork Deep Dive</h3>
+      <p class="ws-details">Pranayama beyond the basics. Explore techniques from multiple traditions, understand the science, and feel the shift in your nervous system in real time.</p>
+      <div class="ws-time">Sunday / 9:30 AM – 12:30 PM / $55</div>
+    </div>
+
+    <div class="workshop-card">
+      <div class="ws-date">19</div>
+      <div class="ws-month">April 2026 ◉ Saturday</div>
+      <h3>Handstand Lab</h3>
+      <p class="ws-details">Demystify the upside-down. Progressive drills, wall work, spotter techniques, and the physics of balancing on your hands. Falling is part of the curriculum.</p>
+      <div class="ws-time">Saturday / 2:00 – 4:30 PM / $50</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======== TEACHER TRAINING ======== -->
+<section style="padding: 40px 40px 80px;">
+  <div class="tt-banner">
+    <h2>200-Hour Teacher Training</h2>
+    <div class="tt-sub">Applications Open for Fall 2026</div>
+    <p>Six months of deep study, practice teaching, anatomy, philosophy, and finding your voice as a teacher. Small cohort, big transformation. Yoga Alliance certified.</p>
+    <a href="#" class="btn-stamp">Learn More & Apply</a>
+  </div>
+</section>
+
+<!-- ======== FAQ ======== -->
+<section class="faq-section">
+  <h2 class="section-label">Common Questions</h2>
+
+  <dl>
+    <div class="faq-item">
+      <dt>What should I bring?</dt>
+      <dd>Just yourself and water. We have mats, blocks, straps, and blankets for everyone. If you have your own mat you love, bring it — but you don't need to buy anything to start.</dd>
+    </div>
+
+    <div class="faq-item">
+      <dt>Do I need experience?</dt>
+      <dd>Nope. Zero. Our Beginner Foundations class is designed for true beginners, and Community Flow welcomes all levels. Every teacher offers modifications. You literally cannot be bad at this.</dd>
+    </div>
+
+    <div class="faq-item">
+      <dt>What if I'm not flexible?</dt>
+      <dd>Then yoga is especially for you. Flexibility is a result of practice, not a prerequisite. You don't need to touch your toes to walk through our door. Props exist for a reason — use them shamelessly.</dd>
+    </div>
+
+    <div class="faq-item">
+      <dt>Can I drop in or do I need a membership?</dt>
+      <dd>Both work. Single drop-in classes are always available. Memberships and class packs just save you money if you're coming regularly. Saturday Community Flow is donation-based — no purchase needed.</dd>
+    </div>
+  </dl>
+</section>
+
+<!-- ======== FOOTER ======== -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>Soft Riot Yoga</strong>
+      A community yoga studio for every body.<br>
+      247 Vine Street, Ground Floor<br>
+      Open 7 days — see schedule for hours
+    </div>
+    <div>
+      <strong>Connect</strong>
+      @softriotyoga<br>
+      hello@softriotyoga.com<br>
+      Newsletter signup at the desk
+    </div>
+    <div>
+      <strong>Info</strong>
+      Drop-in: $18<br>
+      5-class pack: $75<br>
+      Unlimited: $120/mo<br>
+      Community class: donate
+    </div>
+  </div>
+  <div class="footer-colophon">
+    ✦ Printed on recycled pixels ✦ Est. 2024 ✦ Designed with imperfection ✦
+  </div>
+</footer>
+
+</body>
+</html>
