@@ -27,7 +27,15 @@ function discoverMockups() {
     const mockupsDir = path.join(PROMPTS_DIR, dir, 'mockups');
     if (!fs.existsSync(mockupsDir)) continue;
     
-    const files = fs.readdirSync(mockupsDir).filter(f => f.endsWith('.html'));
+    const pageOrder = ['home', 'collection', 'subscriptions', 'faq', 'contact'];
+    const files = fs.readdirSync(mockupsDir).filter(f => f.endsWith('.html'))
+      .sort((a, b) => {
+        const aSlug = a.replace('.html', '');
+        const bSlug = b.replace('.html', '');
+        const aIdx = pageOrder.indexOf(aSlug);
+        const bIdx = pageOrder.indexOf(bSlug);
+        return (aIdx === -1 ? 99 : aIdx) - (bIdx === -1 ? 99 : bIdx);
+      });
     
     // Check for research references
     const researchFile = path.join(PROMPTS_DIR, dir, 'research', 'references.html');

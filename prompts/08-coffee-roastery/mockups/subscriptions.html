@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WIEN RÖSTEREI — Subscriptions</title>
+<title>WIEN RÖSTEREI — Subscribe</title>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 /* ═══════════════════════════════════════════
-   WIEN RÖSTEREI — Subscriptions + FAQ + Contact
+   WIEN RÖSTEREI — Subscriptions
    Wiener Werkstätte Geometric Craft
    ═══════════════════════════════════════════ */
 
@@ -206,21 +206,30 @@ nav {
 }
 
 /* ═══════════════════════════════════════════
-   SUBSCRIPTIONS SECTION
+   PAGE HEADER
    ═══════════════════════════════════════════ */
-.subscriptions {
-  padding: 140px 48px 100px;
+.page-header {
+  padding: 140px 48px 64px;
   background: var(--white);
   text-align: center;
 }
 
-.subscriptions h1 { margin-bottom: 8px; }
+.page-header h1 { margin-bottom: 8px; }
 
-.subscriptions .subtitle {
+.page-header .subtitle {
   font-style: italic;
   color: var(--dark-gray);
   font-size: 1.15rem;
-  margin-bottom: 64px;
+  margin-bottom: 0;
+}
+
+/* ═══════════════════════════════════════════
+   SUBSCRIPTIONS SECTION
+   ═══════════════════════════════════════════ */
+.subscriptions {
+  padding: 0 48px 100px;
+  background: var(--white);
+  text-align: center;
 }
 
 .tier-grid {
@@ -312,7 +321,6 @@ nav {
   border: 2px solid var(--black);
 }
 
-/* Minimal ornament: small corner squares */
 .tier-1::before,
 .tier-1::after {
   content: '';
@@ -340,22 +348,12 @@ nav {
   background: var(--cream);
 }
 
-/* Zigzag top ornament */
 .tier-2-zigzag {
   position: absolute;
   top: -28px;
   left: 8px;
   right: 8px;
   height: 12px;
-  background:
-    linear-gradient(135deg, var(--gold) 33.33%, transparent 33.33%) 0 0,
-    linear-gradient(225deg, var(--gold) 33.33%, transparent 33.33%) 0 0,
-    linear-gradient(315deg, var(--gold) 33.33%, transparent 33.33%) 0 0,
-    linear-gradient(45deg, var(--gold) 33.33%, transparent 33.33%) 0 0;
-  background-size: 12px 12px;
-  background-repeat: repeat-x;
-  background-position: 0 0, 6px 0, 0 6px, 6px 6px;
-  /* Simpler approach: */
   background: none;
   overflow: hidden;
 }
@@ -373,7 +371,6 @@ nav {
   background-size: 12px 12px;
 }
 
-/* Badge */
 .badge {
   position: absolute;
   top: -16px;
@@ -391,7 +388,6 @@ nav {
   z-index: 2;
 }
 
-/* Corner ornaments for tier 2 */
 .tier-2 .corner-ornament {
   position: absolute;
   width: 24px; height: 24px;
@@ -419,7 +415,6 @@ nav {
   position: relative;
 }
 
-/* Checkerboard top strip */
 .tier-3-checker-top,
 .tier-3-checker-bottom {
   position: absolute;
@@ -441,7 +436,6 @@ nav {
   padding-bottom: 28px;
 }
 
-/* Gold diamond ornaments for tier 3 */
 .tier-3 .diamond-row {
   display: flex;
   justify-content: center;
@@ -454,7 +448,6 @@ nav {
   transform: rotate(45deg);
 }
 
-/* Elaborate side ornaments */
 .tier-3 .side-ornament {
   position: absolute;
   top: 50%;
@@ -479,198 +472,252 @@ nav {
 .tier-3 .so-right { right: 18px; }
 
 /* ═══════════════════════════════════════════
-   FAQ SECTION
+   HOW IT WORKS
    ═══════════════════════════════════════════ */
-.faq {
+.how-it-works {
   padding: 100px 48px;
   background: var(--off-white);
-  max-width: 100%;
+  text-align: center;
 }
 
-.faq-inner {
-  max-width: 800px;
+.how-it-works h2 { margin-bottom: 8px; }
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 64px;
+  max-width: 1000px;
+  margin: 0 auto;
+  margin-top: 64px;
+}
+
+.step {
+  text-align: center;
+}
+
+/* Geometric numbered icons */
+.step-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 32px;
+  position: relative;
+}
+
+/* Step 1: Circle with number */
+.step-1 .step-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--black);
+  border-radius: 50%;
+}
+.step-1 .step-icon::after {
+  content: '1';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  font-size: 1.8rem;
+  color: var(--gold);
+}
+
+/* Step 2: Diamond with number */
+.step-2 .step-icon::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 56px; height: 56px;
+  border: 2px solid var(--black);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.step-2 .step-icon::after {
+  content: '2';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  font-size: 1.8rem;
+  color: var(--gold);
+}
+
+/* Step 3: Square with number */
+.step-3 .step-icon::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 60px; height: 60px;
+  border: 2px solid var(--black);
+  transform: translate(-50%, -50%);
+}
+.step-3 .step-icon::after {
+  content: '3';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  font-size: 1.8rem;
+  color: var(--gold);
+}
+
+/* Small accent shapes inside icons */
+.step-icon .accent {
+  position: absolute;
+  background: var(--gold);
+}
+
+.step-1 .accent {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  top: -3px; left: 50%;
+  transform: translateX(-50%);
+}
+
+.step-2 .accent {
+  width: 6px; height: 6px;
+  transform: rotate(45deg);
+  top: 4px; left: 50%;
+  margin-left: -3px;
+}
+
+.step-3 .accent-tl,
+.step-3 .accent-tr,
+.step-3 .accent-bl,
+.step-3 .accent-br {
+  position: absolute;
+  width: 6px; height: 6px;
+  background: var(--gold);
+}
+.step-3 .accent-tl { top: 7px; left: 7px; }
+.step-3 .accent-tr { top: 7px; right: 7px; }
+.step-3 .accent-bl { bottom: 7px; left: 7px; }
+.step-3 .accent-br { bottom: 7px; right: 7px; }
+
+.step-title {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+
+.step-desc {
+  font-style: italic;
+  color: var(--dark-gray);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 280px;
   margin: 0 auto;
 }
 
-.faq h2 { text-align: center; margin-bottom: 8px; }
-
-.faq details {
-  border-left: 3px solid var(--black);
-  margin-bottom: 0;
-  background: var(--white);
-}
-
-.faq details + details {
-  border-top: none;
-}
-
-.faq summary {
-  padding: 20px 48px 20px 24px;
-  font-family: 'Josefin Sans', sans-serif;
-  font-weight: 400;
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  list-style: none;
+/* Connecting line between steps */
+.steps-grid {
   position: relative;
-  border-bottom: 1px solid var(--cream);
-  color: var(--black);
-  transition: background 0.2s;
-}
-
-.faq summary:hover {
-  background: var(--off-white);
-}
-
-.faq summary::-webkit-details-marker { display: none; }
-
-/* Geometric chevron */
-.faq summary::after {
-  content: '';
-  position: absolute;
-  right: 24px;
-  top: 50%;
-  width: 10px; height: 10px;
-  border-right: 2px solid var(--gold);
-  border-bottom: 2px solid var(--gold);
-  transform: translateY(-70%) rotate(45deg);
-  transition: transform 0.3s;
-}
-
-.faq details[open] summary::after {
-  transform: translateY(-30%) rotate(-135deg);
-}
-
-.faq details[open] summary {
-  border-left-color: var(--gold);
-  /* override parent */
-}
-
-.faq details[open] {
-  border-left-color: var(--gold);
-}
-
-.faq .faq-answer {
-  padding: 20px 24px 24px;
-  font-size: 1rem;
-  color: var(--dark-gray);
-  line-height: 1.7;
-  border-bottom: 1px solid var(--cream);
 }
 
 /* ═══════════════════════════════════════════
-   CONTACT / CORRESPONDENCE SECTION
+   TESTIMONIALS
    ═══════════════════════════════════════════ */
-.contact {
+.testimonials {
   padding: 100px 48px;
   background: var(--white);
-}
-
-.contact-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-}
-
-.contact h2 {
-  grid-column: 1 / -1;
   text-align: center;
-  margin-bottom: 8px;
 }
 
-.contact .section-ornament {
-  grid-column: 1 / -1;
-  margin-bottom: 32px;
+.testimonials h2 { margin-bottom: 8px; }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  max-width: 1100px;
+  margin: 64px auto 0;
 }
 
-.contact-form label {
+.testimonial {
+  text-align: center;
+  position: relative;
+  padding: 0 16px;
+}
+
+/* Geometric quotation mark */
+.testimonial .quote-mark {
   display: block;
-  font-family: 'Josefin Sans', sans-serif;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--dark-gray);
-  margin-bottom: 6px;
-  margin-top: 24px;
+  margin: 0 auto 20px;
+  width: 32px;
+  height: 24px;
+  position: relative;
 }
 
-.contact-form label:first-child { margin-top: 0; }
+.quote-mark::before,
+.quote-mark::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--gold);
+  transform: rotate(45deg);
+}
 
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  border: none;
-  border-bottom: 2px solid var(--black);
-  background: transparent;
-  padding: 12px 0;
+.quote-mark::before { left: 0; top: 4px; }
+.quote-mark::after { left: 16px; top: 4px; }
+
+/* Small square accent below diamonds */
+.quote-mark span {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: var(--gold);
+}
+.quote-mark span:first-child { left: 3px; top: 18px; }
+.quote-mark span:nth-child(2) { left: 19px; top: 18px; }
+
+.testimonial blockquote {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1rem;
-  color: var(--black);
-  outline: none;
-  transition: border-color 0.2s;
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--dark-gray);
+  margin-bottom: 20px;
 }
 
-.contact-form input:focus,
-.contact-form textarea:focus {
-  border-bottom-color: var(--gold);
-}
-
-.contact-form textarea {
-  resize: vertical;
-  min-height: 100px;
-}
-
-.contact-form .btn {
-  margin-top: 32px;
-}
-
-.contact-details {
-  padding-top: 8px;
-}
-
-.contact-details h3 {
-  font-size: 1.3rem;
-  margin-bottom: 24px;
-  color: var(--black);
-}
-
-.contact-details .detail-group {
-  margin-bottom: 28px;
-}
-
-.contact-details .detail-label {
+.testimonial .member-name {
   font-family: 'Josefin Sans', sans-serif;
-  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.15em;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--mid-gray);
-  margin-bottom: 4px;
+  font-variant: small-caps;
 }
 
-.contact-details .detail-value {
-  font-size: 1.05rem;
-  color: var(--black);
-  line-height: 1.6;
+.testimonial .member-detail {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--light-gray);
+  letter-spacing: 0.04em;
+  margin-top: 4px;
 }
 
-/* Geometric decoration for contact */
-.contact-geo {
-  margin-top: 40px;
-  display: flex;
-  gap: 6px;
+/* Vertical divider between testimonials */
+.testimonial:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: -24px;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background: var(--light-gray);
 }
-.contact-geo span {
-  width: 12px; height: 12px;
-  display: block;
-}
-.contact-geo .sq-black { background: var(--black); }
-.contact-geo .sq-gold { background: var(--gold); }
-.contact-geo .sq-empty { border: 1.5px solid var(--black); }
 
 /* ═══════════════════════════════════════════
    FOOTER
@@ -759,16 +806,30 @@ footer .footer-copy {
     gap: 64px;
   }
 
-  .contact-inner {
+  .steps-grid {
     grid-template-columns: 1fr;
     gap: 48px;
+    max-width: 400px;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+
+  .testimonial:not(:last-child)::after { display: none; }
+
+  .testimonial:not(:last-child) {
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--cream);
   }
 
   nav { padding: 0 24px; }
 
+  .page-header,
   .subscriptions,
-  .faq,
-  .contact {
+  .how-it-works,
+  .testimonials {
     padding-left: 24px;
     padding-right: 24px;
   }
@@ -791,22 +852,25 @@ footer .footer-copy {
   <a href="#" class="nav-logo">WIEN <span>◆</span> RÖSTEREI</a>
   <ul class="nav-links">
     <li><a href="#">Collection</a></li>
-    <li><a href="#subscriptions" class="active">Subscribe</a></li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" class="active">Subscribe</a></li>
+    <li><a href="#">FAQ</a></li>
+    <li><a href="#">Contact</a></li>
   </ul>
 </nav>
 
-<!-- ═══ SUBSCRIPTIONS ═══ -->
-<section class="subscriptions" id="subscriptions">
-  <h1>Abonnements</h1>
+<!-- ═══ PAGE HEADER ═══ -->
+<section class="page-header">
+  <h1>Subscribe to the Ritual</h1>
   <div class="section-ornament">
     <span class="ornament-line"></span>
     <span class="ornament-diamond"></span>
     <span class="ornament-line"></span>
   </div>
-  <p class="subtitle">Curated coffees, delivered to your door with Viennese precision</p>
+  <p class="subtitle">Curated coffees, roasted to order and delivered with Viennese precision</p>
+</section>
 
+<!-- ═══ SUBSCRIPTIONS ═══ -->
+<section class="subscriptions">
   <div class="tier-grid">
 
     <!-- ─── TIER 1: DER FLEXIBLE ─── -->
@@ -886,117 +950,79 @@ footer .footer-copy {
   </div>
 </section>
 
-<!-- ═══ FAQ ═══ -->
-<section class="faq" id="faq">
-  <div class="faq-inner">
-    <h2>Häufige Fragen</h2>
-    <div class="section-ornament">
-      <span class="ornament-line"></span>
-      <span class="ornament-diamond"></span>
-      <span class="ornament-line"></span>
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="how-it-works">
+  <h2>How It Works</h2>
+  <div class="section-ornament">
+    <span class="ornament-line"></span>
+    <span class="ornament-diamond"></span>
+    <span class="ornament-line"></span>
+  </div>
+
+  <div class="steps-grid">
+
+    <div class="step step-1">
+      <div class="step-icon">
+        <span class="accent"></span>
+      </div>
+      <div class="step-title">Choose Your Ritual</div>
+      <p class="step-desc">Select your subscription tier, preferred grind, and flavor profile to match your palate.</p>
     </div>
-    <br>
 
-    <details>
-      <summary>How does the subscription work?</summary>
-      <div class="faq-answer">Choose your tier and we'll roast and ship your coffee fresh each cycle. Tier I and II ship monthly; Tier III (Das Geschenk) ships every three months as a curated flight. All subscriptions auto-renew until you choose to skip, pause, or cancel.</div>
-    </details>
+    <div class="step step-2">
+      <div class="step-icon">
+        <span class="accent"></span>
+      </div>
+      <div class="step-title">We Roast to Order</div>
+      <p class="step-desc">Your beans are fresh-roasted within 48 hours of your scheduled delivery date. Never stale, never stockpiled.</p>
+    </div>
 
-    <details>
-      <summary>Can I skip a month or pause my subscription?</summary>
-      <div class="faq-answer">Absolutely. You can skip any upcoming shipment or pause your subscription entirely from your account dashboard. There are no penalties — we believe coffee should arrive when you want it, not out of obligation.</div>
-    </details>
+    <div class="step step-3">
+      <div class="step-icon">
+        <span class="accent-tl"></span>
+        <span class="accent-tr"></span>
+        <span class="accent-bl"></span>
+        <span class="accent-br"></span>
+      </div>
+      <div class="step-title">Delivered to Your Door</div>
+      <p class="step-desc">Precision-packed in our signature Werkstätte packaging and shipped with care to preserve peak flavor.</p>
+    </div>
 
-    <details>
-      <summary>When will my coffee ship?</summary>
-      <div class="faq-answer">We roast every Tuesday and Thursday. Your subscription coffee ships within 24 hours of roasting, ensuring peak freshness. Standard delivery takes 2–4 business days; express (included with Das Geschenk) arrives in 1–2 days.</div>
-    </details>
-
-    <details>
-      <summary>Can I choose which coffees I receive?</summary>
-      <div class="faq-answer">Tier I subscribers receive our roaster's monthly selection — a single-origin chosen for the season. Tier II subscribers can set flavor preferences (fruity, chocolatey, balanced) in their profile, and we'll match accordingly. Tier III is always a curated surprise flight.</div>
-    </details>
-
-    <details>
-      <summary>Do you ship internationally?</summary>
-      <div class="faq-answer">We currently ship throughout the continental United States and the EU. International shipping rates apply for non-EU destinations. Please contact us for specific country availability.</div>
-    </details>
-
-    <details>
-      <summary>What grind options are available?</summary>
-      <div class="faq-answer">We offer whole bean (recommended for peak freshness), espresso, filter/drip, French press, and AeroPress grinds. You can update your grind preference at any time from your account settings.</div>
-    </details>
   </div>
 </section>
 
-<!-- ═══ CONTACT / CORRESPONDENCE ═══ -->
-<section class="contact" id="contact">
-  <div class="contact-inner">
-    <h2>Correspondence</h2>
-    <div class="section-ornament">
-      <span class="ornament-line"></span>
-      <span class="ornament-diamond"></span>
-      <span class="ornament-line"></span>
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testimonials">
+  <h2>What Our Members Say</h2>
+  <div class="section-ornament">
+    <span class="ornament-line"></span>
+    <span class="ornament-diamond"></span>
+    <span class="ornament-line"></span>
+  </div>
+
+  <div class="testimonials-grid">
+
+    <div class="testimonial">
+      <span class="quote-mark"><span></span><span></span></span>
+      <blockquote>The moment I open the box, I know this isn't ordinary coffee. The aroma alone is worth the subscription. It has genuinely changed my mornings.</blockquote>
+      <div class="member-name">Katharina M.</div>
+      <div class="member-detail">Bean to Cup · 14 months</div>
     </div>
 
-    <div class="contact-form">
-      <label>Your Name</label>
-      <input type="text" placeholder="Johann Hoffmann">
-
-      <label>Email Address</label>
-      <input type="email" placeholder="johann@wiener-werkstaette.at">
-
-      <label>Subject</label>
-      <input type="text" placeholder="Regarding your Ethiopian Yirgacheffe…">
-
-      <label>Message</label>
-      <textarea placeholder="Write to us with the care of a hand-lettered postcard…"></textarea>
-
-      <button type="submit" class="btn btn-primary">Send Correspondence</button>
+    <div class="testimonial">
+      <span class="quote-mark"><span></span><span></span></span>
+      <blockquote>I gifted Das Geschenk to my father — a man impossible to shop for. He called it the most thoughtful present he'd received in years.</blockquote>
+      <div class="member-name">Stefan W.</div>
+      <div class="member-detail">Das Geschenk · 6 months</div>
     </div>
 
-    <div class="contact-details">
-      <h3>Wien Rösterei</h3>
-
-      <div class="detail-group">
-        <div class="detail-label">Address</div>
-        <div class="detail-value">
-          Neustiftgasse 12<br>
-          1070 Wien, Austria
-        </div>
-      </div>
-
-      <div class="detail-group">
-        <div class="detail-label">Telephone</div>
-        <div class="detail-value">+43 1 523 7891</div>
-      </div>
-
-      <div class="detail-group">
-        <div class="detail-label">Electronic Post</div>
-        <div class="detail-value">hallo@wienroesterei.at</div>
-      </div>
-
-      <div class="detail-group">
-        <div class="detail-label">Roastery Hours</div>
-        <div class="detail-value">
-          Monday – Friday: 07:00 – 18:00<br>
-          Saturday: 08:00 – 16:00<br>
-          Sunday: Closed
-        </div>
-      </div>
-
-      <div class="contact-geo">
-        <span class="sq-black"></span>
-        <span class="sq-gold"></span>
-        <span class="sq-black"></span>
-        <span class="sq-empty"></span>
-        <span class="sq-gold"></span>
-        <span class="sq-empty"></span>
-        <span class="sq-black"></span>
-        <span class="sq-gold"></span>
-        <span class="sq-black"></span>
-      </div>
+    <div class="testimonial">
+      <span class="quote-mark"><span></span><span></span></span>
+      <blockquote>Unpretentious, exacting, and always surprising. Each month feels like a small discovery — exactly what a ritual should be.</blockquote>
+      <div class="member-name">Luisa R.</div>
+      <div class="member-detail">Der Flexible · 9 months</div>
     </div>
+
   </div>
 </section>
 

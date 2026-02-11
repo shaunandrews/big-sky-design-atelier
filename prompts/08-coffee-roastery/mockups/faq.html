@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WIEN RÖSTEREI — Frequently Asked</title>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   WIEN RÖSTEREI — FAQ
+   Wiener Werkstätte Geometric Craft
+   ═══════════════════════════════════════════ */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --white: #ffffff;
+  --off-white: #f8f6f2;
+  --cream: #f0ece4;
+  --light-gray: #d4d0c8;
+  --mid-gray: #888880;
+  --dark-gray: #3a3a38;
+  --black: #1a1a1a;
+  --true-black: #0a0a0a;
+  --gold: #b8963e;
+  --gold-dim: #8a7435;
+  --gold-bright: #d4ac4a;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--black);
+  background: var(--white);
+}
+
+h1, h2, h3, h4, nav, button, .btn {
+  font-family: 'Josefin Sans', sans-serif;
+}
+
+h1 {
+  font-weight: 300;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+h2 {
+  font-weight: 600;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--mid-gray);
+  letter-spacing: 0.04em;
+}
+
+/* ─── NAVIGATION ─── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 64px;
+}
+
+.nav-logo {
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--black);
+  padding: 6px 12px;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.nav-links a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.25s;
+  background-image:
+    linear-gradient(45deg, var(--light-gray) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--light-gray) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--light-gray) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--light-gray) 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}
+
+.nav-links a:hover::before { opacity: 1; }
+
+.nav-links a.active {
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 4px;
+}
+
+/* ─── GEOMETRIC ORNAMENT HELPERS ─── */
+.ornament-diamond {
+  width: 12px; height: 12px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  display: inline-block;
+}
+
+.ornament-line {
+  flex: 1;
+  height: 1px;
+  background: var(--light-gray);
+}
+
+.section-ornament {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: center;
+  margin: 24px auto;
+  max-width: 200px;
+}
+
+/* ═══════════════════════════════════════════
+   PAGE HEADER
+   ═══════════════════════════════════════════ */
+.page-header {
+  padding: 160px 48px 80px;
+  background: var(--white);
+  text-align: center;
+}
+
+.page-header h1 {
+  margin-bottom: 8px;
+}
+
+.page-header .subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--dark-gray);
+  font-size: 1.15rem;
+  margin-top: 16px;
+}
+
+/* Geometric divider below header */
+.header-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 48px auto 0;
+  max-width: 400px;
+}
+
+.header-divider .hd-line {
+  flex: 1;
+  height: 2px;
+  background: var(--black);
+}
+
+.header-divider .hd-square {
+  width: 10px;
+  height: 10px;
+  background: var(--black);
+}
+
+.header-divider .hd-diamond {
+  width: 10px;
+  height: 10px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+/* ═══════════════════════════════════════════
+   FAQ ACCORDION
+   ═══════════════════════════════════════════ */
+.faq {
+  padding: 80px 48px 120px;
+  background: var(--white);
+}
+
+.faq-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Category label */
+.faq-category {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin: 56px 0 20px;
+  padding-left: 2px;
+}
+
+.faq-category:first-child {
+  margin-top: 0;
+}
+
+.faq details {
+  border-left: 3px solid var(--black);
+  background: var(--white);
+  transition: border-color 0.3s;
+}
+
+.faq details + details {
+  border-top: none;
+}
+
+.faq summary {
+  padding: 22px 52px 22px 28px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  border-bottom: 1px solid var(--cream);
+  color: var(--black);
+  transition: background 0.2s, color 0.2s;
+}
+
+.faq summary:hover {
+  background: var(--off-white);
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+/* Geometric chevron toggle */
+.faq summary::after {
+  content: '';
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.3s;
+}
+
+.faq details[open] summary::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+
+.faq details[open] {
+  border-left-color: var(--gold);
+}
+
+.faq details[open] summary {
+  color: var(--gold-dim);
+}
+
+.faq .faq-answer {
+  padding: 20px 28px 28px;
+  font-size: 1rem;
+  color: var(--dark-gray);
+  line-height: 1.8;
+  border-bottom: 1px solid var(--cream);
+}
+
+.faq .faq-answer strong {
+  font-weight: 600;
+  color: var(--black);
+}
+
+/* Inline list in answers */
+.faq .faq-answer ul {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+}
+
+.faq .faq-answer ul li {
+  padding: 4px 0 4px 20px;
+  position: relative;
+  color: var(--dark-gray);
+}
+
+.faq .faq-answer ul li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  font-size: 0.5rem;
+  color: var(--gold);
+  top: 8px;
+}
+
+/* Alternating section background */
+.faq-section-alt {
+  padding: 80px 48px;
+  background: var(--off-white);
+}
+
+.faq-section-alt .faq-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-section-alt details {
+  border-left: 3px solid var(--black);
+  background: var(--off-white);
+}
+
+.faq-section-alt details[open] {
+  border-left-color: var(--gold);
+}
+
+.faq-section-alt summary:hover {
+  background: var(--cream);
+}
+
+.faq-section-alt .faq-answer {
+  background: var(--off-white);
+}
+
+/* Divider between FAQ groups */
+.faq-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 48px;
+  background: var(--white);
+}
+
+.faq-divider .fd-line {
+  width: 40px;
+  height: 1px;
+  background: var(--light-gray);
+}
+
+.faq-divider .fd-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+/* ═══════════════════════════════════════════
+   STILL HAVE QUESTIONS CTA
+   ═══════════════════════════════════════════ */
+.faq-cta {
+  padding: 80px 48px;
+  background: var(--off-white);
+  text-align: center;
+}
+
+.faq-cta h2 {
+  margin-bottom: 8px;
+}
+
+.faq-cta p {
+  font-style: italic;
+  color: var(--dark-gray);
+  font-size: 1.1rem;
+  margin-bottom: 36px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn {
+  display: inline-block;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 16px 36px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s;
+}
+
+.btn-primary {
+  background: var(--black);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--white);
+  color: var(--black);
+  box-shadow: inset 0 0 0 2px var(--black);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--black);
+  box-shadow: inset 0 0 0 2px var(--black);
+}
+
+.btn-outline:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+.footer-checker-transition {
+  height: 24px;
+  background-image:
+    linear-gradient(45deg, var(--black) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--black) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--black) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--black) 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
+
+footer {
+  background: var(--black);
+  color: var(--off-white);
+  padding: 64px 48px 40px;
+  text-align: center;
+}
+
+footer .footer-brand {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--off-white);
+  margin-bottom: 24px;
+}
+
+footer .footer-brand span { color: var(--gold); }
+
+footer .footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  list-style: none;
+  margin-bottom: 40px;
+}
+
+footer .footer-links a {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gold);
+  transition: color 0.2s;
+}
+
+footer .footer-links a:hover { color: var(--gold-bright); }
+
+footer .footer-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+footer .footer-ornament .fl {
+  width: 60px;
+  height: 1px;
+  background: var(--dark-gray);
+}
+
+footer .footer-ornament .fd {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+footer .footer-copy {
+  font-size: 0.85rem;
+  color: var(--mid-gray);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 960px) {
+  nav { padding: 0 24px; }
+  .page-header,
+  .faq,
+  .faq-section-alt,
+  .faq-cta {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.6rem; letter-spacing: 0.12em; padding: 4px 6px; }
+  .page-header { padding-top: 120px; padding-bottom: 56px; }
+  .faq summary { padding: 18px 44px 18px 20px; font-size: 0.78rem; }
+  .faq .faq-answer { padding: 16px 20px 20px; }
+  footer .footer-links { flex-wrap: wrap; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav>
+  <a href="#" class="nav-logo">WIEN <span>◆</span> RÖSTEREI</a>
+  <ul class="nav-links">
+    <li><a href="#">Collection</a></li>
+    <li><a href="#">Subscribe</a></li>
+    <li><a href="#" class="active">FAQ</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ PAGE HEADER ═══ -->
+<section class="page-header">
+  <h1>Frequently Asked</h1>
+  <div class="section-ornament">
+    <span class="ornament-line"></span>
+    <span class="ornament-diamond"></span>
+    <span class="ornament-line"></span>
+  </div>
+  <p class="subtitle">Answers crafted with the same precision as our roasts</p>
+
+  <div class="header-divider">
+    <span class="hd-line"></span>
+    <span class="hd-square"></span>
+    <span class="hd-diamond"></span>
+    <span class="hd-square"></span>
+    <span class="hd-line"></span>
+  </div>
+</section>
+
+<!-- ═══ FAQ — COFFEE & PRODUCT ═══ -->
+<section class="faq">
+  <div class="faq-inner">
+    <p class="faq-category">Coffee &amp; Product</p>
+
+    <details>
+      <summary>What grind sizes do you offer?</summary>
+      <div class="faq-answer">
+        We offer five precise grind settings, each calibrated for optimal extraction:
+        <ul>
+          <li><strong>Whole Bean</strong> — recommended for peak freshness and aroma</li>
+          <li><strong>Espresso</strong> — fine, powder-like consistency for pressurized brewing</li>
+          <li><strong>Filter / Drip</strong> — medium grind for pour-over and automatic brewers</li>
+          <li><strong>French Press</strong> — coarse grind for full immersion brewing</li>
+          <li><strong>AeroPress</strong> — medium-fine, optimized for the AeroPress chamber</li>
+        </ul>
+        You can update your grind preference at any time from your account settings.
+      </div>
+    </details>
+
+    <details>
+      <summary>Do you offer decaf?</summary>
+      <div class="faq-answer">
+        Yes. We maintain a rotating selection of Swiss Water Process decaffeinated coffees — a chemical-free method that preserves the full character of the bean. Our current decaf offering is always listed in the Collection with the <strong>◆ DECAF</strong> designation. Subscribers can request decaf as their monthly selection.
+      </div>
+    </details>
+
+    <details>
+      <summary>How fresh is the coffee?</summary>
+      <div class="faq-answer">
+        Extraordinarily fresh. We roast every Tuesday and Thursday in small batches at our Neustiftgasse roastery. Your coffee ships within 24 hours of roasting — never before. Each bag is stamped with its exact roast date. We believe coffee is a perishable craft, not a shelf-stable commodity.
+      </div>
+    </details>
+
+    <details>
+      <summary>How should I store my coffee?</summary>
+      <div class="faq-answer">
+        Keep your beans in the resealable bag we provide, pressed free of excess air, in a cool and dark cupboard. Avoid the refrigerator — moisture and competing aromas are the enemies of good coffee. For best results, consume within four weeks of the roast date. If you must store longer, freezing whole beans in an airtight container is acceptable.
+      </div>
+    </details>
+
+    <details>
+      <summary>What brewing method do you recommend?</summary>
+      <div class="faq-answer">
+        Every coffee in our collection includes a brew guide card with our recommended method and ratios. As a general principle:
+        <ul>
+          <li><strong>Light roasts</strong> — pour-over (V60, Chemex) to highlight delicate florals</li>
+          <li><strong>Medium roasts</strong> — AeroPress or filter for balanced sweetness</li>
+          <li><strong>Dark roasts</strong> — espresso or French press for full body</li>
+        </ul>
+        The best method is the one you enjoy most. We simply provide the starting coordinates.
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ═══ FAQ — SHIPPING & SUBSCRIPTIONS ═══ -->
+<section class="faq-section-alt faq">
+  <div class="faq-inner">
+    <p class="faq-category">Shipping &amp; Subscriptions</p>
+
+    <details>
+      <summary>What's your shipping schedule?</summary>
+      <div class="faq-answer">
+        Subscription orders roast and ship on Tuesdays and Thursdays. One-time orders placed before 10:00 CET ship same-day if it's a roast day, or the next roast day otherwise. Standard delivery takes 2–4 business days within the EU; express delivery (included with Das Geschenk tier) arrives in 1–2 business days.
+      </div>
+    </details>
+
+    <details>
+      <summary>Can I pause my subscription?</summary>
+      <div class="faq-answer">
+        Absolutely. You can skip any upcoming shipment or pause your subscription entirely from your account dashboard — no penalties, no awkward phone calls. We believe coffee should arrive when you want it, not out of obligation. Resume anytime with a single click.
+      </div>
+    </details>
+
+    <details>
+      <summary>Do you ship internationally?</summary>
+      <div class="faq-answer">
+        We currently ship throughout <strong>Austria, the European Union, Switzerland,</strong> and the <strong>United States.</strong> International shipping rates apply for destinations outside the EU. For specific country availability or bulk international orders, please reach out via our contact page — we're happy to arrange something.
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ═══ FAQ — BUSINESS & VISITS ═══ -->
+<section class="faq">
+  <div class="faq-inner">
+    <p class="faq-category">Business &amp; Visits</p>
+
+    <details>
+      <summary>Do you offer wholesale pricing?</summary>
+      <div class="faq-answer">
+        We do. We partner with cafés, restaurants, hotels, and offices across Vienna and beyond. Wholesale accounts receive custom pricing based on volume, a dedicated account manager, equipment consultation, and barista training sessions. Contact us at <strong>wholesale@wienroesterei.at</strong> to discuss your needs.
+      </div>
+    </details>
+
+    <details>
+      <summary>Can I visit the roastery?</summary>
+      <div class="faq-answer">
+        We welcome visitors to our Neustiftgasse roastery during regular hours (Monday–Friday 07:00–18:00, Saturday 08:00–16:00). Drop in for a cup at our tasting bar, or book a guided roastery tour for a behind-the-scenes look at our process — from green bean selection through roasting and quality control. Tours run Wednesday and Saturday mornings; reserve via our contact page.
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ═══ STILL HAVE QUESTIONS? ═══ -->
+<section class="faq-cta">
+  <h2>Still Curious?</h2>
+  <div class="section-ornament">
+    <span class="ornament-line"></span>
+    <span class="ornament-diamond"></span>
+    <span class="ornament-line"></span>
+  </div>
+  <p>We answer every letter with the care of a hand-written postcard</p>
+  <a href="#" class="btn btn-primary">Write to Us</a>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="footer-checker-transition"></div>
+<footer>
+  <div class="footer-brand">WIEN <span>◆</span> RÖSTEREI</div>
+  <ul class="footer-links">
+    <li><a href="#">Collection</a></li>
+    <li><a href="#">Subscribe</a></li>
+    <li><a href="#">Our Story</a></li>
+    <li><a href="#">FAQ</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="footer-ornament">
+    <span class="fl"></span>
+    <span class="fd"></span>
+    <span class="fl"></span>
+  </div>
+  <p class="footer-copy">© 2026 Wien Rösterei · Roasted with geometric precision in Vienna</p>
+</footer>
+
+</body>
+</html>
