@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New In — OGGETTO</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FFFFFF;
+  --off-white: #F5F0EB;
+  --cream: #FFF8E7;
+  --black: #1A1A1A;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A48;
+  --text-muted: #8A8A82;
+  --memphis-pink: #FF6B9D;
+  --memphis-blue: #3D5AFE;
+  --memphis-yellow: #FFD600;
+  --memphis-green: #00E5A0;
+  --memphis-red: #FF5252;
+  --memphis-coral: #FF8A65;
+  --memphis-purple: #B388FF;
+  --border-light: #E0DCD6;
+  --border-bold: #1A1A1A;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--text-primary);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+/* ===== NAV ===== */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  border-bottom: 3px solid var(--black);
+  background: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--black);
+  transition: all 0.2s ease;
+}
+.nav-links a:nth-child(1):hover { color: var(--memphis-pink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 3px; text-decoration-color: var(--memphis-pink); }
+.nav-links a:nth-child(2):hover { color: var(--memphis-blue); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 3px; text-decoration-color: var(--memphis-blue); }
+.nav-links a:nth-child(3):hover { color: var(--memphis-yellow); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 3px; text-decoration-color: var(--memphis-yellow); }
+.nav-links a:nth-child(4):hover { color: var(--memphis-green); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 3px; text-decoration-color: var(--memphis-green); }
+.nav-links a:nth-child(5):hover { color: var(--memphis-coral); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 3px; text-decoration-color: var(--memphis-coral); }
+.nav-links a.nav-active {
+  background: var(--memphis-blue);
+  color: var(--white);
+  padding: 6px 14px;
+  transform: rotate(-2deg);
+}
+.nav-links a.nav-blog {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ===== HERO ===== */
+.hero {
+  height: 40vh;
+  min-height: 320px;
+  background: var(--memphis-blue);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--white);
+  position: relative;
+  z-index: 2;
+}
+.hero-circle {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: var(--memphis-yellow);
+  top: -40px;
+  right: 12%;
+  z-index: 1;
+}
+.hero-triangle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-bottom: 180px solid var(--memphis-pink);
+  bottom: -20px;
+  left: 8%;
+  z-index: 1;
+  transform: rotate(12deg);
+}
+.hero-small-circle {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--memphis-green);
+  bottom: 30px;
+  right: 25%;
+  z-index: 1;
+}
+
+/* ===== FILTER BAR ===== */
+.filter-bar {
+  padding: 32px 60px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  border-bottom: 3px solid var(--black);
+  background: var(--off-white);
+}
+.filter-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-right: 8px;
+}
+.filter-pill {
+  display: inline-block;
+  padding: 10px 24px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border: 3px solid var(--black);
+  color: var(--black);
+  background: var(--white);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.filter-pill:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--black);
+}
+.filter-pill.active-pink { background: var(--memphis-pink); color: var(--white); border-color: var(--memphis-pink); }
+.filter-pill.active-blue { background: var(--memphis-blue); color: var(--white); border-color: var(--memphis-blue); }
+.filter-pill.active-yellow { background: var(--memphis-yellow); color: var(--black); border-color: var(--memphis-yellow); }
+.filter-pill.active-green { background: var(--memphis-green); color: var(--black); border-color: var(--memphis-green); }
+.filter-pill.active-coral { background: var(--memphis-coral); color: var(--white); border-color: var(--memphis-coral); }
+.filter-pill.active-all { background: var(--black); color: var(--memphis-yellow); }
+
+/* ===== PRODUCT GRID ===== */
+.product-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.product-card {
+  background: var(--white);
+  border: 3px solid var(--black);
+  transition: all 0.2s ease;
+  position: relative;
+}
+.product-card:hover {
+  transform: rotate(1deg);
+  box-shadow: 4px 4px 0 var(--memphis-blue);
+  border-color: var(--memphis-blue);
+}
+.product-card .card-image {
+  aspect-ratio: 1;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.product-card .card-body { padding: 20px; }
+.product-card .card-tag {
+  display: inline-block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  margin-bottom: 8px;
+}
+.product-card .card-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+.product-card .card-designer {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+.product-card .card-price {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--memphis-blue);
+}
+
+/* Featured card: every 5th */
+.product-card.featured {
+  grid-column: span 2;
+}
+.product-card.featured .card-image { aspect-ratio: 2/1; }
+.product-card.featured .card-title { font-size: 1.4rem; }
+.product-card.featured .card-price { font-size: 1.5rem; }
+
+/* Pattern border cards (zigzag feel via thick patterned outline) */
+.product-card.pattern-border {
+  border: none;
+  outline: none;
+  padding: 12px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      var(--memphis-yellow),
+      var(--memphis-yellow) 6px,
+      var(--black) 6px,
+      var(--black) 8px,
+      var(--memphis-pink) 8px,
+      var(--memphis-pink) 14px,
+      var(--black) 14px,
+      var(--black) 16px
+    );
+}
+.product-card.pattern-border .card-inner {
+  background: var(--white);
+  border: none;
+}
+.product-card.pattern-border .card-image { background: var(--cream); }
+
+/* Clashing border variants */
+.product-card.border-pink { border-color: var(--memphis-pink); border-width: 4px; }
+.product-card.border-pink:hover { box-shadow: 4px 4px 0 var(--memphis-pink); }
+.product-card.border-coral { border-color: var(--memphis-coral); border-width: 4px; }
+.product-card.border-coral:hover { box-shadow: 4px 4px 0 var(--memphis-coral); }
+.product-card.border-green { border-color: var(--memphis-green); border-width: 4px; }
+.product-card.border-green:hover { box-shadow: 4px 4px 0 var(--memphis-green); }
+.product-card.border-yellow { border-color: var(--memphis-yellow); border-width: 4px; }
+.product-card.border-yellow:hover { box-shadow: 4px 4px 0 var(--memphis-yellow); }
+
+/* Tag color variants */
+.tag-textiles { background: var(--memphis-pink); color: var(--white); }
+.tag-lighting { background: var(--memphis-yellow); color: var(--black); }
+.tag-tabletop { background: var(--memphis-blue); color: var(--white); }
+.tag-decorative { background: var(--memphis-green); color: var(--black); }
+
+/* Rotated label on featured */
+.product-card.featured::after {
+  content: "JUST ARRIVED";
+  position: absolute;
+  top: 16px;
+  right: -8px;
+  background: var(--memphis-red);
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  transform: rotate(3deg);
+  z-index: 3;
+}
+
+/* Geometric shapes floating in grid */
+.grid-section { position: relative; }
+.grid-deco-1 {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--memphis-pink);
+  top: 200px;
+  left: -40px;
+  z-index: 0;
+  pointer-events: none;
+}
+.grid-deco-2 {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: var(--memphis-yellow);
+  opacity: 0.3;
+  bottom: 300px;
+  right: -20px;
+  z-index: 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* ===== ZIGZAG DIVIDER ===== */
+.zigzag-divider {
+  height: 32px;
+  background: linear-gradient(135deg, var(--memphis-yellow) 25%, transparent 25%) -16px 0,
+              linear-gradient(225deg, var(--memphis-yellow) 25%, transparent 25%) -16px 0,
+              linear-gradient(315deg, var(--memphis-yellow) 25%, transparent 25%),
+              linear-gradient(45deg, var(--memphis-yellow) 25%, transparent 25%);
+  background-size: 32px 32px;
+  background-color: var(--black);
+}
+
+/* ===== LOAD MORE ===== */
+.load-more {
+  text-align: center;
+  padding: 60px 60px 80px;
+}
+.btn-primary {
+  display: inline-block;
+  padding: 18px 48px;
+  background: var(--black);
+  color: var(--memphis-yellow);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 3px solid var(--black);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--memphis-blue);
+}
+.btn-primary:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 80px 60px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.footer-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  position: relative;
+  z-index: 2;
+}
+.footer h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+  color: var(--memphis-yellow);
+}
+.footer p, .footer a {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  line-height: 2;
+}
+.footer a:hover { color: var(--memphis-yellow); }
+.footer-brand {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 2.5rem;
+  color: var(--memphis-yellow);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.footer-newsletter-input {
+  display: flex;
+  margin-top: 8px;
+}
+.footer-newsletter-input input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 3px solid var(--white);
+  background: var(--white);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  color: var(--black);
+}
+.footer-newsletter-input button {
+  padding: 12px 20px;
+  background: var(--memphis-pink);
+  border: 3px solid var(--memphis-pink);
+  color: var(--white);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.footer-newsletter-input button:hover {
+  background: var(--memphis-yellow);
+  border-color: var(--memphis-yellow);
+  color: var(--black);
+}
+.footer-bottom {
+  max-width: 1400px;
+  margin: 40px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.4);
+  position: relative;
+  z-index: 2;
+}
+
+/* Footer geometric decorations */
+.footer-deco-circle {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 3px solid var(--memphis-purple);
+  opacity: 0.25;
+  top: -60px;
+  right: 80px;
+  z-index: 1;
+}
+.footer-deco-triangle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 60px solid transparent;
+  border-right: 60px solid transparent;
+  border-bottom: 100px solid var(--memphis-green);
+  opacity: 0.15;
+  bottom: 40px;
+  left: 40px;
+  z-index: 1;
+  transform: rotate(-15deg);
+}
+.footer-deco-rect {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: var(--memphis-coral);
+  opacity: 0.1;
+  top: 100px;
+  left: 50%;
+  transform: rotate(30deg);
+  z-index: 1;
+}
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.footer-deco-spinner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--memphis-yellow);
+  border-radius: 4px;
+  bottom: 80px;
+  right: 60px;
+  opacity: 0.2;
+  z-index: 1;
+  animation: spin 20s linear infinite;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .hero h1 { font-size: 5rem; }
+  .hero-circle { width: 180px; height: 180px; }
+  .product-grid { padding: 40px; }
+}
+@media (max-width: 900px) {
+  .nav { padding: 16px 24px; }
+  .nav-links { gap: 16px; }
+  .hero h1 { font-size: 3.5rem; }
+  .hero-circle { width: 140px; height: 140px; }
+  .hero-triangle { border-left-width: 60px; border-right-width: 60px; border-bottom-width: 110px; }
+  .filter-bar { padding: 24px; }
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 32px 24px;
+  }
+  .product-card.featured { grid-column: span 2; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .load-more { padding: 40px 24px 60px; }
+}
+@media (max-width: 600px) {
+  .nav-links a:not(.nav-active) { display: none; }
+  .hero { height: 30vh; min-height: 240px; }
+  .hero h1 { font-size: 2.5rem; }
+  .hero-circle { width: 100px; height: 100px; }
+  .hero-small-circle { display: none; }
+  .filter-bar { padding: 16px; gap: 8px; }
+  .filter-pill { padding: 8px 16px; font-size: 0.7rem; }
+  .product-grid {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+  .product-card.featured { grid-column: span 1; }
+  .product-card.featured .card-image { aspect-ratio: 1; }
+  .footer { padding: 48px 24px 24px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">OGGETTO</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="new-in.html" class="nav-active">New In</a>
+    <a href="textiles.html">Textiles</a>
+    <a href="lighting.html">Lighting</a>
+    <a href="tabletop.html">Tabletop</a>
+    <a href="decorative.html">Decorative</a>
+    <a href="blog.html" class="nav-blog">Blog</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-circle"></div>
+  <div class="hero-triangle"></div>
+  <div class="hero-small-circle"></div>
+  <h1>New In</h1>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <span class="filter-label">Filter</span>
+  <a href="#" class="filter-pill active-all">All</a>
+  <a href="#" class="filter-pill">Textiles</a>
+  <a href="#" class="filter-pill">Lighting</a>
+  <a href="#" class="filter-pill">Tabletop</a>
+  <a href="#" class="filter-pill">Decorative</a>
+  <a href="#" class="filter-pill">Under €100</a>
+</div>
+
+<!-- PRODUCT GRID -->
+<section class="grid-section">
+  <div class="grid-deco-1"></div>
+  <div class="grid-deco-2"></div>
+  <div class="product-grid">
+
+    <!-- Card 1 -->
+    <div class="product-card border-pink">
+      <div class="card-image"></div>
+      <div class="card-body">
+        <span class="card-tag tag-textiles">Textiles</span>
+        <h3 class="card-title">Zigzag Throw Blanket</h3>
+        <p class="card-designer">by Studio Radicale</p>
+        <p class="card-price">€185</p>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card border-coral">
+      <div class="card-image"></div>
+      <div class="card-body">
+        <span class="card-tag tag-tabletop">Tabletop</span>
+        <h3 class="card-title">Geometric Espresso Set</h3>
+        <p class="card-designer">by Forma Collettiva</p>
+        <p class="card-price">€92</p>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card border-green">
+      <div class="card-image"></div>
+      <div class="card-body">
+        <span class="card-tag tag-lighting">Lighting</span>
+        <h3 class="card-title">Tahiti Table Lamp</h3>
+        <p class="card-designer">by Ettore Collectif</p>
+        <p class="card-price">€340</p>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card border-yellow">
+      <div class="card-image"></div>
+      <div class="card-body">
+        <span class="card-tag tag-decorative">Decorative</span>
+        <h3 class="card-title">Memphis Vase No. 7</h3>
+        <p class="card-designer">by Gruppo Radicale</p>
+        <p class="card-price">€210</p>
+      </div>
+    </div>
+
+    <!-- Card 5 — FEATURED -->
+    <div class="product-card featured pattern-border">
+      <div class="card-inner">
+        <div class="card-image"></div>
+        <div class="card-body">
+          <span class="card-tag tag-textiles">Textiles</span>
+          <h3 class="card-title">Sottsass-Inspired Cushion Collection</h3>
+          <p class="card-designer">by Studio Radicale</p>
+          <p class="card-price">€120 — €165</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="product-card border-coral">
+      <div class="card-image"></div>
+      <div class="card-body">
+        <span class="card-tag tag-tabletop">Tabletop</span>
+        <h3 class="card-title">Confetti Dinner Plate</h3>
+        <p class="card-designer">by Ceramica Moderna</p>
+        <p class="card-price">€58</p>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="product-card border-green">
+      <div class="card-image"></div>
+      <div class="card-body">
+        <span class="card-tag tag-decorative">Decorative</span>
+        <h3 class="card-title">Terrazzo Bookend Pair</h3>
+        <p class="card-designer">by Oggetti di Casa</p>
+        <p class="card-price">€78</p>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="product-card border-pink">
+      <div class="card-image"></div>
+      <div class="card-body">
+        <span class="card-tag tag-lighting">Lighting</span>
+        <h3 class="card-title">Neon Arc Floor Lamp</h3>
+        <p class="card-designer">by Luce Libera</p>
+        <p class="card-price">€480</p>
+      </div>
+    </div>
+
+    <!-- Card 9 -->
+    <div class="product-card border-yellow">
+      <div class="card-image"></div>
+      <div class="card-body">
+        <span class="card-tag tag-textiles">Textiles</span>
+        <h3 class="card-title">Radical Stripe Runner</h3>
+        <p class="card-designer">by Tessuto Vivo</p>
+        <p class="card-price">€95</p>
+      </div>
+    </div>
+
+    <!-- Card 10 — FEATURED -->
+    <div class="product-card featured pattern-border">
+      <div class="card-inner">
+        <div class="card-image"></div>
+        <div class="card-body">
+          <span class="card-tag tag-lighting">Lighting</span>
+          <h3 class="card-title">Superstudio Pendant Light</h3>
+          <p class="card-designer">by Luce Libera</p>
+          <p class="card-price">€560</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 11 -->
+    <div class="product-card border-green">
+      <div class="card-image"></div>
+      <div class="card-body">
+        <span class="card-tag tag-decorative">Decorative</span>
+        <h3 class="card-title">Squiggle Wall Clock</h3>
+        <p class="card-designer">by Tempo Radicale</p>
+        <p class="card-price">€135</p>
+      </div>
+    </div>
+
+    <!-- Card 12 -->
+    <div class="product-card border-coral">
+      <div class="card-image"></div>
+      <div class="card-body">
+        <span class="card-tag tag-tabletop">Tabletop</span>
+        <h3 class="card-title">Postmodern Wine Glasses</h3>
+        <p class="card-designer">by Vetro Nuovo</p>
+        <p class="card-price">€145</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ZIGZAG DIVIDER -->
+<div class="zigzag-divider"></div>
+
+<!-- LOAD MORE -->
+<div class="load-more">
+  <a href="#" class="btn-primary">Load More Objects</a>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-deco-circle"></div>
+  <div class="footer-deco-triangle"></div>
+  <div class="footer-deco-rect"></div>
+  <div class="footer-deco-spinner"></div>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">OGGETTO</div>
+      <p>Italian Radical Design for the home. Objects that start conversations, not just fill rooms.</p>
+    </div>
+    <div>
+      <h3>Shop</h3>
+      <a href="new-in.html">New In</a><br>
+      <a href="textiles.html">Textiles</a><br>
+      <a href="lighting.html">Lighting</a><br>
+      <a href="tabletop.html">Tabletop</a><br>
+      <a href="decorative.html">Decorative</a>
+    </div>
+    <div>
+      <h3>Connect</h3>
+      <a href="#">Instagram</a><br>
+      <a href="#">Pinterest</a><br>
+      <a href="#">The Collective</a><br>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    <div>
+      <h3>Newsletter</h3>
+      <p>Design dispatches, new arrivals, and provocations — straight to your inbox.</p>
+      <div class="footer-newsletter-input">
+        <input type="email" placeholder="your@email.com">
+        <button>Join</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 OGGETTO. Design is not about solving problems — it's about starting conversations.</p>
+  </div>
+</footer>
+
+</body>
+</html>

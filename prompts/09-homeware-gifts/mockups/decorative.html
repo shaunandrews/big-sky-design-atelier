@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OGGETTO — Decorative</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FFFFFF;
+  --off-white: #F5F0EB;
+  --cream: #FFF8E7;
+  --black: #1A1A1A;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A48;
+  --text-muted: #8A8A82;
+  --memphis-pink: #FF6B9D;
+  --memphis-blue: #3D5AFE;
+  --memphis-yellow: #FFD600;
+  --memphis-green: #00E5A0;
+  --memphis-red: #FF5252;
+  --memphis-coral: #FF8A65;
+  --memphis-purple: #B388FF;
+  --border-light: #E0DCD6;
+  --border-bold: #1A1A1A;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--text-primary);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+/* ========== NAV ========== */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  border-bottom: 3px solid var(--black);
+  background: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--black);
+  transition: all 0.2s ease;
+  padding: 4px 0;
+}
+.nav-links a:hover { color: var(--memphis-green); border-bottom: 3px solid var(--memphis-green); }
+.nav-links a.active { background: var(--memphis-green); color: var(--black); padding: 4px 12px; transform: rotate(-2deg); }
+.nav-links a.accent-link {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.nav-links a.accent-link:hover { color: var(--memphis-purple); border-bottom-color: var(--memphis-purple); }
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 85vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  /* squiggle pattern background */
+  background-color: var(--memphis-green);
+  background-image:
+    radial-gradient(ellipse 6px 3px at 50% 50%, var(--memphis-coral) 100%, transparent 100%),
+    radial-gradient(ellipse 3px 6px at 50% 50%, var(--memphis-purple) 100%, transparent 100%),
+    radial-gradient(ellipse 8px 4px at 50% 50%, rgba(26,26,26,0.15) 100%, transparent 100%);
+  background-size: 40px 40px, 60px 60px, 80px 80px;
+  background-position: 0 0, 20px 20px, 40px 10px;
+}
+.hero-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 80px 60px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--black);
+  line-height: 0.95;
+  margin-bottom: 24px;
+}
+.hero-subtitle {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 2rem;
+  color: var(--white);
+  margin-bottom: 40px;
+  max-width: 500px;
+}
+.hero .btn-primary {
+  display: inline-block;
+  background: var(--black);
+  color: var(--memphis-green);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 16px 32px;
+  border: 3px solid var(--black);
+  transition: all 0.2s ease;
+}
+.hero .btn-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--black);
+  background: var(--white);
+  color: var(--black);
+}
+
+/* Floating organic shapes */
+.shape {
+  position: absolute;
+  z-index: 1;
+}
+.shape-circle-1 {
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: var(--memphis-yellow);
+  opacity: 0.7;
+  top: 10%; right: 8%;
+}
+.shape-blob-2 {
+  width: 200px; height: 200px;
+  background: var(--memphis-pink);
+  border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+  bottom: 15%; right: 25%;
+}
+.shape-tri-3 {
+  width: 0; height: 0;
+  border-left: 80px solid transparent;
+  border-right: 80px solid transparent;
+  border-bottom: 140px solid var(--memphis-blue);
+  top: 20%; left: 60%;
+  transform: rotate(15deg);
+}
+.shape-ring {
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  border: 16px solid var(--memphis-purple);
+  bottom: 25%; left: 55%;
+}
+
+/* ========== SUBCATEGORY NAV ========== */
+.subcat-nav {
+  background: var(--black);
+  border-top: 3px solid var(--black);
+  border-bottom: 3px solid var(--black);
+  padding: 0;
+}
+.subcat-nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+}
+.subcat-nav a {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--memphis-green);
+  padding: 20px 40px;
+  transition: all 0.2s ease;
+  border-right: 2px solid rgba(0,229,160,0.2);
+  position: relative;
+}
+.subcat-nav a:last-child { border-right: none; }
+.subcat-nav a:hover {
+  background: var(--memphis-green);
+  color: var(--black);
+}
+.subcat-nav a.active-sub {
+  background: var(--memphis-green);
+  color: var(--black);
+}
+
+/* ========== SECTION DIVIDER (zigzag) ========== */
+.divider-zigzag {
+  height: 32px;
+  width: 100%;
+  background: linear-gradient(135deg, var(--memphis-green) 25%, transparent 25%) -16px 0,
+              linear-gradient(225deg, var(--memphis-green) 25%, transparent 25%) -16px 0,
+              linear-gradient(315deg, var(--memphis-green) 25%, transparent 25%),
+              linear-gradient(45deg, var(--memphis-green) 25%, transparent 25%);
+  background-size: 32px 32px;
+  background-color: var(--black);
+}
+
+/* ========== PRODUCT GRID ========== */
+.product-section {
+  background: var(--white);
+  padding: 80px 60px;
+}
+.product-section-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+.section-header h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.section-header .count {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.product-card {
+  background: var(--white);
+  border: 3px solid var(--black);
+  transition: all 0.2s ease;
+  position: relative;
+}
+.product-card:hover {
+  border-color: var(--memphis-green);
+  transform: rotate(1deg);
+  box-shadow: 4px 4px 0 var(--memphis-green);
+}
+.product-img {
+  aspect-ratio: 1;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.product-card:nth-child(5) .product-img {
+  background-image: repeating-linear-gradient(
+    -45deg, transparent, transparent 8px,
+    var(--memphis-green) 8px, var(--memphis-green) 10px,
+    transparent 10px, transparent 18px,
+    var(--memphis-yellow) 18px, var(--memphis-yellow) 20px
+  );
+}
+.product-card:nth-child(3) { border: 12px solid; border-image: repeating-linear-gradient(-45deg, var(--memphis-green), var(--memphis-green) 4px, var(--memphis-yellow) 4px, var(--memphis-yellow) 8px) 12; }
+.product-card:nth-child(7) { border: 12px solid; border-image: repeating-linear-gradient(45deg, var(--memphis-pink), var(--memphis-pink) 4px, var(--memphis-green) 4px, var(--memphis-green) 8px) 12; }
+.product-info { padding: 20px; }
+.product-tag {
+  display: inline-block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+.tag-green { background: var(--memphis-green); color: var(--black); }
+.tag-coral { background: var(--memphis-coral); color: var(--white); }
+.tag-purple { background: var(--memphis-purple); color: var(--black); }
+.tag-yellow { background: var(--memphis-yellow); color: var(--black); }
+.product-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+.product-designer {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.product-price {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--memphis-blue);
+}
+
+/* ========== CURATOR'S PICK ========== */
+.curators-pick {
+  background: var(--off-white);
+  padding: 80px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.curators-pick-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.curator-label {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--memphis-green);
+  margin-bottom: 16px;
+}
+.curator-product-img {
+  aspect-ratio: 1;
+  /* pattern border treatment */
+  border: 16px solid;
+  border-image: repeating-linear-gradient(
+    -45deg,
+    var(--memphis-green),
+    var(--memphis-green) 6px,
+    var(--memphis-yellow) 6px,
+    var(--memphis-yellow) 12px,
+    var(--memphis-pink) 12px,
+    var(--memphis-pink) 18px
+  ) 16;
+  background: var(--cream);
+  position: relative;
+}
+.curator-product-img::after {
+  content: '';
+  position: absolute;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: var(--memphis-green);
+  opacity: 0.3;
+  top: 20%; left: 15%;
+}
+.curator-text h2 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+  line-height: 1.1;
+}
+.curator-text .product-designer {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+.curator-text .product-price {
+  font-size: 2rem;
+  margin-bottom: 24px;
+}
+.curator-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+.curator-quote {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--memphis-green);
+  margin-bottom: 32px;
+  padding-left: 20px;
+  border-left: 4px solid var(--memphis-green);
+  line-height: 1.4;
+}
+.btn-secondary {
+  display: inline-block;
+  background: transparent;
+  color: var(--black);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 16px 32px;
+  border: 3px solid var(--black);
+  transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--black);
+}
+
+/* Floating shape behind curator */
+.curators-pick .bg-shape {
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: var(--memphis-green);
+  opacity: 0.08;
+  right: -100px; top: -80px;
+  z-index: 1;
+}
+
+/* ========== DIVIDER: color block ========== */
+.divider-color-block {
+  height: 3px;
+  background: var(--black);
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 80px 60px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+  position: relative;
+  z-index: 2;
+}
+.footer h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  color: var(--memphis-green);
+}
+.footer p, .footer a {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  line-height: 1.8;
+}
+.footer a:hover { color: var(--memphis-green); }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 8px; }
+.newsletter-form { display: flex; gap: 0; margin-top: 8px; }
+.newsletter-form input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  background: transparent;
+  color: var(--white);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  outline: none;
+}
+.newsletter-form input:focus { border-color: var(--memphis-green); }
+.newsletter-form button {
+  padding: 12px 20px;
+  background: var(--memphis-green);
+  color: var(--black);
+  border: 2px solid var(--memphis-green);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.newsletter-form button:hover {
+  background: var(--memphis-yellow);
+  border-color: var(--memphis-yellow);
+}
+.footer-brand {
+  text-align: center;
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+  z-index: 2;
+}
+.footer-brand span {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 3rem;
+  letter-spacing: 0.08em;
+  color: var(--memphis-yellow);
+  text-transform: uppercase;
+}
+.footer-brand p {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.3);
+  margin-top: 8px;
+}
+
+/* Footer geometric shapes */
+.footer-shape { position: absolute; z-index: 1; opacity: 0.1; }
+.footer-shape-1 {
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: var(--memphis-green);
+  top: -60px; right: 10%;
+}
+.footer-shape-2 {
+  width: 0; height: 0;
+  border-left: 60px solid transparent;
+  border-right: 60px solid transparent;
+  border-bottom: 100px solid var(--memphis-pink);
+  bottom: 40px; left: 5%;
+  transform: rotate(-20deg);
+}
+.footer-shape-3 {
+  width: 140px; height: 140px;
+  background: var(--memphis-yellow);
+  transform: rotate(45deg);
+  bottom: -40px; right: 30%;
+}
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.footer-shape-4 {
+  width: 80px; height: 80px;
+  border: 10px solid var(--memphis-purple);
+  top: 30px; left: 15%;
+  animation: spin 20s linear infinite;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1200px) {
+  .hero h1 { font-size: 5rem; }
+  .product-grid { gap: 20px; }
+}
+@media (max-width: 900px) {
+  .nav { padding: 16px 32px; }
+  .nav-links { gap: 20px; }
+  .hero h1 { font-size: 3.5rem; }
+  .hero-subtitle { font-size: 1.4rem; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .curators-pick-inner { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: repeat(2, 1fr); }
+  .subcat-nav a { padding: 16px 24px; font-size: 0.75rem; }
+  .product-section, .curators-pick, .footer { padding: 60px 32px; }
+}
+@media (max-width: 600px) {
+  .nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .hero { min-height: 70vh; }
+  .hero h1 { font-size: 2.5rem; }
+  .hero-subtitle { font-size: 1.2rem; }
+  .hero-content { padding: 60px 24px; }
+  .product-grid { grid-template-columns: 1fr; }
+  .subcat-nav-inner { flex-wrap: wrap; }
+  .subcat-nav a { flex: 1; min-width: 45%; text-align: center; padding: 14px 12px; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .product-section, .curators-pick, .footer { padding: 40px 24px; }
+  .curator-text h2 { font-size: 1.8rem; }
+  .product-card:nth-child(3),
+  .product-card:nth-child(7) { border-width: 3px; border-image: none; border-color: var(--memphis-green); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-logo">OGGETTO</a>
+  <div class="nav-links">
+    <a href="#">New In</a>
+    <a href="#">Textiles</a>
+    <a href="#">Lighting</a>
+    <a href="#">Tabletop</a>
+    <a href="#" class="active">Decorative</a>
+    <a href="#" class="accent-link">Blog</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="shape shape-circle-1"></div>
+  <div class="shape shape-blob-2"></div>
+  <div class="shape shape-tri-3"></div>
+  <div class="shape shape-ring"></div>
+  <div class="hero-content">
+    <h1>Decorative</h1>
+    <p class="hero-subtitle">Objects that refuse to be merely ornamental</p>
+    <a href="#" class="btn-primary">Browse Collection</a>
+  </div>
+</section>
+
+<!-- SUBCATEGORY NAV -->
+<nav class="subcat-nav">
+  <div class="subcat-nav-inner">
+    <a href="#" class="active-sub">Vases</a>
+    <a href="#">Objects</a>
+    <a href="#">Frames</a>
+    <a href="#">Clocks</a>
+  </div>
+</nav>
+
+<!-- ZIGZAG DIVIDER -->
+<div class="divider-zigzag"></div>
+
+<!-- PRODUCT GRID -->
+<section class="product-section">
+  <div class="product-section-inner">
+    <div class="section-header">
+      <h2>All Decorative</h2>
+      <span class="count">24 objects</span>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-info">
+          <span class="product-tag tag-green">Vases</span>
+          <h3 class="product-name">Cilindro Storto Vase</h3>
+          <p class="product-designer">Studio Maiolica</p>
+          <p class="product-price">€185</p>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-info">
+          <span class="product-tag tag-coral">Objects</span>
+          <h3 class="product-name">Sfera Paperweight</h3>
+          <p class="product-designer">Gianluigi Farina</p>
+          <p class="product-price">€95</p>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-info">
+          <span class="product-tag tag-purple">Frames</span>
+          <h3 class="product-name">Geometria Frame Set</h3>
+          <p class="product-designer">Collectivo Forma</p>
+          <p class="product-price">€120</p>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-info">
+          <span class="product-tag tag-yellow">Clocks</span>
+          <h3 class="product-name">Tempo Distorto Clock</h3>
+          <p class="product-designer">Enzo Biancardi</p>
+          <p class="product-price">€240</p>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-info">
+          <span class="product-tag tag-green">Vases</span>
+          <h3 class="product-name">Asimmetrica Tall Vase</h3>
+          <p class="product-designer">Studio Maiolica</p>
+          <p class="product-price">€310</p>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-info">
+          <span class="product-tag tag-coral">Objects</span>
+          <h3 class="product-name">Totem Modulare</h3>
+          <p class="product-designer">Alessia Conti</p>
+          <p class="product-price">€175</p>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-info">
+          <span class="product-tag tag-green">Vases</span>
+          <h3 class="product-name">Ondulato Bowl Vase</h3>
+          <p class="product-designer">Ceramica Radicale</p>
+          <p class="product-price">€145</p>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-info">
+          <span class="product-tag tag-purple">Frames</span>
+          <h3 class="product-name">Specchio Rotto Mirror</h3>
+          <p class="product-designer">Vetro Studio</p>
+          <p class="product-price">€280</p>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-info">
+          <span class="product-tag tag-yellow">Clocks</span>
+          <h3 class="product-name">Orbita Wall Clock</h3>
+          <p class="product-designer">Enzo Biancardi</p>
+          <p class="product-price">€195</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COLOR BLOCK DIVIDER -->
+<div class="divider-color-block"></div>
+
+<!-- CURATOR'S PICK -->
+<section class="curators-pick">
+  <div class="bg-shape"></div>
+  <div class="curators-pick-inner">
+    <div class="curator-product-img"></div>
+    <div class="curator-text">
+      <p class="curator-label">Curator's Pick</p>
+      <h2>Colonna Infinita Vase</h2>
+      <p class="product-designer">Studio Maiolica × OGGETTO</p>
+      <p class="product-price">€420</p>
+      <p class="curator-desc">
+        An exclusive collaboration that reimagines Brâncuși's Endless Column through the lens of Memphis-era ceramic excess. Hand-thrown in Faenza, each piece features deliberately imperfect glazing in mint green and chrome yellow — a controlled accident that transforms function into manifesto.
+      </p>
+      <blockquote class="curator-quote">
+        "A vase should argue with the flowers it holds."
+      </blockquote>
+      <a href="#" class="btn-secondary">View Details</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-shape footer-shape-1"></div>
+  <div class="footer-shape footer-shape-2"></div>
+  <div class="footer-shape footer-shape-3"></div>
+  <div class="footer-shape footer-shape-4"></div>
+  <div class="footer-inner">
+    <div>
+      <h3>About</h3>
+      <p>OGGETTO is a collective of radical designers, curators, and provocateurs dedicated to objects that start conversations.</p>
+    </div>
+    <div>
+      <h3>Shop</h3>
+      <ul class="footer-links">
+        <li><a href="#">Textiles</a></li>
+        <li><a href="#">Lighting</a></li>
+        <li><a href="#">Tabletop</a></li>
+        <li><a href="#">Decorative</a></li>
+        <li><a href="#">New Arrivals</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Connect</h3>
+      <ul class="footer-links">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Pinterest</a></li>
+        <li><a href="#">Journal</a></li>
+        <li><a href="#">info@oggetto.design</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Newsletter</h3>
+      <p>Dispatches from the collective. New objects, old arguments.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="your@email.com">
+        <button type="submit">Join</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-brand">
+    <span>OGGETTO</span>
+    <p>© 2026 OGGETTO Design Collective. All objects reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

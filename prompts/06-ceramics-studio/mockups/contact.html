@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Earth &amp; Kiln</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FEFDFB;
+  --off-white: #F6F3ED;
+  --cream: #EDE8DF;
+  --black: #2C2825;
+  --dark-gray: #4A4540;
+  --mid-gray: #8A8478;
+  --light-gray: #D4CFC6;
+  --clay: #B8845A;
+  --clay-light: #D4A574;
+  --stone: #9B9488;
+  --ash: #C8C2B8;
+  --earth: #6B5D4F;
+  --cobalt: #2B4B8C;
+  --cobalt-light: #4A6BA8;
+  --cobalt-deep: #1A3366;
+  --gold: #C4A46C;
+  --kiln-warm: #E8B87A;
+  --kiln-cool: #A8978A;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--dark-gray);
+  background: var(--white);
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+/* ——— NAV ——— */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--light-gray);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.2em;
+  color: var(--black);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--dark-gray);
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+}
+.nav-links a:hover { color: var(--cobalt); }
+.nav-links a.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+
+/* ——— HERO ——— */
+.hero {
+  padding: 140px 0 120px;
+  background: linear-gradient(180deg, var(--white) 0%, #F6F0E6 50%, #EDE5D8 100%);
+  text-align: center;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: 0.04em;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+.hero p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--mid-gray);
+  max-width: 500px;
+  margin: 0 auto;
+}
+.kintsugi-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 20%, var(--gold) 80%, transparent 100%);
+  margin: 48px auto;
+  max-width: 200px;
+}
+.kintsugi-line-broken {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 15%, transparent 30%, var(--gold) 45%, transparent 55%, var(--gold) 70%, transparent 85%, var(--gold) 95%, transparent 100%);
+  margin: 48px auto;
+  max-width: 300px;
+}
+.wabi-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--clay);
+  margin: 40px 0;
+  transform: rotate(-1deg);
+}
+.wabi-divider-center {
+  width: 60px;
+  height: 2px;
+  background: var(--clay);
+  margin: 40px auto;
+  transform: rotate(-1deg);
+}
+
+/* ——— SECTION TITLES ——— */
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--mid-gray);
+  margin-bottom: 24px;
+}
+.section-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  letter-spacing: 0.04em;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+
+/* ——— LOCATION + HOURS ——— */
+.location-section {
+  padding: 120px 0;
+  background: var(--white);
+}
+.location-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 80px;
+  align-items: start;
+}
+.location-info p { margin-bottom: 16px; }
+.location-info .address {
+  font-size: 1.1rem;
+  color: var(--black);
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+.location-info .contact-detail {
+  font-size: 15px;
+  color: var(--dark-gray);
+  margin-bottom: 8px;
+}
+.contact-detail a {
+  color: var(--dark-gray);
+  text-decoration: none;
+  border-bottom: 1px solid var(--light-gray);
+  transition: border-color 0.3s;
+}
+.contact-detail a:hover { border-color: var(--cobalt); color: var(--cobalt); }
+
+/* Studio map placeholder */
+.studio-map {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: var(--cream);
+  border: 1px solid var(--light-gray);
+  border-radius: 2px 8px 2px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+.studio-map span {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mid-gray);
+}
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.hours-table tr { border-bottom: 1px solid var(--light-gray); }
+.hours-table tr:last-child { border-bottom: none; }
+.hours-table td {
+  padding: 14px 0;
+  font-size: 15px;
+  color: var(--dark-gray);
+}
+.hours-table td:last-child {
+  text-align: right;
+  color: var(--mid-gray);
+}
+.hours-table .today td { color: var(--black); font-weight: 500; }
+
+/* ——— STUDIO VISIT ——— */
+.visit-section {
+  padding: 120px 0;
+  background: var(--off-white);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+.visit-card {
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: 2px 8px 2px 6px;
+  padding: 48px 40px;
+}
+.visit-card h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+.visit-card p { margin-bottom: 12px; font-size: 15px; }
+
+/* ——— POLICIES ——— */
+.policies-section {
+  padding: 120px 0;
+  background: var(--white);
+}
+.policies-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-top: 48px;
+}
+.policy-block h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+.policy-block p { margin-bottom: 12px; font-size: 15px; }
+.policy-block ul {
+  list-style: none;
+  padding: 0;
+}
+.policy-block li {
+  padding: 8px 0;
+  padding-left: 20px;
+  position: relative;
+  font-size: 15px;
+}
+.policy-block li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--clay);
+  font-weight: 700;
+  font-size: 1.4em;
+  line-height: 1.4;
+}
+
+/* Shipping rates mini table */
+.rates-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+.rates-table tr { border-bottom: 1px solid var(--light-gray); }
+.rates-table tr:last-child { border-bottom: none; }
+.rates-table td {
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--dark-gray);
+}
+.rates-table td:last-child { text-align: right; color: var(--mid-gray); }
+
+/* ——— CONTACT FORM ——— */
+.form-section {
+  padding: 120px 0;
+  background: linear-gradient(180deg, #EDE5D8 0%, var(--off-white) 30%, var(--off-white) 100%);
+}
+.form-wrapper {
+  max-width: 680px;
+  margin: 0 auto;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.form-group {
+  margin-bottom: 28px;
+}
+.form-group label {
+  display: block;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mid-gray);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 14px 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--black);
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: 2px 8px 2px 6px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--stone);
+}
+.form-group textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238A8478' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 44px;
+}
+
+.btn-submit {
+  display: inline-block;
+  padding: 16px 48px;
+  background: var(--cobalt);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: none;
+  border-radius: 2px 6px 2px 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.btn-submit:hover { background: var(--cobalt-deep); }
+
+/* ——— FAQ ACCORDION ——— */
+.faq-section {
+  padding: 120px 0;
+  background: var(--white);
+}
+.faq-wrapper {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.faq-wrapper details {
+  border-bottom: 1px solid var(--light-gray);
+}
+.faq-wrapper details:first-of-type {
+  border-top: 1px solid var(--light-gray);
+}
+.faq-wrapper summary {
+  padding: 24px 40px 24px 0;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--black);
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  transition: color 0.3s;
+}
+.faq-wrapper summary::-webkit-details-marker { display: none; }
+.faq-wrapper summary::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--mid-gray);
+  transition: transform 0.3s;
+}
+.faq-wrapper details[open] summary::after {
+  content: '−';
+}
+.faq-wrapper summary:hover { color: var(--cobalt); }
+.faq-wrapper details p {
+  padding: 0 0 24px;
+  font-size: 15px;
+  color: var(--dark-gray);
+  line-height: 1.8;
+}
+
+/* ——— FOOTER ——— */
+footer {
+  background: var(--black);
+  padding: 80px 0 48px;
+  border-top: 1px solid var(--gold);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 64px;
+  margin-bottom: 64px;
+}
+.footer-brand .logo {
+  color: var(--ash);
+  display: block;
+  margin-bottom: 16px;
+}
+.footer-brand p {
+  color: var(--mid-gray);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 300px;
+}
+footer h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ash);
+  margin-bottom: 20px;
+}
+footer ul { list-style: none; }
+footer li { margin-bottom: 10px; }
+footer a {
+  color: var(--mid-gray);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+footer a:hover { color: var(--ash); }
+.footer-bottom {
+  border-top: 1px solid rgba(200,194,184,0.15);
+  padding-top: 32px;
+  text-align: center;
+  color: var(--mid-gray);
+  font-size: 13px;
+}
+
+/* ——— RESPONSIVE ——— */
+@media (max-width: 768px) {
+  .container { padding: 0 24px; }
+  .nav-inner { padding: 16px 24px; }
+  .nav-links { gap: 20px; }
+  .nav-links a { font-size: 11px; }
+  .hero { padding: 100px 0 80px; }
+  .location-grid { grid-template-columns: 1fr; gap: 48px; }
+  .visit-grid { grid-template-columns: 1fr; gap: 32px; }
+  .policies-grid { grid-template-columns: 1fr; gap: 48px; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .location-section,
+  .visit-section,
+  .policies-section,
+  .form-section,
+  .faq-section { padding: 80px 0; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+  .nav-inner { padding: 14px 16px; flex-wrap: wrap; gap: 12px; }
+  .nav-links { gap: 14px; flex-wrap: wrap; }
+  .logo { font-size: 17px; }
+  .hero { padding: 80px 0 64px; }
+  .visit-card { padding: 32px 24px; }
+  .form-wrapper { padding: 0 8px; }
+  .btn-submit { width: 100%; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="shop.html" class="logo">EARTH &amp; KILN</a>
+    <ul class="nav-links">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="tableware.html">Tableware</a></li>
+      <li><a href="vessels.html">Vessels</a></li>
+      <li><a href="planters.html">Planters</a></li>
+      <li><a href="home-objects.html">Objects</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <h1>visit the studio</h1>
+    <p>We'd love to hear from you — whether you're placing a custom order, planning a visit, or simply curious about clay</p>
+    <div class="kintsugi-line"></div>
+  </div>
+</section>
+
+<!-- LOCATION + HOURS -->
+<section class="location-section">
+  <div class="container">
+    <div class="location-grid">
+      <div class="location-info">
+        <p class="section-title">Find Us</p>
+        <h2 class="section-heading">Studio Location</h2>
+        <div class="wabi-divider"></div>
+        <p class="address">
+          Earth &amp; Kiln Ceramics Studio<br>
+          247 Cottonwood Lane<br>
+          Bozeman, Montana 59715
+        </p>
+        <p class="contact-detail">Tel: <a href="tel:+14065551247">(406) 555-1247</a></p>
+        <p class="contact-detail">Email: <a href="mailto:hello@earthandkiln.com">hello@earthandkiln.com</a></p>
+        <div class="studio-map">
+          <span>Studio location — Bozeman, MT</span>
+        </div>
+      </div>
+      <div class="hours-block">
+        <p class="section-title">Hours</p>
+        <h2 class="section-heading">When We're Open</h2>
+        <div class="wabi-divider"></div>
+        <table class="hours-table">
+          <tr>
+            <td>Monday</td>
+            <td>Closed</td>
+          </tr>
+          <tr>
+            <td>Tuesday</td>
+            <td>10 am – 5 pm</td>
+          </tr>
+          <tr class="today">
+            <td>Wednesday</td>
+            <td>10 am – 5 pm</td>
+          </tr>
+          <tr>
+            <td>Thursday</td>
+            <td>10 am – 7 pm</td>
+          </tr>
+          <tr>
+            <td>Friday</td>
+            <td>10 am – 7 pm</td>
+          </tr>
+          <tr>
+            <td>Saturday</td>
+            <td>9 am – 4 pm</td>
+          </tr>
+          <tr>
+            <td>Sunday</td>
+            <td>11 am – 3 pm</td>
+          </tr>
+        </table>
+        <p style="margin-top: 20px; font-size: 14px; color: var(--mid-gray);">Extended hours during First Friday gallery walks. Closed for kiln firings — check our calendar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIO VISIT -->
+<div class="kintsugi-line-broken"></div>
+<section class="visit-section">
+  <div class="container">
+    <div style="text-align: center; margin-bottom: 64px;">
+      <p class="section-title">Studio Visits</p>
+      <h2 class="section-heading">Plan Your Visit</h2>
+      <div class="wabi-divider-center"></div>
+    </div>
+    <div class="visit-grid">
+      <div class="visit-card">
+        <h3>Drop-In Welcome</h3>
+        <p>Our showroom is open during regular hours — no appointment needed. Browse our full collection, see new work fresh from the kiln, and watch the making process when the studio is active.</p>
+        <p>Free parking is available behind the building. The studio entrance is through the courtyard garden.</p>
+      </div>
+      <div class="visit-card">
+        <h3>Private Studio Tour</h3>
+        <p>For a deeper look at our process — from wedging clay to the final glaze firing — book a private tour. Learn about the mingei philosophy that guides our work and see the wood-fired anagama kiln up close.</p>
+        <p style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mid-gray); margin-top: 16px;">Tours available Thu–Sat · 45 minutes · $25 per person</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POLICIES & DELIVERY -->
+<section class="policies-section">
+  <div class="container">
+    <div style="text-align: center; margin-bottom: 64px;">
+      <p class="section-title">Policies</p>
+      <h2 class="section-heading">Shipping &amp; Returns</h2>
+      <div class="wabi-divider-center"></div>
+    </div>
+    <div class="policies-grid">
+      <div class="policy-block">
+        <h3>Delivery &amp; Shipping</h3>
+        <p>Every piece is wrapped by hand with care. Local customers can pick up orders at the studio — we'll notify you when your piece is ready.</p>
+        <p style="margin-top: 16px; margin-bottom: 8px; font-weight: 500; color: var(--black);">Shipping Rates</p>
+        <table class="rates-table">
+          <tr><td>Local pickup (Bozeman)</td><td>Free</td></tr>
+          <tr><td>Montana &amp; neighboring states</td><td>$12</td></tr>
+          <tr><td>Continental US</td><td>$18 – $35</td></tr>
+          <tr><td>Large or fragile pieces</td><td>$40+</td></tr>
+          <tr><td>Orders over $250</td><td>Free</td></tr>
+        </table>
+        <p style="margin-top: 16px; font-size: 14px; color: var(--mid-gray);">All orders ship within 3–5 business days. Custom orders require 4–8 weeks.</p>
+      </div>
+      <div class="policy-block">
+        <h3>Returns &amp; Exchanges</h3>
+        <p>We stand behind every piece that leaves our studio. Because each item is handmade and unique, we ask that you reach out within 14 days of delivery if something isn't right.</p>
+        <ul>
+          <li>Unused items in original condition may be returned within 14 days</li>
+          <li>Exchanges happily arranged for size or style</li>
+          <li>Damaged in transit? Send us a photo and we'll make it right</li>
+          <li>Custom and commissioned work is final sale</li>
+          <li>Refunds issued to original payment method within 5 business days</li>
+        </ul>
+        <p style="margin-top: 16px; font-size: 14px; color: var(--mid-gray);">Wabi-sabi note: slight variations in glaze, shape, and color are inherent to handmade ceramics and are not considered defects — they're what make each piece yours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="form-section">
+  <div class="container">
+    <div class="form-wrapper">
+      <div style="text-align: center; margin-bottom: 56px;">
+        <p class="section-title">Get in Touch</p>
+        <h2 class="section-heading">Send Us a Message</h2>
+        <div class="wabi-divider-center"></div>
+      </div>
+      <form action="#" method="post">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject">
+            <option value="">Choose a topic…</option>
+            <option value="order">Order Inquiry</option>
+            <option value="custom">Custom Commission</option>
+            <option value="wholesale">Wholesale</option>
+            <option value="tour">Studio Tour Booking</option>
+            <option value="press">Press &amp; Collaboration</option>
+            <option value="other">Something Else</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us what's on your mind…"></textarea>
+        </div>
+        <div style="text-align: center;">
+          <button type="submit" class="btn-submit">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="faq-wrapper">
+      <div style="text-align: center; margin-bottom: 56px;">
+        <p class="section-title">Common Questions</p>
+        <h2 class="section-heading">Frequently Asked</h2>
+        <div class="wabi-divider-center"></div>
+      </div>
+
+      <details>
+        <summary>Are your ceramics dishwasher and microwave safe?</summary>
+        <p>All of our stoneware is fired to cone 10, making it fully vitrified and safe for dishwasher and microwave use. We recommend hand washing for pieces with gold or platinum lustre details. Our wood-fired pieces are dishwasher safe but develop a richer patina with hand washing over time.</p>
+      </details>
+
+      <details>
+        <summary>How do I care for my ceramics?</summary>
+        <p>Stoneware is durable everyday ware. Avoid sudden temperature changes — don't move a piece from freezer to oven directly. For unglazed or matte surfaces, a quick soak before first use helps prevent staining. Store carefully to avoid chipping — felt pads between stacked bowls work well.</p>
+      </details>
+
+      <details>
+        <summary>Can I commission a custom piece?</summary>
+        <p>Absolutely. We love working on custom orders — from a specific glaze color to a full dinnerware set. Custom work typically takes 4–8 weeks depending on complexity and kiln schedule. Reach out through the form above or email us directly to start the conversation.</p>
+      </details>
+
+      <details>
+        <summary>Do you offer wholesale for restaurants or shops?</summary>
+        <p>Yes, we work with a small number of restaurants, cafés, and independent shops. Wholesale orders have a minimum of $500 and lead times of 6–10 weeks. We can match glazes to your brand palette. Contact us with details about your space and needs.</p>
+      </details>
+
+      <details>
+        <summary>What happens if my piece arrives damaged?</summary>
+        <p>Despite our careful packing, transit damage occasionally happens. If your piece arrives broken or chipped, contact us within 48 hours with a photo. We'll send a replacement or issue a full refund — your choice. Please keep the original packaging for the carrier claim.</p>
+      </details>
+
+      <details>
+        <summary>Do you ship internationally?</summary>
+        <p>Currently we ship within the continental United States only. International shipping is something we're working toward — join our mailing list to be the first to know when we expand. If you're visiting Montana, we're happy to hold a piece at the studio for pickup.</p>
+      </details>
+
+      <details>
+        <summary>How long does shipping take?</summary>
+        <p>In-stock items ship within 3–5 business days. Delivery typically takes 5–7 business days for standard shipping. We use USPS Priority for smaller items and UPS Ground for larger pieces, always with insurance and tracking.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="shop.html" class="logo">EARTH &amp; KILN</a>
+        <p>Handmade ceramics from our Bozeman studio. Each piece is shaped by hand, fired with intention, and made to become part of your daily rituals.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="tableware.html">Tableware</a></li>
+          <li><a href="vessels.html">Vessels &amp; Vases</a></li>
+          <li><a href="planters.html">Planters</a></li>
+          <li><a href="home-objects.html">Home Objects</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="about.html">About the Maker</a></li>
+          <li><a href="contact.html">Visit &amp; Contact</a></li>
+          <li><a href="#">Kiln Calendar</a></li>
+          <li><a href="#">Mailing List</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Earth &amp; Kiln Ceramics · Bozeman, Montana
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

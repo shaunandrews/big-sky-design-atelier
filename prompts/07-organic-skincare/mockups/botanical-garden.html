@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Botanical Garden — AURUM BOTANICA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cormorant+SC:wght@300;400;600;700&family=Raleway:wght@300;400;500;600&family=Cormorant+Infant:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   VARIABLES
+   ═══════════════════════════════════════ */
+:root {
+  --white: #ffffff;
+  --cream: #faf8f3;
+  --warm-white: #f5f0e8;
+  --gold: #b8860b;
+  --gold-light: #d4a843;
+  --gold-pale: #e8d5a3;
+  --gold-dark: #8b6508;
+  --black: #1a1715;
+  --dark-brown: #3d3529;
+  --mid-brown: #7a6f5f;
+  --light-brown: #c4b89a;
+  --sage: #6b7c5e;
+  --sage-light: #8fa67a;
+  --rose: #a65d6a;
+  --rose-light: #c98490;
+  --ivory: #f0ead6;
+}
+
+/* ═══════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  color: var(--dark-brown);
+  background: var(--white);
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+/* ═══════════════════════════════════════
+   UTILITY
+   ═══════════════════════════════════════ */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+.gold-leaf {
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 20%, var(--gold-light) 40%, var(--gold) 60%, var(--gold-dark) 80%, var(--gold) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-dot-bg {
+  background-image: radial-gradient(circle, var(--gold-pale) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ═══════════════════════════════════════
+   ORNATE FRAME
+   ═══════════════════════════════════════ */
+.ornate-frame {
+  position: relative;
+  border: 2px solid var(--gold);
+  padding: 48px;
+  margin: 24px;
+}
+.ornate-frame::before,
+.ornate-frame::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--gold);
+}
+.ornate-frame::before { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+.ornate-frame::after { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+
+/* Extra corners via inner wrapper */
+.ornate-frame .corner-tr,
+.ornate-frame .corner-bl {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--gold);
+}
+.ornate-frame .corner-tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
+.ornate-frame .corner-bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
+
+/* ═══════════════════════════════════════
+   SECESSION BAND
+   ═══════════════════════════════════════ */
+.secession-band {
+  height: 32px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0px, var(--gold) 16px, transparent 16px, transparent 24px, var(--gold-pale) 24px, var(--gold-pale) 28px, transparent 28px, transparent 32px);
+  opacity: 0.6;
+}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════ */
+.nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--gold-pale);
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-brand {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 1.6rem;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  color: var(--dark-brown);
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+
+/* ═══════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════ */
+.hero {
+  padding: 100px 0 80px;
+  background-color: var(--cream);
+  background-image: radial-gradient(circle, var(--gold-pale) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.hero .ornate-frame {
+  text-align: center;
+  padding: 80px 60px;
+  background: rgba(255,255,255,0.85);
+}
+.hero-title {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 700;
+  font-size: 5.5rem;
+  letter-spacing: 0.15em;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+.hero-subtitle {
+  font-family: 'Cormorant Infant', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.6rem;
+  color: var(--mid-brown);
+  margin-bottom: 16px;
+}
+.hero-hedera {
+  color: var(--gold);
+  font-size: 2rem;
+  margin-top: 16px;
+}
+
+/* ═══════════════════════════════════════
+   SPIRAL DIVIDER
+   ═══════════════════════════════════════ */
+.spiral-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px 24px;
+  color: var(--gold);
+}
+.spiral-divider::before,
+.spiral-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-pale), var(--gold), var(--gold-pale), transparent);
+}
+.spiral {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+.spiral::before {
+  content: '';
+  position: absolute;
+  top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border: 2px solid var(--gold-light);
+  border-radius: 50%;
+}
+.spiral::after {
+  content: '';
+  position: absolute;
+  top: 16px; left: 16px; right: 16px; bottom: 16px;
+  border: 2px solid var(--gold-pale);
+  border-radius: 50%;
+}
+
+/* ═══════════════════════════════════════
+   INTRODUCTION
+   ═══════════════════════════════════════ */
+.introduction {
+  padding: 80px 0;
+  background: var(--white);
+}
+.botanical-border {
+  position: relative;
+  border: 1px solid var(--gold-pale);
+  padding: 56px 64px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.botanical-border::before {
+  content: '❧';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--white);
+  padding: 0 16px;
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+.botanical-border::after {
+  content: '❧';
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  background: var(--white);
+  padding: 0 16px;
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+.intro-philosophy {
+  font-family: 'Cormorant Infant', serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.9;
+  color: var(--dark-brown);
+  text-align: center;
+  margin-bottom: 32px;
+}
+.intro-body {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--mid-brown);
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════
+   INGREDIENT ENCYCLOPEDIA
+   ═══════════════════════════════════════ */
+.encyclopedia {
+  padding: 80px 0;
+  background: var(--cream);
+  background-image: radial-gradient(circle, var(--gold-pale) 0.5px, transparent 0.5px);
+  background-size: 32px 32px;
+}
+.encyclopedia-title {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 2.5rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+.encyclopedia-subtitle {
+  text-align: center;
+  color: var(--mid-brown);
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 64px;
+}
+
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ─── Individual Card ─── */
+.ingredient-card {
+  background: var(--white);
+  border: 2px solid var(--gold);
+  position: relative;
+  padding: 40px 36px 36px;
+  transition: box-shadow 0.3s;
+}
+.ingredient-card:hover {
+  box-shadow: 0 4px 24px rgba(184,134,11,0.12);
+}
+/* Four corners */
+.ingredient-card::before,
+.ingredient-card::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--gold);
+}
+.ingredient-card::before { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+.ingredient-card::after { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+.card-corner-tr, .card-corner-bl {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--gold);
+}
+.card-corner-tr { top: 6px; right: 6px; border-left: none; border-bottom: none; }
+.card-corner-bl { bottom: 6px; left: 6px; border-right: none; border-top: none; }
+
+.card-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* ─── CSS Botanical Illustration Container ─── */
+.botanical-illustration {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 24px;
+  position: relative;
+  border: 1px solid var(--gold-pale);
+  border-radius: 50%;
+  background: var(--ivory);
+  overflow: hidden;
+}
+
+.plant-name {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  color: var(--black);
+  margin-bottom: 4px;
+}
+.plant-family {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mid-brown);
+}
+
+/* ─── Diptych: Traditional / Modern ─── */
+.card-diptych {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin: 20px 0;
+  border: 1px solid var(--gold-pale);
+}
+.diptych-panel {
+  padding: 20px;
+}
+.diptych-panel:first-child {
+  border-right: 1px solid var(--gold-pale);
+}
+.diptych-label {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 8px;
+}
+.diptych-text {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--dark-brown);
+}
+
+/* Found in */
+.found-in {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gold-pale);
+}
+.found-in-label {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 8px;
+}
+.found-in-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.found-in-links a {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--gold-dark);
+  text-decoration: none;
+  border: 1px solid var(--gold-pale);
+  padding: 4px 12px;
+  transition: all 0.3s;
+}
+.found-in-links a:hover {
+  background: var(--gold);
+  color: var(--white);
+  border-color: var(--gold);
+}
+
+.sourcing-origin {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--mid-brown);
+  margin-top: 12px;
+  text-align: right;
+}
+
+/* ═══════════════════════════════════════
+   CSS BOTANICAL ILLUSTRATIONS
+   Each plant is unique.
+   ═══════════════════════════════════════ */
+
+/* 1. ROSA DAMASCENA — Rose with layered petals */
+.botanical-rosa-damascena {
+  display: flex; align-items: center; justify-content: center;
+}
+.botanical-rosa-damascena .petal-ring {
+  position: absolute;
+  border-radius: 50%;
+}
+.botanical-rosa-damascena .p1 {
+  width: 60px; height: 60px;
+  background: radial-gradient(circle at 40% 40%, var(--rose-light), var(--rose));
+}
+.botanical-rosa-damascena .p2,
+.botanical-rosa-damascena .p3,
+.botanical-rosa-damascena .p4,
+.botanical-rosa-damascena .p5,
+.botanical-rosa-damascena .p6 {
+  width: 36px; height: 50px;
+  background: var(--rose-light);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  position: absolute;
+}
+.botanical-rosa-damascena .p2 { transform: rotate(0deg) translateY(-30px); background: linear-gradient(to bottom, var(--rose), var(--rose-light)); }
+.botanical-rosa-damascena .p3 { transform: rotate(60deg) translateY(-30px); background: linear-gradient(to bottom, var(--rose), var(--rose-light)); }
+.botanical-rosa-damascena .p4 { transform: rotate(120deg) translateY(-30px); background: linear-gradient(to bottom, var(--rose-light), #d9a0ab); }
+.botanical-rosa-damascena .p5 { transform: rotate(180deg) translateY(-30px); background: linear-gradient(to bottom, var(--rose), var(--rose-light)); }
+.botanical-rosa-damascena .p6 { transform: rotate(240deg) translateY(-30px); background: linear-gradient(to bottom, var(--rose-light), #d9a0ab); }
+.botanical-rosa-damascena .p7 { width: 36px; height: 50px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; position: absolute; transform: rotate(300deg) translateY(-30px); background: linear-gradient(to bottom, var(--rose), var(--rose-light)); }
+.botanical-rosa-damascena .stem {
+  position: absolute;
+  width: 3px;
+  height: 40px;
+  background: var(--sage);
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+.botanical-rosa-damascena .leaf-l,
+.botanical-rosa-damascena .leaf-r {
+  position: absolute;
+  width: 20px;
+  height: 10px;
+  background: var(--sage);
+  border-radius: 50% 50% 0 50%;
+  bottom: 26px;
+}
+.botanical-rosa-damascena .leaf-l { left: calc(50% - 22px); transform: rotate(-20deg); }
+.botanical-rosa-damascena .leaf-r { left: calc(50% + 4px); transform: rotate(20deg) scaleX(-1); }
+
+/* 2. CALENDULA OFFICINALIS — Ray-like petals radiating out */
+.botanical-calendula .ray {
+  position: absolute;
+  width: 8px;
+  height: 40px;
+  background: linear-gradient(to top, var(--gold), var(--gold-light));
+  border-radius: 4px 4px 2px 2px;
+  top: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+}
+.botanical-calendula .center-disk {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(circle, var(--gold-dark), var(--gold));
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+.botanical-calendula .ray:nth-child(1)  { transform: translate(-50%, -100%) rotate(0deg); }
+.botanical-calendula .ray:nth-child(2)  { transform: translate(-50%, -100%) rotate(24deg); }
+.botanical-calendula .ray:nth-child(3)  { transform: translate(-50%, -100%) rotate(48deg); }
+.botanical-calendula .ray:nth-child(4)  { transform: translate(-50%, -100%) rotate(72deg); }
+.botanical-calendula .ray:nth-child(5)  { transform: translate(-50%, -100%) rotate(96deg); }
+.botanical-calendula .ray:nth-child(6)  { transform: translate(-50%, -100%) rotate(120deg); }
+.botanical-calendula .ray:nth-child(7)  { transform: translate(-50%, -100%) rotate(144deg); }
+.botanical-calendula .ray:nth-child(8)  { transform: translate(-50%, -100%) rotate(168deg); }
+.botanical-calendula .ray:nth-child(9)  { transform: translate(-50%, -100%) rotate(192deg); }
+.botanical-calendula .ray:nth-child(10) { transform: translate(-50%, -100%) rotate(216deg); }
+.botanical-calendula .ray:nth-child(11) { transform: translate(-50%, -100%) rotate(240deg); }
+.botanical-calendula .ray:nth-child(12) { transform: translate(-50%, -100%) rotate(264deg); }
+.botanical-calendula .ray:nth-child(13) { transform: translate(-50%, -100%) rotate(288deg); }
+.botanical-calendula .ray:nth-child(14) { transform: translate(-50%, -100%) rotate(312deg); }
+.botanical-calendula .ray:nth-child(15) { transform: translate(-50%, -100%) rotate(336deg); }
+
+/* 3. LAVANDULA ANGUSTIFOLIA — Spike/spear shapes */
+.botanical-lavender {
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px;
+}
+.botanical-lavender .spike-group {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+.botanical-lavender .spike {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.botanical-lavender .spike-stem {
+  width: 2px;
+  height: 50px;
+  background: var(--sage);
+}
+.botanical-lavender .spike-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.botanical-lavender .bud {
+  width: 10px;
+  height: 6px;
+  background: #8b6db0;
+  border-radius: 50%;
+}
+.botanical-lavender .bud:nth-child(odd) { background: #9b7dc0; width: 8px; }
+.botanical-lavender .spike:nth-child(1) { transform: rotate(-8deg); }
+.botanical-lavender .spike:nth-child(2) .spike-stem { height: 60px; }
+.botanical-lavender .spike:nth-child(3) { transform: rotate(8deg); }
+.botanical-lavender .spike:nth-child(2) .bud { width: 12px; height: 7px; }
+.botanical-lavender .lf {
+  position: absolute;
+  width: 24px;
+  height: 6px;
+  background: var(--sage);
+  border-radius: 0 50% 50% 0;
+  bottom: 30px;
+}
+.botanical-lavender .lf-l { left: 30px; transform: rotate(-30deg); border-radius: 50% 0 0 50%; }
+.botanical-lavender .lf-r { right: 30px; transform: rotate(30deg); }
+
+/* 4. CHAMAEMELUM NOBILE — Daisy: white petals + yellow center */
+.botanical-chamomile .petal {
+  position: absolute;
+  width: 10px;
+  height: 30px;
+  background: var(--white);
+  border: 1px solid var(--gold-pale);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+}
+.botanical-chamomile .petal:nth-child(1)  { transform: translate(-50%, -100%) rotate(0deg); }
+.botanical-chamomile .petal:nth-child(2)  { transform: translate(-50%, -100%) rotate(30deg); }
+.botanical-chamomile .petal:nth-child(3)  { transform: translate(-50%, -100%) rotate(60deg); }
+.botanical-chamomile .petal:nth-child(4)  { transform: translate(-50%, -100%) rotate(90deg); }
+.botanical-chamomile .petal:nth-child(5)  { transform: translate(-50%, -100%) rotate(120deg); }
+.botanical-chamomile .petal:nth-child(6)  { transform: translate(-50%, -100%) rotate(150deg); }
+.botanical-chamomile .petal:nth-child(7)  { transform: translate(-50%, -100%) rotate(180deg); }
+.botanical-chamomile .petal:nth-child(8)  { transform: translate(-50%, -100%) rotate(210deg); }
+.botanical-chamomile .petal:nth-child(9)  { transform: translate(-50%, -100%) rotate(240deg); }
+.botanical-chamomile .petal:nth-child(10) { transform: translate(-50%, -100%) rotate(270deg); }
+.botanical-chamomile .petal:nth-child(11) { transform: translate(-50%, -100%) rotate(300deg); }
+.botanical-chamomile .petal:nth-child(12) { transform: translate(-50%, -100%) rotate(330deg); }
+.botanical-chamomile .disk {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle, #f0d060, var(--gold));
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+.botanical-chamomile .ch-stem {
+  position: absolute;
+  width: 2px;
+  height: 35px;
+  background: var(--sage);
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 5. BOSWELLIA SACRA — Resin tree with gnarled branches */
+.botanical-boswellia {
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px;
+}
+.botanical-boswellia .trunk {
+  width: 8px;
+  height: 70px;
+  background: linear-gradient(to top, #8b7355, #a08a6c);
+  border-radius: 4px;
+  position: relative;
+}
+.botanical-boswellia .branch {
+  position: absolute;
+  height: 3px;
+  background: #a08a6c;
+  border-radius: 2px;
+}
+.botanical-boswellia .b1 { width: 35px; top: 8px; left: 8px; transform: rotate(-25deg); }
+.botanical-boswellia .b2 { width: 30px; top: 20px; right: 8px; transform: rotate(20deg); }
+.botanical-boswellia .b3 { width: 25px; top: 32px; left: 8px; transform: rotate(-15deg); }
+.botanical-boswellia .b4 { width: 20px; top: 12px; right: 8px; transform: rotate(35deg); }
+.botanical-boswellia .resin {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--gold));
+  border-radius: 50%;
+}
+.botanical-boswellia .r1 { top: 6px; left: 30px; }
+.botanical-boswellia .r2 { top: 18px; right: -24px; width: 6px; height: 6px; }
+.botanical-boswellia .r3 { top: 38px; left: -8px; width: 10px; height: 10px; }
+.botanical-boswellia .r4 { top: 50px; right: -4px; width: 7px; height: 7px; }
+.botanical-boswellia .canopy {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 30px;
+  background: radial-gradient(ellipse, var(--sage-light), var(--sage));
+  border-radius: 50% 50% 20% 20%;
+  opacity: 0.8;
+}
+
+/* 6. ROSA CANINA — Rosehip with small berries */
+.botanical-rosehip {
+  display: flex; align-items: center; justify-content: center;
+}
+.botanical-rosehip .hip-branch {
+  position: relative;
+  width: 3px;
+  height: 60px;
+  background: var(--sage);
+  border-radius: 2px;
+  transform: rotate(-5deg);
+}
+.botanical-rosehip .hip {
+  position: absolute;
+  width: 16px;
+  height: 22px;
+  background: radial-gradient(circle at 40% 30%, #e07050, #c94030);
+  border-radius: 40% 40% 50% 50%;
+}
+.botanical-rosehip .h1 { top: -8px; left: -7px; }
+.botanical-rosehip .h2 { top: 4px; left: 8px; width: 14px; height: 20px; }
+.botanical-rosehip .h3 { top: 20px; left: -12px; width: 13px; height: 18px; }
+.botanical-rosehip .hip-crown {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 4px;
+  border-top: 4px solid var(--sage);
+  border-left: 2px solid transparent;
+  border-right: 2px solid transparent;
+}
+.botanical-rosehip .hip-leaf {
+  position: absolute;
+  width: 20px;
+  height: 12px;
+  background: var(--sage);
+  border-radius: 0 50% 50% 0;
+}
+.botanical-rosehip .hl1 { top: 14px; left: 10px; transform: rotate(-15deg); }
+.botanical-rosehip .hl2 { top: 30px; left: -24px; transform: rotate(15deg) scaleX(-1); }
+.botanical-rosehip .hl3 { bottom: 8px; left: 6px; transform: rotate(-30deg); }
+
+/* 7. JASMINUM GRANDIFLORUM — Star-shaped flowers */
+.botanical-jasmine {
+  display: flex; align-items: center; justify-content: center;
+}
+.botanical-jasmine .j-flower {
+  position: absolute;
+}
+.botanical-jasmine .j-petal {
+  position: absolute;
+  width: 12px;
+  height: 22px;
+  background: var(--white);
+  border: 1px solid var(--gold-pale);
+  border-radius: 50%;
+  transform-origin: bottom center;
+}
+.botanical-jasmine .j-petal:nth-child(1) { transform: rotate(0deg) translateY(-12px); }
+.botanical-jasmine .j-petal:nth-child(2) { transform: rotate(72deg) translateY(-12px); }
+.botanical-jasmine .j-petal:nth-child(3) { transform: rotate(144deg) translateY(-12px); }
+.botanical-jasmine .j-petal:nth-child(4) { transform: rotate(216deg) translateY(-12px); }
+.botanical-jasmine .j-petal:nth-child(5) { transform: rotate(288deg) translateY(-12px); }
+.botanical-jasmine .j-center {
+  width: 8px; height: 8px;
+  background: var(--gold-light);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+.botanical-jasmine .f1 { top: 30px; left: 50px; transform: scale(1); }
+.botanical-jasmine .f2 { top: 50px; left: 85px; transform: scale(0.8); }
+.botanical-jasmine .f3 { top: 70px; left: 55px; transform: scale(0.7); }
+.botanical-jasmine .j-vine {
+  position: absolute;
+  width: 80px;
+  height: 60px;
+  border: 2px solid var(--sage);
+  border-radius: 0 0 50% 0;
+  border-top: none;
+  border-left: none;
+  top: 40px;
+  left: 40px;
+}
+
+/* 8. HELICHRYSUM ITALICUM — Clustered tiny golden flowers */
+.botanical-helichrysum {
+  display: flex; align-items: center; justify-content: center;
+}
+.botanical-helichrysum .heli-stem {
+  position: absolute;
+  width: 2px;
+  background: var(--sage);
+  border-radius: 1px;
+}
+.botanical-helichrysum .hs1 { height: 65px; bottom: 15px; left: 50%; transform: translateX(-50%); }
+.botanical-helichrysum .hs2 { height: 45px; bottom: 15px; left: 40%; transform: rotate(-10deg); }
+.botanical-helichrysum .hs3 { height: 50px; bottom: 15px; left: 60%; transform: rotate(10deg); }
+.botanical-helichrysum .heli-cluster {
+  position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  width: 24px;
+  justify-content: center;
+}
+.botanical-helichrysum .heli-bud {
+  width: 7px;
+  height: 7px;
+  background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--gold));
+  border-radius: 50%;
+}
+.botanical-helichrysum .hc1 { top: 18px; left: 50%; transform: translateX(-50%); }
+.botanical-helichrysum .hc2 { top: 30px; left: 34%; }
+.botanical-helichrysum .hc3 { top: 26px; left: 56%; }
+.botanical-helichrysum .heli-leaf {
+  position: absolute;
+  width: 28px;
+  height: 5px;
+  background: var(--sage);
+  border-radius: 2px 50% 50% 2px;
+}
+.botanical-helichrysum .hlf1 { bottom: 32px; left: 28px; transform: rotate(-20deg); }
+.botanical-helichrysum .hlf2 { bottom: 38px; right: 28px; transform: rotate(20deg) scaleX(-1); }
+
+/* ═══════════════════════════════════════
+   SOURCING PHILOSOPHY
+   ═══════════════════════════════════════ */
+.sourcing {
+  padding: 80px 0;
+  background: var(--white);
+}
+.sourcing-title {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 2.5rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+.sourcing-tagline {
+  text-align: center;
+  font-family: 'Cormorant Infant', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--mid-brown);
+  margin-bottom: 56px;
+}
+.sourcing-panels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.sourcing-panel {
+  border: 2px solid var(--gold);
+  padding: 40px 32px;
+  text-align: center;
+  position: relative;
+}
+.sourcing-panel::before,
+.sourcing-panel::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--gold);
+}
+.sourcing-panel::before { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+.sourcing-panel::after { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+.panel-number {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 700;
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.panel-heading {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+.panel-text {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--mid-brown);
+}
+.panel-hedera {
+  color: var(--gold);
+  font-size: 1.2rem;
+  margin-top: 16px;
+}
+/* Arrow between panels */
+.sourcing-arrow {
+  display: none;
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════ */
+.footer {
+  background: var(--warm-white);
+  padding: 0;
+}
+.footer .ornate-frame {
+  margin: 0;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  padding: 60px 48px 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin-bottom: 40px;
+}
+.footer-brand {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+}
+.footer-text {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: var(--mid-brown);
+}
+.footer-heading {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 400;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+.footer-links {
+  list-style: none;
+}
+.footer-links li { margin-bottom: 8px; }
+.footer-links a {
+  font-family: 'Cormorant SC', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--dark-brown);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid var(--gold-pale);
+  padding-top: 24px;
+  text-align: center;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  font-size: 0.78rem;
+  color: var(--mid-brown);
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero-title { font-size: 3.8rem; }
+  .ingredient-grid { grid-template-columns: 1fr; max-width: 600px; }
+  .sourcing-panels { grid-template-columns: 1fr; max-width: 500px; }
+}
+@media (max-width: 768px) {
+  .hero-title { font-size: 2.8rem; }
+  .hero .ornate-frame { padding: 48px 24px; }
+  .nav-links { display: none; }
+  .ornate-frame { padding: 32px 20px; margin: 16px; }
+  .botanical-border { padding: 36px 24px; }
+  .card-diptych { grid-template-columns: 1fr; }
+  .card-diptych .diptych-panel:first-child { border-right: none; border-bottom: 1px solid var(--gold-pale); }
+  .footer-grid { grid-template-columns: 1fr; text-align: center; }
+  .ingredient-card { padding: 28px 20px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ SECESSION BAND ═══ -->
+<div class="secession-band" aria-hidden="true"></div>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav class="nav">
+  <div class="container">
+    <a href="#" class="nav-brand gold-leaf">AURUM BOTANICA</a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Shop All</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#" class="active">Botanical Garden</a></li>
+      <li><a href="#">Our Atelier</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="container">
+    <div class="ornate-frame">
+      <span class="corner-tr" aria-hidden="true"></span>
+      <span class="corner-bl" aria-hidden="true"></span>
+      <h1 class="hero-title gold-leaf">THE BOTANICAL GARDEN</h1>
+      <p class="hero-subtitle">An Encyclopedia of Our Ingredients</p>
+      <div class="hero-hedera" aria-hidden="true">❧ ❧ ❧</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SPIRAL DIVIDER ═══ -->
+<div class="spiral-divider" aria-hidden="true">
+  <div class="spiral"></div>
+</div>
+
+<!-- ═══ INTRODUCTION ═══ -->
+<section class="introduction">
+  <div class="container">
+    <div class="botanical-border">
+      <p class="intro-philosophy">
+        Every botanical in our collection is chosen not merely for its efficacy, but for the story it carries — centuries of traditional wisdom, the terroir of its origin, the delicate chemistry that makes each plant a masterwork of nature's own design.
+      </p>
+      <p class="intro-body">
+        Our ingredient encyclopedia documents the eight cornerstone botanicals that form the foundation of every Aurum Botanica formulation. Each entry presents the convergence of traditional herbalism and modern dermatological science, alongside transparent sourcing information. We believe that understanding your ingredients is the first step toward trusting your skincare.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SPIRAL DIVIDER ═══ -->
+<div class="spiral-divider" aria-hidden="true">
+  <div class="spiral"></div>
+</div>
+
+<!-- ═══ INGREDIENT ENCYCLOPEDIA ═══ -->
+<section class="encyclopedia">
+  <div class="container">
+    <h2 class="encyclopedia-title">THE ENCYCLOPEDIA</h2>
+    <p class="encyclopedia-subtitle">❧ Eight Cornerstone Botanicals ❧</p>
+
+    <div class="ingredient-grid">
+
+      <!-- ─── 1. ROSA DAMASCENA ─── -->
+      <article class="ingredient-card">
+        <span class="card-corner-tr" aria-hidden="true"></span>
+        <span class="card-corner-bl" aria-hidden="true"></span>
+        <div class="card-header">
+          <div class="botanical-illustration botanical-rosa-damascena" aria-hidden="true">
+            <div class="stem"></div>
+            <div class="leaf-l"></div>
+            <div class="leaf-r"></div>
+            <div class="petal-ring p2"></div>
+            <div class="petal-ring p3"></div>
+            <div class="petal-ring p4"></div>
+            <div class="petal-ring p5"></div>
+            <div class="petal-ring p6"></div>
+            <div class="petal-ring p7"></div>
+            <div class="petal-ring p1"></div>
+          </div>
+          <h3 class="plant-name">ROSA DAMASCENA</h3>
+          <p class="plant-family">Rosaceae ❧ Perennial Shrub</p>
+        </div>
+        <div class="card-diptych">
+          <div class="diptych-panel">
+            <p class="diptych-label">Traditional Uses</p>
+            <p class="diptych-text">Revered since antiquity by Persian physicians for its cooling and astringent properties. Rosewater distillation dates to the 10th century, used to soothe inflammation and purify the complexion.</p>
+          </div>
+          <div class="diptych-panel">
+            <p class="diptych-label">Modern Science</p>
+            <p class="diptych-text">Rich in flavonoids, terpenes, and glycosides with demonstrated anti-inflammatory, antioxidant, and skin-barrier-strengthening effects. Clinically shown to reduce transepidermal water loss.</p>
+          </div>
+        </div>
+        <div class="found-in">
+          <p class="found-in-label">Found In</p>
+          <div class="found-in-links">
+            <a href="#">Rose Petal Elixir Serum</a>
+            <a href="#">Damascus Night Cream</a>
+            <a href="#">Rose Mist Toner</a>
+          </div>
+        </div>
+        <p class="sourcing-origin">Sourced from the Valley of Roses, Isparta Province, Turkey</p>
+      </article>
+
+      <!-- ─── 2. CALENDULA OFFICINALIS ─── -->
+      <article class="ingredient-card">
+        <span class="card-corner-tr" aria-hidden="true"></span>
+        <span class="card-corner-bl" aria-hidden="true"></span>
+        <div class="card-header">
+          <div class="botanical-illustration botanical-calendula" aria-hidden="true">
+            <div class="ray"></div><div class="ray"></div><div class="ray"></div>
+            <div class="ray"></div><div class="ray"></div><div class="ray"></div>
+            <div class="ray"></div><div class="ray"></div><div class="ray"></div>
+            <div class="ray"></div><div class="ray"></div><div class="ray"></div>
+            <div class="ray"></div><div class="ray"></div><div class="ray"></div>
+            <div class="center-disk"></div>
+          </div>
+          <h3 class="plant-name">CALENDULA OFFICINALIS</h3>
+          <p class="plant-family">Asteraceae ❧ Annual Herb</p>
+        </div>
+        <div class="card-diptych">
+          <div class="diptych-panel">
+            <p class="diptych-label">Traditional Uses</p>
+            <p class="diptych-text">The "herb of the sun" in medieval European herbalism. Used for centuries as a wound-healing poultice, anti-fungal wash, and complexion brightener in folk medicine traditions across the Mediterranean.</p>
+          </div>
+          <div class="diptych-panel">
+            <p class="diptych-label">Modern Science</p>
+            <p class="diptych-text">Contains triterpenoids and carotenoids that accelerate wound healing and collagen production. Proven anti-inflammatory action makes it ideal for sensitive, reactive, and compromised skin barriers.</p>
+          </div>
+        </div>
+        <div class="found-in">
+          <p class="found-in-label">Found In</p>
+          <div class="found-in-links">
+            <a href="#">Calendula Rescue Balm</a>
+            <a href="#">Golden Heal Body Oil</a>
+          </div>
+        </div>
+        <p class="sourcing-origin">Sourced from biodynamic farms, Provence, France</p>
+      </article>
+
+      <!-- ─── 3. LAVANDULA ANGUSTIFOLIA ─── -->
+      <article class="ingredient-card">
+        <span class="card-corner-tr" aria-hidden="true"></span>
+        <span class="card-corner-bl" aria-hidden="true"></span>
+        <div class="card-header">
+          <div class="botanical-illustration botanical-lavender" aria-hidden="true">
+            <div class="spike-group">
+              <div class="spike">
+                <div class="spike-head">
+                  <div class="bud"></div><div class="bud"></div><div class="bud"></div>
+                  <div class="bud"></div><div class="bud"></div><div class="bud"></div>
+                </div>
+                <div class="spike-stem"></div>
+              </div>
+              <div class="spike">
+                <div class="spike-head">
+                  <div class="bud"></div><div class="bud"></div><div class="bud"></div>
+                  <div class="bud"></div><div class="bud"></div><div class="bud"></div>
+                  <div class="bud"></div><div class="bud"></div>
+                </div>
+                <div class="spike-stem"></div>
+              </div>
+              <div class="spike">
+                <div class="spike-head">
+                  <div class="bud"></div><div class="bud"></div><div class="bud"></div>
+                  <div class="bud"></div><div class="bud"></div><div class="bud"></div>
+                </div>
+                <div class="spike-stem"></div>
+              </div>
+            </div>
+            <div class="lf lf-l"></div>
+            <div class="lf lf-r"></div>
+          </div>
+          <h3 class="plant-name">LAVANDULA ANGUSTIFOLIA</h3>
+          <p class="plant-family">Lamiaceae ❧ Perennial Subshrub</p>
+        </div>
+        <div class="card-diptych">
+          <div class="diptych-panel">
+            <p class="diptych-label">Traditional Uses</p>
+            <p class="diptych-text">Named from the Latin lavare — "to wash." Ancient Romans infused baths with lavender for purification. Medieval herbalists prescribed it for nervous disorders, headaches, and skin afflictions alike.</p>
+          </div>
+          <div class="diptych-panel">
+            <p class="diptych-label">Modern Science</p>
+            <p class="diptych-text">Linalool and linalyl acetate provide clinically verified anxiolytic, antimicrobial, and anti-inflammatory benefits. Accelerates epithelial tissue regeneration and reduces post-procedural erythema.</p>
+          </div>
+        </div>
+        <div class="found-in">
+          <p class="found-in-label">Found In</p>
+          <div class="found-in-links">
+            <a href="#">Lavender Calm Cleansing Milk</a>
+            <a href="#">Night Ritual Face Oil</a>
+            <a href="#">Soothing Body Cream</a>
+          </div>
+        </div>
+        <p class="sourcing-origin">Sourced from high-altitude fields, Drôme Provençale, France</p>
+      </article>
+
+      <!-- ─── 4. CHAMAEMELUM NOBILE ─── -->
+      <article class="ingredient-card">
+        <span class="card-corner-tr" aria-hidden="true"></span>
+        <span class="card-corner-bl" aria-hidden="true"></span>
+        <div class="card-header">
+          <div class="botanical-illustration botanical-chamomile" aria-hidden="true">
+            <div class="ch-stem"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="disk"></div>
+          </div>
+          <h3 class="plant-name">CHAMAEMELUM NOBILE</h3>
+          <p class="plant-family">Asteraceae ❧ Perennial Herb</p>
+        </div>
+        <div class="card-diptych">
+          <div class="diptych-panel">
+            <p class="diptych-label">Traditional Uses</p>
+            <p class="diptych-text">The Egyptians dedicated chamomile to the sun god Ra. Anglo-Saxon herbals list it among the nine sacred herbs. Used as a compress for skin irritation and internally as a calming tisane for millennia.</p>
+          </div>
+          <div class="diptych-panel">
+            <p class="diptych-label">Modern Science</p>
+            <p class="diptych-text">Bisabolol and chamazulene exhibit potent anti-inflammatory activity comparable to hydrocortisone. Shown to inhibit histamine release, making it exceptional for eczema-prone and hyper-reactive skin.</p>
+          </div>
+        </div>
+        <div class="found-in">
+          <p class="found-in-label">Found In</p>
+          <div class="found-in-links">
+            <a href="#">Chamomile Gentle Essence</a>
+            <a href="#">Sensitive Skin Serum</a>
+          </div>
+        </div>
+        <p class="sourcing-origin">Sourced from organic estates, Hampshire, England</p>
+      </article>
+
+      <!-- ─── 5. BOSWELLIA SACRA ─── -->
+      <article class="ingredient-card">
+        <span class="card-corner-tr" aria-hidden="true"></span>
+        <span class="card-corner-bl" aria-hidden="true"></span>
+        <div class="card-header">
+          <div class="botanical-illustration botanical-boswellia" aria-hidden="true">
+            <div class="trunk">
+              <div class="canopy"></div>
+              <div class="branch b1"></div>
+              <div class="branch b2"></div>
+              <div class="branch b3"></div>
+              <div class="branch b4"></div>
+              <div class="resin r1"></div>
+              <div class="resin r2"></div>
+              <div class="resin r3"></div>
+              <div class="resin r4"></div>
+            </div>
+          </div>
+          <h3 class="plant-name">BOSWELLIA SACRA</h3>
+          <p class="plant-family">Burseraceae ❧ Deciduous Tree</p>
+        </div>
+        <div class="card-diptych">
+          <div class="diptych-panel">
+            <p class="diptych-label">Traditional Uses</p>
+            <p class="diptych-text">Sacred frankincense — traded along ancient incense routes for over 5,000 years. Burned in temples from Egypt to Rome. Arabian and Ayurvedic medicine prescribed its resin for rejuvenation and wound healing.</p>
+          </div>
+          <div class="diptych-panel">
+            <p class="diptych-label">Modern Science</p>
+            <p class="diptych-text">Boswellic acids are proven 5-LOX inhibitors with remarkable anti-aging properties. Clinical studies demonstrate improved skin elasticity, reduced fine lines, and enhanced dermal density with topical application.</p>
+          </div>
+        </div>
+        <div class="found-in">
+          <p class="found-in-label">Found In</p>
+          <div class="found-in-links">
+            <a href="#">Sacred Resin Anti-Age Serum</a>
+            <a href="#">Frankincense Eye Cream</a>
+          </div>
+        </div>
+        <p class="sourcing-origin">Sourced from sustainably harvested trees, Dhofar, Oman</p>
+      </article>
+
+      <!-- ─── 6. ROSA CANINA ─── -->
+      <article class="ingredient-card">
+        <span class="card-corner-tr" aria-hidden="true"></span>
+        <span class="card-corner-bl" aria-hidden="true"></span>
+        <div class="card-header">
+          <div class="botanical-illustration botanical-rosehip" aria-hidden="true">
+            <div class="hip-branch">
+              <div class="hip h1"><div class="hip-crown"></div></div>
+              <div class="hip h2"><div class="hip-crown"></div></div>
+              <div class="hip h3"><div class="hip-crown"></div></div>
+              <div class="hip-leaf hl1"></div>
+              <div class="hip-leaf hl2"></div>
+              <div class="hip-leaf hl3"></div>
+            </div>
+          </div>
+          <h3 class="plant-name">ROSA CANINA</h3>
+          <p class="plant-family">Rosaceae ❧ Deciduous Shrub</p>
+        </div>
+        <div class="card-diptych">
+          <div class="diptych-panel">
+            <p class="diptych-label">Traditional Uses</p>
+            <p class="diptych-text">Rosehip has been a staple of European folk medicine since the Middle Ages. Used as a vitamin-rich preserve, wound treatment, and complexion aid. Chilean Mapuche healers traditionally used the oil for scarring.</p>
+          </div>
+          <div class="diptych-panel">
+            <p class="diptych-label">Modern Science</p>
+            <p class="diptych-text">Exceptionally high in trans-retinoic acid (natural retinol) and essential fatty acids. Peer-reviewed studies confirm significant improvement in photodamage, hyperpigmentation, and scar tissue when applied topically.</p>
+          </div>
+        </div>
+        <div class="found-in">
+          <p class="found-in-label">Found In</p>
+          <div class="found-in-links">
+            <a href="#">Rosehip Radiance Oil</a>
+            <a href="#">Renewal Night Mask</a>
+            <a href="#">Brightening Day Cream</a>
+          </div>
+        </div>
+        <p class="sourcing-origin">Sourced from wild harvest, Patagonian foothills, Chile</p>
+      </article>
+
+      <!-- ─── 7. JASMINUM GRANDIFLORUM ─── -->
+      <article class="ingredient-card">
+        <span class="card-corner-tr" aria-hidden="true"></span>
+        <span class="card-corner-bl" aria-hidden="true"></span>
+        <div class="card-header">
+          <div class="botanical-illustration botanical-jasmine" aria-hidden="true">
+            <div class="j-vine"></div>
+            <div class="j-flower f1">
+              <div class="j-petal"></div><div class="j-petal"></div><div class="j-petal"></div>
+              <div class="j-petal"></div><div class="j-petal"></div>
+              <div class="j-center"></div>
+            </div>
+            <div class="j-flower f2">
+              <div class="j-petal"></div><div class="j-petal"></div><div class="j-petal"></div>
+              <div class="j-petal"></div><div class="j-petal"></div>
+              <div class="j-center"></div>
+            </div>
+            <div class="j-flower f3">
+              <div class="j-petal"></div><div class="j-petal"></div><div class="j-petal"></div>
+              <div class="j-petal"></div><div class="j-petal"></div>
+              <div class="j-center"></div>
+            </div>
+          </div>
+          <h3 class="plant-name">JASMINUM GRANDIFLORUM</h3>
+          <p class="plant-family">Oleaceae ❧ Evergreen Vine</p>
+        </div>
+        <div class="card-diptych">
+          <div class="diptych-panel">
+            <p class="diptych-label">Traditional Uses</p>
+            <p class="diptych-text">Called "queen of the night" in Indian tradition. Jasmine has been central to Ayurvedic skincare for over 2,000 years — used to balance skin tone, reduce scarring, and as a sacred offering in temple ceremonies.</p>
+          </div>
+          <div class="diptych-panel">
+            <p class="diptych-label">Modern Science</p>
+            <p class="diptych-text">Jasmine absolute contains unique esters that promote skin elasticity and even tone. Research demonstrates its ability to increase hydration, reduce melanin production, and provide antioxidant protection against environmental stressors.</p>
+          </div>
+        </div>
+        <div class="found-in">
+          <p class="found-in-label">Found In</p>
+          <div class="found-in-links">
+            <a href="#">Jasmine Absolute Face Oil</a>
+            <a href="#">Night Queen Sleeping Mask</a>
+          </div>
+        </div>
+        <p class="sourcing-origin">Sourced from hand-picked harvests, Grasse, France</p>
+      </article>
+
+      <!-- ─── 8. HELICHRYSUM ITALICUM ─── -->
+      <article class="ingredient-card">
+        <span class="card-corner-tr" aria-hidden="true"></span>
+        <span class="card-corner-bl" aria-hidden="true"></span>
+        <div class="card-header">
+          <div class="botanical-illustration botanical-helichrysum" aria-hidden="true">
+            <div class="heli-stem hs1"></div>
+            <div class="heli-stem hs2"></div>
+            <div class="heli-stem hs3"></div>
+            <div class="heli-cluster hc1">
+              <div class="heli-bud"></div><div class="heli-bud"></div><div class="heli-bud"></div>
+              <div class="heli-bud"></div><div class="heli-bud"></div><div class="heli-bud"></div>
+              <div class="heli-bud"></div>
+            </div>
+            <div class="heli-cluster hc2">
+              <div class="heli-bud"></div><div class="heli-bud"></div><div class="heli-bud"></div>
+              <div class="heli-bud"></div><div class="heli-bud"></div>
+            </div>
+            <div class="heli-cluster hc3">
+              <div class="heli-bud"></div><div class="heli-bud"></div><div class="heli-bud"></div>
+              <div class="heli-bud"></div><div class="heli-bud"></div><div class="heli-bud"></div>
+            </div>
+            <div class="heli-leaf hlf1"></div>
+            <div class="heli-leaf hlf2"></div>
+          </div>
+          <h3 class="plant-name">HELICHRYSUM ITALICUM</h3>
+          <p class="plant-family">Asteraceae ❧ Perennial Herb</p>
+        </div>
+        <div class="card-diptych">
+          <div class="diptych-panel">
+            <p class="diptych-label">Traditional Uses</p>
+            <p class="diptych-text">Known as "immortelle" — the everlasting flower — because its golden blooms never fade. Mediterranean folk healers used it for bruises, burns, and respiratory ailments. A symbol of eternal youth in Corsican tradition.</p>
+          </div>
+          <div class="diptych-panel">
+            <p class="diptych-label">Modern Science</p>
+            <p class="diptych-text">Contains rare diketones (italidiones) found nowhere else in nature. Clinical evidence supports exceptional anti-hematoma, tissue-regenerating, and anti-aging activity. Shown to stimulate collagen III synthesis.</p>
+          </div>
+        </div>
+        <div class="found-in">
+          <p class="found-in-label">Found In</p>
+          <div class="found-in-links">
+            <a href="#">Immortelle Repair Concentrate</a>
+            <a href="#">Golden Youth Eye Serum</a>
+            <a href="#">Regenerating Face Cream</a>
+          </div>
+        </div>
+        <p class="sourcing-origin">Sourced from wild Mediterranean hillsides, Corsica, France</p>
+      </article>
+
+    </div><!-- /ingredient-grid -->
+  </div>
+</section>
+
+<!-- ═══ SPIRAL DIVIDER ═══ -->
+<div class="spiral-divider" aria-hidden="true">
+  <div class="spiral"></div>
+</div>
+
+<!-- ═══ SOURCING PHILOSOPHY ═══ -->
+<section class="sourcing">
+  <div class="container">
+    <h2 class="sourcing-title gold-leaf">FROM FIELD TO FORMULA</h2>
+    <p class="sourcing-tagline">The journey of every botanical, from harvest to your skin</p>
+
+    <div class="sourcing-panels">
+      <div class="sourcing-panel">
+        <p class="panel-number gold-leaf">I</p>
+        <h3 class="panel-heading">WILD HARVEST</h3>
+        <p class="panel-text">Our botanicals are hand-gathered at peak potency from their native terroirs — wild Mediterranean hillsides, high-altitude Provençal fields, and ancient rose valleys. We work with multi-generational farming families who understand the rhythms of their land.</p>
+        <p class="panel-hedera" aria-hidden="true">❧</p>
+      </div>
+      <div class="sourcing-panel">
+        <p class="panel-number gold-leaf">II</p>
+        <h3 class="panel-heading">SMALL-BATCH DISTILLATION</h3>
+        <p class="panel-text">Within hours of harvest, botanicals enter copper alembic stills for slow, artisanal distillation. Cold-pressing for oils, steam distillation for essences — each method chosen to preserve the plant's full phytochemical complexity.</p>
+        <p class="panel-hedera" aria-hidden="true">❧</p>
+      </div>
+      <div class="sourcing-panel">
+        <p class="panel-number gold-leaf">III</p>
+        <h3 class="panel-heading">FORMULATION</h3>
+        <p class="panel-text">In our Vienna atelier, master formulators compose each product as a botanical symphony — balancing traditional wisdom with clinical evidence. Every formula undergoes dermatological testing and stability analysis before release.</p>
+        <p class="panel-hedera" aria-hidden="true">❧</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECESSION BAND ═══ -->
+<div class="secession-band" aria-hidden="true"></div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="ornate-frame">
+    <span class="corner-tr" aria-hidden="true"></span>
+    <span class="corner-bl" aria-hidden="true"></span>
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand gold-leaf">AURUM BOTANICA</p>
+        <p class="footer-text">Botanical luxury, framed in gold. Organic skincare as decorative art — crafted in Vienna with reverence for nature's masterwork.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Explore</p>
+        <ul class="footer-links">
+          <li><a href="#">Shop All Products</a></li>
+          <li><a href="#">The Botanical Garden</a></li>
+          <li><a href="#">Our Atelier</a></li>
+          <li><a href="#">Sourcing &amp; Ethics</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Connect</p>
+        <ul class="footer-links">
+          <li><a href="#">Journal</a></li>
+          <li><a href="#">Newsletter</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Contact the Atelier</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>❧ &copy; 2026 Aurum Botanica ❧ All Rights Reserved ❧ Vienna, Austria ❧</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
