@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WIEN RÖSTEREI — Vienna Roastery</title>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* ========================================
+   WIEN RÖSTEREI — Homepage
+   Wiener Werkstätte Geometric Craft
+   ======================================== */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black:       #0a0a0a;
+  --dark:        #141414;
+  --charcoal:    #1e1e1e;
+  --gray:        #333333;
+  --light-gray:  #888888;
+  --cream:       #e8e4dc;
+  --white:       #f5f2ed;
+  --gold:        #c9a84c;
+  --gold-dim:    #8a7435;
+  --gold-bright: #dfc06b;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── NAVIGATION ── */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--black);
+  border-bottom: 1px solid var(--gold-dim);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 64px;
+}
+
+.nav-logo {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--cream);
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 20px 24px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::before {
+  content: '';
+  position: absolute;
+  inset: 8px 4px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background-image:
+    linear-gradient(45deg, var(--gray) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--gray) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--gray) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--gray) 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  z-index: -1;
+}
+
+.nav-links a:hover::before { opacity: 1; }
+.nav-links a:hover { color: var(--gold); }
+
+/* ── HERO ── */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 64px 24px 0;
+}
+
+.hero-sunburst {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    var(--gold-dim) 0deg, transparent 3deg,
+    transparent 15deg, var(--gold-dim) 15deg, transparent 18deg,
+    transparent 30deg, var(--gold-dim) 30deg, transparent 33deg,
+    transparent 45deg, var(--gold-dim) 45deg, transparent 48deg,
+    transparent 60deg, var(--gold-dim) 60deg, transparent 63deg,
+    transparent 75deg, var(--gold-dim) 75deg, transparent 78deg,
+    transparent 90deg, var(--gold-dim) 90deg, transparent 93deg,
+    transparent 105deg, var(--gold-dim) 105deg, transparent 108deg,
+    transparent 120deg, var(--gold-dim) 120deg, transparent 123deg,
+    transparent 135deg, var(--gold-dim) 135deg, transparent 138deg,
+    transparent 150deg, var(--gold-dim) 150deg, transparent 153deg,
+    transparent 165deg, var(--gold-dim) 165deg, transparent 168deg,
+    transparent 180deg, var(--gold-dim) 180deg, transparent 183deg,
+    transparent 195deg, var(--gold-dim) 195deg, transparent 198deg,
+    transparent 210deg, var(--gold-dim) 210deg, transparent 213deg,
+    transparent 225deg, var(--gold-dim) 225deg, transparent 228deg,
+    transparent 240deg, var(--gold-dim) 240deg, transparent 243deg,
+    transparent 255deg, var(--gold-dim) 255deg, transparent 258deg,
+    transparent 270deg, var(--gold-dim) 270deg, transparent 273deg,
+    transparent 285deg, var(--gold-dim) 285deg, transparent 288deg,
+    transparent 300deg, var(--gold-dim) 300deg, transparent 303deg,
+    transparent 315deg, var(--gold-dim) 315deg, transparent 318deg,
+    transparent 330deg, var(--gold-dim) 330deg, transparent 333deg,
+    transparent 345deg, var(--gold-dim) 345deg, transparent 348deg,
+    transparent 360deg
+  );
+  opacity: 0.12;
+}
+
+/* Radial fade on sunburst */
+.hero-sunburst::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 20%, var(--black) 70%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 72px 80px;
+  /* Stepped Art Deco frame — triple border */
+  border: 2px solid var(--gold);
+  outline: 1px solid var(--gold-dim);
+  outline-offset: 8px;
+  box-shadow: 0 0 0 16px transparent, 0 0 0 17px var(--gray);
+  max-width: 800px;
+  /* Overlap into next section */
+  margin-bottom: -60px;
+}
+
+.hero-tech {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--light-gray);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  font-size: clamp(48px, 8vw, 84px);
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+
+.hero-notes {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--cream);
+  letter-spacing: 0.04em;
+  margin-bottom: 40px;
+}
+
+.hero-notes span { color: var(--gold-dim); margin: 0 8px; }
+
+.btn-primary {
+  display: inline-block;
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: var(--black);
+  padding: 16px 40px;
+  text-decoration: none;
+  border: 2px solid var(--gold);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+/* ── FEATURED ROASTS ── */
+
+.offerings {
+  position: relative;
+  z-index: 1;
+  padding: 140px 48px 96px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-heading {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 64px;
+  position: relative;
+}
+
+.section-heading::before,
+.section-heading::after {
+  content: '';
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: var(--gold-dim);
+  vertical-align: middle;
+  margin: 0 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.card {
+  background: var(--dark);
+  padding: 48px 36px 40px;
+  position: relative;
+  border: 2px solid var(--gold-dim);
+  outline: 1px solid var(--gray);
+  outline-offset: 6px;
+  transition: all 0.4s ease;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background-image:
+    linear-gradient(45deg, var(--charcoal) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--charcoal) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--charcoal) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--charcoal) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  z-index: 0;
+}
+
+.card:hover::before { opacity: 0.4; }
+.card:hover { border-color: var(--gold); }
+
+.card > * { position: relative; z-index: 1; }
+
+.card-origin {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--light-gray);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 28px;
+  color: var(--white);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.card-notes {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--cream);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+/* Geometric flavor icons */
+.flavor-icons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.icon-circle {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+}
+
+.icon-triangle {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 12px solid var(--gold-dim);
+}
+
+.icon-square {
+  width: 11px; height: 11px;
+  border: 1.5px solid var(--gold);
+}
+
+.icon-diamond {
+  width: 10px; height: 10px;
+  border: 1.5px solid var(--gold);
+  transform: rotate(45deg);
+}
+
+/* ── PHILOSOPHY ── */
+
+.philosophy {
+  padding: 96px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.philosophy-text h2 {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+}
+
+.philosophy-text p {
+  color: var(--cream);
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.philosophy-text p:last-child { margin-bottom: 0; }
+
+.philosophy-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.philosophy-ornament svg {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+}
+
+/* ── FOOTER ── */
+
+footer {
+  margin-top: 48px;
+}
+
+.footer-checker {
+  height: 24px;
+  background-image:
+    linear-gradient(45deg, var(--gold-dim) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--gold-dim) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--gold-dim) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--gold-dim) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  opacity: 0.3;
+}
+
+.footer-body {
+  background: var(--dark);
+  padding: 64px 48px 48px;
+}
+
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+}
+
+.footer-grid h3 {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.footer-grid p,
+.footer-grid li {
+  font-size: 15px;
+  color: var(--light-gray);
+  line-height: 1.8;
+}
+
+.footer-grid ul { list-style: none; }
+
+.footer-grid a {
+  color: var(--gold-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-grid a:hover { color: var(--gold-bright); }
+
+.footer-ornament {
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--gray);
+  text-align: center;
+}
+
+.footer-ornament svg { opacity: 0.5; }
+
+.footer-copy {
+  max-width: 1200px;
+  margin: 24px auto 0;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: 0.1em;
+  padding-bottom: 32px;
+}
+
+/* ── RESPONSIVE ── */
+
+@media (max-width: 960px) {
+  .cards { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+  .philosophy { grid-template-columns: 1fr; gap: 48px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+@media (max-width: 640px) {
+  nav { padding: 0 20px; }
+  .nav-links a { padding: 20px 12px; font-size: 11px; letter-spacing: 0.1em; }
+  .hero-content { padding: 48px 32px; margin-bottom: -40px; }
+  .offerings, .philosophy { padding-left: 24px; padding-right: 24px; }
+  .footer-body { padding: 48px 24px 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <a href="#" class="nav-logo">Wien Rösterei</a>
+  <ul class="nav-links">
+    <li><a href="#">Collection</a></li>
+    <li><a href="#">Subscriptions</a></li>
+    <li><a href="#">FAQ</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-sunburst"></div>
+  <div class="hero-content">
+    <div class="hero-tech">1,850m · Washed · Light Roast</div>
+    <h1 class="hero-title">Ethiopia<br>Yirgacheffe</h1>
+    <p class="hero-notes">Jasmine <span>·</span> Bergamot <span>·</span> Raw Honey</p>
+    <a href="#" class="btn-primary">Explore the Collection</a>
+  </div>
+</section>
+
+<!-- ── FEATURED ROASTS ── -->
+<section class="offerings">
+  <h2 class="section-heading">Current Offerings</h2>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-origin">Ethiopia · Guji · 2,100m</div>
+      <h3 class="card-name">Hambela Wamena</h3>
+      <p class="card-notes">Blueberry, dark chocolate, wine-like acidity with a lingering floral finish</p>
+      <div class="flavor-icons">
+        <span class="icon-circle"></span>
+        <span class="icon-triangle"></span>
+        <span class="icon-circle"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-origin">Colombia · Huila · 1,750m</div>
+      <h3 class="card-name">Finca El Paraíso</h3>
+      <p class="card-notes">Panela sugar, red apple, toasted almond with silky body</p>
+      <div class="flavor-icons">
+        <span class="icon-square"></span>
+        <span class="icon-diamond"></span>
+        <span class="icon-square"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-origin">Guatemala · Huehuetenango · 1,900m</div>
+      <h3 class="card-name">San Pedro Necta</h3>
+      <p class="card-notes">Caramel, tangerine, roasted hazelnut with a bright, clean cup</p>
+      <div class="flavor-icons">
+        <span class="icon-triangle"></span>
+        <span class="icon-circle"></span>
+        <span class="icon-diamond"></span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PHILOSOPHY ── -->
+<section class="philosophy">
+  <div class="philosophy-text">
+    <h2>The Craft of Roasting</h2>
+    <p>Every batch begins in silence. We roast in small quantities — never more than twelve kilograms — listening to the crack, watching the colour shift from green to gold to the precise shade of chestnut that unlocks each origin's character.</p>
+    <p>Our practice draws from the Viennese coffee tradition: the belief that a cup of coffee is not a commodity but a ceremony. From sourcing to roasting to the final pour, every decision is made with the precision of a craftsman and the patience of an artist.</p>
+    <p>We do not chase trends. We pursue clarity.</p>
+  </div>
+  <div class="philosophy-ornament">
+    <!-- Hand-crafted Werkstätte geometric ornament -->
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer frame -->
+      <rect x="20" y="20" width="360" height="360" stroke="#8a7435" stroke-width="1"/>
+      <rect x="32" y="32" width="336" height="336" stroke="#c9a84c" stroke-width="1.5"/>
+      <!-- Central circle cluster -->
+      <circle cx="200" cy="200" r="80" stroke="#c9a84c" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="60" stroke="#8a7435" stroke-width="1"/>
+      <circle cx="200" cy="200" r="40" stroke="#c9a84c" stroke-width="1"/>
+      <circle cx="200" cy="200" r="8" stroke="#c9a84c" stroke-width="1.5"/>
+      <!-- Corner squares -->
+      <rect x="48" y="48" width="40" height="40" stroke="#c9a84c" stroke-width="1"/>
+      <rect x="312" y="48" width="40" height="40" stroke="#c9a84c" stroke-width="1"/>
+      <rect x="48" y="312" width="40" height="40" stroke="#c9a84c" stroke-width="1"/>
+      <rect x="312" y="312" width="40" height="40" stroke="#c9a84c" stroke-width="1"/>
+      <!-- Corner inner diamonds -->
+      <rect x="58" y="58" width="20" height="20" stroke="#8a7435" stroke-width="1" transform="rotate(45 68 68)"/>
+      <rect x="322" y="58" width="20" height="20" stroke="#8a7435" stroke-width="1" transform="rotate(45 332 68)"/>
+      <rect x="58" y="322" width="20" height="20" stroke="#8a7435" stroke-width="1" transform="rotate(45 68 332)"/>
+      <rect x="322" y="322" width="20" height="20" stroke="#8a7435" stroke-width="1" transform="rotate(45 332 332)"/>
+      <!-- Axis lines -->
+      <line x1="200" y1="32" x2="200" y2="120" stroke="#8a7435" stroke-width="1"/>
+      <line x1="200" y1="280" x2="200" y2="368" stroke="#8a7435" stroke-width="1"/>
+      <line x1="32" y1="200" x2="120" y2="200" stroke="#8a7435" stroke-width="1"/>
+      <line x1="280" y1="200" x2="368" y2="200" stroke="#8a7435" stroke-width="1"/>
+      <!-- Diagonal lines to corners -->
+      <line x1="88" y1="88" x2="156" y2="156" stroke="#333" stroke-width="0.75"/>
+      <line x1="312" y1="88" x2="244" y2="156" stroke="#333" stroke-width="0.75"/>
+      <line x1="88" y1="312" x2="156" y2="244" stroke="#333" stroke-width="0.75"/>
+      <line x1="312" y1="312" x2="244" y2="244" stroke="#333" stroke-width="0.75"/>
+      <!-- Axis diamonds -->
+      <rect x="190" y="100" width="20" height="20" stroke="#c9a84c" stroke-width="1" transform="rotate(45 200 110)"/>
+      <rect x="190" y="280" width="20" height="20" stroke="#c9a84c" stroke-width="1" transform="rotate(45 200 290)"/>
+      <rect x="100" y="190" width="20" height="20" stroke="#c9a84c" stroke-width="1" transform="rotate(45 110 200)"/>
+      <rect x="280" y="190" width="20" height="20" stroke="#c9a84c" stroke-width="1" transform="rotate(45 290 200)"/>
+      <!-- Small circles on axes -->
+      <circle cx="200" cy="140" r="4" stroke="#c9a84c" stroke-width="1"/>
+      <circle cx="200" cy="260" r="4" stroke="#c9a84c" stroke-width="1"/>
+      <circle cx="140" cy="200" r="4" stroke="#c9a84c" stroke-width="1"/>
+      <circle cx="260" cy="200" r="4" stroke="#c9a84c" stroke-width="1"/>
+      <!-- Mid-edge squares -->
+      <rect x="192" y="40" width="16" height="16" stroke="#c9a84c" stroke-width="1"/>
+      <rect x="192" y="344" width="16" height="16" stroke="#c9a84c" stroke-width="1"/>
+      <rect x="40" y="192" width="16" height="16" stroke="#c9a84c" stroke-width="1"/>
+      <rect x="344" y="192" width="16" height="16" stroke="#c9a84c" stroke-width="1"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-checker"></div>
+  <div class="footer-body">
+    <div class="footer-grid">
+      <div>
+        <h3>About</h3>
+        <p>Wien Rösterei is a small-batch specialty roastery inspired by the Viennese tradition of craft and precision. Every bean is sourced directly, roasted with care, and delivered at peak flavor.</p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <ul>
+          <li>Monday – Friday</li>
+          <li>08:00 – 18:00</li>
+          <li style="margin-top: 8px;">Saturday</li>
+          <li>09:00 – 16:00</li>
+          <li style="margin-top: 8px;">Sunday</li>
+          <li>Closed</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="#">hello@wienrosterei.at</a></li>
+          <li>+43 1 234 5678</li>
+          <li style="margin-top: 8px;">Neubaugasse 42</li>
+          <li>1070 Wien, Austria</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-ornament">
+      <svg width="120" height="16" viewBox="0 0 120 16" fill="none">
+        <line x1="0" y1="8" x2="48" y2="8" stroke="#8a7435" stroke-width="1"/>
+        <rect x="52" y="0" width="16" height="16" stroke="#c9a84c" stroke-width="1" fill="none"/>
+        <rect x="56" y="4" width="8" height="8" stroke="#8a7435" stroke-width="1" fill="none"/>
+        <line x1="72" y1="8" x2="120" y2="8" stroke="#8a7435" stroke-width="1"/>
+      </svg>
+    </div>
+    <p class="footer-copy">© 2026 Wien Rösterei · All Rights Reserved</p>
+  </div>
+</footer>
+
+</body>
+</html>

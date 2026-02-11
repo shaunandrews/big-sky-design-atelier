@@ -39,3 +39,11 @@ prompts/
 ## Claimed Prompts (from P2)
 - **Prompt 5 (Plant Shop):** Diana Costa
 - **Prompt 8 (Coffee Roastery):** Shaun Andrews / Bond
+
+## Design System
+Full brief at `prompts/08-coffee-roastery/design-system.md`
+- **Brand:** WIEN RÖSTEREI
+- **Fonts:** Josefin Sans + Cormorant Garamond + JetBrains Mono
+- **Palette:** Black/cream/gold — luxury through geometric restraint
+- **Key patterns:** Hoffmann checkerboard, stepped Art Deco frames, sunburst radials, zigzag borders
+- **All prompts documented:** `docs/prompts.md` (all 9 with full page requirements)
