@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLASH — NEEDLEWERK</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F5F5F5;
+  --bg-card: #FAFAFA;
+  --text-primary: #0A0A0A;
+  --text-secondary: #3D3D3D;
+  --text-muted: #8A8A8A;
+  --text-caption: #B0B0B0;
+  --border: #E0E0E0;
+  --border-strong: #0A0A0A;
+  --divider: #D4D4D4;
+  --gradient-acid: linear-gradient(135deg, #FF00FF, #00FFFF, #FFFF00);
+  --gradient-neon: linear-gradient(90deg, #FF2D95, #7B2DFF, #00D4FF);
+  --gradient-heat: linear-gradient(180deg, #FF4500, #FF00FF, #4400FF);
+  --gradient-lysergic: linear-gradient(270deg, #00FF88, #FF00FF, #FFD700, #00CCFF);
+  --gradient-mono: linear-gradient(135deg, #0A0A0A, #3D3D3D, #8A8A8A);
+  --accent-magenta: #FF00FF;
+  --accent-cyan: #00FFFF;
+  --accent-neon-pink: #FF2D95;
+  --accent-electric-violet: #7B2DFF;
+  --max-width: 1440px;
+  --content-width: 1200px;
+  --section-padding: 120px;
+  --section-padding-mobile: 64px;
+  --grid-gap: 24px;
+  --grid-gap-mobile: 16px;
+  --page-margin: 48px;
+  --page-margin-mobile: 20px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--page-margin);
+}
+.nav-logo {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.nav-logo span {
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.nav-links a:hover {
+  text-shadow: 2px 0 #FF00FF, -2px 0 #00FFFF;
+  letter-spacing: 0.2em;
+}
+.nav-links a.active {
+  border-bottom: 3px solid transparent;
+  border-image: var(--gradient-neon) 1;
+  padding-bottom: 4px;
+}
+
+/* CONTENT WRAPPER */
+.content { padding-top: 72px; }
+.container {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+}
+
+/* SECTION DIVIDER */
+.section-divider {
+  height: 3px;
+  background: var(--gradient-acid);
+  background-size: 200% 100%;
+  animation: gradient-shift 4s ease infinite;
+}
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* WALK-IN BANNER */
+.walk-in-banner {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+  text-align: center;
+}
+.walk-in-banner p {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-secondary);
+}
+
+/* PAGE HEADER */
+.page-header {
+  padding: var(--section-padding) 0;
+  position: relative;
+}
+.page-header h1 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 72px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.0;
+  color: var(--text-primary);
+}
+.page-header .subtitle {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  margin-top: 24px;
+  max-width: 600px;
+  line-height: 1.6;
+}
+.page-header .catalogue-id {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-caption);
+  margin-bottom: 16px;
+}
+
+/* SPECIMEN GRID */
+.specimen-section { padding-bottom: var(--section-padding); }
+.specimen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+}
+.specimen-card {
+  position: relative;
+  border: 2px solid var(--border);
+  background: var(--bg-primary);
+  transition: all 0.3s;
+}
+.specimen-card::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: var(--gradient-neon);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.specimen-card:hover {
+  border-color: transparent;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+}
+.specimen-card:hover::after { opacity: 1; }
+
+.specimen-image {
+  aspect-ratio: 1;
+  width: 100%;
+}
+.specimen-info {
+  padding: 24px;
+  border-top: 1px solid var(--border);
+}
+.specimen-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-caption);
+  margin-bottom: 8px;
+}
+.specimen-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.specimen-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.specimen-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+.specimen-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+}
+.specimen-status.available { color: var(--text-secondary); border-color: var(--text-secondary); }
+.specimen-status.claimed {
+  color: var(--text-caption);
+  border-color: var(--border);
+  text-decoration: line-through;
+}
+
+/* Varied gradients for specimens */
+.grad-1 { background: linear-gradient(135deg, #FF00FF, #00FFFF); }
+.grad-2 { background: linear-gradient(180deg, #FF4500, #FF00FF, #4400FF); }
+.grad-3 { background: linear-gradient(270deg, #00FF88, #FF00FF, #FFD700); }
+.grad-4 { background: linear-gradient(90deg, #FF2D95, #7B2DFF, #00D4FF); }
+.grad-5 { background: linear-gradient(45deg, #0A0A0A, #3D3D3D, #8A8A8A); }
+.grad-6 { background: linear-gradient(200deg, #FFFF00, #FF00FF, #00FFFF); }
+.grad-7 { background: linear-gradient(315deg, #7B2DFF, #FF2D95, #FFD700); }
+.grad-8 { background: linear-gradient(160deg, #00D4FF, #4400FF, #FF00FF); }
+.grad-9 { background: linear-gradient(100deg, #FF00FF, #FFFF00, #00FF88); }
+.grad-10 { background: linear-gradient(225deg, #FF4500, #FFD700, #00FFFF); }
+.grad-11 { background: linear-gradient(350deg, #00CCFF, #7B2DFF, #FF2D95); }
+.grad-12 { background: linear-gradient(75deg, #3D3D3D, #8A8A8A, #0A0A0A, #3D3D3D); }
+
+/* PRICING TIERS */
+.pricing-section { padding-bottom: var(--section-padding); }
+.pricing-section h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.0;
+  margin-bottom: 64px;
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+}
+.pricing-card {
+  border: 2px solid var(--border);
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+.pricing-accent {
+  height: 4px;
+}
+.pricing-accent-1 { background: var(--gradient-neon); }
+.pricing-accent-2 { background: var(--gradient-acid); }
+.pricing-accent-3 { background: var(--gradient-heat); }
+.pricing-body { padding: 32px 24px; }
+.pricing-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-caption);
+  margin-bottom: 8px;
+}
+.pricing-range {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+.pricing-details {
+  list-style: none;
+}
+.pricing-details li {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.pricing-details li:last-child { border-bottom: none; }
+
+/* HOW IT WORKS */
+.process-section { padding-bottom: var(--section-padding); }
+.process-section h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.0;
+  margin-bottom: 64px;
+}
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--grid-gap);
+}
+.process-step {
+  padding-right: 24px;
+}
+.step-number {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 96px;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 16px;
+}
+.step-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.step-desc {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.step-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-caption);
+  margin-top: 16px;
+}
+
+/* HEXAGON ACCENT */
+.hexagon-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0 0;
+}
+.hexagon {
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(-45deg, #FF00FF, #00FFFF, #FFFF00, #FF2D95, #7B2DFF);
+  background-size: 400% 400%;
+  animation: gradient-flow 8s ease infinite;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+@keyframes gradient-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 80px 0 48px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+  margin-bottom: 64px;
+}
+.footer-col h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+.footer-col p, .footer-col a {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-decoration: none;
+  display: block;
+  line-height: 2.0;
+}
+.footer-col a:hover { color: var(--text-primary); }
+.footer-studio {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  opacity: 0.3;
+}
+.footer-bottom {
+  padding-top: 24px;
+  border-top: 3px solid transparent;
+  border-image: var(--gradient-acid) 1;
+}
+.footer-copyright {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-caption);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  nav { padding: 0 var(--page-margin-mobile); }
+  .container { padding: 0 var(--page-margin-mobile); }
+  .page-header { padding: 80px 0; }
+  .page-header h1 { font-size: 56px; }
+  .specimen-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-grid { grid-template-columns: repeat(2, 1fr); gap: 48px; }
+  .step-number { font-size: 72px; }
+  .footer-studio { font-size: 36px; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .page-header { padding: var(--section-padding-mobile) 0; }
+  .page-header h1 { font-size: 40px; }
+  .specimen-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .pricing-section h2, .process-section h2 { font-size: 36px; }
+  .process-grid { grid-template-columns: 1fr; gap: 48px; }
+  .step-number { font-size: 64px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 48px; }
+  .footer-studio { font-size: 28px; }
+  .hexagon { width: 140px; height: 140px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="home.html" class="nav-logo">NEEDLE<span>W</span>ERK</a>
+  <ul class="nav-links">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="artists.html">Artists</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="flash.html" class="active">Flash</a></li>
+    <li><a href="booking.html">Booking</a></li>
+    <li><a href="aftercare.html">Aftercare</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="content">
+
+  <!-- WALK-IN BANNER -->
+  <div class="walk-in-banner">
+    <p>WALK-INS WELCOME — FLASH AVAILABLE TODAY</p>
+  </div>
+
+  <!-- SECTION DIVIDER -->
+  <div class="section-divider"></div>
+
+  <!-- PAGE HEADER -->
+  <div class="container">
+    <div class="page-header">
+      <p class="catalogue-id">NW–FLASH–2026 / 12 SPECIMENS</p>
+      <h1>FLASH</h1>
+      <p class="subtitle">Pre-drawn designs ready for immediate application. Each piece is a one-of-one — once claimed, it's gone. Walk in, pick from the sheet, sit down.</p>
+      <div class="hexagon-wrapper">
+        <div class="hexagon"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- SPECIMEN GRID -->
+  <div class="container">
+    <div class="specimen-section" style="padding-top: var(--section-padding);">
+      <div class="specimen-grid">
+
+        <div class="specimen-card">
+          <div class="specimen-image grad-1"></div>
+          <div class="specimen-info">
+            <p class="specimen-number">NW–FL–001</p>
+            <h3 class="specimen-title">Serpent Coil</h3>
+            <div class="specimen-meta">
+              <span class="specimen-price">$150</span>
+              <span class="specimen-status available">AVAILABLE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specimen-card">
+          <div class="specimen-image grad-2"></div>
+          <div class="specimen-info">
+            <p class="specimen-number">NW–FL–002</p>
+            <h3 class="specimen-title">Void Geometry</h3>
+            <div class="specimen-meta">
+              <span class="specimen-price">$200</span>
+              <span class="specimen-status available">AVAILABLE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specimen-card">
+          <div class="specimen-image grad-3"></div>
+          <div class="specimen-info">
+            <p class="specimen-number">NW–FL–003</p>
+            <h3 class="specimen-title">Phantom Moth</h3>
+            <div class="specimen-meta">
+              <span class="specimen-price">$175</span>
+              <span class="specimen-status claimed">CLAIMED</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specimen-card">
+          <div class="specimen-image grad-4"></div>
+          <div class="specimen-info">
+            <p class="specimen-number">NW–FL–004</p>
+            <h3 class="specimen-title">Nerve Bloom</h3>
+            <div class="specimen-meta">
+              <span class="specimen-price">$125</span>
+              <span class="specimen-status available">AVAILABLE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specimen-card">
+          <div class="specimen-image grad-5"></div>
+          <div class="specimen-info">
+            <p class="specimen-number">NW–FL–005</p>
+            <h3 class="specimen-title">Bone Sigil</h3>
+            <div class="specimen-meta">
+              <span class="specimen-price">$150</span>
+              <span class="specimen-status available">AVAILABLE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specimen-card">
+          <div class="specimen-image grad-6"></div>
+          <div class="specimen-info">
+            <p class="specimen-number">NW–FL–006</p>
+            <h3 class="specimen-title">Solar Collapse</h3>
+            <div class="specimen-meta">
+              <span class="specimen-price">$250</span>
+              <span class="specimen-status available">AVAILABLE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specimen-card">
+          <div class="specimen-image grad-7"></div>
+          <div class="specimen-info">
+            <p class="specimen-number">NW–FL–007</p>
+            <h3 class="specimen-title">Wraith Script</h3>
+            <div class="specimen-meta">
+              <span class="specimen-price">$175</span>
+              <span class="specimen-status claimed">CLAIMED</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specimen-card">
+          <div class="specimen-image grad-8"></div>
+          <div class="specimen-info">
+            <p class="specimen-number">NW–FL–008</p>
+            <h3 class="specimen-title">Deep Static</h3>
+            <div class="specimen-meta">
+              <span class="specimen-price">$150</span>
+              <span class="specimen-status available">AVAILABLE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specimen-card">
+          <div class="specimen-image grad-9"></div>
+          <div class="specimen-info">
+            <p class="specimen-number">NW–FL–009</p>
+            <h3 class="specimen-title">Acid Peony</h3>
+            <div class="specimen-meta">
+              <span class="specimen-price">$200</span>
+              <span class="specimen-status available">AVAILABLE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specimen-card">
+          <div class="specimen-image grad-10"></div>
+          <div class="specimen-info">
+            <p class="specimen-number">NW–FL–010</p>
+            <h3 class="specimen-title">Hollow Crown</h3>
+            <div class="specimen-meta">
+              <span class="specimen-price">$300</span>
+              <span class="specimen-status available">AVAILABLE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specimen-card">
+          <div class="specimen-image grad-11"></div>
+          <div class="specimen-info">
+            <p class="specimen-number">NW–FL–011</p>
+            <h3 class="specimen-title">Fever Line</h3>
+            <div class="specimen-meta">
+              <span class="specimen-price">$125</span>
+              <span class="specimen-status available">AVAILABLE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specimen-card">
+          <div class="specimen-image grad-12"></div>
+          <div class="specimen-info">
+            <p class="specimen-number">NW–FL–012</p>
+            <h3 class="specimen-title">Terminus Glyph</h3>
+            <div class="specimen-meta">
+              <span class="specimen-price">$175</span>
+              <span class="specimen-status claimed">CLAIMED</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- PRICING TIERS -->
+  <div class="container">
+    <div class="pricing-section" style="padding-top: var(--section-padding);">
+      <h2>Pricing</h2>
+      <div class="pricing-grid">
+
+        <div class="pricing-card">
+          <div class="pricing-accent pricing-accent-1"></div>
+          <div class="pricing-body">
+            <p class="pricing-label">Tier 01 — Small</p>
+            <p class="pricing-range">$100–200</p>
+            <ul class="pricing-details">
+              <li>Size: 2–4 inches</li>
+              <li>Session: 30–60 min</li>
+              <li>Includes: design + application</li>
+              <li>Single needle or bold line</li>
+              <li>Touch-up within 90 days</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-accent pricing-accent-2"></div>
+          <div class="pricing-body">
+            <p class="pricing-label">Tier 02 — Medium</p>
+            <p class="pricing-range">$200–400</p>
+            <ul class="pricing-details">
+              <li>Size: 4–8 inches</li>
+              <li>Session: 1–2.5 hours</li>
+              <li>Includes: design + application</li>
+              <li>Shading + detail work</li>
+              <li>Touch-up within 90 days</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-accent pricing-accent-3"></div>
+          <div class="pricing-body">
+            <p class="pricing-label">Tier 03 — Large</p>
+            <p class="pricing-range">$400+</p>
+            <ul class="pricing-details">
+              <li>Size: 8+ inches</li>
+              <li>Session: 2.5–5 hours</li>
+              <li>Includes: design + application</li>
+              <li>Full shading + color fill</li>
+              <li>Touch-up within 6 months</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- HOW IT WORKS -->
+  <div class="container">
+    <div class="process-section" style="padding-top: var(--section-padding);">
+      <h2>How It Works</h2>
+      <div class="process-grid">
+
+        <div class="process-step">
+          <p class="step-number">01</p>
+          <h3 class="step-title">Choose</h3>
+          <p class="step-desc">Browse the flash sheet in-studio or online. Each design is one-of-one. First come, first served.</p>
+          <p class="step-label">Selection</p>
+        </div>
+
+        <div class="process-step">
+          <p class="step-number">02</p>
+          <h3 class="step-title">Book</h3>
+          <p class="step-desc">Walk in or reserve your piece with a $50 deposit. We'll hold it for 72 hours.</p>
+          <p class="step-label">Reservation</p>
+        </div>
+
+        <div class="process-step">
+          <p class="step-number">03</p>
+          <h3 class="step-title">Sit</h3>
+          <p class="step-desc">Show up hydrated and fed. Your artist applies the stencil, you approve placement, and we begin.</p>
+          <p class="step-label">Application</p>
+        </div>
+
+        <div class="process-step">
+          <p class="step-number">04</p>
+          <h3 class="step-title">Heal</h3>
+          <p class="step-desc">Follow aftercare instructions precisely. Free touch-up included if needed within the warranty period.</p>
+          <p class="step-label">Recovery</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p class="footer-studio">NEEDLEWERK</p>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>123 INK STREET</p>
+          <p>BROOKLYN, NY 11211</p>
+          <p>+1 (718) 555-0199</p>
+          <p>INFO@NEEDLEWERK.COM</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="home.html">Home</a>
+          <a href="artists.html">Artists</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="flash.html">Flash</a>
+          <a href="booking.html">Booking</a>
+          <a href="aftercare.html">Aftercare</a>
+        </div>
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <p>TUE–SAT 11:00–20:00</p>
+          <p>SUN 12:00–18:00</p>
+          <p>MON CLOSED</p>
+          <p style="margin-top: 16px;">WALK-INS DAILY</p>
+          <p>18+ ONLY / VALID ID</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 NEEDLEWERK TATTOO STUDIO. ALL RIGHTS RESERVED.</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

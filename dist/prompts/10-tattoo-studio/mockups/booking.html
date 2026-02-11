@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEEDLEWERK — Book a Session</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F5F5F5;
+  --bg-card: #FAFAFA;
+  --text-primary: #0A0A0A;
+  --text-secondary: #3D3D3D;
+  --text-muted: #8A8A8A;
+  --text-caption: #B0B0B0;
+  --border: #E0E0E0;
+  --border-strong: #0A0A0A;
+  --divider: #D4D4D4;
+  --gradient-acid: linear-gradient(135deg, #FF00FF, #00FFFF, #FFFF00);
+  --gradient-neon: linear-gradient(90deg, #FF2D95, #7B2DFF, #00D4FF);
+  --gradient-heat: linear-gradient(180deg, #FF4500, #FF00FF, #4400FF);
+  --gradient-lysergic: linear-gradient(270deg, #00FF88, #FF00FF, #FFD700, #00CCFF);
+  --gradient-mono: linear-gradient(135deg, #0A0A0A, #3D3D3D, #8A8A8A);
+  --accent-magenta: #FF00FF;
+  --accent-cyan: #00FFFF;
+  --accent-yellow: #FFFF00;
+  --accent-neon-pink: #FF2D95;
+  --accent-electric-violet: #7B2DFF;
+  --max-width: 1440px;
+  --content-width: 1200px;
+  --base-unit: 8px;
+  --section-padding: 120px;
+  --section-padding-mobile: 64px;
+  --grid-columns: 12;
+  --grid-gap: 24px;
+  --grid-gap-mobile: 16px;
+  --page-margin: 48px;
+  --page-margin-mobile: 20px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+/* ═══ NAVIGATION ═══ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--page-margin);
+}
+
+.nav-logo {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.nav-logo span {
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+}
+
+.nav-links a:hover {
+  text-shadow: 2px 0 #FF00FF, -2px 0 #00FFFF;
+  letter-spacing: 0.2em;
+}
+
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-neon);
+  background-size: 200% 100%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* ═══ PAGE HEADER ═══ */
+.page-header {
+  padding-top: calc(72px + var(--section-padding));
+  padding-bottom: var(--section-padding);
+  padding-left: var(--page-margin);
+  padding-right: var(--page-margin);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  position: relative;
+}
+
+.page-header h1 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 72px;
+  line-height: 1.0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+
+.page-header-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-top: 24px;
+}
+
+/* ═══ ANIMATED DIAMOND ═══ */
+.diamond-accent {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(-45deg, #FF00FF, #00FFFF, #FFFF00, #FF2D95, #7B2DFF);
+  background-size: 400% 400%;
+  animation: gradient-flow 8s ease infinite;
+  transform: rotate(45deg);
+  opacity: 0.9;
+}
+
+@keyframes gradient-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ═══ SECTION DIVIDER ═══ */
+.section-divider {
+  height: 3px;
+  background: var(--gradient-acid);
+  background-size: 200% 100%;
+  animation: gradient-shift 4s ease infinite;
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ═══ MAIN CONTENT ═══ */
+.content {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--page-margin) var(--section-padding);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gap);
+}
+
+/* ═══ FORM COLUMN ═══ */
+.form-column {
+  grid-column: 1 / 9;
+}
+
+.form-section-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.form-group label .field-number {
+  color: var(--text-caption);
+  margin-right: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(10,10,10,0.03) 3px, rgba(10,10,10,0.03) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(10,10,10,0.03) 3px, rgba(10,10,10,0.03) 4px);
+  background-size: 4px 4px;
+  background-color: var(--bg-primary);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 16px 0;
+  outline: none;
+  transition: border-color 0.3s;
+  width: 100%;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.form-group select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8A8A' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  padding-right: 24px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-bottom: 2px solid transparent;
+  border-image: var(--gradient-neon) 1;
+  border-image-slice: 1;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.reference-note {
+  grid-column: 1 / -1;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  line-height: 1.4;
+  padding: 24px;
+  border: 1px dashed var(--border);
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(10,10,10,0.02) 3px, rgba(10,10,10,0.02) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(10,10,10,0.02) 3px, rgba(10,10,10,0.02) 4px);
+  background-size: 4px 4px;
+}
+
+.reference-note strong {
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ═══ SUBMIT BUTTON ═══ */
+.form-submit {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+}
+
+.btn-primary {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 20px 48px;
+  border: 2px solid var(--text-primary);
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--text-primary);
+  border-image: var(--gradient-neon) 1;
+  text-shadow: 2px 0 #FF00FF, -2px 0 #00FFFF;
+}
+
+/* ═══ SIDEBAR ═══ */
+.sidebar {
+  grid-column: 9 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.sidebar-block {
+  padding: 32px;
+  border: 1px solid var(--border);
+  background: var(--bg-primary);
+}
+
+.sidebar-block-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.deposit-amount {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 48px;
+  line-height: 1.0;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.deposit-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.deposit-detail {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  line-height: 2.0;
+}
+
+/* Pricing */
+.pricing-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.pricing-row:last-child {
+  border-bottom: none;
+}
+
+.pricing-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+}
+
+.pricing-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+/* Preparation */
+.prep-list {
+  list-style: none;
+  counter-reset: prep;
+}
+
+.prep-list li {
+  counter-increment: prep;
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.prep-list li:last-child {
+  border-bottom: none;
+}
+
+.prep-list li::before {
+  content: counter(prep, decimal-leading-zero);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--text-caption);
+  flex-shrink: 0;
+  min-width: 24px;
+}
+
+/* What to Expect */
+.expect-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.expect-text p {
+  margin-bottom: 16px;
+}
+
+.expect-text p:last-child {
+  margin-bottom: 0;
+}
+
+.expect-step {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ═══ FOOTER ═══ */
+footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-primary);
+}
+
+.footer-divider {
+  height: 3px;
+  background: var(--gradient-acid);
+  background-size: 200% 100%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+.footer-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--section-padding) var(--page-margin);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+}
+
+.footer-col h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.footer-col p,
+.footer-col a,
+.footer-col li {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  line-height: 2.2;
+  text-decoration: none;
+  list-style: none;
+}
+
+.footer-col a:hover {
+  text-shadow: 2px 0 #FF00FF, -2px 0 #00FFFF;
+}
+
+.footer-studio-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-caption);
+  margin-top: 80px;
+  text-align: center;
+}
+
+.footer-copyright {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-caption);
+  text-align: center;
+  padding: 24px var(--page-margin);
+  border-top: 1px solid var(--border);
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 1024px) {
+  .page-header h1 { font-size: 56px; }
+  .diamond-accent { width: 150px; height: 150px; top: -20px; }
+  .content {
+    grid-template-columns: 1fr;
+  }
+  .form-column { grid-column: 1 / -1; }
+  .sidebar { grid-column: 1 / -1; }
+  .footer-inner { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-margin: 20px;
+    --grid-gap: 16px;
+  }
+  nav { padding: 0 var(--page-margin-mobile); }
+  .nav-links { display: none; }
+  .page-header { padding-top: calc(72px + var(--section-padding-mobile)); padding-bottom: var(--section-padding-mobile); }
+  .page-header h1 { font-size: 40px; }
+  .diamond-accent { width: 100px; height: 100px; top: -10px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .form-group { grid-column: 1 / -1; }
+  .deposit-amount { font-size: 36px; }
+  .sidebar-block { padding: 24px; }
+  .content { padding-bottom: var(--section-padding-mobile); }
+  .footer-inner {
+    grid-template-columns: 1fr;
+    padding: var(--section-padding-mobile) var(--page-margin);
+  }
+  .footer-studio-name { font-size: 32px; margin-top: 48px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav>
+  <a href="home.html" class="nav-logo">NEEDLE<span>W</span>ERK</a>
+  <ul class="nav-links">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="artists.html">Artists</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="flash.html">Flash</a></li>
+    <li><a href="booking.html" class="active">Booking</a></li>
+    <li><a href="aftercare.html">Aftercare</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ PAGE HEADER ═══ -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <h1>Book a Session</h1>
+    <p class="page-header-meta">Consultation Request Form — All Fields Required</p>
+    <div class="diamond-accent"></div>
+  </div>
+</header>
+
+<div class="section-divider" style="margin-bottom: 80px;"></div>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<main class="content">
+
+  <!-- FORM COLUMN -->
+  <section class="form-column">
+    <p class="form-section-title">Client Information &amp; Design Brief</p>
+
+    <form class="form-grid" action="#" method="post">
+
+      <div class="form-group">
+        <label><span class="field-number">01</span> Full Name</label>
+        <input type="text" name="name" placeholder="First and last name" required>
+      </div>
+
+      <div class="form-group">
+        <label><span class="field-number">02</span> Email Address</label>
+        <input type="email" name="email" placeholder="your@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label><span class="field-number">03</span> Phone Number</label>
+        <input type="tel" name="phone" placeholder="+1 (000) 000-0000" required>
+      </div>
+
+      <div class="form-group">
+        <label><span class="field-number">04</span> Preferred Artist</label>
+        <select name="artist" required>
+          <option value="" disabled selected>Select an artist</option>
+          <option value="kai">Kai Müller</option>
+          <option value="elena">Elena Voss</option>
+          <option value="tomás">Tomás Reyes</option>
+          <option value="yuki">Yuki Tanaka</option>
+          <option value="no-preference">No Preference</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label><span class="field-number">05</span> Style</label>
+        <select name="style" required>
+          <option value="" disabled selected>Select a style</option>
+          <option value="blackwork">Blackwork</option>
+          <option value="color-realism">Color Realism</option>
+          <option value="geometric">Geometric</option>
+          <option value="traditional">Traditional</option>
+          <option value="japanese">Japanese</option>
+          <option value="neo-traditional">Neo-Traditional</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label><span class="field-number">06</span> Placement</label>
+        <input type="text" name="placement" placeholder="e.g., Inner forearm, left" required>
+      </div>
+
+      <div class="form-group">
+        <label><span class="field-number">07</span> Size</label>
+        <select name="size" required>
+          <option value="" disabled selected>Select approximate size</option>
+          <option value="small">Small (2–4 inches)</option>
+          <option value="medium">Medium (5–8 inches)</option>
+          <option value="large">Large (9+ inches / half sleeve+)</option>
+        </select>
+      </div>
+
+      <div class="form-group full-width">
+        <label><span class="field-number">08</span> Design Description</label>
+        <textarea name="description" placeholder="Describe your concept in detail — themes, elements, mood, references..." required></textarea>
+      </div>
+
+      <div class="reference-note">
+        <strong>09 — Reference Images</strong>
+        After submitting this form, you will receive a confirmation email with a link to upload reference images directly. Please have 3–5 reference photos ready.
+      </div>
+
+      <div class="form-submit">
+        <button type="submit" class="btn-primary">Submit Consultation Request</button>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- Deposit Info -->
+    <div class="sidebar-block">
+      <p class="sidebar-block-title">Deposit Policy</p>
+      <p class="deposit-amount">50%</p>
+      <p class="deposit-label">Deposit Required</p>
+      <div class="deposit-detail">
+        Non-refundable deposit<br>
+        Due upon booking confirmation<br>
+        Applied to final session cost<br>
+        Transferable with 48h notice<br>
+        Forfeit if no-show
+      </div>
+    </div>
+
+    <!-- Pricing -->
+    <div class="sidebar-block">
+      <p class="sidebar-block-title">Pricing Summary</p>
+      <div class="pricing-row">
+        <span class="pricing-label">Small</span>
+        <span class="pricing-value">$150 – $400</span>
+      </div>
+      <div class="pricing-row">
+        <span class="pricing-label">Medium</span>
+        <span class="pricing-value">$400 – $900</span>
+      </div>
+      <div class="pricing-row">
+        <span class="pricing-label">Large</span>
+        <span class="pricing-value">$900 – $2,500+</span>
+      </div>
+      <div class="pricing-row">
+        <span class="pricing-label">Hourly Rate</span>
+        <span class="pricing-value">$200 / HR</span>
+      </div>
+      <div class="pricing-row">
+        <span class="pricing-label">Consultation</span>
+        <span class="pricing-value">Free</span>
+      </div>
+    </div>
+
+    <!-- Preparation -->
+    <div class="sidebar-block">
+      <p class="sidebar-block-title">Preparation Guidelines</p>
+      <ol class="prep-list">
+        <li>Hydrate well — drink plenty of water in the 24 hours before your appointment</li>
+        <li>Avoid alcohol — no drinking for at least 24 hours prior to your session</li>
+        <li>Eat a full meal — arrive well-nourished, never on an empty stomach</li>
+        <li>Wear comfortable clothing — ensure easy access to the tattoo placement area</li>
+        <li>Shave the area — clean-shave the skin where the tattoo will be placed</li>
+      </ol>
+    </div>
+
+    <!-- What to Expect -->
+    <div class="sidebar-block">
+      <p class="sidebar-block-title">What to Expect</p>
+      <div class="expect-text">
+        <p><span class="expect-step">Step 01 — Submit</span>Complete this form with as much detail as possible.</p>
+        <p><span class="expect-step">Step 02 — Review</span>Your artist reviews the brief and prepares a custom design within 5–7 business days.</p>
+        <p><span class="expect-step">Step 03 — Consult</span>A 30-minute in-studio or virtual consultation to finalize the design.</p>
+        <p><span class="expect-step">Step 04 — Book</span>Confirm your session date and submit the 50% deposit.</p>
+        <p><span class="expect-step">Step 05 — Create</span>Your session day. Arrive on time, prepared, and ready.</p>
+      </div>
+    </div>
+
+  </aside>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-divider"></div>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>
+        127 Industrial Boulevard<br>
+        Studio 4, Ground Floor<br>
+        Brooklyn, NY 11222<br><br>
+        +1 (718) 555-0199<br>
+        info@needlewerk.com
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="artists.html">Artists</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="flash.html">Flash</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="aftercare.html">Aftercare</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <p>
+        Tue – Sat: 11:00 – 20:00<br>
+        Sun: 12:00 – 18:00<br>
+        Mon: Closed<br><br>
+        Walk-ins by availability<br>
+        Appointments preferred
+      </p>
+    </div>
+  </div>
+  <p class="footer-studio-name">NEEDLEWERK</p>
+  <p class="footer-copyright">&copy; 2026 Needlewerk Tattoo Studio. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
