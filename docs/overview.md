@@ -39,6 +39,28 @@ Design sites that are provocative, risk-taking, and not "immediately doable." Mo
 **Design system:** `prompts/04-yoga-studio/design-system.md`
 **Status:** Complete. Warm cream paper background, 3-color riso inks (coral/blue/yellow). Space Grotesk + Space Mono. 22 references including Google/Bing image search moodboards.
 
+### Prompt 6: Ceramics Studio ✅
+**Brand:** (Mingei-inspired) | **Style:** Japanese mingei folk craft × contemporary gallery — wabi-sabi, warm clay tones, imperfect forms
+**Pages (8):** Home, Shop, Tableware, Vessels, Planters, Home Objects, About, Contact
+**Design system:** `prompts/06-ceramics-studio/design-system.md`
+**Status:** Complete. Warm, sunlit studio feel. Celebrates irregularity and material honesty.
+
+### Prompt 7: Organic Skincare ✅
+**Brand:** AURUM BOTANICA | **Style:** Viennese Secession ornamental excess — Klimt gold leaf, Art Nouveau botanical borders, decorative frames on everything
+**Pages (5):** Home, Shop All, Product Detail, Botanical Garden, Our Atelier
+**Design system:** `prompts/07-organic-skincare/design-system.md`
+**Status:** Complete. White/cream backgrounds with gold ornamental frames, CSS-only botanical illustrations, Cormorant Garamond + Cormorant SC + Raleway. 24 reference screenshots. Maximum ornamentation that still breathes.
+
+### Prompt 9: Homeware & Gifts ✅
+**Brand:** OGGETTO | **Style:** Italian Radical Design / Memphis Group — clashing colors, geometric chaos, intellectual rebellion
+**Pages (8):** Home, New In, Textiles, Lighting, Tabletop, Decorative, Blog, Contact
+**Design system:** `prompts/09-homeware-gifts/design-system.md`
+**Status:** Complete. Bold Memphis colors, clashing patterns, deliberately provocative layouts.
+
+## Deployment
+- **Vercel (production):** https://big-sky-design-atelier.vercel.app
+- **Local gallery:** http://localhost:3006 (auto-discovers all prompts)
+
 ## Known Issues
 - **Cross-prompt pollution:** Sub-agents inherit session context from prior prompts, causing aesthetic and copy drift. Fix: isolate agents with only design system + prompt, write explicit brand voice guides, lean harder into each prompt's unique weirdness.
 
@@ -48,7 +70,10 @@ prompts/
 ├── 01-hair-salon/          # Brutalist punk — needs revision
 ├── 02-cooking-workshops/   # Japanese minimalism — complete
 ├── 04-yoga-studio/         # Risograph / zine culture — complete
+├── 06-ceramics-studio/     # Mingei folk craft — complete
+├── 07-organic-skincare/    # Viennese Secession — complete
 ├── 08-coffee-roastery/     # Wiener Werkstätte — complete
+├── 09-homeware-gifts/      # Italian Radical Design — complete
 │   ├── research/           # References, mood boards, notes
 │   ├── mockups/            # HTML/CSS prototypes
 │   └── design-system.md   # Full design brief
