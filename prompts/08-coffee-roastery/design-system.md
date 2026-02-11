@@ -11,22 +11,25 @@ A specialty coffee roastery website channeling Wiener Werkstätte geometric craf
 
 ## Palette
 
+The Werkstätte aesthetic is WHITE backgrounds with bold BLACK geometric forms and GOLD accents. Think: white paper, black ink, gold leaf. The references show white walls, white letterheads, white space — with precise black geometry cutting through it.
+
 ```css
 :root {
-  --black:       #0a0a0a;    /* Primary background */
-  --dark:        #141414;    /* Card/section backgrounds */
-  --charcoal:    #1e1e1e;    /* Elevated surfaces */
-  --gray:        #333333;    /* Borders, subtle elements */
-  --light-gray:  #888888;    /* Muted text */
-  --cream:       #e8e4dc;    /* Primary text (warm off-white) */
-  --white:       #f5f2ed;    /* High emphasis text */
-  --gold:        #c9a84c;    /* Primary accent — CTAs, headings, ornament */
-  --gold-dim:    #8a7435;    /* Secondary accent — hover states, borders */
-  --gold-bright: #dfc06b;    /* Highlight state */
+  --white:       #ffffff;    /* Primary background — clean, stark */
+  --off-white:   #f8f6f2;   /* Warm alternate sections */
+  --cream:       #f0ece4;   /* Subtle warmth for cards */
+  --light-gray:  #d4d0c8;   /* Subtle borders, dividers */
+  --mid-gray:    #888880;   /* Muted text, secondary info */
+  --dark-gray:   #3a3a38;   /* Secondary text */
+  --black:       #1a1a1a;   /* Primary text, geometric forms */
+  --true-black:  #0a0a0a;   /* Maximum contrast elements */
+  --gold:        #b8963e;   /* Primary accent — ornaments, key headings */
+  --gold-dim:    #8a7435;   /* Secondary accent — borders, hover */
+  --gold-bright: #d4ac4a;   /* Highlight state */
 }
 ```
 
-**Rule:** Gold is used for emphasis only — navigation labels, headings, CTAs, geometric ornaments. Never for body text or large fills.
+**Rule:** The dominant experience is WHITE + BLACK. Gold is the precious accent — used sparingly for ornamental geometry, key headings, and CTAs. Black is used boldly for geometric patterns, typography, and structural elements. White space is the luxury.
 
 ---
 
@@ -127,33 +130,35 @@ Create small SVG ornaments using only: squares, circles, straight lines, and the
 
 ### Navigation
 - Fixed top bar, full width
-- Black background with subtle checkerboard texture on hover
-- Logo left (geometric wordmark), links right
-- Gold text, ALL-CAPS Josefin Sans
+- White background with black bottom border (1px)
+- Logo left (geometric wordmark in black), links right in black
+- ALL-CAPS Josefin Sans, generous letter-spacing
+- Hover: checkerboard texture appears behind link
 - Active state: gold underline (2px, offset 4px)
-- On scroll: add subtle gold bottom border
 
 ### Hero Section
-- Full viewport height
-- Geometric sunburst pattern as background (subtle, dark gold-dim on black)
-- Featured coffee name in large Josefin Sans (60-80px)
+- Full viewport height, WHITE background
+- Geometric sunburst pattern as background (subtle, light-gray or gold-dim rays on white)
+- Featured coffee name in large Josefin Sans BLACK (60-80px)
 - Tasting notes in Cormorant Garamond italic
-- Stepped frame around the featured content block
+- Stepped frame around the content block (black borders, gold accent border)
 - Single gold CTA button
+- Generous white space — let the geometry breathe
 
 ### Product / Coffee Cards
-- Dark background (#141414)
-- Stepped double-border frame (gold + gray)
-- Coffee name in Cormorant Garamond 600
-- Origin / altitude / process in JetBrains Mono, small
-- Flavor profile as small geometric icons (circle, triangle, square)
-- Hover: checkerboard pattern fades in behind the card content
+- White or cream background
+- Stepped double-border frame (black + gold accent)
+- Coffee name in Cormorant Garamond 600, black
+- Origin / altitude / process in JetBrains Mono, small, mid-gray
+- Flavor profile as small geometric icons (circle, triangle, square) in black
+- Hover: subtle checkerboard pattern fades in, gold border accent
 
 ### Buttons
-- **Primary:** Gold background, black text, ALL-CAPS Josefin Sans
-- **Secondary:** Transparent with gold border, gold text
+- **Primary:** Black background, white text, ALL-CAPS Josefin Sans
+- **Secondary:** White with black border, black text
+- **Gold accent:** Gold background, black text — use sparingly for key CTAs
 - **Both:** Slight letter-spacing, generous padding (16px 32px)
-- **Hover:** Invert (primary becomes outlined, secondary becomes filled)
+- **Hover:** Invert colors
 
 ### Section Dividers
 - Thin zigzag or checkerboard strip (16px tall)
@@ -161,10 +166,11 @@ Create small SVG ornaments using only: squares, circles, straight lines, and the
 - OR simple gold line with small square in center
 
 ### Footer
-- Full checkerboard background strip (24px) at top of footer
-- Black background
-- Links in gold, body in cream
+- Black background section (contrast flip — the ONE dark area)
+- Checkerboard strip (24px) as transition from white to black
+- Links in gold, body in off-white
 - Geometric ornament as separator
+- This is the only section that goes dark — it anchors the page
 
 ---
 

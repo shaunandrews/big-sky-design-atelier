@@ -59,7 +59,7 @@ app.get('/', (req, res) => {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Big Sky Design Atelier</title>
   <style>
-    :root { --bg: #0a0a0a; --card: #151515; --text: #e8e8e8; --muted: #777; --accent: #c9a84c; --border: rgba(255,255,255,0.06); }
+    :root { --bg: #ffffff; --card: #f8f6f2; --text: #1a1a1a; --muted: #888880; --accent: #b8963e; --border: #d4d0c8; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Georgia', serif; background: var(--bg); color: var(--text); padding: 3rem 2rem; }
     .container { max-width: 960px; margin: 0 auto; }
@@ -68,12 +68,14 @@ app.get('/', (req, res) => {
     .prompt-group { margin-bottom: 3rem; }
     .prompt-title { font-size: 1.1rem; text-transform: capitalize; letter-spacing: 0.1em; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-    .card { background: var(--card); border: 1px solid var(--border); padding: 1.25rem; text-decoration: none; color: inherit; transition: border-color 0.2s; }
-    .card:hover { border-color: var(--accent); }
+    .card { background: var(--card); border: 2px solid var(--border); padding: 1.25rem; text-decoration: none; color: inherit; transition: border-color 0.2s; }
+    .card:hover { border-color: var(--text); }
     .card-name { font-weight: 600; text-transform: capitalize; margin-bottom: 0.25rem; }
     .card-file { font-size: 0.75rem; color: var(--muted); font-family: monospace; }
-    .card.research { border-color: var(--accent); }
+    .card.research { border-color: var(--accent); border-width: 2px; }
     .card.research .card-name { color: var(--accent); }
+    h1 { color: var(--text); }
+    .prompt-title { color: var(--text); }
     .meta { margin-top: 3rem; font-size: 0.75rem; color: var(--muted); font-family: monospace; }
     .empty { color: var(--muted); font-style: italic; }
   </style>
