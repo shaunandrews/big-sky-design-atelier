@@ -1,0 +1,92 @@
+const express = require('express');
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+
+const app = express();
+const PORT = 3400;
+const PROMPTS_DIR = path.join(__dirname, 'prompts');
+
+app.use('/prompts', express.static(PROMPTS_DIR));
+
+function getLocalIP() {
+  const interfaces = os.networkInterfaces();
+  for (const name of Object.keys(interfaces)) {
+    for (const iface of interfaces[name]) {
+      if (iface.family === 'IPv4' && !iface.internal) return iface.address;
+    }
+  }
+  return 'localhost';
+}
+
+function discoverMockups() {
+  const prompts = [];
+  if (!fs.existsSync(PROMPTS_DIR)) return prompts;
+  
+  for (const dir of fs.readdirSync(PROMPTS_DIR)) {
+    const mockupsDir = path.join(PROMPTS_DIR, dir, 'mockups');
+    if (!fs.existsSync(mockupsDir)) continue;
+    
+    const files = fs.readdirSync(mockupsDir).filter(f => f.endsWith('.html'));
+    if (files.length === 0) continue;
+    
+    prompts.push({
+      slug: dir,
+      name: dir.replace(/^\d+-/, '').replace(/-/g, ' '),
+      mockups: files.map(f => ({
+        name: f.replace('.html', '').replace(/-/g, ' '),
+        file: f,
+        path: `/prompts/${dir}/mockups/${f}`
+      }))
+    });
+  }
+  return prompts;
+}
+
+app.get('/', (req, res) => {
+  const prompts = discoverMockups();
+  
+  res.send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Big Sky Design Atelier</title>
+  <style>
+    :root { --bg: #0a0a0a; --card: #151515; --text: #e8e8e8; --muted: #777; --accent: #c9a84c; --border: rgba(255,255,255,0.06); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Georgia', serif; background: var(--bg); color: var(--text); padding: 3rem 2rem; }
+    .container { max-width: 960px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+    .subtitle { font-size: 0.85rem; color: var(--muted); margin-bottom: 3rem; letter-spacing: 0.05em; }
+    .prompt-group { margin-bottom: 3rem; }
+    .prompt-title { font-size: 1.1rem; text-transform: capitalize; letter-spacing: 0.1em; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); padding: 1.25rem; text-decoration: none; color: inherit; transition: border-color 0.2s; }
+    .card:hover { border-color: var(--accent); }
+    .card-name { font-weight: 600; text-transform: capitalize; margin-bottom: 0.25rem; }
+    .card-file { font-size: 0.75rem; color: var(--muted); font-family: monospace; }
+    .meta { margin-top: 3rem; font-size: 0.75rem; color: var(--muted); font-family: monospace; }
+    .empty { color: var(--muted); font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Big Sky Design Atelier</h1>
+    <p class="subtitle">Feb 2026 · Coded Prototypes</p>
+    ${prompts.length === 0 ? '<p class="empty">No mockups yet. Add HTML files to prompts/*/mockups/</p>' : 
+      prompts.map(p => `
+        <div class="prompt-group">
+          <h2 class="prompt-title">${p.name}</h2>
+          <div class="grid">
+            ${p.mockups.map(m => `<a href="${m.path}" class="card"><div class="card-name">${m.name}</div><div class="card-file">${m.file}</div></a>`).join('')}
+          </div>
+        </div>
+      `).join('')}
+    <div class="meta">Local: http://localhost:${PORT} · Network: http://${getLocalIP()}:${PORT}</div>
+  </div>
+</body>
+</html>`);
+});
+
+app.listen(PORT, '0.0.0.0', () => console.log(`Atelier server: http://localhost:${PORT} | http://${getLocalIP()}:${PORT}`));
