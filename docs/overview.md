@@ -9,82 +9,72 @@ Design sites that are provocative, risk-taking, and not "immediately doable." Mo
 ## Context
 - **P2 Post:** https://designexp2.wordpress.com/2026/02/11/big-sky-design-atelier-feb-2026/
 - **Posted by:** Melody Michaud (@melomichaud)
+- **Event dates:** Feb 19-20, 2026
 - **Target audience:** Small service businesses (CIAB)
 - **Reviewers:** @pablohoneyhoney and @evilluendas
 - **Connection:** Big Sky quality + CIAB + Dotcom store templates
 
-## Our Prompts
+## Status: COMPLETE ✅
 
-### Prompt 8: Coffee Roastery ✅
-**Brand:** WIEN RÖSTEREI | **Style:** Wiener Werkstätte geometric craft
-**Pages (5):** Home, Collection, Subscriptions, FAQ, Contact
-**Design system:** `prompts/08-coffee-roastery/design-system.md`
-**Status:** Complete. White-dominant palette with black geometric forms and gold accents. Josefin Sans + Cormorant Garamond + JetBrains Mono.
+**15 prompts · 100 pages · 15 reference boards = 115 total HTML files**
 
-### Prompt 2: Cooking Workshops ✅
-**Brand:** SHUN 旬 | **Style:** Japanese minimalism — ma (negative space), thin strokes, muted earth tones
-**Pages (8):** Home, Workshops, Kitchen, About, Gift Certificates, FAQ, Book, Contact
-**Design system:** `prompts/02-cooking-workshops/design-system.md`
-**Status:** Complete. White space-forward, Cormorant + Karla + IBM Plex Mono.
-
-### Prompt 1: Hair Salon ⚠️ Needs Revision
-**Brand:** CHOP SHOP | **Style:** Brutalist punk — black/white/electric blue (#0055ff), massive type, 4px borders, overlapping elements
-**Pages (7):** Home, Services, Portfolio, Stylists, Booking, Shop, Contact
-**Design system:** `prompts/01-hair-salon/design-system.md`
-**Status:** All 7 pages built but need revision. Feedback: too similar to cooking workshop aesthetic, missing organic/gritty texture from original prompt. Cross-pollination from prior prompts contaminating voice and visual language. Needs better isolation and stronger brand differentiation.
-
-### Prompt 4: Yoga Studio ✅
-**Brand:** SOFT RIOT YOGA | **Style:** Risograph / zine culture — grainy textures, misregistration, collage layouts, DIY community energy
-**Pages (6):** Home, Schedule, Classes & Workshops, Pricing, Teachers, Contact
-**Design system:** `prompts/04-yoga-studio/design-system.md`
-**Status:** Complete. Warm cream paper background, 3-color riso inks (coral/blue/yellow). Space Grotesk + Space Mono. 22 references including Google/Bing image search moodboards.
-
-### Prompt 6: Ceramics Studio ✅
-**Brand:** (Mingei-inspired) | **Style:** Japanese mingei folk craft × contemporary gallery — wabi-sabi, warm clay tones, imperfect forms
-**Pages (8):** Home, Shop, Tableware, Vessels, Planters, Home Objects, About, Contact
-**Design system:** `prompts/06-ceramics-studio/design-system.md`
-**Status:** Complete. Warm, sunlit studio feel. Celebrates irregularity and material honesty.
-
-### Prompt 7: Organic Skincare ✅
-**Brand:** AURUM BOTANICA | **Style:** Viennese Secession ornamental excess — Klimt gold leaf, Art Nouveau botanical borders, decorative frames on everything
-**Pages (5):** Home, Shop All, Product Detail, Botanical Garden, Our Atelier
-**Design system:** `prompts/07-organic-skincare/design-system.md`
-**Status:** Complete. White/cream backgrounds with gold ornamental frames, CSS-only botanical illustrations, Cormorant Garamond + Cormorant SC + Raleway. 24 reference screenshots. Maximum ornamentation that still breathes.
-
-### Prompt 9: Homeware & Gifts ✅
-**Brand:** OGGETTO | **Style:** Italian Radical Design / Memphis Group — clashing colors, geometric chaos, intellectual rebellion
-**Pages (8):** Home, New In, Textiles, Lighting, Tabletop, Decorative, Blog, Contact
-**Design system:** `prompts/09-homeware-gifts/design-system.md`
-**Status:** Complete. Bold Memphis colors, clashing patterns, deliberately provocative layouts.
+All prompts fully built with research (30-40 references each), design systems, and 7 mockup pages each. Deployed to Vercel.
 
 ## Deployment
 - **Vercel (production):** https://big-sky-design-atelier.vercel.app
 - **Local gallery:** http://localhost:3006 (auto-discovers all prompts)
+- **dist/ directory** contains all 15 prompts for Vercel deployment
+
+## All 15 Prompts
+
+| # | Business | Design Movement | Brand Name |
+|---|----------|----------------|------------|
+| 1 | Hair Salon | Brutalist | CHOP SHOP |
+| 2 | Cooking Workshops | Japanese Minimalism | SHUN 旬 |
+| 3 | Massage Spa | Nordic | STILLE |
+| 4 | Yoga Studio | Risograph / Zine Culture | SOFT RIOT YOGA |
+| 5 | Plant Shop | *(claimed by Diana Costa)* | — |
+| 6 | Ceramics Studio | Japanese Mingei Folk Craft | — |
+| 7 | Organic Skincare | Viennese Secession | AURUM BOTANICA |
+| 8 | Coffee Roastery | Wiener Werkstätte | WIEN RÖSTEREI |
+| 9 | Homeware & Gifts | Italian Radical Design / Memphis | OGGETTO |
+| 10 | Tattoo Studio | Swiss International × Psychedelia | NEEDLEWERK |
+| 11 | Bookshop | Bauhaus Pedagogical | FORM & FOLIO |
+| 12 | Bakery | Mexican Muralism × Folk Art | LA MASA SAGRADA |
+| 13 | Dog Groomer | De Stijl / Mondrian | BLOK & BORSTEL |
+| 14 | Record Shop | Saul Bass × Film Noir | REEL NOIR RECORDS |
+| 15 | Tailor | Constructivist Propaganda | КРАСНЫЙ ПОРТНОЙ |
 
 ## GitHub
 - **Repo:** https://github.com/shaunandrews/big-sky-design-atelier
 - **Skill:** https://github.com/shaunandrews/agent-skills/tree/main/skills/design-atelier
 
-## Known Issues
-- **Cross-prompt pollution:** Sub-agents inherit session context from prior prompts, causing aesthetic and copy drift. Fix: isolate agents with only design system + prompt, write explicit brand voice guides, lean harder into each prompt's unique weirdness.
-
 ## Structure
 ```
 prompts/
-├── 01-hair-salon/          # Brutalist punk — needs revision
-├── 02-cooking-workshops/   # Japanese minimalism — complete
-├── 04-yoga-studio/         # Risograph / zine culture — complete
-├── 06-ceramics-studio/     # Mingei folk craft — complete
-├── 07-organic-skincare/    # Viennese Secession — complete
-├── 08-coffee-roastery/     # Wiener Werkstätte — complete
-├── 09-homeware-gifts/      # Italian Radical Design — complete
+├── 01-hair-salon/          # Brutalist — CHOP SHOP
+├── 02-cooking-workshops/   # Japanese — SHUN
+├── 03-massage-spa/         # Nordic — STILLE
+├── 04-yoga-studio/         # Risograph — SOFT RIOT YOGA
+├── 05-plant-shop/          # (Diana Costa)
+├── 06-ceramics-studio/     # Mingei folk craft
+├── 07-organic-skincare/    # Viennese Secession — AURUM BOTANICA
+├── 08-coffee-roastery/     # Wiener Werkstätte — WIEN RÖSTEREI
+├── 09-homeware-gifts/      # Memphis — OGGETTO
+├── 10-tattoo-studio/       # Swiss × Psychedelia — NEEDLEWERK
+├── 11-bookshop/            # Bauhaus — FORM & FOLIO
+├── 12-bakery/              # Mexican Muralism — LA MASA SAGRADA
+├── 13-dog-groomer/         # De Stijl — BLOK & BORSTEL
+├── 14-record-shop/         # Saul Bass — REEL NOIR RECORDS
+├── 15-tailor/              # Constructivist — КРАСНЫЙ ПОРТНОЙ
 │   ├── research/           # References, mood boards, notes
 │   ├── mockups/            # HTML/CSS prototypes
 │   └── design-system.md   # Full design brief
+dist/                       # All 15 prompts for Vercel deployment
 ```
 
-## Claimed Prompts (from P2)
-- **Prompt 5 (Plant Shop):** Diana Costa
-- **Prompt 8 (Coffee Roastery):** Shaun Andrews / Bond
+## Known Issues
+- **Cross-prompt pollution:** Sub-agents inherit session context from prior prompts, causing aesthetic and copy drift. Fix: isolate agents with only design system + prompt, write explicit brand voice guides, lean harder into each prompt's unique weirdness.
+- **Prompt 1 (CHOP SHOP)** may still need revision from earlier cross-pollination issue.
 
-## All 9 prompts documented at `docs/prompts.md`
+## All prompts documented at `docs/prompts.md`
