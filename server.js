@@ -4,7 +4,7 @@ const path = require('path');
 const os = require('os');
 
 const app = express();
-const PORT = 3400;
+const PORT = 3006;
 const PROMPTS_DIR = path.join(__dirname, 'prompts');
 
 app.use('/prompts', express.static(PROMPTS_DIR));

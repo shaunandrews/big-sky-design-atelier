@@ -16,7 +16,7 @@ prompts/
 ## Dev Server
 
 ```bash
-npm start                  # http://localhost:3400
+npm start                  # http://localhost:3006
 ```
 
 Auto-discovers mockups from `prompts/*/mockups/*.html`.
