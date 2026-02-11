@@ -28,11 +28,17 @@ function discoverMockups() {
     if (!fs.existsSync(mockupsDir)) continue;
     
     const files = fs.readdirSync(mockupsDir).filter(f => f.endsWith('.html'));
-    if (files.length === 0) continue;
+    
+    // Check for research references
+    const researchFile = path.join(PROMPTS_DIR, dir, 'research', 'references.html');
+    const hasResearch = fs.existsSync(researchFile);
+    
+    if (files.length === 0 && !hasResearch) continue;
     
     prompts.push({
       slug: dir,
       name: dir.replace(/^\d+-/, '').replace(/-/g, ' '),
+      research: hasResearch ? `/prompts/${dir}/research/references.html` : null,
       mockups: files.map(f => ({
         name: f.replace('.html', '').replace(/-/g, ' '),
         file: f,
@@ -66,6 +72,8 @@ app.get('/', (req, res) => {
     .card:hover { border-color: var(--accent); }
     .card-name { font-weight: 600; text-transform: capitalize; margin-bottom: 0.25rem; }
     .card-file { font-size: 0.75rem; color: var(--muted); font-family: monospace; }
+    .card.research { border-color: var(--accent); }
+    .card.research .card-name { color: var(--accent); }
     .meta { margin-top: 3rem; font-size: 0.75rem; color: var(--muted); font-family: monospace; }
     .empty { color: var(--muted); font-style: italic; }
   </style>
@@ -74,12 +82,13 @@ app.get('/', (req, res) => {
   <div class="container">
     <h1>Big Sky Design Atelier</h1>
     <p class="subtitle">Feb 2026 · Coded Prototypes</p>
-    ${prompts.length === 0 ? '<p class="empty">No mockups yet. Add HTML files to prompts/*/mockups/</p>' : 
-      prompts.map(p => `
+    ${prompts.map(p => `
         <div class="prompt-group">
           <h2 class="prompt-title">${p.name}</h2>
           <div class="grid">
+            ${p.research ? `<a href="${p.research}" class="card research"><div class="card-name">📋 Research & References</div><div class="card-file">references.html</div></a>` : ''}
             ${p.mockups.map(m => `<a href="${m.path}" class="card"><div class="card-name">${m.name}</div><div class="card-file">${m.file}</div></a>`).join('')}
+            ${p.mockups.length === 0 && !p.research ? '<div class="card" style="opacity:0.4"><div class="card-name">No mockups yet</div></div>' : ''}
           </div>
         </div>
       `).join('')}
