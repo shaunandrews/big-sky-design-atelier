@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — FORM &amp; FOLIO</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0 !important; }
+:root {
+  --white: #FFFFFF; --off-white: #F5F3EF; --warm-gray: #E8E4DD;
+  --black: #1A1A1A; --dark-gray: #3D3D3B; --mid-gray: #8A8A82; --light-gray: #C8C4BC;
+  --bauhaus-red: #D62828; --bauhaus-yellow: #F2B705; --bauhaus-blue: #1D4E89;
+  --bauhaus-red-light: #F5E0E0; --bauhaus-yellow-light: #FDF4DC; --bauhaus-blue-light: #DDE6F0;
+}
+body { font-family: 'DM Sans', sans-serif; color: var(--dark-gray); background: var(--white); font-size: 1.0625rem; line-height: 1.65; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; background: var(--white); border-bottom: 1px solid var(--light-gray); z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 64px; }
+.nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--black); text-decoration: none; }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { text-decoration: none; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--black); padding: 20px 0; border-bottom: 3px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.nav-links a.active-blue { border-bottom-color: var(--bauhaus-blue); }
+.nav-links a.clr-red:hover { color: var(--bauhaus-red); }
+.nav-links a.clr-yellow:hover { color: var(--bauhaus-yellow); }
+.nav-links a.clr-blue:hover { color: var(--bauhaus-blue); }
+
+/* HERO */
+.hero { margin-top: 64px; padding: 80px 48px; display: grid; grid-template-columns: 3fr 9fr; gap: 64px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+.hero-label { font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 16px; }
+.hero h1 { font-family: 'DM Serif Display', serif; font-size: 4rem; line-height: 1.05; letter-spacing: -0.02em; color: var(--black); }
+.hero-text p { margin-bottom: 16px; }
+
+/* FORM STYLES */
+.form-sections { padding: 0 48px 80px; max-width: 1200px; margin: 0 auto; }
+.form-block { padding: 48px; margin-bottom: 48px; border: 1px solid var(--light-gray); position: relative; }
+.form-block::before { position: absolute; top: -14px; left: 48px; font-size: 1.25rem; background: var(--white); padding: 0 12px; }
+.form-block.fb-inquiry::before { content: "●"; color: var(--bauhaus-blue); }
+.form-block.fb-order::before { content: "▲"; color: var(--bauhaus-red); }
+.form-block.fb-event::before { content: "■"; color: var(--bauhaus-yellow); }
+.form-block.fb-press::before { content: "●"; color: var(--bauhaus-blue); }
+.form-block h2 { font-family: 'DM Serif Display', serif; font-size: 1.75rem; color: var(--black); margin-bottom: 8px; }
+.form-block .form-desc { font-size: 0.9375rem; color: var(--mid-gray); margin-bottom: 32px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+.form-row.full { grid-template-columns: 1fr; }
+label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 8px; }
+input, textarea, select { width: 100%; padding: 14px 16px; border: 2px solid var(--light-gray); background: var(--white); font-family: 'DM Sans', sans-serif; font-size: 1rem; color: var(--black); transition: border-color 0.2s; outline: none; }
+input:focus, textarea:focus, select:focus { border-color: var(--bauhaus-blue); }
+textarea { min-height: 120px; resize: vertical; }
+select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 8 6-8z' fill='%238A8A82'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; cursor: pointer; }
+
+/* Color-coded form borders */
+.form-block.fb-inquiry { border-left: 4px solid var(--bauhaus-blue); }
+.form-block.fb-order { border-left: 4px solid var(--bauhaus-red); }
+.form-block.fb-event { border-left: 4px solid var(--bauhaus-yellow); }
+.form-block.fb-press { border-left: 4px solid var(--bauhaus-blue); }
+
+/* BUTTONS */
+.btn-primary { display: inline-block; background: var(--black); color: var(--white); padding: 14px 32px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--black); }
+.btn-blue { background: var(--bauhaus-blue); color: var(--white); }
+.btn-blue:hover { box-shadow: 4px 4px 0 var(--bauhaus-blue); }
+
+/* KANDINSKY COMPOSITION — decorative side panel */
+.hero-comp { position: relative; min-height: 280px; }
+.hero-comp .c1 { position: absolute; width: 200px; height: 3px; background: var(--bauhaus-blue); top: 40px; left: 0; }
+.hero-comp .c2 { position: absolute; width: 3px; height: 200px; background: var(--bauhaus-blue); top: 40px; left: 100px; }
+.hero-comp .c3 { position: absolute; width: 120px; height: 120px; border: 3px solid var(--bauhaus-blue); top: 80px; left: 40px; }
+.hero-comp .c4 { position: absolute; width: 80px; height: 80px; background: var(--bauhaus-yellow); top: 120px; left: 80px; opacity: 0.9; }
+.hero-comp .c5 { position: absolute; width: 0; height: 0; border-left: 40px solid transparent; border-right: 40px solid transparent; border-bottom: 70px solid var(--bauhaus-red); top: 40px; left: 160px; opacity: 0.8; }
+.hero-comp .c6 { position: absolute; width: 48px; height: 48px; background: var(--black); clip-path: circle(50%); bottom: 40px; right: 40px; }
+.hero-comp .c7 { position: absolute; width: 160px; height: 1px; background: var(--light-gray); bottom: 64px; left: 0; }
+
+/* DIRECT CONTACTS */
+.direct { padding: 80px 48px; background: var(--bauhaus-blue-light); border-top: 3px solid var(--bauhaus-blue); }
+.direct-inner { max-width: 1200px; margin: 0 auto; }
+.section-title { font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 48px; }
+.direct-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.direct-card { padding: 32px; background: var(--white); border-top: 4px solid var(--bauhaus-blue); }
+.direct-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--black); margin-bottom: 8px; }
+.direct-card .email { font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; color: var(--bauhaus-blue); margin-bottom: 8px; }
+.direct-card p { font-size: 0.875rem; }
+
+/* FAQ */
+.faq { padding: 80px 48px; max-width: 1200px; margin: 0 auto; }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+.faq-item { padding: 32px; border: 1px solid var(--light-gray); }
+.faq-item h4 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--black); margin-bottom: 8px; }
+.faq-item p { font-size: 0.875rem; }
+
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid var(--light-gray); position: relative; margin: 0; }
+.divider::after { content: "●"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: var(--white); padding: 0 16px; color: var(--bauhaus-blue); font-size: 1rem; }
+
+/* FOOTER */
+footer { background: var(--off-white); padding: 80px 48px 48px; border-top: 3px solid var(--bauhaus-red); box-shadow: inset 0 3px 0 var(--bauhaus-blue), inset 0 6px 0 var(--bauhaus-yellow); }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.footer-col h4 { font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 16px; }
+.footer-col p, .footer-col a { font-size: 0.875rem; color: var(--mid-gray); text-decoration: none; line-height: 2; display: block; }
+.footer-col a:hover { color: var(--black); }
+.footer-tagline { text-align: center; margin-top: 64px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--light-gray); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-comp { display: none; }
+  .form-row { grid-template-columns: 1fr; }
+  .direct-grid { grid-template-columns: 1fr 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  nav { padding: 0 24px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.6875rem; }
+  .hero { padding: 48px 24px; }
+  .hero h1 { font-size: 2.5rem; }
+  .form-sections { padding: 0 24px 48px; }
+  .form-block { padding: 32px; }
+  .direct { padding: 48px 24px; }
+  .direct-grid { grid-template-columns: 1fr; }
+  .faq { padding: 48px 24px; }
+  .footer-inner { grid-template-columns: 1fr; }
+  footer { padding: 48px 24px 32px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">FORM &amp; FOLIO</a>
+  <div class="nav-links">
+    <a href="browse.html" class="clr-red">▲ Browse</a>
+    <a href="events.html" class="clr-yellow">■ Events</a>
+    <a href="about.html" class="clr-blue">● About</a>
+    <a href="visit.html" class="clr-yellow">■ Visit</a>
+    <a href="contact.html" class="clr-blue active-blue">● Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-label">● Get in Touch</div>
+    <h1>Write<br>to Us</h1>
+    <div class="hero-text">
+      <p>General questions, special orders, event proposals, or press inquiries — each has its own channel below. Choose the form that fits.</p>
+    </div>
+  </div>
+  <div class="hero-comp">
+    <div class="c1"></div>
+    <div class="c2"></div>
+    <div class="c3"></div>
+    <div class="c4"></div>
+    <div class="c5"></div>
+    <div class="c6"></div>
+    <div class="c7"></div>
+  </div>
+</section>
+
+<!-- FORMS -->
+<div class="form-sections">
+
+  <!-- General Inquiry -->
+  <div class="form-block fb-inquiry">
+    <h2>General Inquiry</h2>
+    <p class="form-desc">Questions about our shop, stock, hours, or anything else on your mind.</p>
+    <form>
+      <div class="form-row">
+        <div><label for="gi-name">Name</label><input type="text" id="gi-name" placeholder="Your name"></div>
+        <div><label for="gi-email">Email</label><input type="email" id="gi-email" placeholder="you@example.com"></div>
+      </div>
+      <div class="form-row full">
+        <div><label for="gi-subject">Subject</label><input type="text" id="gi-subject" placeholder="What's this about?"></div>
+      </div>
+      <div class="form-row full">
+        <div><label for="gi-message">Message</label><textarea id="gi-message" placeholder="Tell us more..."></textarea></div>
+      </div>
+      <button type="submit" class="btn-primary btn-blue">Send Inquiry</button>
+    </form>
+  </div>
+
+  <!-- Book Order -->
+  <div class="form-block fb-order">
+    <h2>Special Book Order</h2>
+    <p class="form-desc">Can't find what you're looking for? We'll track it down. Rare, out-of-print, foreign editions — we love the hunt.</p>
+    <form>
+      <div class="form-row">
+        <div><label for="bo-name">Name</label><input type="text" id="bo-name" placeholder="Your name"></div>
+        <div><label for="bo-email">Email</label><input type="email" id="bo-email" placeholder="you@example.com"></div>
+      </div>
+      <div class="form-row">
+        <div><label for="bo-title">Book Title</label><input type="text" id="bo-title" placeholder="Title"></div>
+        <div><label for="bo-author">Author</label><input type="text" id="bo-author" placeholder="Author name"></div>
+      </div>
+      <div class="form-row">
+        <div><label for="bo-isbn">ISBN (if known)</label><input type="text" id="bo-isbn" placeholder="978-..."></div>
+        <div>
+          <label for="bo-format">Preferred Format</label>
+          <select id="bo-format">
+            <option value="">Select format</option>
+            <option>Hardcover</option>
+            <option>Paperback</option>
+            <option>Any edition</option>
+            <option>First edition</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div><label for="bo-notes">Additional Notes</label><textarea id="bo-notes" placeholder="Specific edition, condition, urgency..."></textarea></div>
+      </div>
+      <button type="submit" class="btn-primary">Submit Order Request</button>
+    </form>
+  </div>
+
+  <!-- Event Proposal -->
+  <div class="form-block fb-event">
+    <h2>Event Proposal</h2>
+    <p class="form-desc">Author readings, workshops, collaborations — pitch us your idea. We program 3 months out.</p>
+    <form>
+      <div class="form-row">
+        <div><label for="ep-name">Your Name</label><input type="text" id="ep-name" placeholder="Your name"></div>
+        <div><label for="ep-email">Email</label><input type="email" id="ep-email" placeholder="you@example.com"></div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label for="ep-type">Event Type</label>
+          <select id="ep-type">
+            <option value="">Select type</option>
+            <option>▲ Author Reading</option>
+            <option>■ Book Club</option>
+            <option>● Workshop</option>
+            <option>Collaboration / Other</option>
+          </select>
+        </div>
+        <div><label for="ep-date">Preferred Date(s)</label><input type="text" id="ep-date" placeholder="March 2026, flexible..."></div>
+      </div>
+      <div class="form-row full">
+        <div><label for="ep-desc">Event Description</label><textarea id="ep-desc" placeholder="Tell us about your event — topic, format, expected audience, any requirements..."></textarea></div>
+      </div>
+      <div class="form-row full">
+        <div><label for="ep-link">Relevant Link</label><input type="url" id="ep-link" placeholder="Website, book listing, portfolio..."></div>
+      </div>
+      <button type="submit" class="btn-primary" style="background: var(--bauhaus-yellow); color: var(--black);">Submit Proposal</button>
+    </form>
+  </div>
+
+  <!-- Press -->
+  <div class="form-block fb-press">
+    <h2>Press &amp; Media</h2>
+    <p class="form-desc">Interview requests, photo permissions, feature inquiries. We're happy to talk about books, design, and independent retail.</p>
+    <form>
+      <div class="form-row">
+        <div><label for="pr-name">Name</label><input type="text" id="pr-name" placeholder="Your name"></div>
+        <div><label for="pr-outlet">Publication / Outlet</label><input type="text" id="pr-outlet" placeholder="Where will this appear?"></div>
+      </div>
+      <div class="form-row">
+        <div><label for="pr-email">Email</label><input type="email" id="pr-email" placeholder="you@example.com"></div>
+        <div><label for="pr-deadline">Deadline</label><input type="text" id="pr-deadline" placeholder="When do you need a response?"></div>
+      </div>
+      <div class="form-row full">
+        <div><label for="pr-details">Details</label><textarea id="pr-details" placeholder="What are you working on? How can we help?"></textarea></div>
+      </div>
+      <button type="submit" class="btn-primary btn-blue">Send Press Inquiry</button>
+    </form>
+  </div>
+
+</div>
+
+<!-- DIRECT CONTACTS -->
+<section class="direct">
+  <div class="direct-inner">
+    <div class="section-title">● Direct Contacts</div>
+    <div class="direct-grid">
+      <div class="direct-card">
+        <h3>General</h3>
+        <div class="email">hello@formandfolio.com</div>
+        <p>Shop questions, feedback, love letters about books.</p>
+      </div>
+      <div class="direct-card">
+        <h3>Events</h3>
+        <div class="email">events@formandfolio.com</div>
+        <p>Programming, collaborations, author liaison.</p>
+      </div>
+      <div class="direct-card">
+        <h3>Press</h3>
+        <div class="email">press@formandfolio.com</div>
+        <p>Media kit available on request. 48h response time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="section-title">● Frequently Asked</div>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <h4>Do you ship books?</h4>
+      <p>Yes — domestic flat rate $5, free over $50. We ship Mon/Wed/Fri. International on request.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Can I host a private event?</h4>
+      <p>Our event space seats 40 and is available for private bookings on Sundays after 6pm and select weeknights.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Do you buy used books?</h4>
+      <p>Selectively. Bring them in during weekday mornings and our team will review. No textbooks.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Response time?</h4>
+      <p>General inquiries: 1–2 business days. Book orders: same day confirmation. Press: 48 hours.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <a href="#">▲ Browse</a>
+      <a href="#">■ Events</a>
+      <a href="#">● About</a>
+      <a href="#">■ Visit</a>
+      <a href="#">● Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <p>248 Geometric Ave</p>
+      <p>Brooklyn, NY 11215</p>
+      <p>Mon–Sat 10am–9pm</p>
+      <p>Sun 11am–6pm</p>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="#">hello@formandfolio.com</a>
+      <a href="#">Instagram</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-tagline">A lesson in form</div>
+</footer>
+
+</body>
+</html>

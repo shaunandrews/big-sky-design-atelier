@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE MATERIALS — КРАСНЫЙ ПОРТНОЙ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream: #F5F0E8;
+  --cream-light: #FAF7F2;
+  --cream-warm: #EDE7DB;
+  --red: #CC1A1A;
+  --red-dark: #991111;
+  --red-light: #E84242;
+  --black: #1A1A1A;
+  --black-soft: #2D2D2D;
+  --charcoal: #444444;
+  --paper: #F2EDE3;
+  --pencil: #888880;
+  --rule: #D4CFC5;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Source Serif 4', 'Georgia', serif;
+  --font-accent: 'Playfair Display', 'Georgia', serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+}
+
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  background: var(--cream);
+  border-bottom: 3px solid var(--black);
+  padding: 18px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+nav::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--red);
+}
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--black);
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+.nav-links a.active {
+  color: var(--red);
+  position: relative;
+}
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: -4px;
+  right: -4px;
+  height: 3px;
+  background: var(--red);
+  transform: rotate(-3deg);
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  padding: 100px 60px 120px;
+  overflow: hidden;
+}
+.hero-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: 7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.0;
+  color: var(--black);
+  max-width: 900px;
+}
+.hero h1 span {
+  color: var(--red);
+}
+.hero-sub {
+  font-family: var(--font-accent);
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--charcoal);
+  margin-top: 24px;
+  letter-spacing: 0.02em;
+}
+.hero-diagonal {
+  position: absolute;
+  top: 40px;
+  right: -40px;
+  width: 300px;
+  height: 60px;
+  background: var(--red);
+  transform: rotate(-12deg);
+  opacity: 0.9;
+}
+.hero-wedge {
+  position: absolute;
+  bottom: -20px;
+  left: 200px;
+  width: 120px;
+  height: 200px;
+  background: var(--red);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  opacity: 0.15;
+}
+
+/* MANIFESTO SECTION */
+.manifesto {
+  background: var(--cream-warm);
+  padding: 80px 60px;
+  position: relative;
+}
+.manifesto::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--black);
+}
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  max-width: 1200px;
+}
+.manifesto h2 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--red);
+  margin-bottom: 24px;
+}
+.manifesto-text {
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: var(--black-soft);
+}
+.manifesto-text p { margin-bottom: 16px; }
+.manifesto-quote {
+  font-family: var(--font-accent);
+  font-size: 1.8rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--black);
+  position: relative;
+  padding-left: 40px;
+  align-self: center;
+}
+.manifesto-quote::before {
+  content: '"';
+  position: absolute;
+  left: 0;
+  top: -10px;
+  font-size: 4rem;
+  color: var(--red);
+  font-family: var(--font-accent);
+  line-height: 1;
+}
+
+/* CATEGORY HEADER */
+.category-bar {
+  padding: 0 60px;
+  margin-top: 80px;
+  margin-bottom: 40px;
+  position: relative;
+}
+.category-bar h2 {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--black);
+  display: inline-block;
+  position: relative;
+  padding-right: 80px;
+}
+.category-bar h2::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 50px;
+  height: 100%;
+  background: var(--red);
+  clip-path: polygon(40% 0, 100% 0, 60% 100%, 0 100%);
+  transform: translateY(-50%);
+}
+.category-bar .category-desc {
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  font-size: 1rem;
+  margin-top: 8px;
+  max-width: 600px;
+}
+.category-bar .category-code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--pencil);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* DIVIDER */
+.wedge-divider {
+  width: 100%;
+  height: 60px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 30%, 100% 100%, 0 70%);
+  margin: 40px 0;
+}
+
+/* SWATCH GRID */
+.swatch-section { padding: 0 60px; }
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 1200px;
+}
+.swatch-card {
+  border: 3px solid var(--black);
+  position: relative;
+  background: var(--cream-light);
+}
+.swatch-card::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  border: 1px solid var(--red);
+  pointer-events: none;
+}
+.swatch-color {
+  height: 160px;
+  position: relative;
+  overflow: hidden;
+}
+.swatch-label-diagonal {
+  position: absolute;
+  bottom: 12px;
+  left: -10px;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--cream-light);
+  background: var(--black);
+  padding: 4px 20px;
+  transform: rotate(-12deg);
+  transform-origin: left bottom;
+}
+.swatch-info {
+  padding: 16px;
+}
+.swatch-name {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.swatch-detail {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--pencil);
+  margin-bottom: 2px;
+}
+.swatch-origin {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--charcoal);
+  font-style: italic;
+  margin-top: 8px;
+}
+
+/* Swatch Patterns */
+.swatch-navy { background: #1C2841; }
+.swatch-charcoal { background: #3A3A3C; }
+.swatch-oxford { background: #4A5568; }
+.swatch-midnight { background: #191970; }
+.swatch-camel { background: #C4A35A; }
+.swatch-burgundy { background: #722F37; }
+.swatch-forest { background: #2D5F2D; }
+.swatch-slate { background: #708090; }
+.swatch-ivory { background: #EEDFCC; }
+.swatch-herringbone {
+  background: repeating-linear-gradient(
+    -45deg,
+    #3A3A3C,
+    #3A3A3C 4px,
+    #4A4A4E 4px,
+    #4A4A4E 8px
+  );
+}
+.swatch-pinstripe {
+  background: #1C2841;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 18px,
+    rgba(255,255,255,0.15) 18px,
+    rgba(255,255,255,0.15) 19px
+  );
+}
+.swatch-glen-check {
+  background-color: #6B6B6B;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent, transparent 12px,
+      rgba(255,255,255,0.1) 12px,
+      rgba(255,255,255,0.1) 14px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent, transparent 12px,
+      rgba(255,255,255,0.1) 12px,
+      rgba(255,255,255,0.1) 14px
+    );
+}
+.swatch-houndstooth {
+  background-color: #F5F0E8;
+  background-image:
+    linear-gradient(45deg, #1A1A1A 25%, transparent 25%),
+    linear-gradient(-45deg, #1A1A1A 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1A1A1A 75%),
+    linear-gradient(-45deg, transparent 75%, #1A1A1A 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+.swatch-tweed {
+  background-color: #8B7D6B;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent, transparent 2px,
+      rgba(0,0,0,0.15) 2px,
+      rgba(0,0,0,0.15) 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent, transparent 3px,
+      rgba(255,255,255,0.1) 3px,
+      rgba(255,255,255,0.1) 5px
+    );
+}
+.swatch-chalk {
+  background: #1C2841;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 28px,
+    rgba(255,255,255,0.3) 28px,
+    rgba(255,255,255,0.3) 30px
+  );
+}
+.swatch-linen {
+  background-color: #D4C5A9;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent, transparent 1px,
+      rgba(0,0,0,0.04) 1px,
+      rgba(0,0,0,0.04) 2px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent, transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 3px
+    );
+}
+.swatch-flannel {
+  background-color: #5C5C5C;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.05) 0px,
+      rgba(255,255,255,0.05) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* REQUEST FORM */
+.form-section {
+  padding: 80px 60px;
+  margin-top: 60px;
+  position: relative;
+  background: var(--black);
+  color: var(--cream-light);
+}
+.form-section::before {
+  content: 'ЗАПРОС';
+  position: absolute;
+  top: 30px;
+  right: 60px;
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--black-soft);
+  line-height: 1;
+  opacity: 0.4;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  max-width: 1200px;
+  position: relative;
+  z-index: 1;
+}
+.form-section h2 {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--cream-light);
+  margin-bottom: 8px;
+}
+.form-section h2 span { color: var(--red); }
+.form-section .form-sub {
+  font-family: var(--font-accent);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--pencil);
+  margin-bottom: 32px;
+}
+.form-section p {
+  color: var(--cream-warm);
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+.form-group {
+  margin-bottom: 24px;
+}
+.form-group label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--black-soft);
+  border: 2px solid var(--charcoal);
+  color: var(--cream-light);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  border-radius: 0;
+}
+.form-group textarea {
+  height: 100px;
+  resize: vertical;
+}
+.btn-submit {
+  display: inline-block;
+  background: var(--red);
+  color: var(--cream-light);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 16px 48px;
+  border: none;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  margin-top: 8px;
+}
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  color: var(--cream-warm);
+  padding: 48px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 4px solid var(--red);
+}
+footer .footer-brand {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+footer .footer-tagline {
+  font-family: var(--font-accent);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--pencil);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 14px 24px; }
+  .hero { padding: 60px 24px 80px; }
+  .hero h1 { font-size: 3.5rem; }
+  .hero-diagonal { display: none; }
+  .manifesto { padding: 48px 24px; }
+  .manifesto-grid { grid-template-columns: 1fr; gap: 32px; }
+  .category-bar { padding: 0 24px; margin-top: 48px; }
+  .category-bar h2 { font-size: 2rem; }
+  .swatch-section { padding: 0 24px; }
+  .swatch-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .form-section { padding: 48px 24px; }
+  .form-grid { grid-template-columns: 1fr; gap: 32px; }
+  .form-section::before { font-size: 4rem; right: 24px; }
+  footer { padding: 32px 24px; flex-direction: column; gap: 8px; }
+}
+@media (max-width: 500px) {
+  .hero h1 { font-size: 2.5rem; }
+  .swatch-grid { grid-template-columns: 1fr; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.7rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">КРАСНЫЙ ПОРТНОЙ</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Manifesto</a></li>
+    <li><a href="services.html">Programme</a></li>
+    <li><a href="fabrics.html" class="active">Materials</a></li>
+    <li><a href="pricing.html">Plan</a></li>
+    <li><a href="about.html">Biography</a></li>
+    <li><a href="contact.html">Dispatch</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-diagonal"></div>
+  <div class="hero-wedge"></div>
+  <div class="hero-label">Каталог Материалов — Material Catalogue No. 47</div>
+  <h1>THE <span>ARSENAL</span></h1>
+  <p class="hero-sub">Every fabric is a weapon. Choose yours with precision.</p>
+</section>
+
+<section class="manifesto">
+  <div class="manifesto-grid">
+    <div>
+      <h2>Sourcing Manifesto</h2>
+      <div class="manifesto-text">
+        <p>We reject the mass-produced cloth of factory capitalism. Our fabrics are sourced from mills that honor the worker's hand — from the looms of Huddersfield to the ancient weaving cooperatives of Biella.</p>
+        <p>Each bolt is inspected, draped, and tested before it enters the arsenal. We maintain direct relationships with fourteen mills across three continents. No middlemen. No markup conspiracies. The thread travels from loom to lapel with revolutionary efficiency.</p>
+        <p>Sustainability is not a marketing slogan — it is a material condition of honest production. Every fabric in our library carries full provenance documentation.</p>
+      </div>
+    </div>
+    <div class="manifesto-quote">
+      The suit is only as revolutionary as the cloth from which it is cut. Inferior material produces inferior conviction.
+    </div>
+  </div>
+</section>
+
+<!-- SUITING WOOLS -->
+<div class="category-bar">
+  <h2>Suiting Wools</h2>
+  <div class="category-desc">The foundation of the revolution. Year-round worsted and seasonal weights from 7oz to 14oz.</div>
+  <div class="category-code">Section I — Worsted & Woolen • 28 Selections</div>
+</div>
+<div class="swatch-section">
+  <div class="swatch-grid">
+    <div class="swatch-card">
+      <div class="swatch-color swatch-navy">
+        <span class="swatch-label-diagonal">Worsted</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Midnight Navy</div>
+        <div class="swatch-detail">Super 120s • 10oz</div>
+        <div class="swatch-detail">Plain Weave</div>
+        <div class="swatch-origin">Loro Piana — Biella, Italy</div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-color swatch-charcoal">
+        <span class="swatch-label-diagonal">Worsted</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Iron Charcoal</div>
+        <div class="swatch-detail">Super 110s • 11oz</div>
+        <div class="swatch-detail">Twill Weave</div>
+        <div class="swatch-origin">Dugdale Bros — Huddersfield, UK</div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-color swatch-pinstripe">
+        <span class="swatch-label-diagonal">Worsted</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Banker's Pinstripe</div>
+        <div class="swatch-detail">Super 130s • 9oz</div>
+        <div class="swatch-detail">Chalk Stripe</div>
+        <div class="swatch-origin">Holland & Sherry — London, UK</div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-color swatch-glen-check">
+        <span class="swatch-label-diagonal">Worsted</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Estate Glen Check</div>
+        <div class="swatch-detail">Super 100s • 12oz</div>
+        <div class="swatch-detail">Glen Plaid</div>
+        <div class="swatch-origin">W. Bill — Huddersfield, UK</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wedge-divider"></div>
+
+<!-- HERITAGE TWEEDS -->
+<div class="category-bar">
+  <h2>Heritage Cloths</h2>
+  <div class="category-desc">Textured weaves of the working tradition. Harris tweed, Donegal, flannel — cloth with character.</div>
+  <div class="category-code">Section II — Textured & Heritage • 16 Selections</div>
+</div>
+<div class="swatch-section">
+  <div class="swatch-grid">
+    <div class="swatch-card">
+      <div class="swatch-color swatch-tweed">
+        <span class="swatch-label-diagonal">Tweed</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Highland Tweed</div>
+        <div class="swatch-detail">Pure Wool • 14oz</div>
+        <div class="swatch-detail">Harris Tweed</div>
+        <div class="swatch-origin">Harris Tweed Authority — Outer Hebrides</div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-color swatch-flannel">
+        <span class="swatch-label-diagonal">Flannel</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Steel Flannel</div>
+        <div class="swatch-detail">Pure Wool • 12oz</div>
+        <div class="swatch-detail">Milled Flannel</div>
+        <div class="swatch-origin">Fox Brothers — Somerset, UK</div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-color swatch-houndstooth">
+        <span class="swatch-label-diagonal">Pattern</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Propaganda Check</div>
+        <div class="swatch-detail">Wool Blend • 11oz</div>
+        <div class="swatch-detail">Houndstooth</div>
+        <div class="swatch-origin">Johnstons of Elgin — Scotland</div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-color swatch-herringbone">
+        <span class="swatch-label-diagonal">Pattern</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Workers' Herringbone</div>
+        <div class="swatch-detail">Pure Wool • 13oz</div>
+        <div class="swatch-detail">Herringbone</div>
+        <div class="swatch-origin">Abraham Moon — Leeds, UK</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wedge-divider"></div>
+
+<!-- SUMMER / SPECIAL -->
+<div class="category-bar">
+  <h2>Summer & Occasion</h2>
+  <div class="category-desc">Lightweight constructions for warm-weather operations. Linen, cotton, tropical weight wool.</div>
+  <div class="category-code">Section III — Lightweight & Specialty • 12 Selections</div>
+</div>
+<div class="swatch-section">
+  <div class="swatch-grid">
+    <div class="swatch-card">
+      <div class="swatch-color swatch-linen">
+        <span class="swatch-label-diagonal">Linen</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Saharan Linen</div>
+        <div class="swatch-detail">Pure Linen • 7oz</div>
+        <div class="swatch-detail">Plain Weave</div>
+        <div class="swatch-origin">Solbiati — Busto Arsizio, Italy</div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-color swatch-ivory">
+        <span class="swatch-label-diagonal">Cotton</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Alabaster Cotton</div>
+        <div class="swatch-detail">Sea Island Cotton • 8oz</div>
+        <div class="swatch-detail">Twill Weave</div>
+        <div class="swatch-origin">Thomas Mason — Bergamo, Italy</div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-color swatch-oxford">
+        <span class="swatch-label-diagonal">Tropical</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Tropical Blue-Grey</div>
+        <div class="swatch-detail">Fresco Wool • 7oz</div>
+        <div class="swatch-detail">Open Weave</div>
+        <div class="swatch-origin">Minnis — London, UK</div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-color swatch-burgundy">
+        <span class="swatch-label-diagonal">Evening</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Bolshevik Burgundy</div>
+        <div class="swatch-detail">Wool-Silk Blend • 9oz</div>
+        <div class="swatch-detail">Satin Weave</div>
+        <div class="swatch-origin">Scabal — Brussels, Belgium</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SWATCH REQUEST FORM -->
+<section class="form-section">
+  <div class="form-grid">
+    <div>
+      <h2>REQUEST <span>SWATCHES</span></h2>
+      <p class="form-sub">Submit your requisition for material samples</p>
+      <p>Receive up to six fabric swatches delivered to your coordinates. Each swatch measures 10×10cm — sufficient for touch, drape, and light assessment. Include your project brief and we will curate selections from the full arsenal.</p>
+      <p>All swatch requests are fulfilled within 72 hours. International dispatch available.</p>
+    </div>
+    <form>
+      <div class="form-group">
+        <label>Full Name (Comrade)</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Dispatch Address</label>
+        <input type="text" placeholder="Street address">
+      </div>
+      <div class="form-group">
+        <label>Electronic Correspondence</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Fabric Interests</label>
+        <select>
+          <option>Suiting Wools</option>
+          <option>Heritage Cloths</option>
+          <option>Summer & Occasion</option>
+          <option>All Categories</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Project Brief</label>
+        <textarea placeholder="Describe your intended garment and preferences..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">SUBMIT REQUISITION →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">КРАСНЫЙ ПОРТНОЙ — The Red Tailor</div>
+  <div class="footer-tagline">Every Stitch a Declaration. Every Suit a Revolution.</div>
+</footer>
+
+</body>
+</html>

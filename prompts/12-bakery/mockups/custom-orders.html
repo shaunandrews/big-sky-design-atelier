@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Orders — LA MASA SAGRADA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FDF6EC;
+  --warm-white: #FFF9F0;
+  --adobe: #F5E6D0;
+  --tile-bg: #E8DCC8;
+  --espresso: #2C1810;
+  --dark-clay: #4A3228;
+  --warm-gray: #8B7D6B;
+  --clay-border: #C4A882;
+  --terracotta: #C44B28;
+  --terracotta-deep: #9E3A1E;
+  --cobalt: #1B4F8A;
+  --cobalt-deep: #143D6B;
+  --marigold: #E8A917;
+  --marigold-bright: #F5BD1F;
+  --sage: #6B8E5A;
+  --chile-red: #D4342E;
+  --masa-gold: #D4A043;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Libre Baskerville', serif;
+  background: var(--cream);
+  color: var(--dark-clay);
+  line-height: 1.75;
+  font-size: 1.1rem;
+}
+
+/* ——— NAV ——— */
+nav {
+  background: var(--cream);
+  border-bottom: 1px solid var(--clay-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--espresso);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--espresso);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--terracotta); }
+.nav-links a.active {
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--cobalt);
+}
+.mural-band {
+  height: 8px;
+  background: linear-gradient(to right, var(--terracotta) 0% 25%, var(--cobalt) 25% 50%, var(--marigold) 50% 75%, var(--sage) 75% 100%);
+}
+
+/* ——— HERO ——— */
+.hero {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 96px 32px;
+  background: var(--adobe);
+  position: relative;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 5.5rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--espresso);
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+.hero-sub {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--dark-clay);
+  max-width: 600px;
+}
+.hero-accent {
+  width: 80px;
+  height: 6px;
+  background: var(--cobalt);
+  margin: 32px auto 0;
+  border-radius: 3px;
+}
+
+/* papel picado cobalt */
+.papel-picado-cobalt {
+  position: relative;
+  padding-bottom: 32px;
+}
+.papel-picado-cobalt::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 24px;
+  background:
+    linear-gradient(315deg, var(--cream) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(45deg, var(--cream) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+  background-color: var(--cobalt);
+}
+.papel-picado-terracotta-top {
+  position: relative;
+  padding-top: 32px;
+}
+.papel-picado-terracotta-top::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 24px;
+  background:
+    linear-gradient(135deg, var(--cream) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(225deg, var(--cream) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+  background-color: var(--terracotta);
+}
+.papel-picado-marigold-top {
+  position: relative;
+  padding-top: 32px;
+}
+.papel-picado-marigold-top::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 24px;
+  background:
+    linear-gradient(135deg, var(--cream) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(225deg, var(--cream) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+  background-color: var(--marigold);
+}
+.papel-picado-cobalt-top {
+  position: relative;
+  padding-top: 32px;
+}
+.papel-picado-cobalt-top::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 24px;
+  background:
+    linear-gradient(135deg, var(--cream) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(225deg, var(--cream) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+  background-color: var(--cobalt);
+}
+
+/* ——— SECTION COMMON ——— */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 96px 32px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 2.8rem;
+  letter-spacing: 0.03em;
+  color: var(--espresso);
+  text-align: center;
+  margin-bottom: 16px;
+}
+.section-subtitle {
+  text-align: center;
+  font-style: italic;
+  color: var(--warm-gray);
+  margin-bottom: 64px;
+  font-size: 1.1rem;
+}
+
+/* ——— VISUAL EXAMPLES ——— */
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.example-card {
+  background: var(--warm-white);
+  border: 2px solid var(--clay-border);
+  border-top: 6px solid var(--cobalt);
+  padding: 40px 32px 32px;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  transform: rotate(-0.3deg);
+}
+.example-card:nth-child(2) { transform: rotate(0.4deg); border-top-color: var(--marigold); }
+.example-card:nth-child(3) { transform: rotate(-0.2deg); border-top-color: var(--terracotta); }
+.example-card:hover {
+  border-color: var(--espresso);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(44,24,16,0.12);
+}
+
+/* CSS cake art */
+.cake-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32px;
+  min-height: 180px;
+  justify-content: flex-end;
+}
+
+/* Wedding cake */
+.wedding-cake .tier { border-radius: 4px; }
+.wedding-cake .tier-1 { width: 48px; height: 32px; background: var(--cobalt); margin-bottom: 4px; border-radius: 4px 4px 0 0; }
+.wedding-cake .tier-2 { width: 72px; height: 28px; background: var(--warm-white); border: 3px solid var(--cobalt); }
+.wedding-cake .tier-3 { width: 100px; height: 32px; background: var(--cobalt); }
+.wedding-cake .tier-4 { width: 130px; height: 36px; background: var(--warm-white); border: 3px solid var(--cobalt); border-top: none; }
+.wedding-cake .topper {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--marigold);
+  margin-bottom: 4px;
+}
+.wedding-cake .base { width: 140px; height: 8px; background: var(--masa-gold); border-radius: 0 0 4px 4px; }
+.wedding-cake .stand { width: 60px; height: 16px; background: var(--clay-border); border-radius: 0 0 8px 8px; margin-top: 2px; }
+
+/* Celebration cake */
+.celebration-cake .body { width: 110px; height: 70px; background: var(--terracotta); border-radius: 8px 8px 4px 4px; position: relative; }
+.celebration-cake .frosting { width: 120px; height: 20px; background: var(--marigold); border-radius: 12px 12px 0 0; margin-bottom: -4px; }
+.celebration-cake .candle-row { display: flex; gap: 12px; margin-bottom: 4px; }
+.celebration-cake .candle { width: 6px; height: 28px; background: var(--cobalt); border-radius: 2px; position: relative; }
+.celebration-cake .candle::before {
+  content: '';
+  position: absolute;
+  top: -10px; left: 50%;
+  transform: translateX(-50%);
+  width: 8px; height: 10px;
+  background: var(--marigold-bright);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+.celebration-cake .plate { width: 130px; height: 8px; background: var(--clay-border); border-radius: 0 0 6px 6px; }
+
+/* Catering trays */
+.catering-art .tray { display: flex; gap: 6px; justify-content: center; margin-bottom: 8px; }
+.catering-art .roll { width: 24px; height: 20px; background: var(--masa-gold); border-radius: 50% 50% 40% 40%; }
+.catering-art .pan { width: 140px; height: 12px; background: var(--warm-gray); border-radius: 2px; margin-bottom: 12px; }
+.catering-art .concha { width: 28px; height: 24px; background: var(--terracotta); border-radius: 50%; position: relative; }
+.catering-art .concha::after {
+  content: '';
+  position: absolute;
+  top: 4px; left: 4px; right: 4px; bottom: 6px;
+  border: 2px solid var(--cream);
+  border-radius: 50%;
+}
+.catering-art .tray-bottom { display: flex; gap: 8px; justify-content: center; }
+.catering-art .square { width: 22px; height: 22px; background: var(--cobalt); border-radius: 3px; }
+
+.example-card h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--dark-clay);
+  margin-bottom: 12px;
+}
+.example-card p {
+  font-size: 1rem;
+  color: var(--warm-gray);
+  line-height: 1.6;
+}
+
+/* ——— LEAD TIME TABLE ——— */
+.table-section {
+  background: var(--warm-white);
+  padding: 96px 32px;
+}
+.table-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.lead-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 3px solid var(--espresso);
+  border-image: repeating-linear-gradient(
+    90deg,
+    var(--terracotta) 0px 8px,
+    var(--marigold) 8px 16px,
+    var(--cobalt) 16px 24px,
+    var(--cream) 24px 32px
+  ) 3;
+  font-family: 'Source Sans 3', sans-serif;
+}
+.lead-table thead th {
+  background: var(--cobalt);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 16px 24px;
+  text-align: left;
+}
+.lead-table tbody td {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--clay-border);
+  font-size: 0.95rem;
+  color: var(--dark-clay);
+}
+.lead-table tbody tr:last-child td { border-bottom: none; }
+.lead-table tbody tr:hover { background: var(--adobe); }
+.lead-table .price {
+  font-weight: 700;
+  color: var(--cobalt);
+  white-space: nowrap;
+}
+.lead-table .lead-time {
+  font-weight: 600;
+  color: var(--terracotta);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+}
+
+/* ——— FORM SECTION ——— */
+.form-section {
+  padding: 96px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.form-frame {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px;
+  background: var(--warm-white);
+  border: 3px solid var(--espresso);
+  border-image: repeating-linear-gradient(
+    90deg,
+    var(--terracotta) 0px 8px,
+    var(--marigold) 8px 16px,
+    var(--cobalt) 16px 24px,
+    var(--cream) 24px 32px
+  ) 3;
+  position: relative;
+}
+/* corner decorations */
+.form-frame::before, .form-frame::after {
+  content: '';
+  position: absolute;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--marigold);
+}
+.form-frame::before { top: -12px; left: -12px; }
+.form-frame::after { top: -12px; right: -12px; }
+.form-corner-bl, .form-corner-br {
+  position: absolute;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--marigold);
+}
+.form-corner-bl { bottom: -12px; left: -12px; }
+.form-corner-br { bottom: -12px; right: -12px; }
+
+.form-frame h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--espresso);
+  text-align: center;
+  margin-bottom: 8px;
+}
+.form-frame .form-intro {
+  text-align: center;
+  font-style: italic;
+  color: var(--warm-gray);
+  margin-bottom: 40px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--espresso);
+  margin-bottom: 8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1rem;
+  padding: 14px 16px;
+  border: 2px solid var(--clay-border);
+  border-radius: 4px;
+  background: var(--cream);
+  color: var(--espresso);
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--cobalt);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-group select { cursor: pointer; }
+
+.form-submit {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin-top: 16px;
+}
+.btn-primary {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--cobalt);
+  color: var(--cream);
+  border: none;
+  padding: 16px 48px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+  background: var(--cobalt-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(27,79,138,0.3);
+}
+
+/* ——— FOOTER ——— */
+footer {
+  background: var(--espresso);
+  color: var(--adobe);
+  padding: 0;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 32px 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+footer h4 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--marigold);
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+footer p, footer li {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.9rem;
+  color: var(--adobe);
+  line-height: 1.8;
+}
+footer ul { list-style: none; }
+footer a {
+  color: var(--adobe);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+footer a:hover { color: var(--marigold); }
+.footer-bottom {
+  text-align: center;
+  padding: 24px 32px;
+  border-top: 1px solid var(--dark-clay);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.8rem;
+  color: var(--warm-gray);
+  letter-spacing: 0.06em;
+}
+
+/* ——— RESPONSIVE ——— */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 3.2rem; }
+  .examples-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .example-card, .example-card:nth-child(2), .example-card:nth-child(3) { transform: none; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: 1; }
+  .form-submit { grid-column: 1; }
+  .footer-inner { grid-template-columns: 1fr; text-align: center; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.75rem; }
+  .section-title { font-size: 2rem; }
+  .lead-table { font-size: 0.85rem; }
+  .lead-table thead th, .lead-table tbody td { padding: 12px 14px; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 2.4rem; }
+  .nav-inner { flex-direction: column; gap: 12px; }
+  .form-frame { padding: 24px; }
+  .lead-table { display: block; overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">LA MASA SAGRADA</a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Breads</a></li>
+      <li><a href="#" class="active">Custom Orders</a></li>
+      <li><a href="#">Our Story</a></li>
+      <li><a href="#">Classes</a></li>
+      <li><a href="#">Wholesale</a></li>
+      <li><a href="#">Visit</a></li>
+    </ul>
+  </div>
+  <div class="mural-band"></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero papel-picado-cobalt">
+  <h1>Custom Orders</h1>
+  <p class="hero-sub">Handcrafted for your celebration — every tier, every flavor, every detail made with intention.</p>
+  <div class="hero-accent"></div>
+</section>
+
+<!-- VISUAL EXAMPLES -->
+<section class="section">
+  <h2 class="section-title">What We Create</h2>
+  <p class="section-subtitle">From intimate gatherings to grand celebrations</p>
+
+  <div class="examples-grid">
+
+    <div class="example-card">
+      <div class="cake-art wedding-cake">
+        <div class="topper"></div>
+        <div class="tier-1 tier"></div>
+        <div class="tier-2 tier"></div>
+        <div class="tier-3 tier"></div>
+        <div class="tier-4 tier"></div>
+        <div class="base"></div>
+        <div class="stand"></div>
+      </div>
+      <h3>Wedding Cakes</h3>
+      <p>Multi-tiered masterpieces with custom flavor pairings and hand-decorated details.</p>
+    </div>
+
+    <div class="example-card">
+      <div class="cake-art celebration-cake">
+        <div class="candle-row">
+          <div class="candle"></div>
+          <div class="candle"></div>
+          <div class="candle"></div>
+        </div>
+        <div class="frosting"></div>
+        <div class="body"></div>
+        <div class="plate"></div>
+      </div>
+      <h3>Celebration Cakes</h3>
+      <p>Birthdays, anniversaries, quinceañeras — each one a unique expression of joy.</p>
+    </div>
+
+    <div class="example-card">
+      <div class="cake-art catering-art">
+        <div class="tray">
+          <div class="roll"></div>
+          <div class="roll"></div>
+          <div class="roll"></div>
+          <div class="roll"></div>
+        </div>
+        <div class="pan"></div>
+        <div class="tray-bottom">
+          <div class="concha"></div>
+          <div class="concha"></div>
+          <div class="concha"></div>
+          <div class="square"></div>
+          <div class="square"></div>
+        </div>
+        <div class="pan"></div>
+      </div>
+      <h3>Catering Trays</h3>
+      <p>Pan dulce platters, pastry assortments, and artisan bread boards for any occasion.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PAPEL PICADO DIVIDER -->
+<div class="papel-picado-terracotta-top"></div>
+
+<!-- LEAD TIME TABLE -->
+<section class="table-section">
+  <div class="table-wrap">
+    <h2 class="section-title">Pricing &amp; Lead Times</h2>
+    <p class="section-subtitle">Plan ahead — great things take time</p>
+
+    <table class="lead-table">
+      <thead>
+        <tr>
+          <th>Order Type</th>
+          <th>Starting At</th>
+          <th>Lead Time</th>
+          <th>Serves</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Wedding Cake — Simple Elegance</td>
+          <td class="price">$350</td>
+          <td class="lead-time">3 Weeks</td>
+          <td>40–60</td>
+        </tr>
+        <tr>
+          <td>Wedding Cake — Grand Celebration</td>
+          <td class="price">$650</td>
+          <td class="lead-time">4 Weeks</td>
+          <td>80–150</td>
+        </tr>
+        <tr>
+          <td>Celebration Cake — Single Tier</td>
+          <td class="price">$85</td>
+          <td class="lead-time">1 Week</td>
+          <td>12–20</td>
+        </tr>
+        <tr>
+          <td>Celebration Cake — Multi-Tier</td>
+          <td class="price">$180</td>
+          <td class="lead-time">2 Weeks</td>
+          <td>30–50</td>
+        </tr>
+        <tr>
+          <td>Pan Dulce Platter</td>
+          <td class="price">$60</td>
+          <td class="lead-time">3 Days</td>
+          <td>15–25</td>
+        </tr>
+        <tr>
+          <td>Artisan Bread Board</td>
+          <td class="price">$75</td>
+          <td class="lead-time">3 Days</td>
+          <td>20–30</td>
+        </tr>
+        <tr>
+          <td>Pastry Assortment Tray</td>
+          <td class="price">$95</td>
+          <td class="lead-time">5 Days</td>
+          <td>25–40</td>
+        </tr>
+        <tr>
+          <td>Full Catering Package</td>
+          <td class="price">$400</td>
+          <td class="lead-time">2 Weeks</td>
+          <td>50–100</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PAPEL PICADO DIVIDER -->
+<div class="papel-picado-marigold-top"></div>
+
+<!-- CONSULTATION FORM -->
+<section class="form-section">
+  <h2 class="section-title">Book a Consultation</h2>
+  <p class="section-subtitle">Tell us about your vision — we'll bring it to life</p>
+
+  <div class="form-frame">
+    <span class="form-corner-bl"></span>
+    <span class="form-corner-br"></span>
+    <h2>Let's Create Together</h2>
+    <p class="form-intro">Fill out the details below and we'll be in touch within 24 hours.</p>
+
+    <form>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="(555) 000-0000">
+        </div>
+        <div class="form-group">
+          <label for="event-type">Event Type</label>
+          <select id="event-type">
+            <option value="" disabled selected>Select an event</option>
+            <option>Wedding</option>
+            <option>Birthday</option>
+            <option>Quinceañera</option>
+            <option>Anniversary</option>
+            <option>Corporate Event</option>
+            <option>Catering</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="date">Event Date</label>
+          <input type="date" id="date">
+        </div>
+        <div class="form-group">
+          <label for="guests">Guest Count</label>
+          <input type="number" id="guests" placeholder="Approximate number">
+        </div>
+        <div class="form-group full">
+          <label for="description">Tell Us More</label>
+          <textarea id="description" placeholder="Describe your vision — flavors, themes, colors, dietary needs, anything that inspires you..."></textarea>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn-primary">Request Consultation</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- PAPEL PICADO DIVIDER -->
+<div class="papel-picado-cobalt-top"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="mural-band"></div>
+  <div class="footer-inner">
+    <div>
+      <h4>La Masa Sagrada</h4>
+      <p>A neighborhood bakery honoring tradition through the craft of bread. Every loaf tells a story.</p>
+      <p style="margin-top: 16px; font-family: 'Source Sans 3', sans-serif; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8B7D6B;">
+        Tue–Sat 7am–6pm<br>Sun 8am–2pm<br>Mon Closed
+      </p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Breads &amp; Pastries</a></li>
+        <li><a href="#">Custom Orders</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Classes</a></li>
+        <li><a href="#">Wholesale</a></li>
+        <li><a href="#">Visit</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Find Us</h4>
+      <p>1847 Marigold Street<br>Austin, TX 78702</p>
+      <p style="margin-top: 12px;">(512) 555-0194<br>hola@lamasasagrada.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 La Masa Sagrada. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>

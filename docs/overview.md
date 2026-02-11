@@ -61,6 +61,10 @@ Design sites that are provocative, risk-taking, and not "immediately doable." Mo
 - **Vercel (production):** https://big-sky-design-atelier.vercel.app
 - **Local gallery:** http://localhost:3006 (auto-discovers all prompts)
 
+## GitHub
+- **Repo:** https://github.com/shaunandrews/big-sky-design-atelier
+- **Skill:** https://github.com/shaunandrews/agent-skills/tree/main/skills/design-atelier
+
 ## Known Issues
 - **Cross-prompt pollution:** Sub-agents inherit session context from prior prompts, causing aesthetic and copy drift. Fix: isolate agents with only design system + prompt, write explicit brand voice guides, lean harder into each prompt's unique weirdness.
 

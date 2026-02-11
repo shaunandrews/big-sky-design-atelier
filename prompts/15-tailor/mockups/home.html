@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КРАСНЫЙ ПОРТНОЙ — The Red Tailor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream: #F5F0E8;
+  --cream-light: #FAF7F2;
+  --cream-warm: #EDE7DB;
+  --red: #CC1A1A;
+  --red-dark: #991111;
+  --black: #1A1A1A;
+  --black-soft: #2D2D2D;
+  --charcoal: #444444;
+  --pencil: #888880;
+  --rule: #D4CFC5;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Source Serif 4', 'Georgia', serif;
+  --font-accent: 'Playfair Display', 'Georgia', serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--cream);
+  border-bottom: 3px solid var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  height: 64px;
+}
+
+.nav-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--red);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--black);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -4px;
+  right: -4px;
+  height: 3px;
+  background: var(--red);
+  transform: rotate(-3deg);
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 60px 80px;
+  overflow: hidden;
+}
+
+/* Grid background */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* The Red Wedge — El Lissitzky tribute */
+.hero-wedge {
+  position: absolute;
+  top: -5%;
+  right: 8%;
+  width: 380px;
+  height: 700px;
+  background: var(--red);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  transform: rotate(25deg);
+  opacity: 0.9;
+  z-index: 1;
+}
+
+/* Black geometric counterweight */
+.hero-block {
+  position: absolute;
+  bottom: 10%;
+  right: 5%;
+  width: 200px;
+  height: 200px;
+  background: var(--black);
+  transform: rotate(-12deg);
+  z-index: 0;
+}
+
+.hero-circle {
+  position: absolute;
+  top: 20%;
+  right: 30%;
+  width: 320px;
+  height: 320px;
+  border: 3px solid var(--black);
+  border-radius: 50%;
+  z-index: 0;
+  opacity: 0.15;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.hero-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--charcoal);
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 7rem;
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+
+.hero-title span {
+  color: var(--red);
+  display: block;
+}
+
+.hero-subtitle {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.6rem;
+  color: var(--charcoal);
+  margin-bottom: 40px;
+  letter-spacing: 0.02em;
+}
+
+/* Diagonal tagline bar */
+.hero-tagline {
+  background: var(--red);
+  color: var(--cream-light);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  padding: 14px 48px;
+  display: inline-block;
+  transform: rotate(-3deg);
+  margin-bottom: 48px;
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: var(--cream-light);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  padding: 16px 40px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--black);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  padding: 14px 38px;
+  border: 3px solid var(--black);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* ── DIAGONAL DIVIDER ── */
+.wedge-divider {
+  width: 100%;
+  height: 80px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 40%, 100% 100%, 0 60%);
+}
+
+/* ── MANIFESTO SECTION ── */
+.manifesto {
+  padding: 100px 60px;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.manifesto-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+
+.manifesto h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1.05;
+  margin-bottom: 32px;
+}
+
+.manifesto-text {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--black-soft);
+}
+
+.manifesto-right {
+  position: relative;
+  padding: 60px;
+  border: 3px solid var(--black);
+}
+
+.manifesto-right::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  border: 1px solid var(--red);
+  pointer-events: none;
+}
+
+.manifesto-quote {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.8rem;
+  line-height: 1.4;
+  color: var(--black);
+  position: relative;
+  padding-left: 32px;
+}
+
+.manifesto-quote::before {
+  content: '«';
+  position: absolute;
+  left: -10px;
+  top: -20px;
+  font-size: 5rem;
+  color: var(--red);
+  font-family: var(--font-accent);
+  line-height: 1;
+}
+
+.manifesto-attr {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--charcoal);
+  margin-top: 24px;
+}
+
+/* ── SERVICES / DECREES ── */
+.decrees {
+  padding: 100px 60px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+.section-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 5rem;
+  color: var(--red);
+  line-height: 1;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.decree-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.decree {
+  border: 3px solid var(--black);
+  padding: 40px 32px;
+  position: relative;
+  background: var(--cream-light);
+}
+
+/* Red triangle accent */
+.decree::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.decree-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3rem;
+  color: var(--red);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.decree h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.decree-line {
+  width: 48px;
+  height: 3px;
+  background: var(--black);
+  margin-bottom: 16px;
+}
+
+.decree p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--charcoal);
+  margin-bottom: 24px;
+}
+
+.decree-link {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--red);
+  text-decoration: none;
+}
+
+/* ── TRANSFORMATION / FEATURED ── */
+.transformation {
+  background: var(--black);
+  color: var(--cream-light);
+  padding: 100px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.transformation::before {
+  content: 'REVOLUTION';
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14rem;
+  text-transform: uppercase;
+  color: var(--black-soft);
+  top: 50%;
+  left: -2%;
+  transform: rotate(-12deg) translateY(-50%);
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  opacity: 0.3;
+  white-space: nowrap;
+}
+
+.transform-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.transform-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+
+.transform-inner h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+
+.transform-inner p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--cream-warm);
+  margin-bottom: 32px;
+}
+
+.transform-stats {
+  display: flex;
+  gap: 48px;
+}
+
+.stat {
+  text-align: left;
+}
+
+.stat-num {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: 3rem;
+  color: var(--red);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--pencil);
+  margin-top: 4px;
+}
+
+.transform-visual {
+  position: relative;
+  height: 420px;
+}
+
+.visual-before, .visual-after {
+  position: absolute;
+  border: 3px solid var(--cream-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.visual-before {
+  width: 240px;
+  height: 300px;
+  top: 20px;
+  left: 0;
+  background: var(--black-soft);
+  font-size: 1rem;
+  color: var(--pencil);
+  transform: rotate(-6deg);
+}
+
+.visual-after {
+  width: 260px;
+  height: 340px;
+  bottom: 0;
+  right: 20px;
+  background: var(--red-dark);
+  font-size: 1.2rem;
+  color: var(--cream-light);
+  transform: rotate(3deg);
+  z-index: 1;
+}
+
+/* Diagonal arrow between */
+.visual-arrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: var(--cream-light);
+  z-index: 2;
+  text-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* ── TESTIMONIAL ── */
+.testimonial {
+  padding: 100px 60px;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+.testimonial-stamp {
+  display: inline-block;
+  border: 3px solid var(--red);
+  padding: 8px 24px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  transform: rotate(-6deg);
+  margin-bottom: 40px;
+}
+
+.testimonial blockquote {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1.4;
+  color: var(--black);
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.testimonial blockquote::before {
+  content: '«';
+  font-size: 6rem;
+  color: var(--red);
+  position: absolute;
+  top: -40px;
+  left: -20px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.testimonial cite {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--charcoal);
+}
+
+/* ── CTA ── */
+.cta-section {
+  padding: 80px 60px;
+  text-align: center;
+  position: relative;
+}
+
+.cta-diagonal {
+  background: var(--red);
+  padding: 80px 60px;
+  clip-path: polygon(0 15%, 100% 0, 100% 85%, 0 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+}
+
+.cta-diagonal h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--cream-light);
+  margin-bottom: 16px;
+}
+
+.cta-diagonal p {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--cream-light);
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+.btn-cream {
+  background: var(--cream-light);
+  color: var(--red);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  padding: 16px 40px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black);
+  color: var(--cream-light);
+  padding: 64px 60px 40px;
+}
+
+.footer-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+
+.footer-tagline {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--pencil);
+  line-height: 1.5;
+}
+
+.footer-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--pencil);
+  margin-bottom: 16px;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li { margin-bottom: 8px; }
+
+.footer-links a {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--cream-warm);
+  text-decoration: none;
+}
+
+.footer-bottom {
+  max-width: 1440px;
+  margin: 48px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--charcoal);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--pencil);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero-title { font-size: 5rem; }
+  .hero-wedge { width: 260px; height: 480px; }
+  .manifesto { grid-template-columns: 1fr; gap: 48px; }
+  .decree-grid { grid-template-columns: 1fr 1fr; }
+  .transform-inner { grid-template-columns: 1fr; }
+  .transform-visual { display: none; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  nav { padding: 0 24px; }
+  .nav-links { gap: 16px; }
+  .hero { padding: 100px 24px 60px; }
+  .hero-title { font-size: 3.2rem; }
+  .hero-subtitle { font-size: 1.2rem; }
+  .hero-tagline { font-size: 0.75rem; padding: 10px 24px; transform: rotate(-2deg); }
+  .hero-wedge { width: 160px; height: 300px; right: -5%; }
+  .hero-block { width: 100px; height: 100px; }
+  .hero-cta-group { flex-direction: column; align-items: flex-start; }
+  .decrees, .manifesto, .testimonial, .cta-section { padding: 60px 24px; }
+  .transformation { padding: 60px 24px; }
+  .decree-grid { grid-template-columns: 1fr; }
+  .section-number { font-size: 3rem; }
+  .section-title { font-size: 2rem; }
+  .manifesto h2 { font-size: 2.4rem; }
+  .transform-inner h2 { font-size: 2.4rem; }
+  .cta-diagonal h2 { font-size: 2.2rem; }
+  .testimonial blockquote { font-size: 1.4rem; }
+  footer { padding: 40px 24px 24px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="home.html" class="nav-brand">Красный Портной</a>
+  <ul class="nav-links">
+    <li><a href="home.html" class="active">Manifesto</a></li>
+    <li><a href="services.html">Programme</a></li>
+    <li><a href="process.html">The Method</a></li>
+    <li><a href="#">The Arsenal</a></li>
+    <li><a href="#">Join</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-wedge"></div>
+  <div class="hero-block"></div>
+  <div class="hero-circle"></div>
+
+  <div class="hero-content">
+    <div class="hero-label">EST. MMXVIII · BESPOKE TAILORING COLLECTIVE</div>
+    <h1 class="hero-title">
+      КРАСНЫЙ<br>
+      <span>ПОРТНОЙ</span>
+    </h1>
+    <p class="hero-subtitle">Every Stitch a Declaration. Every Suit a Revolution.</p>
+    <div class="hero-tagline">The Red Tailor — Bespoke for the People</div>
+    <div class="hero-cta-group">
+      <a href="#" class="btn-primary">Join the Movement</a>
+      <a href="services.html" class="btn-secondary">Read the Programme →</a>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="wedge-divider"></div>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="manifesto-left">
+    <div class="manifesto-label">Declaration No. 1</div>
+    <h2>The Suit is Not<br>a Garment.<br>It is a<br>Weapon.</h2>
+    <p class="manifesto-text">
+      For too long, bespoke tailoring has served the few. We reject the factory line. We reject the disposable. Every measurement is an act of precision. Every stitch is a declaration of craft against the machine. The Red Tailor exists to arm the people with garments of purpose — built to endure, cut to liberate.
+    </p>
+  </div>
+  <div class="manifesto-right">
+    <p class="manifesto-quote">
+      The needle is mightier than the assembly line. In every thread, we weave the future we demand.
+    </p>
+    <p class="manifesto-attr">— The Founding Charter, 2018</p>
+  </div>
+</section>
+
+<!-- SERVICES DECREES -->
+<section class="decrees">
+  <div class="section-header">
+    <span class="section-number">II</span>
+    <h2 class="section-title">The Programme</h2>
+  </div>
+
+  <div class="decree-grid">
+    <article class="decree">
+      <div class="decree-number">01</div>
+      <h3>Bespoke Suiting</h3>
+      <div class="decree-line"></div>
+      <p>The complete revolutionary garment. Hand-cut, hand-stitched, built from 40+ individual measurements. Your body is the blueprint; the suit is the manifesto made cloth.</p>
+      <a href="services.html" class="decree-link">Read Decree →</a>
+    </article>
+
+    <article class="decree">
+      <div class="decree-number">02</div>
+      <h3>Alterations &amp; Restoration</h3>
+      <div class="decree-line"></div>
+      <p>We do not discard — we reclaim. Expert restructuring of existing garments. Seams redrawn, silhouettes reborn. The revolution does not waste.</p>
+      <a href="services.html" class="decree-link">Read Decree →</a>
+    </article>
+
+    <article class="decree">
+      <div class="decree-number">03</div>
+      <h3>Bridal &amp; Formal</h3>
+      <div class="decree-line"></div>
+      <p>Ceremonies demand precision. Wedding suits, evening gowns, dress uniforms — every formal garment crafted as monument to the occasion it serves.</p>
+      <a href="services.html" class="decree-link">Read Decree →</a>
+    </article>
+  </div>
+</section>
+
+<!-- TRANSFORMATION -->
+<section class="transformation">
+  <div class="transform-inner">
+    <div>
+      <div class="transform-label">Proof of Revolution</div>
+      <h2>Before &amp; After:<br>The Evidence</h2>
+      <p>Every transformation tells the story of liberation from ill-fitting compromise. The mass-produced suit is the uniform of surrender. The bespoke suit is the uniform of intent.</p>
+      <div class="transform-stats">
+        <div class="stat">
+          <div class="stat-num">847</div>
+          <div class="stat-label">Suits Commissioned</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">40+</div>
+          <div class="stat-label">Measurements Taken</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Years of Craft</div>
+        </div>
+      </div>
+    </div>
+    <div class="transform-visual">
+      <div class="visual-before">Before</div>
+      <div class="visual-arrow">→</div>
+      <div class="visual-after">After</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="testimonial-stamp">✦ Comrade's Report ✦</div>
+  <blockquote>
+    I came for a suit. I left with armour. The Red Tailor didn't just measure my body — they understood my purpose. I have never stood taller.
+  </blockquote>
+  <cite>— Comrade V. Morozov, Architect, Moscow</cite>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-diagonal">
+    <h2>Join the Movement</h2>
+    <p>The revolution begins with a consultation.</p>
+    <a href="#" class="btn-cream">Request Appointment</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Красный Портной</div>
+      <p class="footer-tagline">Every Stitch a Declaration.<br>Every Suit a Revolution.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Directorate</div>
+      <ul class="footer-links">
+        <li><a href="home.html">Manifesto</a></li>
+        <li><a href="services.html">Programme</a></li>
+        <li><a href="process.html">The Method</a></li>
+        <li><a href="#">The Arsenal</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Intelligence</div>
+      <ul class="footer-links">
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">The Collective</a></li>
+        <li><a href="#">Dispatches</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Coordinates</div>
+      <ul class="footer-links">
+        <li><a href="#">42 Revolution St.</a></li>
+        <li><a href="#">Moscow, RU 101000</a></li>
+        <li><a href="#">+7 (495) 917-1917</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Красный Портной. All rights reserved.</span>
+    <span>LONG LIVE THE CRAFT.</span>
+  </div>
+</footer>
+
+</body>
+</html>

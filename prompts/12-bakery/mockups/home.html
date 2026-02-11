@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LA MASA SAGRADA — Artisan Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── Reset & Variables ─── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream:           #FDF6EC;
+  --warm-white:      #FFF9F0;
+  --adobe:           #F5E6D0;
+  --tile-bg:         #E8DCC8;
+  --espresso:        #2C1810;
+  --dark-clay:       #4A3228;
+  --warm-gray:       #8B7D6B;
+  --clay-border:     #C4A882;
+  --terracotta:      #C44B28;
+  --terracotta-deep: #9E3A1E;
+  --cobalt:          #1B4F8A;
+  --cobalt-deep:     #143D6B;
+  --marigold:        #E8A917;
+  --marigold-bright: #F5BD1F;
+  --sage:            #6B8E5A;
+  --chile-red:       #D4342E;
+  --masa-gold:       #D4A043;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  background: var(--cream);
+  color: var(--dark-clay);
+  line-height: 1.75;
+  font-size: 1.1rem;
+  overflow-x: hidden;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+/* ─── Mural Band ─── */
+.mural-band {
+  height: 8px;
+  background: linear-gradient(to right, var(--terracotta) 0% 25%, var(--cobalt) 25% 50%, var(--marigold) 50% 75%, var(--sage) 75% 100%);
+}
+
+/* ─── Papel Picado ─── */
+.papel-picado { position: relative; }
+.papel-picado--terracotta::before,
+.papel-picado--terracotta::after { background-color: var(--terracotta); }
+.papel-picado--cobalt::before,
+.papel-picado--cobalt::after { background-color: var(--cobalt); }
+.papel-picado--marigold::before,
+.papel-picado--marigold::after { background-color: var(--marigold); }
+
+.papel-picado-top { position: relative; padding-top: 32px; }
+.papel-picado-top::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 24px;
+  background:
+    linear-gradient(135deg, var(--cream) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(225deg, var(--cream) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+}
+.papel-picado-bottom { position: relative; padding-bottom: 32px; }
+.papel-picado-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 24px;
+  background:
+    linear-gradient(315deg, var(--cream) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(45deg, var(--cream) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+}
+.papel-picado-top.papel-picado--terracotta::before { background-color: var(--terracotta); }
+.papel-picado-bottom.papel-picado--terracotta::after { background-color: var(--terracotta); }
+.papel-picado-top.papel-picado--cobalt::before { background-color: var(--cobalt); }
+.papel-picado-bottom.papel-picado--cobalt::after { background-color: var(--cobalt); }
+.papel-picado-top.papel-picado--marigold::before { background-color: var(--marigold); }
+.papel-picado-bottom.papel-picado--marigold::after { background-color: var(--marigold); }
+
+/* ─── Talavera Background ─── */
+.talavera-bg {
+  background-color: var(--tile-bg);
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--cobalt) 2px, transparent 2px),
+    radial-gradient(circle at 0% 0%, var(--terracotta) 2px, transparent 2px),
+    radial-gradient(circle at 100% 0%, var(--terracotta) 2px, transparent 2px),
+    radial-gradient(circle at 0% 100%, var(--terracotta) 2px, transparent 2px),
+    radial-gradient(circle at 100% 100%, var(--terracotta) 2px, transparent 2px),
+    linear-gradient(0deg, var(--clay-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--clay-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ─── Textile Border ─── */
+.textile-border {
+  border: 3px solid var(--espresso);
+  border-image: repeating-linear-gradient(
+    90deg,
+    var(--terracotta) 0px 8px,
+    var(--marigold) 8px 16px,
+    var(--cobalt) 16px 24px,
+    var(--cream) 24px 32px
+  ) 3;
+}
+
+/* ─── Navigation ─── */
+.nav {
+  background: var(--cream);
+  border-bottom: 1px solid var(--clay-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: var(--espresso);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--espresso);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.nav-links a:hover { color: var(--terracotta); }
+.nav-links a.active {
+  color: var(--terracotta);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 3px;
+}
+
+/* ─── Hero ─── */
+.hero {
+  min-height: 80vh;
+  background: var(--adobe);
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-bottom: 32px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-color: var(--tile-bg);
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--cobalt) 2px, transparent 2px),
+    radial-gradient(circle at 0% 0%, var(--terracotta) 2px, transparent 2px),
+    radial-gradient(circle at 100% 0%, var(--terracotta) 2px, transparent 2px),
+    radial-gradient(circle at 0% 100%, var(--terracotta) 2px, transparent 2px),
+    radial-gradient(circle at 100% 100%, var(--terracotta) 2px, transparent 2px),
+    linear-gradient(0deg, var(--clay-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--clay-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+/* Papel picado bottom on hero */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 24px;
+  background:
+    linear-gradient(315deg, var(--cream) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(45deg, var(--cream) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+  background-color: var(--terracotta);
+  z-index: 2;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 96px 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  width: 100%;
+}
+.hero-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 5.5rem;
+  line-height: 1.0;
+  color: var(--espresso);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero-text p {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.6;
+  color: var(--dark-clay);
+  margin-bottom: 40px;
+  max-width: 480px;
+}
+.btn-primary {
+  display: inline-block;
+  background: var(--terracotta);
+  color: var(--cream);
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 18px 40px;
+  border: none;
+  text-decoration: none;
+  transition: all 0.25s;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: var(--terracotta-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(44,24,16,0.2);
+}
+
+/* ─── CSS Baker Figure ─── */
+.baker-figure {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 480px;
+  margin: 0 auto;
+}
+/* Body */
+.baker-body {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 220px;
+  background: var(--cobalt);
+  border-radius: 4px 4px 0 0;
+}
+/* Apron */
+.baker-apron {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 160px;
+  background: var(--cream);
+  border-radius: 2px;
+  border: 2px solid var(--clay-border);
+}
+/* Head */
+.baker-head {
+  position: absolute;
+  bottom: 260px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 100px;
+  background: var(--masa-gold);
+  border-radius: 50% 50% 45% 45%;
+}
+/* Hat */
+.baker-hat {
+  position: absolute;
+  bottom: 340px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 50px;
+  background: var(--warm-white);
+  border-radius: 8px 8px 0 0;
+  border: 2px solid var(--clay-border);
+}
+.baker-hat::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: -10px;
+  width: 150px;
+  height: 16px;
+  background: var(--warm-white);
+  border: 2px solid var(--clay-border);
+  border-radius: 2px;
+}
+/* Arms */
+.baker-arm-left {
+  position: absolute;
+  bottom: 160px;
+  left: calc(50% - 120px);
+  width: 60px;
+  height: 24px;
+  background: var(--cobalt);
+  border-radius: 12px;
+  transform: rotate(-25deg);
+}
+.baker-arm-right {
+  position: absolute;
+  bottom: 180px;
+  left: calc(50% + 60px);
+  width: 60px;
+  height: 24px;
+  background: var(--cobalt);
+  border-radius: 12px;
+  transform: rotate(25deg);
+}
+/* Bread being held */
+.baker-bread {
+  position: absolute;
+  bottom: 190px;
+  left: calc(50% + 80px);
+  width: 100px;
+  height: 60px;
+  background: var(--marigold);
+  border-radius: 50% 50% 40% 40%;
+  transform: rotate(15deg);
+}
+.baker-bread::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 6px;
+  background: var(--masa-gold);
+  border-radius: 3px;
+}
+/* Decorative circles (marigold accents) */
+.baker-deco-1 {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--marigold);
+  opacity: 0.6;
+}
+.baker-deco-2 {
+  position: absolute;
+  top: 80px;
+  left: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  opacity: 0.5;
+}
+.baker-deco-3 {
+  position: absolute;
+  bottom: 60px;
+  right: 20px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid var(--cobalt);
+  opacity: 0.4;
+}
+.baker-deco-4 {
+  position: absolute;
+  top: 140px;
+  right: 10px;
+  width: 16px;
+  height: 16px;
+  background: var(--sage);
+  transform: rotate(45deg);
+  opacity: 0.5;
+}
+
+/* ─── Section Spacing ─── */
+section { padding: 96px 0; }
+
+/* ─── Section Titles ─── */
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 2.8rem;
+  color: var(--espresso);
+  letter-spacing: 0.03em;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.section-subtitle {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  color: var(--warm-gray);
+  text-align: center;
+  margin-bottom: 64px;
+  font-size: 1.1rem;
+}
+.section-title-underline {
+  width: 80px;
+  height: 4px;
+  background: var(--terracotta);
+  margin: 16px auto 24px;
+  border-radius: 2px;
+}
+
+/* ─── Daily Bread Board ─── */
+.bread-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: var(--cobalt);
+  border: 4px solid var(--cobalt);
+  border-radius: 2px;
+}
+.bread-card {
+  background: var(--warm-white);
+  padding: 0;
+  transition: transform 0.25s, box-shadow 0.25s;
+  position: relative;
+  transform: rotate(0deg);
+}
+.bread-card:nth-child(odd) { transform: rotate(-0.3deg); }
+.bread-card:nth-child(even) { transform: rotate(0.3deg); }
+.bread-card:hover {
+  transform: translateY(-4px) rotate(0deg);
+  box-shadow: 0 8px 24px rgba(44,24,16,0.15);
+  z-index: 2;
+}
+
+/* Card pattern tops */
+.bread-card-pattern {
+  height: 48px;
+  position: relative;
+  overflow: hidden;
+}
+.bread-card:nth-child(3n+1) .bread-card-pattern {
+  background: var(--terracotta);
+  background-image:
+    radial-gradient(circle at 12px 24px, rgba(255,255,255,0.15) 8px, transparent 8px),
+    radial-gradient(circle at 36px 24px, rgba(255,255,255,0.15) 8px, transparent 8px);
+  background-size: 48px 48px;
+}
+.bread-card:nth-child(3n+2) .bread-card-pattern {
+  background: var(--cobalt);
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,0.1) 25%, transparent 25%);
+  background-size: 16px 16px;
+}
+.bread-card:nth-child(3n+3) .bread-card-pattern {
+  background: var(--marigold);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 6px, rgba(255,255,255,0.15) 6px, rgba(255,255,255,0.15) 8px);
+}
+.bread-card-body { padding: 28px 24px; }
+.bread-card-name {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--dark-clay);
+  margin-bottom: 8px;
+}
+.bread-card-desc {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.95rem;
+  color: var(--warm-gray);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.bread-card-price {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--espresso);
+}
+
+/* ─── Seasonal Specials ─── */
+.seasonal {
+  background: var(--warm-white);
+}
+.seasonal-frame {
+  position: relative;
+  padding: 64px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+/* Talavera frame border */
+.seasonal-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--cobalt);
+  background: transparent;
+  pointer-events: none;
+}
+.seasonal-frame::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px solid var(--marigold);
+  pointer-events: none;
+}
+/* Corner decorations */
+.seasonal-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: var(--terracotta);
+  border-radius: 50%;
+  z-index: 1;
+}
+.seasonal-corner:nth-child(1) { top: -12px; left: -12px; }
+.seasonal-corner:nth-child(2) { top: -12px; right: -12px; }
+.seasonal-corner:nth-child(3) { bottom: -12px; left: -12px; }
+.seasonal-corner:nth-child(4) { bottom: -12px; right: -12px; }
+
+.seasonal-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.seasonal-item { text-align: center; }
+.seasonal-item-badge {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--marigold);
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.seasonal-item-badge::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 2px solid var(--espresso);
+}
+.seasonal-item-badge::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: var(--terracotta);
+}
+.seasonal-item-name {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--dark-clay);
+  margin-bottom: 8px;
+}
+.seasonal-item-desc {
+  font-size: 0.95rem;
+  color: var(--warm-gray);
+  line-height: 1.6;
+}
+.seasonal-item-tag {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--cobalt);
+  padding: 4px 12px;
+  border-radius: 2px;
+}
+
+/* ─── Community Quote ─── */
+.quote-section {
+  padding: 120px 0;
+  text-align: center;
+}
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 4rem;
+  line-height: 1.15;
+  color: var(--espresso);
+  max-width: 960px;
+  margin: 0 auto 32px;
+  letter-spacing: 0.02em;
+}
+.quote-text::before { content: '\201C'; }
+.quote-text::after { content: '\201D'; }
+.quote-attribution {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+}
+.quote-attribution::before {
+  content: '';
+  display: inline-block;
+  width: 40px;
+  height: 2px;
+  background: var(--terracotta);
+  vertical-align: middle;
+  margin-right: 16px;
+}
+
+/* ─── Location & Hours ─── */
+.location-section { background: var(--warm-white); }
+.location-card {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 56px;
+  background: var(--cream);
+  border: 3px solid var(--espresso);
+  border-image: repeating-linear-gradient(
+    90deg,
+    var(--terracotta) 0px 8px,
+    var(--marigold) 8px 16px,
+    var(--cobalt) 16px 24px,
+    var(--cream) 24px 32px
+  ) 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.location-info h3,
+.location-hours h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--espresso);
+  margin-bottom: 20px;
+}
+.location-info p {
+  margin-bottom: 8px;
+  color: var(--dark-clay);
+}
+.location-info .detail-label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  display: block;
+  margin-bottom: 4px;
+  margin-top: 20px;
+}
+.location-info .detail-label:first-child { margin-top: 0; }
+.hours-list { list-style: none; }
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--clay-border);
+  font-size: 1rem;
+}
+.hours-list li:last-child { border-bottom: none; }
+.hours-day {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  color: var(--espresso);
+}
+.hours-time {
+  font-family: 'Source Sans 3', sans-serif;
+  color: var(--warm-gray);
+}
+
+/* ─── Footer ─── */
+.footer {
+  background: var(--espresso);
+  color: var(--adobe);
+  padding-top: 0;
+}
+.footer-band {
+  height: 48px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--tile-bg);
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--cobalt) 2px, transparent 2px),
+    radial-gradient(circle at 0% 0%, var(--terracotta) 2px, transparent 2px),
+    radial-gradient(circle at 100% 0%, var(--terracotta) 2px, transparent 2px),
+    radial-gradient(circle at 0% 100%, var(--terracotta) 2px, transparent 2px),
+    radial-gradient(circle at 100% 100%, var(--terracotta) 2px, transparent 2px),
+    linear-gradient(0deg, var(--clay-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--clay-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.footer-mural {
+  height: 8px;
+  background: linear-gradient(to right, var(--terracotta) 0% 25%, var(--cobalt) 25% 50%, var(--marigold) 50% 75%, var(--sage) 75% 100%);
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 32px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+}
+.footer h4 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--marigold);
+  margin-bottom: 20px;
+}
+.footer p, .footer li {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.95rem;
+  color: var(--adobe);
+  line-height: 1.8;
+}
+.footer ul { list-style: none; }
+.footer a {
+  color: var(--adobe);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer a:hover { color: var(--marigold); }
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 32px;
+  border-top: 1px solid rgba(196,168,130,0.2);
+  text-align: center;
+}
+.footer-bottom p {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.8rem;
+  color: var(--warm-gray);
+  letter-spacing: 0.06em;
+}
+/* Papel picado at footer bottom */
+.footer-picado {
+  height: 24px;
+  background:
+    linear-gradient(315deg, var(--espresso) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(45deg, var(--espresso) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+  background-color: rgba(196,168,130,0.15);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    padding: 64px 24px;
+    gap: 40px;
+  }
+  .hero-text h1 { font-size: 3.5rem; }
+  .baker-figure { height: 360px; max-width: 300px; }
+  .baker-body { width: 100px; height: 160px; }
+  .baker-apron { width: 85px; height: 120px; }
+  .baker-head { width: 70px; height: 78px; bottom: 200px; }
+  .baker-hat { width: 100px; height: 40px; bottom: 264px; }
+  .baker-hat::after { width: 116px; left: -8px; }
+  .baker-arm-left { left: calc(50% - 90px); bottom: 120px; width: 45px; }
+  .baker-arm-right { left: calc(50% + 40px); bottom: 136px; width: 45px; }
+  .baker-bread { left: calc(50% + 56px); bottom: 146px; width: 72px; height: 44px; }
+  .bread-grid { grid-template-columns: 1fr 1fr; }
+  .seasonal-frame { padding: 40px 24px; }
+  .seasonal-items { grid-template-columns: 1fr; gap: 32px; }
+  .quote-text { font-size: 2.5rem; }
+  .location-card { grid-template-columns: 1fr; gap: 32px; padding: 40px 32px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+  .nav-inner { flex-direction: column; gap: 12px; }
+  .nav-links { gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .section-title { font-size: 2.2rem; }
+  section { padding: 64px 0; }
+  .container { padding: 0 20px; }
+}
+
+@media (max-width: 480px) {
+  .hero-text h1 { font-size: 2.6rem; }
+  .bread-grid { grid-template-columns: 1fr; }
+  .quote-text { font-size: 2rem; }
+  .nav-brand { font-size: 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">LA MASA SAGRADA</a>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">Breads</a></li>
+      <li><a href="#">Custom Orders</a></li>
+      <li><a href="#">Our Story</a></li>
+      <li><a href="#">Classes</a></li>
+      <li><a href="#">Visit</a></li>
+    </ul>
+  </div>
+  <div class="mural-band"></div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>Bread Is a<br>Sacred Act</h1>
+      <p>From our hands to your table — every loaf shaped by tradition, fired with love, shared as community.</p>
+      <a href="#" class="btn-primary">Today's Bread Board</a>
+    </div>
+    <div class="baker-figure">
+      <div class="baker-deco-1"></div>
+      <div class="baker-deco-2"></div>
+      <div class="baker-deco-3"></div>
+      <div class="baker-deco-4"></div>
+      <div class="baker-hat"></div>
+      <div class="baker-head"></div>
+      <div class="baker-body"></div>
+      <div class="baker-apron"></div>
+      <div class="baker-arm-left"></div>
+      <div class="baker-arm-right"></div>
+      <div class="baker-bread"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Papel Picado Divider -->
+<div class="papel-picado-top papel-picado--cobalt" style="padding-top:0;">
+  <div style="position:absolute;top:0;left:0;right:0;height:24px;background:linear-gradient(135deg,var(--cream) 33.33%,transparent 33.33%) 0 0,linear-gradient(225deg,var(--cream) 33.33%,transparent 33.33%) 0 0;background-size:24px 24px;background-color:var(--cobalt);"></div>
+</div>
+
+<!-- Daily Bread Board -->
+<section id="bread-board">
+  <div class="container">
+    <h2 class="section-title">Today's Board</h2>
+    <div class="section-title-underline"></div>
+    <p class="section-subtitle">Baked before dawn, gone by noon</p>
+
+    <div class="bread-grid">
+      <div class="bread-card">
+        <div class="bread-card-pattern"></div>
+        <div class="bread-card-body">
+          <h3 class="bread-card-name">Conchas</h3>
+          <p class="bread-card-desc">Our signature shell-topped sweet bread, hand-scored with vanilla and chocolate patterns every morning.</p>
+          <span class="bread-card-price">$3.50 each</span>
+        </div>
+      </div>
+      <div class="bread-card">
+        <div class="bread-card-pattern"></div>
+        <div class="bread-card-body">
+          <h3 class="bread-card-name">Masa Madre Sourdough</h3>
+          <p class="bread-card-desc">48-hour cold ferment with our 12-year-old starter. Crackling crust, wild tang, open crumb.</p>
+          <span class="bread-card-price">$9.00 loaf</span>
+        </div>
+      </div>
+      <div class="bread-card">
+        <div class="bread-card-pattern"></div>
+        <div class="bread-card-body">
+          <h3 class="bread-card-name">Pan de Muerto</h3>
+          <p class="bread-card-desc">Orange blossom and anise perfume this bone-adorned round — baked year-round, not just November.</p>
+          <span class="bread-card-price">$7.50 each</span>
+        </div>
+      </div>
+      <div class="bread-card">
+        <div class="bread-card-pattern"></div>
+        <div class="bread-card-body">
+          <h3 class="bread-card-name">Polvorones</h3>
+          <p class="bread-card-desc">Crumble-soft shortbread cookies kissed with cinnamon and dusted in powdered sugar clouds.</p>
+          <span class="bread-card-price">$2.00 each</span>
+        </div>
+      </div>
+      <div class="bread-card">
+        <div class="bread-card-pattern"></div>
+        <div class="bread-card-body">
+          <h3 class="bread-card-name">Bolillo</h3>
+          <p class="bread-card-desc">The everyday hero — crisp-crusted torpedo rolls perfect for tortas, molletes, or warm with butter.</p>
+          <span class="bread-card-price">$1.50 each</span>
+        </div>
+      </div>
+      <div class="bread-card">
+        <div class="bread-card-pattern"></div>
+        <div class="bread-card-body">
+          <h3 class="bread-card-name">Cuerno de Mantequilla</h3>
+          <p class="bread-card-desc">Buttery horn-shaped croissant cousin, flaky and golden. Our bridge between Paris and Puebla.</p>
+          <span class="bread-card-price">$4.00 each</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Papel Picado Divider -->
+<div style="height:24px;background:linear-gradient(315deg,var(--warm-white) 33.33%,transparent 33.33%) 0 0,linear-gradient(45deg,var(--warm-white) 33.33%,transparent 33.33%) 0 0;background-size:24px 24px;background-color:var(--marigold);"></div>
+
+<!-- Seasonal Specials -->
+<section class="seasonal">
+  <div class="container">
+    <h2 class="section-title">Seasonal Specials</h2>
+    <div class="section-title-underline" style="background:var(--cobalt);"></div>
+    <p class="section-subtitle">February's offerings from our hearth</p>
+
+    <div class="seasonal-frame">
+      <span class="seasonal-corner"></span>
+      <span class="seasonal-corner"></span>
+      <span class="seasonal-corner"></span>
+      <span class="seasonal-corner"></span>
+      <div class="seasonal-items">
+        <div class="seasonal-item">
+          <div class="seasonal-item-badge"></div>
+          <h3 class="seasonal-item-name">Rosca de Reyes</h3>
+          <p class="seasonal-item-desc">Ring-shaped bread adorned with candied fruit and a hidden figurine. Share with family — whoever finds the muñeco hosts the tamales.</p>
+          <span class="seasonal-item-tag">Limited — Weekends Only</span>
+        </div>
+        <div class="seasonal-item">
+          <div class="seasonal-item-badge"></div>
+          <h3 class="seasonal-item-name">Chocolate Abuelita Babka</h3>
+          <p class="seasonal-item-desc">Our Mexican-Eastern European love story: swirled dark chocolate with cinnamon and a whisper of chile. Three-day process, gone in three bites.</p>
+          <span class="seasonal-item-tag">New This Season</span>
+        </div>
+        <div class="seasonal-item">
+          <div class="seasonal-item-badge"></div>
+          <h3 class="seasonal-item-name">Oaxacan Hot Chocolate Scones</h3>
+          <p class="seasonal-item-desc">Warm spiced scones with dark chocolate chunks, brushed with piloncillo glaze. Best with our café de olla.</p>
+          <span class="seasonal-item-tag">Pair With Coffee</span>
+        </div>
+        <div class="seasonal-item">
+          <div class="seasonal-item-badge"></div>
+          <h3 class="seasonal-item-name">Guava & Queso Fresco Danish</h3>
+          <p class="seasonal-item-desc">Flaky pastry cradling sweet guava paste and creamy queso fresco. A classic combination in a new form.</p>
+          <span class="seasonal-item-tag">Staff Favorite</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Papel Picado Divider -->
+<div style="height:24px;background:linear-gradient(135deg,var(--cream) 33.33%,transparent 33.33%) 0 0,linear-gradient(225deg,var(--cream) 33.33%,transparent 33.33%) 0 0;background-size:24px 24px;background-color:var(--terracotta);"></div>
+
+<!-- Community Quote -->
+<section class="quote-section">
+  <div class="container">
+    <p class="quote-text">Every loaf tells the story of the hands that shaped it and the people who share it</p>
+    <p class="quote-attribution">Doña Elena Reyes, Founder</p>
+  </div>
+</section>
+
+<!-- Papel Picado Divider -->
+<div style="height:24px;background:linear-gradient(315deg,var(--warm-white) 33.33%,transparent 33.33%) 0 0,linear-gradient(45deg,var(--warm-white) 33.33%,transparent 33.33%) 0 0;background-size:24px 24px;background-color:var(--cobalt);"></div>
+
+<!-- Location & Hours -->
+<section class="location-section">
+  <div class="container">
+    <h2 class="section-title">Visit the Bakery</h2>
+    <div class="section-title-underline" style="background:var(--marigold);"></div>
+    <p class="section-subtitle">Follow the scent of fresh bread</p>
+
+    <div class="location-card">
+      <div class="location-info">
+        <h3>Find Us</h3>
+        <span class="detail-label">Address</span>
+        <p>2847 Cesar Chavez Avenue<br>Los Angeles, CA 90033</p>
+        <span class="detail-label">Phone</span>
+        <p>(323) 555-MASA</p>
+        <span class="detail-label">Email</span>
+        <p>hola@lamasasagrada.com</p>
+        <span class="detail-label">Neighborhood</span>
+        <p>Boyle Heights — East Los Angeles</p>
+      </div>
+      <div class="location-hours">
+        <h3>Hours</h3>
+        <ul class="hours-list">
+          <li><span class="hours-day">Monday</span><span class="hours-time">6 AM – 3 PM</span></li>
+          <li><span class="hours-day">Tuesday</span><span class="hours-time">6 AM – 3 PM</span></li>
+          <li><span class="hours-day">Wednesday</span><span class="hours-time">6 AM – 3 PM</span></li>
+          <li><span class="hours-day">Thursday</span><span class="hours-time">6 AM – 3 PM</span></li>
+          <li><span class="hours-day">Friday</span><span class="hours-time">6 AM – 5 PM</span></li>
+          <li><span class="hours-day">Saturday</span><span class="hours-time">7 AM – 5 PM</span></li>
+          <li><span class="hours-day">Sunday</span><span class="hours-time">7 AM – 2 PM</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-band"></div>
+  <div class="footer-mural"></div>
+  <div class="footer-inner">
+    <div>
+      <h4>La Masa Sagrada</h4>
+      <p>A neighborhood bakery rooted in Mexican baking traditions, shaped by community, and fired with love since 2018.</p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>
+        Mon – Thu: 6 AM – 3 PM<br>
+        Friday: 6 AM – 5 PM<br>
+        Saturday: 7 AM – 5 PM<br>
+        Sunday: 7 AM – 2 PM
+      </p>
+    </div>
+    <div>
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Breads & Pastries</a></li>
+        <li><a href="#">Custom Orders</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Classes</a></li>
+        <li><a href="#">Visit</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 La Masa Sagrada. All rights reserved. Baked with amor in Boyle Heights.</p>
+  </div>
+  <div class="footer-picado"></div>
+</footer>
+
+</body>
+</html>

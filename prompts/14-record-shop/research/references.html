@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual References — Reel Noir Records</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #ffffff; color: #1a1a1a; font-family: Georgia, 'Times New Roman', serif; line-height: 1.6; }
+  header { padding: 80px 60px 40px; border-bottom: 2px solid #1a1a1a; margin-bottom: 60px; }
+  header h1 { font-size: 3rem; font-weight: 400; color: #1a1a1a; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+  header p { font-size: 1.1rem; color: #888880; max-width: 680px; font-style: italic; }
+  section { padding: 0 60px 80px; }
+  .section-header { display: flex; align-items: baseline; gap: 20px; margin-bottom: 40px; padding-bottom: 12px; border-bottom: 1px solid #d4d0c8; }
+  .section-header h2 { font-size: 1.5rem; font-weight: 400; color: #1a1a1a; letter-spacing: 0.12em; text-transform: uppercase; }
+  .section-header .count { font-size: 0.85rem; color: #888880; font-style: italic; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 40px; }
+  .card { background: #f8f6f2; border: 2px solid #d4d0c8; overflow: hidden; transition: border-color 0.3s; }
+  .card:hover { border-color: #1a1a1a; }
+  .card img { width: 100%; height: auto; display: block; }
+  .card-caption { padding: 20px 24px; }
+  .card-caption .url { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.75rem; color: #888880; text-decoration: none; display: block; margin-bottom: 8px; word-break: break-all; }
+  .card-caption .url:hover { color: #1a1a1a; text-decoration: underline; }
+  .card-caption .note { font-size: 0.9rem; color: #555; line-height: 1.5; }
+  .card-caption .note strong { color: #1a1a1a; }
+  .divider { width: 40px; height: 2px; background: #1a1a1a; margin: 0 60px 60px; }
+  footer { padding: 60px; border-top: 1px solid #d4d0c8; color: #888880; font-size: 0.8rem; font-style: italic; text-align: center; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } header, section { padding-left: 24px; padding-right: 24px; } header h1 { font-size: 2rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Reel Noir Records — References</h1>
+  <p>Saul Bass × Film Noir: cut-paper shapes, dramatic diagonals, limited palette (black, cream, vermillion). The record shop as cinema.</p>
+</header>
+
+<section>
+  <div class="section-header">
+    <h2>Site References</h2>
+    <span class="count">13 references</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <img src="references/site-01-brendandawes-saulbass.jpg" alt="Brendan Dawes - Saul Bass on the Web">
+      <div class="card-caption">
+        <a class="url" href="https://brendandawes.com/projects/saulbassontheweb" target="_blank">brendandawes.com/projects/saulbassontheweb</a>
+        <p class="note"><strong>Saul Bass motifs translated to web.</strong> Uses Bass's visual language — bold shapes, limited color, dramatic composition — as the foundation for interactive web design. Direct precedent for our approach.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/site-02-smashing-saulbass.jpg" alt="Smashing Magazine - Saul Bass Web Design">
+      <div class="card-caption">
+        <a class="url" href="https://www.smashingmagazine.com/2021/02/saul-bass-teach-web-design/" target="_blank">smashingmagazine.com — Saul Bass & Web Design</a>
+        <p class="note"><strong>Design theory: Bass principles for the web.</strong> Explores how Bass's use of color, shape, and bold simplicity translates to modern web layouts. Key reference for applying cut-paper aesthetics to responsive design.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/site-03-stuffnonsense-saulbass.jpg" alt="Stuff & Nonsense - Inspired Design Decisions: Saul Bass">
+      <div class="card-caption">
+        <a class="url" href="https://stuffandnonsense.co.uk/blog/52-weeks-of-inspired-design-decisions-38-saul-bass" target="_blank">stuffandnonsense.co.uk — Saul Bass design decisions</a>
+        <p class="note"><strong>CSS implementations of Bass's diagonal compositions.</strong> Practical examples of translating print-era graphic design into web layouts with CSS transforms and clip-paths.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/site-06-soundofvinyl.jpg" alt="The Sound of Vinyl">
+      <div class="card-caption">
+        <a class="url" href="https://thesoundofvinyl.us/" target="_blank">thesoundofvinyl.us</a>
+        <p class="note"><strong>Vinyl e-commerce done right.</strong> Clean product grid, genre navigation, vinyl-specific UX (format filters, color vinyl badges). Reference for shop functionality and album card design.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/site-07-docsrecords.jpg" alt="Doc's Records and Vintage">
+      <div class="card-caption">
+        <a class="url" href="https://www.docsrecords.com/" target="_blank">docsrecords.com</a>
+        <p class="note"><strong>Independent record shop personality.</strong> Warm, inviting vintage feel. Shows how a physical store translates its character to web — events, community, buy/sell/trade. Functional reference.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/site-09-visualdesign-noir.jpg" alt="Visual Design Journey - Film Noir Aesthetics">
+      <div class="card-caption">
+        <a class="url" href="https://visualdesignjourney.com/film-noir-aesthetics-cinematic-inspiration-in-design/" target="_blank">visualdesignjourney.com — Film Noir Aesthetics</a>
+        <p class="note"><strong>Film noir principles in modern design.</strong> Shadows, dramatic lighting, bold typography, and high contrast as design tools. Theoretical grounding for our noir-influenced UI.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/site-12-lgxbranding-noir.jpg" alt="LGX Branding - Film Noir">
+      <div class="card-caption">
+        <a class="url" href="https://www.lgxbranding.com/film-noir/" target="_blank">lgxbranding.com/film-noir</a>
+        <p class="note"><strong>Film noir's influence on branding.</strong> Bold typography, stark black-and-white imagery, tension and intrigue through visual contrast. Applicable to record shop brand identity.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/site-13-creativebloq-midcentury.jpg" alt="Creative Bloq - Mid-Century Modern Design Guide">
+      <div class="card-caption">
+        <a class="url" href="https://www.creativebloq.com/features/mid-century-modern-graphic-design-a-designers-guide" target="_blank">creativebloq.com — Mid-Century Modern Design</a>
+        <p class="note"><strong>Mid-century design vocabulary.</strong> Cut-out imagery, slab serifs, bold shapes, limited palettes. The era that produced both Bass and noir — foundational aesthetic context.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/site-14-palmbeachvinyl.jpg" alt="Palm Beach Vinyl">
+      <div class="card-caption">
+        <a class="url" href="https://yourvinylshop.com/" target="_blank">yourvinylshop.com</a>
+        <p class="note"><strong>Vintage vinyl e-commerce.</strong> Grading system, conservative pricing, collector-focused UX. Reference for the sell/trade and condition assessment features.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/site-15-ifitships-saulbass.jpg" alt="If It Ships It Here - Saul Bass Inspires">
+      <div class="card-caption">
+        <a class="url" href="https://www.ifitshipitshere.com/updated-saul-bass-inspires-youtubers-designers-and-more/" target="_blank">ifitshipitshere.com — Saul Bass Inspires</a>
+        <p class="note"><strong>Contemporary Bass-inspired work.</strong> Curated examples of modern designers channeling Bass's cut-paper aesthetic. Shows the style's versatility and continued influence.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/site-16-vinylux.jpg" alt="Vinylux - Vintage Vinyl Design">
+      <div class="card-caption">
+        <a class="url" href="https://vinylux.net/" target="_blank">vinylux.net</a>
+        <p class="note"><strong>Vinyl as design object.</strong> Records repurposed as art and furniture. Shows the visual appeal of vinyl as a medium — grooves, labels, the circular form as graphic element.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/site-17-tutsplus-noir.jpg" alt="Tuts+ Film Noir Typography Tutorial">
+      <div class="card-caption">
+        <a class="url" href="https://design.tutsplus.com/tutorials/how-to-create-film-noir-inspired-typography-in-photoshop-and-illustrator--cms-27534" target="_blank">tutsplus.com — Film Noir Typography</a>
+        <p class="note"><strong>Noir typography techniques.</strong> High-contrast black-and-white, dramatically shadowed letterforms. Practical techniques for creating the typographic drama we need in headers.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/site-19-saulbass-essay.jpg" alt="Saul Bass Designer Essay">
+      <div class="card-caption">
+        <a class="url" href="https://lallsopp.github.io/john_baskerville/designer-essay.html" target="_blank">lallsopp.github.io — Saul Bass Essay</a>
+        <p class="note"><strong>Bass's corporate identity work.</strong> Simplistic, minimal style applied to logos and branding. Shows how Bass's principles work at small scales — relevant for our brand mark and icons.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-header">
+    <h2>Typography</h2>
+    <span class="count">4 references</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <img src="references/type-01-typographicposters.jpg" alt="Typographic Posters">
+      <div class="card-caption">
+        <a class="url" href="https://www.typographicposters.com/" target="_blank">typographicposters.com</a>
+        <p class="note"><strong>Bold typographic poster design.</strong> Large-scale type as primary visual element. Reference for our dismembered section headers and hero treatments.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/type-02-fontsinuse.jpg" alt="Fonts In Use">
+      <div class="card-caption">
+        <a class="url" href="https://fontsinuse.com/" target="_blank">fontsinuse.com</a>
+        <p class="note"><strong>Typography in context.</strong> Real-world font usage across media. Research source for serif/mono pairings and film-poster type traditions.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/type-03-typewolf.jpg" alt="Typewolf">
+      <div class="card-caption">
+        <a class="url" href="https://www.typewolf.com/" target="_blank">typewolf.com</a>
+        <p class="note"><strong>Font recommendations and pairings.</strong> Curated typography inspiration. Reference for selecting Google Fonts that capture the dramatic serif + clean sans pairing.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/type-04-fontsinuse-film.jpg" alt="Fonts In Use - Film Posters">
+      <div class="card-caption">
+        <a class="url" href="https://fontsinuse.com/uses/45/film-posters" target="_blank">fontsinuse.com/uses/45/film-posters</a>
+        <p class="note"><strong>Film poster typography specifically.</strong> How type functions in movie posters — hierarchy, drama, readability at scale. Direct reference for our album-as-movie-poster treatment.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-header">
+    <h2>Color & Pattern</h2>
+    <span class="count">3 references</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <img src="references/color-01-colorhunt-retro.jpg" alt="Color Hunt - Retro Palettes">
+      <div class="card-caption">
+        <a class="url" href="https://colorhunt.co/palettes/retro" target="_blank">colorhunt.co/palettes/retro</a>
+        <p class="note"><strong>Retro color palettes.</strong> Warm, muted tones with bold accents. Reference for our cream/black/vermillion palette and potential supporting colors.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/color-02-heropatterns.jpg" alt="Hero Patterns">
+      <div class="card-caption">
+        <a class="url" href="https://heropatterns.com/" target="_blank">heropatterns.com</a>
+        <p class="note"><strong>SVG background patterns.</strong> Subtle geometric patterns for section backgrounds. Reference for our halftone dot and venetian blind CSS patterns.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/color-03-colorhunt-dark.jpg" alt="Color Hunt - Dark Palettes">
+      <div class="card-caption">
+        <a class="url" href="https://colorhunt.co/palettes/dark" target="_blank">colorhunt.co/palettes/dark</a>
+        <p class="note"><strong>Dark/dramatic palettes.</strong> High-contrast combinations. Reference for accent pairings — how vermillion and black interact with light grounds.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-header">
+    <h2>Moodboard Searches</h2>
+    <span class="count">10 references</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <img src="references/search-01-google-saul-bass-titles.jpg" alt="Google: Saul Bass title sequence design">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=saul+bass+title+sequence+design&tbm=isch" target="_blank">Google Images: Saul Bass title sequences</a>
+        <p class="note"><strong>Bass's title sequence frames.</strong> Cut-paper animation, bold graphic shapes, the marriage of type and image in motion. Primary visual vocabulary for the entire project.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-02-google-noir-posters.jpg" alt="Google: Film noir poster design">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=film+noir+poster+design+vintage&tbm=isch" target="_blank">Google Images: Film noir poster design</a>
+        <p class="note"><strong>Classic noir poster compositions.</strong> Dramatic angles, femme fatale silhouettes, high-contrast lighting, bold serif type. The atmospheric half of our visual equation.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-03-google-cut-paper-collage.jpg" alt="Google: Cut paper collage graphic design">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=cut+paper+collage+graphic+design&tbm=isch" target="_blank">Google Images: Cut paper collage</a>
+        <p class="note"><strong>Cut-paper technique library.</strong> Layered shapes, torn edges, bold color blocks. Reference for our floating shape system and diagonal section dividers.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-04-google-vertigo-spiral.jpg" alt="Google: Vertigo spiral Saul Bass">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=vertigo+spiral+saul+bass&tbm=isch" target="_blank">Google Images: Vertigo spiral</a>
+        <p class="note"><strong>The iconic Vertigo spiral.</strong> Hypnotic concentric forms, the spiral as symbol of obsession and descent. Direct reference for our loading state animation.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-05-google-anatomy-murder.jpg" alt="Google: Anatomy of a Murder typography">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=anatomy+of+a+murder+typography+poster&tbm=isch" target="_blank">Google Images: Anatomy of a Murder</a>
+        <p class="note"><strong>Dismembered figure and fragmented type.</strong> Bass's most typographically daring poster — letters scattered, body parts as graphic elements. Primary reference for section header treatment.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-06-google-record-shop-branding.jpg" alt="Google: Vintage record shop branding">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=vintage+record+shop+branding+design&tbm=isch" target="_blank">Google Images: Record shop branding</a>
+        <p class="note"><strong>Record shop visual identities.</strong> Logos, signage, bags, stickers. How vinyl shops express personality through design — typography-forward, nostalgic, community-oriented.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-07-google-vinyl-graphic-design.jpg" alt="Google: Vinyl record graphic design">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=vinyl+record+graphic+design+retro&tbm=isch" target="_blank">Google Images: Vinyl graphic design</a>
+        <p class="note"><strong>The vinyl record as design element.</strong> Grooves, labels, sleeves, the circle as form. How to incorporate the physical object of vinyl into web graphics and icons.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-08-google-noir-lighting.jpg" alt="Google: Noir lighting photography">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=noir+lighting+photography+high+contrast&tbm=isch" target="_blank">Google Images: Noir lighting</a>
+        <p class="note"><strong>Noir lighting patterns.</strong> Venetian blind shadows, harsh key lights, deep blacks. Reference for our CSS shadow patterns and the venetian-blind overlay effect.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-09-google-bass-movie-posters.jpg" alt="Google: Saul Bass movie poster design">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=saul+bass+movie+poster+design&tbm=isch" target="_blank">Google Images: Saul Bass movie posters</a>
+        <p class="note"><strong>Bass's complete poster portfolio.</strong> The Man with the Golden Arm, Vertigo, Exodus, West Side Story. Each a masterclass in reduction, symbolism, and typographic hierarchy.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="references/search-10-google-midcentury-typography.jpg" alt="Google: Mid-century bold typography poster">
+      <div class="card-caption">
+        <a class="url" href="https://www.google.com/search?q=mid+century+modern+bold+typography+poster&tbm=isch" target="_blank">Google Images: Mid-century typography</a>
+        <p class="note"><strong>Mid-century typographic posters.</strong> The broader design context Bass worked within — bold sans-serifs, geometric layouts, limited color. Supporting aesthetic vocabulary.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<footer>
+  <p>Compiled February 11, 2026 — Big Sky Design Atelier, Prompt 14: Vintage Record Shop</p>
+</footer>
+
+</body>
+</html>

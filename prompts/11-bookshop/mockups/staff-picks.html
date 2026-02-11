@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Picks — FORM & FOLIO</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0 !important; }
+
+:root {
+  --white: #FFFFFF;
+  --off-white: #F5F3EF;
+  --warm-gray: #E8E4DD;
+  --black: #1A1A1A;
+  --dark-gray: #3D3D3B;
+  --mid-gray: #8A8A82;
+  --light-gray: #C8C4BC;
+  --bauhaus-red: #D62828;
+  --bauhaus-yellow: #F2B705;
+  --bauhaus-blue: #1D4E89;
+  --bauhaus-red-light: #F5E0E0;
+  --bauhaus-yellow-light: #FDF4DC;
+  --bauhaus-blue-light: #DDE6F0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark-gray);
+  background: var(--white);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--light-gray);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 72px;
+}
+.brand { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--black); text-decoration: none; letter-spacing: -0.02em; }
+.nav-items { display: flex; gap: 40px; }
+.nav-items a {
+  font-weight: 500; font-size: 0.8125rem; letter-spacing: 0.12em;
+  text-transform: uppercase; text-decoration: none; color: var(--black);
+  padding: 24px 0; border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-items a.active-red { border-bottom-color: var(--bauhaus-red); }
+.shape-red { color: var(--bauhaus-red); margin-right: 6px; }
+.shape-yellow { color: var(--bauhaus-yellow); margin-right: 6px; }
+.shape-blue { color: var(--bauhaus-blue); margin-right: 6px; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+main { padding-top: 72px; }
+
+/* PAGE HEADER — asymmetric Kandinsky */
+.page-header {
+  display: grid;
+  grid-template-columns: 3fr 9fr;
+  gap: 48px;
+  padding: 80px 0 64px;
+  border-bottom: 3px solid var(--bauhaus-red);
+  align-items: end;
+}
+.page-header-accent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+}
+.accent-block { width: 100%; }
+.accent-block.ab1 { height: 120px; background: var(--bauhaus-red); }
+.accent-block.ab2 { height: 48px; background: var(--bauhaus-blue); }
+.accent-block.ab3 { height: 24px; background: var(--bauhaus-yellow); }
+.page-header-text .label {
+  font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--mid-gray); margin-bottom: 24px;
+}
+.page-header-text h1 {
+  font-family: 'DM Serif Display', serif; font-size: 4rem;
+  line-height: 1.05; color: var(--black); letter-spacing: -0.02em; margin-bottom: 24px;
+}
+.page-header-text .intro {
+  max-width: 600px;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--dark-gray);
+}
+.intro em {
+  font-style: italic;
+  color: var(--bauhaus-red);
+}
+
+/* PICKS — Asymmetric two-column */
+.picks-area { padding: 80px 0 120px; }
+.pick-item {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 64px;
+  margin-bottom: 80px;
+  padding-bottom: 80px;
+  border-bottom: 1px solid var(--light-gray);
+  position: relative;
+}
+.pick-item:last-child { border-bottom: none; margin-bottom: 0; }
+/* Alternate: flip columns */
+.pick-item.flipped { grid-template-columns: 7fr 5fr; }
+.pick-item.flipped .pick-visual { order: 2; }
+.pick-item.flipped .pick-content { order: 1; }
+
+/* ALBERS FRAME — large format */
+.albers-large {
+  padding: 8px;
+  background: var(--bauhaus-red);
+}
+.albers-large .al-inner {
+  padding: 8px;
+  background: var(--bauhaus-blue);
+}
+.albers-large .al-core {
+  background: var(--white);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* Variant frames */
+.albers-large.frame-blue-red {
+  background: var(--bauhaus-blue);
+}
+.albers-large.frame-blue-red .al-inner {
+  background: var(--bauhaus-red);
+}
+.albers-large.frame-red-yellow {
+  background: var(--bauhaus-red);
+}
+.albers-large.frame-red-yellow .al-inner {
+  background: var(--bauhaus-yellow);
+}
+.albers-large.frame-yellow-blue {
+  background: var(--bauhaus-yellow);
+}
+.albers-large.frame-yellow-blue .al-inner {
+  background: var(--bauhaus-blue);
+}
+.albers-large.frame-blue-yellow {
+  background: var(--bauhaus-blue);
+}
+.albers-large.frame-blue-yellow .al-inner {
+  background: var(--bauhaus-yellow);
+}
+
+/* Cover composition inside frame */
+.frame-cover {
+  width: 100%;
+  height: 280px;
+  position: relative;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.frame-cover.red { background: var(--bauhaus-red); }
+.frame-cover.blue { background: var(--bauhaus-blue); }
+.frame-cover.dark { background: var(--black); }
+.frame-cover.warm { background: var(--warm-gray); }
+.frame-cover .fc-accent {
+  position: absolute;
+}
+.frame-cover .fc-a1 { width: 40%; height: 60%; bottom: 0; right: 0; background: rgba(255,255,255,0.12); }
+.frame-cover .fc-a2 { width: 25%; height: 80%; top: 10%; left: 8%; background: rgba(0,0,0,0.1); }
+.frame-cover .fc-a3 { width: 50%; height: 20%; bottom: 20%; right: 15%; background: rgba(255,255,255,0.08); }
+
+.frame-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem; color: var(--black);
+  text-align: center; margin-bottom: 4px;
+}
+.frame-author {
+  font-size: 0.875rem; color: var(--dark-gray);
+  text-align: center;
+}
+
+/* PICK CONTENT */
+.pick-content { display: flex; flex-direction: column; justify-content: center; }
+.pick-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--bauhaus-red);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+.pick-content h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem; line-height: 1.15;
+  color: var(--black); letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.pick-content .pick-byline {
+  font-size: 1rem; color: var(--dark-gray);
+  margin-bottom: 24px;
+}
+.pick-content .pick-review {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--dark-gray);
+  margin-bottom: 32px;
+}
+.pick-content .pick-review p { margin-bottom: 16px; }
+.pick-content .pick-review p:last-child { margin-bottom: 0; }
+
+/* Design exercise rationale */
+.design-rationale {
+  background: var(--off-white);
+  padding: 24px 32px;
+  border-left: 4px solid var(--bauhaus-blue);
+}
+.design-rationale .dr-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--bauhaus-blue);
+  margin-bottom: 8px; font-weight: 500;
+}
+.design-rationale p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--dark-gray);
+  font-style: italic;
+}
+
+.pick-meta-row {
+  display: flex; gap: 24px; align-items: center;
+  margin-top: 24px;
+}
+.pick-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem; font-weight: 500;
+  color: var(--black);
+}
+.pick-genre-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--mid-gray);
+}
+.btn-primary {
+  display: inline-block; background: var(--black); color: var(--white);
+  padding: 14px 32px; font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+  border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--black); }
+
+/* Divider */
+.section-divider {
+  border: none; border-top: 1px solid var(--light-gray);
+  position: relative; margin: 0;
+}
+.section-divider::after {
+  content: "▲"; position: absolute; top: -10px; left: 50%;
+  transform: translateX(-50%); background: var(--white);
+  padding: 0 16px; color: var(--bauhaus-red); font-size: 1rem;
+}
+
+/* FOOTER */
+footer {
+  background: var(--off-white);
+  padding: 80px 0 48px;
+  border-top: 3px solid var(--bauhaus-red);
+  box-shadow: inset 0 3px 0 var(--bauhaus-blue), inset 0 6px 0 var(--bauhaus-yellow);
+}
+.footer-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 48px; margin-bottom: 64px;
+}
+.footer-col h4 {
+  font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--mid-gray); margin-bottom: 24px;
+}
+.footer-col a, .footer-col p {
+  display: block; font-size: 0.9375rem; color: var(--dark-gray);
+  text-decoration: none; margin-bottom: 12px;
+}
+.footer-col a:hover { color: var(--bauhaus-blue); }
+.footer-tagline {
+  text-align: center; font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--mid-gray); padding-top: 48px; border-top: 1px solid var(--light-gray);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .container { padding: 0 24px; }
+  .page-header { grid-template-columns: 1fr; }
+  .page-header-accent { flex-direction: row; }
+  .accent-block.ab1 { height: 48px; }
+  .accent-block.ab2 { height: 48px; }
+  .accent-block.ab3 { height: 48px; }
+  .page-header-text h1 { font-size: 3rem; }
+  .pick-item, .pick-item.flipped { grid-template-columns: 1fr; gap: 32px; }
+  .pick-item.flipped .pick-visual { order: 0; }
+  .pick-item.flipped .pick-content { order: 0; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .page-header-text h1 { font-size: 2.25rem; }
+  .pick-content h2 { font-size: 1.5rem; }
+  .nav-items { gap: 20px; }
+  .nav-items a { font-size: 0.6875rem; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .frame-cover { height: 200px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="brand">FORM & FOLIO</a>
+  <div class="nav-items">
+    <a href="browse.html"><span class="shape-red">▲</span>BROWSE</a>
+    <a href="#"><span class="shape-yellow">■</span>EVENTS</a>
+    <a href="staff-picks.html" class="active-red"><span class="shape-red">▲</span>PICKS</a>
+    <a href="#"><span class="shape-blue">●</span>ABOUT</a>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="page-header">
+      <div class="page-header-accent">
+        <div class="accent-block ab1"></div>
+        <div class="accent-block ab2"></div>
+        <div class="accent-block ab3"></div>
+      </div>
+      <div class="page-header-text">
+        <p class="label">▲ Curated Selections — February 2026</p>
+        <h1>Staff Picks</h1>
+        <p class="intro">Each selection is a <em>design exercise</em> — a study in why certain compositions of language, structure, and idea produce something that endures. Our staff presents their cases.</p>
+      </div>
+    </div>
+
+    <div class="picks-area">
+
+      <!-- PICK 1 -->
+      <div class="pick-item">
+        <div class="pick-visual">
+          <div class="albers-large">
+            <div class="al-inner">
+              <div class="al-core">
+                <div class="frame-cover red">
+                  <div class="fc-accent fc-a1"></div>
+                  <div class="fc-accent fc-a2"></div>
+                </div>
+                <p class="frame-title">The Remainder</p>
+                <p class="frame-author">Alia Trabucco Zerán</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pick-content">
+          <p class="pick-number">● Design Exercise No. 01</p>
+          <h2>The Remainder</h2>
+          <p class="pick-byline">Alia Trabucco Zerán · Translated by Sophie Hughes</p>
+          <div class="pick-review">
+            <p>Three children of former political activists drive through Chile to collect a father's body. The entire novel is a single tension — between what the parents did and what the children inherited. Zerán constructs this as a physical weight: the corpse in the car, the silence between passengers, the road that won't end.</p>
+            <p>What makes this a masterwork of narrative architecture is its restraint. The structure mirrors the claustrophobia. Every sentence earns its place.</p>
+          </div>
+          <div class="design-rationale">
+            <p class="dr-label">● Why This Composition Works</p>
+            <p>A novel about inheritance that uses physical space — the car, the road, the body — as its formal constraint. The architecture is the argument. This is point-line-plane thinking applied to prose.</p>
+          </div>
+          <div class="pick-meta-row">
+            <span class="pick-price">$16.95</span>
+            <span class="pick-genre-tag">▲ Fiction · Paperback</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PICK 2 — flipped -->
+      <div class="pick-item flipped">
+        <div class="pick-visual">
+          <div class="albers-large frame-blue-red">
+            <div class="al-inner">
+              <div class="al-core">
+                <div class="frame-cover blue">
+                  <div class="fc-accent fc-a1"></div>
+                  <div class="fc-accent fc-a3"></div>
+                </div>
+                <p class="frame-title">Ways of Seeing</p>
+                <p class="frame-author">John Berger</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pick-content">
+          <p class="pick-number">● Design Exercise No. 02</p>
+          <h2>Ways of Seeing</h2>
+          <p class="pick-byline">John Berger</p>
+          <div class="pick-review">
+            <p>Before every design student learns about grids, they should read this. Berger dismantles how we look — at paintings, at advertisements, at women, at property. The book itself is a designed object: some chapters are only images. The form argues alongside the content.</p>
+            <p>Fifty years later, it remains the most accessible radical text about visual culture. It teaches you to distrust your eyes — and then to use them better.</p>
+          </div>
+          <div class="design-rationale">
+            <p class="dr-label">● Why This Composition Works</p>
+            <p>A book about seeing that changes how you see books. The image-only chapters are Berger's most radical move — trusting the reader to compose meaning from sequence alone. Pure Bauhaus pedagogy.</p>
+          </div>
+          <div class="pick-meta-row">
+            <span class="pick-price">$14.00</span>
+            <span class="pick-genre-tag">● Non-fiction · Paperback</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PICK 3 -->
+      <div class="pick-item">
+        <div class="pick-visual">
+          <div class="albers-large frame-red-yellow">
+            <div class="al-inner">
+              <div class="al-core">
+                <div class="frame-cover dark">
+                  <div class="fc-accent fc-a2"></div>
+                  <div class="fc-accent fc-a3"></div>
+                </div>
+                <p class="frame-title">Invisible Cities</p>
+                <p class="frame-author">Italo Calvino</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pick-content">
+          <p class="pick-number">● Design Exercise No. 03</p>
+          <h2>Invisible Cities</h2>
+          <p class="pick-byline">Italo Calvino · Translated by William Weaver</p>
+          <div class="pick-review">
+            <p>Marco Polo describes cities to Kublai Khan. Each city is impossible. Each is a meditation on memory, desire, signs, the dead. The book has no plot in any conventional sense — it is a catalogue, a grid, a combinatorial system.</p>
+            <p>Calvino builds a taxonomy of imaginary places that reads like an architecture textbook written by a poet. The structure is mathematical: 55 cities organized into 11 themes of 5 each, framed by dialogues. It's a lesson in how constraint produces infinite variation.</p>
+          </div>
+          <div class="design-rationale">
+            <p class="dr-label">● Why This Composition Works</p>
+            <p>The novel as grid system. Calvino proves that the most rigid formal constraints — exactly 55 cities, exactly 11 categories — produce the most liberated imagination. This is the Bauhaus paradox incarnate.</p>
+          </div>
+          <div class="pick-meta-row">
+            <span class="pick-price">$15.00</span>
+            <span class="pick-genre-tag">▲ Fiction · Paperback</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PICK 4 — flipped -->
+      <div class="pick-item flipped">
+        <div class="pick-visual">
+          <div class="albers-large frame-blue-yellow">
+            <div class="al-inner">
+              <div class="al-core">
+                <div class="frame-cover warm">
+                  <div class="fc-accent fc-a1"></div>
+                  <div class="fc-accent fc-a2"></div>
+                </div>
+                <p class="frame-title">Exercises in Style</p>
+                <p class="frame-author">Raymond Queneau</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pick-content">
+          <p class="pick-number">● Design Exercise No. 04</p>
+          <h2>Exercises in Style</h2>
+          <p class="pick-byline">Raymond Queneau · Translated by Barbara Wright</p>
+          <div class="pick-review">
+            <p>One trivial anecdote — a man on a bus, a slight altercation, a button — retold 99 times in 99 different styles. Sonnet, telegram, Cockney, mathematical notation, retrograde, haiku. The event never changes. The form transforms everything.</p>
+            <p>This is the purest possible demonstration that content is inseparable from form. It's a Vorkurs assignment disguised as literature. Every writer, designer, and thinker should own a copy.</p>
+          </div>
+          <div class="design-rationale">
+            <p class="dr-label">● Why This Composition Works</p>
+            <p>The literary equivalent of Albers' color studies: hold one variable constant, vary everything else, and watch meaning transform. Queneau's 99 exercises are 99 proofs that form is content.</p>
+          </div>
+          <div class="pick-meta-row">
+            <span class="pick-price">$13.95</span>
+            <span class="pick-genre-tag">▲ Fiction · Paperback</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PICK 5 -->
+      <div class="pick-item">
+        <div class="pick-visual">
+          <div class="albers-large frame-yellow-blue">
+            <div class="al-inner">
+              <div class="al-core">
+                <div class="frame-cover blue" style="background: var(--bauhaus-blue);">
+                  <div class="fc-accent fc-a1"></div>
+                </div>
+                <p class="frame-title">Interaction of Color</p>
+                <p class="frame-author">Josef Albers</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pick-content">
+          <p class="pick-number">● Design Exercise No. 05</p>
+          <h2>Interaction of Color</h2>
+          <p class="pick-byline">Josef Albers</p>
+          <div class="pick-review">
+            <p>The book that taught the world that color is the most relative medium in art. Albers' course at Yale — distilled into a sequence of exercises that prove, over and over, that what you see is not what is there. A red next to a blue is a different red than next to a yellow.</p>
+            <p>This is not a book you read — it is a book you do. Every plate is an assignment. The pedagogy is the content. It has no peer.</p>
+          </div>
+          <div class="design-rationale">
+            <p class="dr-label">● Why This Composition Works</p>
+            <p>The foundational text of our shop's philosophy. Albers proved that seeing is a discipline, not a gift. This book is the reason FORM & FOLIO exists — a lesson in form, made permanent.</p>
+          </div>
+          <div class="pick-meta-row">
+            <span class="pick-price">$35.00</span>
+            <span class="pick-genre-tag">● Non-fiction · Hardcover</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="browse.html">▲ Browse</a>
+        <a href="#">■ Events</a>
+        <a href="staff-picks.html">▲ Staff Picks</a>
+        <a href="#">● About</a>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <p>248 Composition Street</p>
+        <p>Brooklyn, NY 11215</p>
+        <p style="margin-top: 16px;">Mon–Sat: 10am–9pm</p>
+        <p>Sun: 11am–7pm</p>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">Newsletter</a>
+        <a href="#">Instagram</a>
+        <p style="margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--mid-gray);">hello@formandfolio.com</p>
+      </div>
+    </div>
+    <p class="footer-tagline">A lesson in form · © 2026 Form &amp; Folio</p>
+  </div>
+</footer>
+
+</body>
+</html>

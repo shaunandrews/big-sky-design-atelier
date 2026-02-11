@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — BLOK & BORSTEL</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FFFFFF;
+  --off-white: #F5F5F0;
+  --mondrian-red: #D40920;
+  --mondrian-yellow: #FCBA04;
+  --mondrian-blue: #1356A2;
+  --black: #1A1A1A;
+  --grid-line: #1A1A1A;
+  --text-primary: #1A1A1A;
+  --text-on-red: #FFFFFF;
+  --text-on-blue: #FFFFFF;
+  --text-on-yellow: #1A1A1A;
+  --gray: #888880;
+  --light-gray: #D4D0C8;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--text-primary); }
+.wrapper { max-width: 1400px; margin: 0 auto; }
+
+/* NAV */
+nav {
+  background: var(--black);
+  border-bottom: 4px solid var(--black);
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto auto auto 60px;
+  gap: 4px;
+  align-items: stretch;
+}
+nav .logo {
+  background: var(--black);
+  padding: 16px 24px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--white);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+nav a.nav-link {
+  background: var(--black);
+  padding: 16px 20px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--white);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+nav a.nav-link:hover { background: var(--mondrian-red); }
+nav a.nav-link.active { background: var(--mondrian-blue); }
+nav .nav-accent { background: var(--mondrian-yellow); }
+
+/* HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 3fr 1fr 2fr;
+  grid-template-rows: 120px 80px;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+}
+.hero > * { background: var(--white); padding: 24px; }
+.hero-title {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero-title h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 3.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+.hero-title p {
+  margin-top: 12px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--gray);
+}
+.hero-red {
+  background: var(--mondrian-red) !important;
+  color: var(--text-on-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.9rem;
+}
+.hero-yellow {
+  background: var(--mondrian-yellow) !important;
+  color: var(--text-on-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+.hero-blue {
+  background: var(--mondrian-blue) !important;
+}
+
+/* DIVIDER */
+.divider {
+  display: grid;
+  gap: 4px;
+  background: var(--black);
+  height: 24px;
+  border: 4px solid var(--black);
+}
+.divider-1 { grid-template-columns: 3fr 1fr 2fr; }
+.divider-1 > :nth-child(1) { background: var(--white); }
+.divider-1 > :nth-child(2) { background: var(--mondrian-yellow); }
+.divider-1 > :nth-child(3) { background: var(--white); }
+.divider-2 { grid-template-columns: 1fr 4fr 1fr; }
+.divider-2 > :nth-child(1) { background: var(--mondrian-red); }
+.divider-2 > :nth-child(2) { background: var(--white); }
+.divider-2 > :nth-child(3) { background: var(--mondrian-blue); }
+.divider-3 { grid-template-columns: 2fr 1fr 3fr; }
+.divider-3 > :nth-child(1) { background: var(--white); }
+.divider-3 > :nth-child(2) { background: var(--mondrian-blue); }
+.divider-3 > :nth-child(3) { background: var(--white); }
+
+/* TRANSFORMATION PAIR */
+.transformation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  margin-bottom: 0;
+}
+.transformation + .divider { margin: 0; }
+.transformation + .transformation { border-top: 0; }
+
+.before-panel, .after-panel {
+  display: grid;
+  gap: 4px;
+  background: var(--black);
+}
+.before-panel > *, .after-panel > * {
+  padding: 24px;
+}
+
+/* BEFORE: muted, desaturated feel */
+.before-panel .label-cell {
+  background: var(--off-white);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gray);
+  display: flex;
+  align-items: center;
+}
+.before-panel .dog-cell {
+  background: var(--off-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+.before-panel .desc-cell {
+  background: var(--off-white);
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.6;
+}
+.before-panel .accent-cell {
+  background: var(--light-gray);
+}
+
+/* AFTER: vivid primaries */
+.after-panel .label-cell {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  display: flex;
+  align-items: center;
+}
+.after-panel .dog-cell {
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+.after-panel .desc-cell {
+  background: var(--white);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* TRANSFORMATION 1 — Poodle */
+.t1-before {
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: 50px 200px 60px;
+}
+.t1-after {
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 50px 200px 60px;
+}
+
+/* TRANSFORMATION 2 — Schnauzer */
+.t2-before {
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 60px 180px 80px;
+}
+.t2-after {
+  grid-template-columns: 1fr 3fr;
+  grid-template-rows: 60px 180px 80px;
+}
+
+/* TRANSFORMATION 3 — Sheepdog */
+.t3-before {
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 50px 220px;
+}
+.t3-after {
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: 50px 220px;
+}
+
+/* TRANSFORMATION 4 — Terrier */
+.t4-before {
+  grid-template-columns: 3fr 1fr;
+  grid-template-rows: 50px 180px 60px;
+}
+.t4-after {
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 50px 180px 60px;
+}
+
+/* GEOMETRIC DOGS */
+.geo-dog { position: relative; width: 120px; height: 160px; }
+.geo-dog .body { position: absolute; background: var(--black); }
+.geo-dog .head { position: absolute; background: var(--black); }
+.geo-dog .ear { position: absolute; }
+.geo-dog .tail { position: absolute; }
+.geo-dog .leg { position: absolute; background: var(--black); }
+.geo-dog .collar { position: absolute; }
+.geo-dog .nose { position: absolute; }
+
+/* Before dogs: disheveled, offset rectangles */
+.dog-before .body { width: 85px; height: 55px; top: 55px; left: 22px; transform: rotate(-3deg); background: var(--gray); }
+.dog-before .head { width: 55px; height: 55px; top: 8px; left: 30px; transform: rotate(5deg); background: var(--gray); }
+.dog-before .ear { width: 25px; height: 35px; top: -5px; left: 68px; transform: rotate(15deg); background: var(--light-gray); }
+.dog-before .ear-2 { width: 20px; height: 30px; top: -2px; left: 25px; transform: rotate(-10deg); background: var(--light-gray); }
+.dog-before .tail { width: 10px; height: 45px; top: 35px; left: 0; transform: rotate(-25deg); background: var(--light-gray); }
+.dog-before .leg-fl { width: 10px; height: 45px; top: 105px; left: 30px; transform: rotate(3deg); background: var(--gray); }
+.dog-before .leg-fr { width: 10px; height: 45px; top: 105px; left: 55px; transform: rotate(-2deg); background: var(--gray); }
+.dog-before .leg-bl { width: 10px; height: 45px; top: 105px; left: 72px; transform: rotate(4deg); background: var(--gray); }
+.dog-before .leg-br { width: 10px; height: 45px; top: 105px; left: 95px; transform: rotate(-5deg); background: var(--gray); }
+
+/* After dogs: crisp, aligned, primary accents */
+.dog-after .body { width: 80px; height: 60px; top: 50px; left: 20px; }
+.dog-after .head { width: 50px; height: 50px; top: 10px; left: 35px; }
+.dog-after .leg-fl { width: 8px; height: 40px; bottom: 0; left: 25px; }
+.dog-after .leg-fr { width: 8px; height: 40px; bottom: 0; left: 50px; }
+.dog-after .leg-bl { width: 8px; height: 40px; bottom: 0; left: 70px; }
+.dog-after .leg-br { width: 8px; height: 40px; bottom: 0; left: 92px; }
+
+/* Dog variants */
+.dog-poodle-after .ear { width: 20px; height: 30px; top: 0; left: 65px; background: var(--mondrian-red); }
+.dog-poodle-after .tail { width: 8px; height: 40px; top: 30px; left: 0; transform: rotate(-20deg); background: var(--mondrian-yellow); }
+.dog-poodle-after .collar { width: 50px; height: 8px; top: 55px; left: 35px; background: var(--mondrian-blue); }
+
+.dog-schnauzer-after .ear { width: 18px; height: 25px; top: 2px; left: 62px; background: var(--mondrian-yellow); }
+.dog-schnauzer-after .tail { width: 8px; height: 30px; top: 35px; left: 2px; transform: rotate(-15deg); background: var(--mondrian-red); }
+.dog-schnauzer-after .collar { width: 50px; height: 8px; top: 55px; left: 35px; background: var(--mondrian-red); }
+.dog-schnauzer-after .nose { width: 16px; height: 12px; top: 38px; left: 45px; background: var(--mondrian-blue); }
+
+.dog-sheepdog-after .body { width: 90px; height: 65px; }
+.dog-sheepdog-after .head { width: 55px; height: 55px; }
+.dog-sheepdog-after .ear { width: 22px; height: 35px; top: 0; left: 70px; background: var(--mondrian-blue); }
+.dog-sheepdog-after .tail { width: 10px; height: 50px; top: 25px; left: 0; transform: rotate(-20deg); background: var(--mondrian-yellow); }
+.dog-sheepdog-after .collar { width: 55px; height: 10px; top: 58px; left: 35px; background: var(--mondrian-red); }
+
+.dog-terrier-after .ear { width: 15px; height: 22px; top: 3px; left: 60px; background: var(--mondrian-red); }
+.dog-terrier-after .ear-2 { width: 15px; height: 22px; top: 3px; left: 30px; background: var(--mondrian-red); }
+.dog-terrier-after .tail { width: 6px; height: 35px; top: 30px; left: 3px; transform: rotate(-25deg); background: var(--mondrian-blue); }
+.dog-terrier-after .collar { width: 50px; height: 6px; top: 55px; left: 35px; background: var(--mondrian-yellow); }
+
+/* RIETVELD JOINTS */
+.rietveld-joint { position: relative; }
+.rietveld-joint::before {
+  content: '';
+  position: absolute;
+  width: 12px; height: 12px;
+  z-index: 10;
+}
+.rj-red::before { background: var(--mondrian-red); }
+.rj-yellow::before { background: var(--mondrian-yellow); }
+.rj-blue::before { background: var(--mondrian-blue); }
+.rj-tl::before { top: -6px; left: -6px; }
+.rj-tr::before { top: -6px; right: -6px; }
+.rj-bl::before { bottom: -6px; left: -6px; }
+.rj-br::before { bottom: -6px; right: -6px; }
+
+/* COUNTS SECTION */
+.counts-section {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr;
+  grid-template-rows: 100px;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+}
+.counts-section > * {
+  background: var(--white);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.count-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+}
+.count-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-top: 4px;
+  color: var(--gray);
+}
+
+/* FOOTER */
+footer {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 3fr;
+  grid-template-rows: auto 24px;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+}
+footer > * { padding: 24px; }
+.footer-brand {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Space Grotesk', sans-serif;
+}
+.footer-brand h3 {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.footer-brand p {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  margin-top: 8px;
+  opacity: 0.7;
+}
+.footer-yellow { background: var(--mondrian-yellow); }
+.footer-blue {
+  background: var(--mondrian-blue);
+  color: var(--text-on-blue);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+.footer-nav {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+}
+.footer-nav a {
+  color: var(--white);
+  text-decoration: none;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.footer-nav a:hover { color: var(--mondrian-yellow); }
+.footer-strip-1 { background: var(--white); }
+.footer-strip-2 { background: var(--mondrian-red); }
+.footer-strip-3 { background: var(--white); }
+.footer-strip-4 { background: var(--white); }
+.footer-copy {
+  grid-column: 1 / -1;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  padding: 8px 24px;
+  text-align: right;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { grid-template-columns: 1fr; }
+  nav .nav-accent { display: none; }
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .hero-title { grid-column: auto; grid-row: auto; }
+  .hero-title h1 { font-size: 2.5rem; }
+  .transformation { grid-template-columns: 1fr; }
+  .t1-before, .t1-after, .t2-before, .t2-after,
+  .t3-before, .t3-after, .t4-before, .t4-after {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .counts-section { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+  footer { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .footer-strip-1, .footer-strip-2, .footer-strip-3, .footer-strip-4 { display: none; }
+}
+@media (max-width: 480px) {
+  .hero-title h1 { font-size: 2rem; }
+  .t1-before, .t1-after, .t2-before, .t2-after,
+  .t3-before, .t3-after, .t4-before, .t4-after {
+    grid-template-columns: 1fr;
+  }
+  .counts-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="index.html">BLOK &amp; BORSTEL</a>
+  <span></span>
+  <a class="nav-link" href="index.html">Home</a>
+  <a class="nav-link" href="services.html">Services</a>
+  <a class="nav-link active" href="gallery.html">Gallery</a>
+  <a class="nav-link" href="booking.html">Book</a>
+  <a class="nav-link" href="contact.html">Contact</a>
+  <span class="nav-accent"></span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-title">
+    <h1>Transformations</h1>
+    <p>Every groom is a composition. Chaos becomes geometry. Tangles become planes. Witness the Neo-Plastic process.</p>
+  </div>
+  <div class="hero-red">Before &amp; After</div>
+  <div class="hero-blue"></div>
+  <div class="hero-yellow">4</div>
+  <div style="background:var(--white);padding:24px;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gray);display:flex;align-items:center;">Compositions</div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider divider-1"><span></span><span></span><span></span></div>
+
+<!-- TRANSFORMATION 1: Poodle -->
+<section class="transformation">
+  <div class="before-panel t1-before">
+    <div class="label-cell" style="grid-column:1/-1;">Before — The Ungroomed Poodle</div>
+    <div class="dog-cell" style="grid-column:1/-1;">
+      <div class="geo-dog dog-before">
+        <div class="body"></div>
+        <div class="head"></div>
+        <div class="ear"></div>
+        <div class="ear-2 ear"></div>
+        <div class="tail"></div>
+        <div class="leg leg-fl"></div>
+        <div class="leg leg-fr"></div>
+        <div class="leg leg-bl"></div>
+        <div class="leg leg-br"></div>
+      </div>
+    </div>
+    <div class="desc-cell">Matted, misaligned. A study in entropy.</div>
+    <div class="accent-cell"></div>
+  </div>
+  <div class="after-panel t1-after rietveld-joint rj-red rj-tl">
+    <div class="label-cell" style="grid-column:1/-1;background:var(--mondrian-red);color:var(--text-on-red);">After — Composition in Poodle</div>
+    <div class="dog-cell" style="grid-column:1/-1;">
+      <div class="geo-dog dog-after dog-poodle-after">
+        <div class="body"></div>
+        <div class="head"></div>
+        <div class="ear"></div>
+        <div class="tail"></div>
+        <div class="collar"></div>
+        <div class="leg leg-fl"></div>
+        <div class="leg leg-fr"></div>
+        <div class="leg leg-bl"></div>
+        <div class="leg leg-br"></div>
+      </div>
+    </div>
+    <div class="desc-cell" style="background:var(--white);">Pure geometric harmony. Every plane in its place.</div>
+    <div class="desc-cell" style="background:var(--mondrian-yellow);color:var(--text-on-yellow);font-family:'Space Grotesk',sans-serif;font-weight:700;">★ Schröder House Treatment</div>
+  </div>
+</section>
+
+<div class="divider divider-2"><span></span><span></span><span></span></div>
+
+<!-- TRANSFORMATION 2: Schnauzer -->
+<section class="transformation">
+  <div class="before-panel t2-before">
+    <div class="label-cell" style="grid-column:1/-1;">Before — The Unruly Schnauzer</div>
+    <div class="dog-cell" style="grid-column:1/-1;">
+      <div class="geo-dog dog-before" style="transform:scaleX(-1);">
+        <div class="body"></div>
+        <div class="head"></div>
+        <div class="ear"></div>
+        <div class="tail"></div>
+        <div class="leg leg-fl"></div>
+        <div class="leg leg-fr"></div>
+        <div class="leg leg-bl"></div>
+        <div class="leg leg-br"></div>
+      </div>
+    </div>
+    <div class="accent-cell" style="grid-column:1;"></div>
+    <div class="desc-cell">Beard askew. Eyebrows at non-Euclidean angles.</div>
+  </div>
+  <div class="after-panel t2-after rietveld-joint rj-yellow rj-tr">
+    <div class="label-cell" style="grid-column:1/-1;background:var(--mondrian-blue);color:var(--text-on-blue);">After — Neoplastic Schnauzer</div>
+    <div class="dog-cell" style="grid-column:1/-1;">
+      <div class="geo-dog dog-after dog-schnauzer-after">
+        <div class="body"></div>
+        <div class="head"></div>
+        <div class="ear"></div>
+        <div class="tail"></div>
+        <div class="collar"></div>
+        <div class="nose"></div>
+        <div class="leg leg-fl"></div>
+        <div class="leg leg-fr"></div>
+        <div class="leg leg-bl"></div>
+        <div class="leg leg-br"></div>
+      </div>
+    </div>
+    <div class="desc-cell" style="background:var(--white);">Beard trimmed to mathematical perfection.</div>
+    <div class="desc-cell" style="background:var(--mondrian-red);color:var(--text-on-red);font-family:'Space Grotesk',sans-serif;font-weight:700;">★ Broadway Brushout</div>
+  </div>
+</section>
+
+<div class="divider divider-3"><span></span><span></span><span></span></div>
+
+<!-- TRANSFORMATION 3: Sheepdog -->
+<section class="transformation">
+  <div class="before-panel t3-before">
+    <div class="label-cell" style="grid-column:1/-1;">Before — The Overgrown Sheepdog</div>
+    <div class="dog-cell" style="grid-column:1/-1;">
+      <div class="geo-dog dog-before" style="width:140px;height:170px;">
+        <div class="body" style="width:100px;height:70px;top:50px;left:20px;"></div>
+        <div class="head" style="width:60px;height:60px;top:5px;left:40px;"></div>
+        <div class="ear" style="width:28px;height:40px;top:-5px;left:80px;"></div>
+        <div class="tail" style="width:12px;height:50px;top:30px;left:0;"></div>
+        <div class="leg leg-fl" style="left:25px;"></div>
+        <div class="leg leg-fr" style="left:55px;"></div>
+        <div class="leg leg-bl" style="left:80px;"></div>
+        <div class="leg leg-br" style="left:105px;"></div>
+      </div>
+    </div>
+  </div>
+  <div class="after-panel t3-after rietveld-joint rj-blue rj-bl">
+    <div class="label-cell" style="grid-column:1/-1;background:var(--mondrian-yellow);color:var(--text-on-yellow);">After — Composition in Sheepdog</div>
+    <div class="dog-cell" style="grid-column:1/-1;">
+      <div class="geo-dog dog-after dog-sheepdog-after" style="width:140px;height:170px;">
+        <div class="body" style="top:50px;left:20px;"></div>
+        <div class="head" style="top:10px;left:40px;"></div>
+        <div class="ear"></div>
+        <div class="tail"></div>
+        <div class="collar"></div>
+        <div class="leg leg-fl" style="bottom:0;left:25px;"></div>
+        <div class="leg leg-fr" style="bottom:0;left:55px;"></div>
+        <div class="leg leg-bl" style="bottom:0;left:80px;"></div>
+        <div class="leg leg-br" style="bottom:0;left:105px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider divider-1"><span></span><span></span><span></span></div>
+
+<!-- TRANSFORMATION 4: Terrier -->
+<section class="transformation">
+  <div class="before-panel t4-before">
+    <div class="label-cell" style="grid-column:1/-1;">Before — The Scruffy Terrier</div>
+    <div class="dog-cell" style="grid-column:1/-1;">
+      <div class="geo-dog dog-before" style="width:100px;height:140px;">
+        <div class="body" style="width:70px;height:45px;top:50px;left:18px;"></div>
+        <div class="head" style="width:42px;height:42px;top:14px;left:30px;"></div>
+        <div class="ear" style="width:18px;height:25px;top:0;left:55px;"></div>
+        <div class="ear-2 ear" style="width:16px;height:22px;top:2px;left:22px;"></div>
+        <div class="tail" style="width:7px;height:35px;top:35px;left:2px;"></div>
+        <div class="leg leg-fl" style="top:90px;left:22px;height:38px;"></div>
+        <div class="leg leg-fr" style="top:90px;left:45px;height:38px;"></div>
+        <div class="leg leg-bl" style="top:90px;left:62px;height:38px;"></div>
+        <div class="leg leg-br" style="top:90px;left:80px;height:38px;"></div>
+      </div>
+    </div>
+    <div class="desc-cell" style="grid-column:1;">Wire coat in disarray. Angles everywhere.</div>
+    <div class="accent-cell"></div>
+  </div>
+  <div class="after-panel t4-after rietveld-joint rj-red rj-br">
+    <div class="label-cell" style="grid-column:1/-1;background:var(--mondrian-red);color:var(--text-on-red);">After — Vertical-Horizontal Terrier</div>
+    <div class="dog-cell" style="grid-column:1/-1;">
+      <div class="geo-dog dog-after dog-terrier-after" style="width:100px;height:140px;">
+        <div class="body" style="width:70px;height:45px;top:45px;left:15px;"></div>
+        <div class="head" style="width:42px;height:42px;top:10px;left:30px;"></div>
+        <div class="ear"></div>
+        <div class="ear-2 ear" style="width:15px;height:22px;top:3px;left:30px;background:var(--mondrian-red);"></div>
+        <div class="tail"></div>
+        <div class="collar"></div>
+        <div class="leg leg-fl" style="bottom:0;left:20px;height:38px;"></div>
+        <div class="leg leg-fr" style="bottom:0;left:42px;height:38px;"></div>
+        <div class="leg leg-bl" style="bottom:0;left:60px;height:38px;"></div>
+        <div class="leg leg-br" style="bottom:0;left:78px;height:38px;"></div>
+      </div>
+    </div>
+    <div class="desc-cell" style="background:var(--white);">Wire coat sculpted into pure rectangles.</div>
+    <div class="desc-cell" style="background:var(--mondrian-blue);color:var(--text-on-blue);font-family:'Space Grotesk',sans-serif;font-weight:700;">★ Full Treatment</div>
+    <div class="desc-cell" style="background:var(--mondrian-yellow);color:var(--text-on-yellow);"></div>
+  </div>
+</section>
+
+<!-- COUNTS -->
+<div class="divider divider-2"><span></span><span></span><span></span></div>
+<section class="counts-section">
+  <div style="background:var(--mondrian-red);color:var(--text-on-red);"><span class="count-num">247</span><span class="count-label">Compositions</span></div>
+  <div><span class="count-num">100%</span><span class="count-label">Geometric Harmony</span></div>
+  <div style="background:var(--mondrian-yellow);"><span class="count-num">0</span><span class="count-label">Curves Used</span></div>
+  <div><span class="count-num">∞</span><span class="count-label">Right Angles</span></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <h3>BLOK &amp; BORSTEL</h3>
+    <p>Neo-Plastic grooming since 2024.</p>
+  </div>
+  <div class="footer-yellow"></div>
+  <div class="footer-blue">
+    Mon–Fri 9–6<br>
+    Sat 10–4<br>
+    Sun Closed
+  </div>
+  <div class="footer-nav">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="booking.html">Book</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 BLOK &amp; BORSTEL — Every groom is a composition</div>
+</footer>
+
+</div>
+</body>
+</html>

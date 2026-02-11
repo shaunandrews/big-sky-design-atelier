@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — BLOK & BORSTEL</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FFFFFF;
+  --off-white: #F5F5F0;
+  --mondrian-red: #D40920;
+  --mondrian-yellow: #FCBA04;
+  --mondrian-blue: #1356A2;
+  --black: #1A1A1A;
+  --text-primary: #1A1A1A;
+  --gray: #888880;
+  --light-gray: #D4D0C8;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.page-wrap { max-width: 1400px; margin: 0 auto; }
+
+/* NAV */
+.nav {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr 1fr 1fr 80px;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+}
+.nav > * {
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+}
+.nav-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+.nav-link {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-primary);
+  justify-content: center;
+  position: relative;
+}
+.nav-link:hover { background: var(--black); color: var(--white); }
+.nav-link.active { background: var(--mondrian-yellow); color: var(--text-primary); }
+.nav-link:nth-child(2)::before { content:''; position:absolute; width:8px; height:8px; bottom:8px; left:50%; transform:translateX(-50%); background:var(--mondrian-red); }
+.nav-link:nth-child(3)::before { content:''; position:absolute; width:8px; height:8px; bottom:8px; left:50%; transform:translateX(-50%); background:var(--mondrian-yellow); }
+.nav-link:nth-child(4)::before { content:''; position:absolute; width:8px; height:8px; bottom:8px; left:50%; transform:translateX(-50%); background:var(--mondrian-blue); }
+.nav-link:nth-child(5)::before { content:''; position:absolute; width:8px; height:8px; bottom:8px; left:50%; transform:translateX(-50%); background:var(--mondrian-red); }
+.nav-accent { background: var(--mondrian-blue) !important; padding: 0; }
+
+/* PAGE HEADER */
+.page-header {
+  display: grid;
+  grid-template-columns: 1fr 5fr 2fr;
+  grid-template-rows: 200px;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+.page-header > * { background: var(--white); padding: 40px; }
+.page-header-red {
+  background: var(--mondrian-red) !important;
+  padding: 0;
+}
+.page-header-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.page-header-content h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 3.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.page-header-content p {
+  font-size: 1.05rem;
+  color: var(--gray);
+  max-width: 500px;
+}
+.page-header-yellow {
+  background: var(--mondrian-yellow) !important;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+.page-header-yellow span {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 3rem;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+
+/* DIVIDERS */
+.divider-a {
+  display: grid;
+  grid-template-columns: 4fr 1fr 2fr 1fr;
+  gap: 4px;
+  background: var(--black);
+  height: 24px;
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+.divider-a > :nth-child(1) { background: var(--white); }
+.divider-a > :nth-child(2) { background: var(--mondrian-red); }
+.divider-a > :nth-child(3) { background: var(--white); }
+.divider-a > :nth-child(4) { background: var(--white); }
+
+.divider-b {
+  display: grid;
+  grid-template-columns: 1fr 3fr 1fr;
+  gap: 4px;
+  background: var(--black);
+  height: 24px;
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+.divider-b > :nth-child(1) { background: var(--white); }
+.divider-b > :nth-child(2) { background: var(--white); }
+.divider-b > :nth-child(3) { background: var(--mondrian-blue); }
+
+.divider-c {
+  display: grid;
+  grid-template-columns: 2fr 1fr 5fr;
+  gap: 4px;
+  background: var(--black);
+  height: 24px;
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+.divider-c > :nth-child(1) { background: var(--mondrian-yellow); }
+.divider-c > :nth-child(2) { background: var(--white); }
+.divider-c > :nth-child(3) { background: var(--white); }
+
+/* SERVICE CARDS - Row 1: 2-column layout */
+.services-row-1 {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+
+/* SERVICE CARDS - Row 2: 3-column layout */
+.services-row-2 {
+  display: grid;
+  grid-template-columns: 2fr 3fr 2fr;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+
+/* SERVICE CARDS - Row 3: asymmetric 2-column */
+.services-row-3 {
+  display: grid;
+  grid-template-columns: 2fr 5fr;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+
+/* Individual Service Card - each is a mini Mondrian */
+.svc-card {
+  display: grid;
+  gap: 4px;
+  background: var(--black);
+}
+.svc-card > * {
+  background: var(--white);
+  padding: 24px;
+}
+
+/* Card Variant 1: color top-left, title top-right, desc bottom-span */
+.svc-v1 {
+  grid-template-columns: 100px 1fr;
+  grid-template-rows: 100px 1fr 56px;
+}
+.svc-v1 .svc-color { padding: 0; }
+.svc-v1 .svc-title {
+  display: flex;
+  align-items: center;
+}
+.svc-v1 .svc-desc { grid-column: 1 / -1; }
+.svc-v1 .svc-price { grid-column: 1 / -1; }
+
+/* Card Variant 2: horizontal - color left strip, content right */
+.svc-v2 {
+  grid-template-columns: 80px 1fr;
+  grid-template-rows: 1fr 56px;
+}
+.svc-v2 .svc-color { grid-row: 1 / -1; padding: 0; }
+.svc-v2 .svc-title-desc { padding: 24px; }
+.svc-v2 .svc-price { }
+
+/* Card Variant 3: color bottom-right corner, content spans */
+.svc-v3 {
+  grid-template-columns: 1fr 120px;
+  grid-template-rows: auto 1fr 56px;
+}
+.svc-v3 .svc-title { grid-column: 1 / -1; }
+.svc-v3 .svc-desc { }
+.svc-v3 .svc-color { grid-row: 2 / 3; padding: 0; }
+.svc-v3 .svc-price { grid-column: 1 / -1; }
+
+/* Card Variant 4: top strip color, everything below */
+.svc-v4 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 60px auto 56px;
+}
+.svc-v4 .svc-color { padding: 0; }
+.svc-v4 .svc-empty { background: var(--off-white); padding: 0; }
+.svc-v4 .svc-title { grid-column: 1 / -1; }
+.svc-v4 .svc-price { grid-column: 1 / -1; }
+
+/* Card Variant 5: L-shaped color */
+.svc-v5 {
+  grid-template-columns: 1fr 80px;
+  grid-template-rows: auto 80px 56px;
+}
+.svc-v5 .svc-title { grid-column: 1 / -1; }
+.svc-v5 .svc-desc { }
+.svc-v5 .svc-color { padding: 0; }
+.svc-v5 .svc-price { grid-column: 1 / -1; }
+
+/* Card Variant 6: two-tone accent */
+.svc-v6 {
+  grid-template-columns: 60px 1fr 60px;
+  grid-template-rows: auto 1fr 56px;
+}
+.svc-v6 .svc-color-left { padding: 0; grid-row: 1 / 3; }
+.svc-v6 .svc-title { grid-column: 2 / 3; }
+.svc-v6 .svc-color-right { padding: 0; grid-row: 1 / 2; }
+.svc-v6 .svc-desc { grid-column: 2 / 4; }
+.svc-v6 .svc-price { grid-column: 1 / -1; }
+
+/* Shared card styles */
+.svc-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+.svc-card .svc-subtitle {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 6px;
+}
+.svc-card p {
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.6;
+}
+.svc-card .svc-price {
+  background: var(--black) !important;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0 24px;
+}
+.svc-card .svc-price .price-amount {
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+}
+
+.color-red { background: var(--mondrian-red) !important; }
+.color-yellow { background: var(--mondrian-yellow) !important; }
+.color-blue { background: var(--mondrian-blue) !important; }
+
+/* Hover: one cell shifts color */
+.svc-card:hover .svc-desc { background: var(--off-white); }
+
+/* CTA */
+.cta-strip {
+  display: grid;
+  grid-template-columns: 2fr 4fr 1fr 1fr;
+  grid-template-rows: 140px;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+.cta-strip > * { background: var(--white); padding: 32px; display: flex; align-items: center; }
+.cta-strip-yellow { background: var(--mondrian-yellow) !important; justify-content: center; }
+.cta-strip-yellow span {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.cta-strip-content { justify-content: center; flex-direction: column; }
+.cta-strip-content h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.cta-strip-content a {
+  display: inline-block;
+  background: var(--mondrian-red);
+  color: var(--white);
+  padding: 14px 32px;
+  border: 4px solid var(--black);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.cta-strip-content a:hover { background: var(--black); }
+.cta-strip-red { background: var(--mondrian-red) !important; padding: 0; }
+.cta-strip-blue { background: var(--mondrian-blue) !important; padding: 0; }
+
+/* FOOTER */
+.footer {
+  display: grid;
+  grid-template-columns: 3fr 2fr 1fr 2fr;
+  grid-template-rows: auto auto 32px;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+.footer > * { background: var(--black); color: var(--white); padding: 24px; }
+.footer-brand { grid-row: 1 / 3; }
+.footer-brand h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.footer-brand p { font-size: 0.9rem; color: var(--gray); }
+.footer h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  color: var(--mondrian-yellow);
+}
+.footer p { font-size: 0.85rem; color: var(--light-gray); line-height: 1.8; }
+.footer a { color: var(--white); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+.footer-blue { background: var(--mondrian-blue) !important; grid-row: 1 / 3; padding: 0; }
+.footer-s1 { background: var(--white) !important; padding: 0; }
+.footer-s2 { background: var(--white) !important; color: var(--text-primary); display:flex; align-items:center; padding: 0 24px; font-family:'Space Grotesk',sans-serif; font-size:0.75rem; letter-spacing:0.1em; }
+.footer-s3 { background: var(--mondrian-red) !important; color: var(--white); display:flex; align-items:center; justify-content:center; padding:0; font-family:'Space Grotesk',sans-serif; font-size:0.75rem; font-weight:600; letter-spacing:0.1em; }
+.footer-s4 { background: var(--mondrian-yellow) !important; padding: 0; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav { grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: auto auto; }
+  .nav > *:first-child { grid-column: 1 / -1; }
+  .nav-accent { display: none; }
+  .page-header { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .page-header-red { min-height: 40px; display: none; }
+  .page-header-content { grid-column: 1 / -1; }
+  .page-header-content h1 { font-size: 2.5rem; }
+  .services-row-1, .services-row-2, .services-row-3 { grid-template-columns: 1fr; }
+  .cta-strip { grid-template-columns: 1fr 2fr; grid-template-rows: auto; }
+  .cta-strip-red, .cta-strip-blue { display: none; }
+  .footer { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 32px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-blue { display: none; }
+  .footer-s1, .footer-s4 { display: none; }
+}
+@media (max-width: 480px) {
+  .nav { grid-template-columns: 1fr 1fr; }
+  .page-header { grid-template-columns: 1fr; }
+  .page-header-yellow { display: none; }
+  .page-header-content h1 { font-size: 2rem; }
+  .svc-v1 { grid-template-columns: 60px 1fr; grid-template-rows: 60px 1fr 48px; }
+  .svc-v2 { grid-template-columns: 50px 1fr; }
+  .svc-v3 { grid-template-columns: 1fr 80px; }
+  .svc-v6 { grid-template-columns: 40px 1fr 40px; }
+  .cta-strip { grid-template-columns: 1fr; }
+  .cta-strip-yellow { display: none; }
+  .footer { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="home.html" class="nav-logo">Blok &amp; Borstel</a>
+    <a href="home.html" class="nav-link">Home</a>
+    <a href="services.html" class="nav-link active">Services</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="#" class="nav-link">Book</a>
+    <div class="nav-accent"></div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <div class="page-header-red"></div>
+    <div class="page-header-content">
+      <h1>Services</h1>
+      <p>Every grooming session is a composition. Every dog leaves as a work of geometric art. Below: our complete catalogue of Neo-Plastic treatments.</p>
+    </div>
+    <div class="page-header-yellow">
+      <span>VI</span>
+    </div>
+  </section>
+
+  <div class="divider-a"><div></div><div></div><div></div><div></div></div>
+
+  <!-- ROW 1: Two cards -->
+  <section class="services-row-1">
+    <!-- The Composition in Clean -->
+    <div class="svc-card svc-v1">
+      <div class="svc-color color-red"></div>
+      <div class="svc-title">
+        <div>
+          <div class="svc-subtitle">Essential Wash</div>
+          <h3>The Composition in Clean</h3>
+        </div>
+      </div>
+      <div class="svc-desc">
+        <p>A full bath and restructuring treatment. We strip away chaos—loose fur, dirt, the disorder of the everyday—and reveal the pure geometric form beneath. Includes hypoallergenic shampoo, conditioner, and a towel composition.</p>
+      </div>
+      <div class="svc-price">
+        <span>60 min</span>
+        <span class="price-amount">€ 45</span>
+      </div>
+    </div>
+
+    <!-- Neoplastic Nail Trim -->
+    <div class="svc-card svc-v2">
+      <div class="svc-color color-yellow"></div>
+      <div class="svc-title-desc">
+        <div class="svc-subtitle">Precision Trim</div>
+        <h3>Neoplastic Nail Trim</h3>
+        <p style="margin-top:12px">Each nail cut to perfect right angles. We reject the curve—only vertical and horizontal planes remain. Includes paw pad conditioning and a brief meditation on geometric purity.</p>
+      </div>
+      <div class="svc-price">
+        <span>20 min</span>
+        <span class="price-amount">€ 20</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-b"><div></div><div></div><div></div></div>
+
+  <!-- ROW 2: Three cards -->
+  <section class="services-row-2">
+    <!-- The Boogie Woogie Blowout -->
+    <div class="svc-card svc-v3">
+      <div class="svc-title">
+        <div>
+          <div class="svc-subtitle">Signature Style</div>
+          <h3>The Boogie Woogie Blowout</h3>
+        </div>
+      </div>
+      <div class="svc-desc">
+        <p>Our signature blow-dry: a rhythmic, syncopated styling that channels the energy of Mondrian's Broadway Boogie Woogie. Fur is sculpted into dynamic planes of movement and joy.</p>
+      </div>
+      <div class="svc-color color-blue"></div>
+      <div class="svc-price">
+        <span>45 min</span>
+        <span class="price-amount">€ 60</span>
+      </div>
+    </div>
+
+    <!-- The Schröder House Full Treatment -->
+    <div class="svc-card svc-v4">
+      <div class="svc-color color-red"></div>
+      <div class="svc-empty"></div>
+      <div class="svc-title" style="grid-column: 1/-1;">
+        <div>
+          <div class="svc-subtitle">Deluxe Package</div>
+          <h3>The Schröder House Full Treatment</h3>
+          <p style="margin-top:12px">The complete transformation. Wash, trim, nail work, ear clean, blow-dry, and final composition. Your dog enters as raw material and leaves as architecture—a living Rietveld Schröder House of geometric perfection.</p>
+        </div>
+      </div>
+      <div class="svc-price" style="grid-column: 1/-1;">
+        <span>120 min</span>
+        <span class="price-amount">€ 120</span>
+      </div>
+    </div>
+
+    <!-- Broadway Boogie Brushout -->
+    <div class="svc-card svc-v5">
+      <div class="svc-title" style="grid-column: 1/-1;">
+        <div>
+          <div class="svc-subtitle">De-Shedding</div>
+          <h3>Broadway Boogie Brushout</h3>
+        </div>
+      </div>
+      <div class="svc-desc">
+        <p>Industrial-grade de-shedding using the rhythm method. We remove the superfluous—every loose strand eliminated until only essential form remains.</p>
+      </div>
+      <div class="svc-color color-yellow"></div>
+      <div class="svc-price" style="grid-column: 1/-1;">
+        <span>40 min</span>
+        <span class="price-amount">€ 35</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-c"><div></div><div></div><div></div></div>
+
+  <!-- ROW 3: One wide card -->
+  <section class="services-row-3">
+    <!-- Accent block -->
+    <div style="background:var(--mondrian-blue); display:flex; align-items:center; justify-content:center; padding:40px;">
+      <div style="width:80px; height:100px; position:relative;">
+        <div style="width:50px; height:35px; background:var(--white); position:absolute; top:30px; left:15px;"></div>
+        <div style="width:30px; height:30px; background:var(--white); position:absolute; top:5px; left:25px;"></div>
+        <div style="width:14px; height:20px; background:var(--mondrian-yellow); position:absolute; top:0; left:42px;"></div>
+        <div style="width:5px; height:25px; background:var(--mondrian-red); position:absolute; top:18px; left:5px; transform:rotate(-15deg);"></div>
+        <div style="display:flex; gap:22px; position:absolute; bottom:0; left:14px;">
+          <div style="width:5px; height:25px; background:var(--white);"></div>
+          <div style="width:5px; height:25px; background:var(--white);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vertical-Horizontal Ear Clean -->
+    <div class="svc-card svc-v6">
+      <div class="svc-color-left color-yellow"></div>
+      <div class="svc-title">
+        <div>
+          <div class="svc-subtitle">Aural Harmony</div>
+          <h3>Vertical-Horizontal Ear Clean</h3>
+        </div>
+      </div>
+      <div class="svc-color-right color-red"></div>
+      <div class="svc-desc">
+        <p>We address the ear canal in two planes only: the vertical and the horizontal. Diagonal approaches are rejected as impure. Gentle cleansing solution applied with geometric precision. Includes inspection for compositional irregularities (infections).</p>
+      </div>
+      <div class="svc-price">
+        <span>15 min</span>
+        <span class="price-amount">€ 15</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-strip">
+    <div class="cta-strip-yellow"><span>Book</span></div>
+    <div class="cta-strip-content">
+      <h2>Commission Your Composition</h2>
+      <a href="#">Schedule a Session</a>
+    </div>
+    <div class="cta-strip-red"></div>
+    <div class="cta-strip-blue"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <h3>Blok &amp; Borstel</h3>
+      <p>Dog grooming elevated to Neo-Plastic art.</p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>Monday – Friday: 9:00 – 18:00<br>Saturday: 10:00 – 16:00<br>Sunday: Closed</p>
+    </div>
+    <div class="footer-blue"></div>
+    <div>
+      <h4>Contact</h4>
+      <p><a href="tel:+31205550199">+31 20 555 0199</a><br><a href="mailto:woof@blokborstel.nl">woof@blokborstel.nl</a><br>Keizersgracht 412<br>1016 GC Amsterdam</p>
+    </div>
+    <div class="footer-s1"></div>
+    <div class="footer-s2">© 2026 BLOK & BORSTEL</div>
+    <div class="footer-s3">DE STIJL</div>
+    <div class="footer-s4"></div>
+  </footer>
+
+</div>
+</body>
+</html>
