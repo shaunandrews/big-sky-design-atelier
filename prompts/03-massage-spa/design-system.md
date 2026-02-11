@@ -2,11 +2,11 @@
 
 ## Concept
 
-A spa website with Nordic stark simplicity. Almost monochromatic — shades of gray with a single pale blue accent like winter light on stone. Geometric severity softened only by subtle organic textures. This isn't a luxury spa that pampers — it's a place of serious quiet, where the body is listened to with clinical attention and deep care.
+A spa website with Nordic GEOMETRIC SEVERITY. This is NOT the same as Japanese minimalism — it's colder, harder, more architectural. Think Finnish concrete architecture, Scandinavian brutalism softened just enough by organic stone textures. Grid-locked precision. Clinical cleanliness. The site should feel like a concrete building with perfect proportions where every surface is intentional.
 
-**Mood:** A concrete room with one window. Cold light on warm stone. A glass of still water. The silence between breaths.
+**Mood:** A Nordic bathhouse in raw concrete. Geometric tiles. Cold plunge pool. Steam rising against hard edges. Alvar Aalto meets a Finnish sauna.
 
-**Brand name:** STILLE (Norwegian/Danish for "quiet" / "still")
+**Brand name:** STILLE
 
 ---
 
@@ -14,24 +14,23 @@ A spa website with Nordic stark simplicity. Almost monochromatic — shades of g
 
 ```css
 :root {
-  /* Grays — the full spectrum IS the palette */
-  --white:       #f7f7f6;   /* Primary background — not pure white, hint of warmth */
-  --cloud:       #eeeded;   /* Alternate sections */
-  --fog:         #e0dfdd;   /* Card backgrounds, subtle surfaces */
-  --ash:         #c8c6c3;   /* Borders, dividers */
-  --stone:       #918f8b;   /* Secondary text, metadata */
-  --slate:       #5e5c58;   /* Body text */
-  --charcoal:    #3a3937;   /* Primary text */
-  --dark:        #232221;   /* Maximum emphasis */
+  /* The Gray Spectrum — COOL grays, not warm */
+  --white:       #f4f5f6;   /* Primary background — cool, slightly blue-gray */
+  --silver:      #e8eaec;   /* Alternate sections — visible difference */
+  --concrete:    #d0d3d6;   /* Card backgrounds — like actual concrete */
+  --steel:       #a0a5ab;   /* Borders, structural lines — VISIBLE */
+  --graphite:    #6b7078;   /* Secondary text */
+  --carbon:      #3d4148;   /* Primary text */
+  --obsidian:    #1c1f24;   /* Maximum emphasis — blue-black */
 
-  /* The Accent — one color only */
-  --ice:         #a8bec8;   /* Pale blue — like winter sky reflected in water */
-  --ice-deep:    #7a9bab;   /* Hover/active state — slightly deeper */
-  --ice-faint:   #d4e0e6;   /* Very faint — background tint */
+  /* The Accent */
+  --ice:         #8fb5c8;   /* Pale blue — colder, more saturated than before */
+  --ice-deep:    #5d94ad;   /* Hover/active */
+  --ice-wash:    #d8e6ed;   /* Background tint for sections */
 }
 ```
 
-**Rule:** The site lives in GRAY. Every shade from near-white to near-black. The pale blue (ice) appears sparingly: one heading per page, one CTA, one decorative element. It should feel like discovering a sliver of sky through clouds. Too much blue ruins the monochrome discipline.
+**Rule:** COOL grays only — every gray has a blue undertone, not warm. This immediately differentiates from the cooking workshop's warm earth tones. The blue accent is used more boldly than before — it's the one relief from the gray.
 
 ---
 
@@ -39,166 +38,179 @@ A spa website with Nordic stark simplicity. Almost monochromatic — shades of g
 
 **Google Fonts to load:**
 ```html
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
 ```
 
 | Role | Font | Weight | Style |
 |------|------|--------|-------|
-| **Display / H1** | DM Serif Display | 400 | Normal case, charcoal, 48-56px, natural tracking |
-| **H2 / Section titles** | DM Sans | 300 | Lowercase, letter-spacing: 0.06em, 28px, stone color |
-| **H3 / Card titles** | DM Serif Display | 400 | Normal case, 22px |
-| **Body text** | DM Sans | 300-400 | 16px/1.8, slate color |
-| **Body italic** | DM Sans | 300 italic | Descriptions, sensory language |
-| **Technical** | IBM Plex Mono | 300 | Duration, prices — 13px, stone color |
-| **Navigation** | DM Sans | 400 | Lowercase, letter-spacing: 0.1em, 13px, stone color |
-| **Buttons / CTAs** | DM Sans | 500 | Lowercase, letter-spacing: 0.08em |
+| **Display / H1** | Inter | 600 | UPPERCASE, letter-spacing: 0.12em, carbon, 40-48px |
+| **H2 / Section titles** | Inter | 500 | UPPERCASE, letter-spacing: 0.08em, 20px |
+| **H3 / Card titles** | Inter | 500 | Normal case, 18px |
+| **Body text** | Inter | 300-400 | 15px/1.7, graphite |
+| **Technical** | IBM Plex Mono | 400 | Duration, prices — 13px, steel |
+| **Navigation** | Inter | 500 | UPPERCASE, letter-spacing: 0.12em, 12px |
+| **Buttons / CTAs** | Inter | 500 | UPPERCASE, letter-spacing: 0.1em |
 
-**Typography philosophy:** Light weights create the airy, breathable quality. DM Serif Display for headings adds just enough personality — it's geometric but has subtle humanist curves, like stone that's been worn smooth. Lowercase everywhere except proper nouns.
+**Typography philosophy:** NO SERIFS. All geometric sans-serif (Inter). UPPERCASE headings and navigation — the opposite of SHUN's lowercase delicacy. This creates a clinical, architectural feel. The letter-spacing creates structure and formality.
 
 ---
 
 ## Grid & Layout
 
-- **Max content width:** 1040px, centered
+- **Max content width:** 1200px (WIDER than SHUN's 1080px — more room for grid layouts)
 - **Base unit:** 8px
-- **Section padding:** 100px vertical minimum
-- **Column grid:** Simple — mostly single column (640px) or two equal columns
-- **Symmetry preferred** — This is Nordic, not avant-garde. Centered content, balanced layouts. Calm, not clever.
-- **Vertical rhythm** — Consistent spacing creates the meditative quality. Everything aligns to the baseline.
+- **Section padding:** 80px vertical (LESS than SHUN's 120px — tighter, more disciplined)
+- **Column grid:** STRICT 2, 3, or 4 column grids. Everything aligns. Nothing floats free.
+- **Symmetry is mandatory** — Centered headings, equal-width columns, consistent card sizes. The grid IS the design.
+- **Full-width sections** — Some sections span edge-to-edge with concrete/silver backgrounds. No narrow single-column — that's SHUN's move.
 
 ---
 
 ## Pattern System (CSS)
 
-### 1. Stone Texture (subtle)
+### 1. Concrete Texture
 ```css
-.texture-stone {
-  background-color: var(--cloud);
-  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+.texture-concrete {
+  background-color: var(--silver);
+  background-image: 
+    radial-gradient(ellipse at 20% 50%, rgba(0,0,0,0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(0,0,0,0.02) 0%, transparent 50%);
 }
 ```
-**Use for:** Alternate section backgrounds. Must be BARELY visible — a texture you feel more than see.
+**Use for:** Alternate section backgrounds. Subtle but VISIBLE — more present than SHUN's washi texture.
 
-### 2. Thin Rule
+### 2. Structural Border
 ```css
-.divider {
-  width: 48px;
-  height: 1px;
-  background: var(--ash);
-  margin: 0 auto;
+.border-structural {
+  border: 2px solid var(--steel);
 }
 ```
-**Use for:** Section separators. Short, centered, quiet.
+**Use for:** Cards, containers. 2px, not 1px — visible structure. These borders are load-bearing.
 
-### 3. Ice Accent Line
+### 3. Grid Line Divider
 ```css
-.accent-ice {
-  width: 32px;
+.divider-grid {
+  width: 100%;
   height: 2px;
-  background: var(--ice);
-  margin: 0 auto;
+  background: var(--steel);
 }
 ```
-**Use for:** Sparingly — below the page title, above the main CTA. The one moment of color.
+**Use for:** Full-width horizontal dividers between sections. Not short centered rules (that's SHUN) — these span the full content width like architectural lines.
 
-### 4. Soft Border
+### 4. Ice Accent Block
 ```css
-.border-soft {
-  border: 1px solid var(--ash);
+.accent-block {
+  background: var(--ice-wash);
+  border-left: 4px solid var(--ice);
+  padding: 24px 32px;
 }
 ```
-**Use for:** Cards, form inputs. Barely there. The border should almost disappear.
+**Use for:** Callout blocks, featured content, pull quotes. The ice blue used as a structural element, not a thin line.
+
+### 5. Geometric Tile Pattern
+```css
+.pattern-tile {
+  background-image: 
+    linear-gradient(var(--steel) 1px, transparent 1px),
+    linear-gradient(90deg, var(--steel) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+```
+**Use for:** Background texture on hero or featured sections. A visible grid — like bathroom tiles in a Nordic spa.
 
 ---
 
 ## Component Vocabulary
 
 ### Navigation
-- Fixed top, white background, 1px ash border-bottom
-- "Stille" left in DM Serif Display 400, charcoal
-- Links right in DM Sans 400, lowercase, stone color
-- Hover: color → charcoal (subtle)
-- Active: tiny ice-colored dot below the link (4px circle)
-- Extremely minimal — almost not there
+- Fixed top, white (#f4f5f6) background
+- 2px steel border-bottom (not 1px — structural)
+- "STILLE" left in Inter 600 UPPERCASE, letter-spacing 0.15em, obsidian
+- Links right in Inter 500 UPPERCASE, 12px, graphite
+- Hover: color → obsidian, 2px ice underline appears
+- Active: ice underline stays
+- The nav should feel like an architectural header bar — rigid, precise
 
 ### Hero Section
-- ~80vh, white background
-- DM Serif Display heading, charcoal, 48-56px
-- One line of DM Sans 300 body text below
-- Ice accent line (32px) between heading and body
-- Generous white space — the hero is mostly empty
-- CTA below the fold
+- ~70vh, ice-wash background (#d8e6ed) — NOT white (differ from SHUN)
+- Geometric tile pattern overlay at very low opacity
+- UPPERCASE heading in Inter 600, 48px, obsidian
+- Body text in Inter 300, graphite
+- Full-width grid line divider below the hero
+- CTA inside the hero (NOT below the fold — differ from SHUN)
 
 ### Service Cards
-- Cloud or fog background
-- 1px ash border
-- Service name in DM Serif Display
-- Duration + price in IBM Plex Mono 300
-- Brief sensory description in DM Sans 300 italic
-- Hover: border → ice, very subtle
-- Generous padding (32-40px)
-- All cards same size — uniformity IS the design
+- Concrete (#d0d3d6) background
+- 2px steel border (VISIBLE)
+- Service name in Inter 500
+- Duration + price in IBM Plex Mono 400
+- Description in Inter 300
+- UNIFORM grid — 2 or 3 columns, all cards exactly the same size
+- Hover: border → ice, background → ice-wash
+- Tight padding (24px) — less airy than SHUN
 
 ### Buttons
-- **Primary:** Charcoal bg, white text, DM Sans 500 lowercase
-- **Secondary:** Transparent, 1px charcoal border, charcoal text
-- **Ice accent:** ice bg, dark text — use ONCE per page maximum
-- **Hover:** Subtle opacity change or slight color shift. No dramatic flips.
-- Slim, refined. Padding: 14px 32px. No border-radius.
+- **Primary:** Obsidian bg, white text, Inter 500 UPPERCASE
+- **Ice accent:** ice bg, obsidian text — for the main CTA
+- **Secondary:** Transparent, 2px steel border, carbon text
+- **Hover:** Background shifts darker/lighter. Clean transitions.
+- Square corners. No radius. Padding: 14px 36px.
 
 ### Section Dividers
-- Short centered rule (48px, 1px, ash) with generous vertical space around it
-- OR just white space (100px gap)
-- Minimal. Quiet.
+- Full-width 2px steel line (NOT short centered rules)
+- OR a full-width silver/concrete background band
+- The dividers create ARCHITECTURAL STRUCTURE, not gentle breathing room
 
 ### Footer
-- Cloud background (not dark — stay monochrome and light)
-- 1px ash border-top
-- Centered content: address, hours (IBM Plex Mono), email, phone
-- Everything in stone color, small type (13px)
-- "Stille" in DM Serif Display as quiet sign-off
-- Ice accent line above the brand name
+- Obsidian (#1c1f24) background — DARK (differs from SHUN's light footer)
+- Ice-colored links
+- White text
+- Inter UPPERCASE for headings
+- IBM Plex Mono for hours/address
+- The footer grounds the page like a foundation slab
 
 ---
 
 ## Provocative Design Moves
 
-1. **Radical monochrome discipline** — An entire website in shades of gray. The pale blue appears maybe 5 times across all pages. This restraint IS the provocation.
-2. **Sensory language instead of features** — Services described by how they FEEL, not what they are: "the slow unwinding of held tension" instead of "60-minute Swedish massage."
-3. **Extreme uniformity** — All cards the same size. All sections the same padding. All rules the same width. The consistency creates a meditative rhythm.
-4. **The near-invisible** — Borders at 1px in ash that almost disappear. Textures at 3% opacity. Type weights at 300. Everything is as light as possible while still existing.
-5. **Single-column narrowness** — Body content in a 640px column within a 1040px container. The flanking gray space creates a corridor of calm.
-6. **No imagery metaphors** — No stones, no water, no candles, no hands. Just typography, space, and the occasional ice-blue line. The absence suggests more than imagery could.
+1. **All geometric sans-serif, all uppercase headings** — Zero serifs anywhere. Every heading is UPPERCASE Inter with wide letter-spacing. Clinical. Architectural. The opposite of SHUN's delicate lowercase Cormorant.
+2. **Cool blue-gray monochrome** — Every gray has a blue undertone. This immediately reads as "cold Nordic" vs SHUN's warm earth tones.
+3. **Visible structural borders** — 2px steel borders that create visual weight. Cards feel like concrete panels, not paper.
+4. **Ice-wash hero background** — The hero is NOT white — it's a pale blue wash. Immediately different from SHUN's white void.
+5. **Full-width dividers** — Architectural lines spanning the full content width, creating a blueprint/schematic feel.
+6. **Dark footer** — A heavy obsidian footer anchors the page. SHUN has a light footer — this is the opposite.
+7. **Tight grid, wider layout** — Content fills the 1200px width in strict columns. No narrow single-column. The grid density creates a feeling of precision.
+8. **Geometric tile texture** — Visible grid pattern on sections, evoking Nordic bathhouse tiles.
 
 ---
 
 ## Page Assignments
 
 ### Page 1: Home
-The quietest welcome. Hero with the brand philosophy. Featured services (3 cards). A practitioner introduction. Ice accent line as the single color moment.
+Ice-wash hero with tile texture. UPPERCASE brand statement. Featured services in a strict 3-column grid. Practitioner preview. Dark footer.
 
 ### Page 2: Services
-All massage modalities and treatments. Uniform cards with sensory descriptions. Organized by category (massage, facials, body treatments). Duration and price in monospace.
+All modalities in uniform 3-column grid on concrete backgrounds. Categories separated by full-width steel dividers. Clinical precision.
 
 ### Page 3: Practitioners
-2-3 therapist profiles. Name, specialties, training background, personal approach. Each profile is a quiet essay — no bullet points.
+2-3 profiles in a wide 2-column layout (not narrow essays). Photo placeholder blocks. Training and specialties in structured format, not prose.
 
 ### Page 4: Pricing & Packages
-Clear pricing table. Membership options. Series discounts. IBM Plex Mono for all numbers. Clean, functional, no decoration.
+Grid-based pricing table. Membership cards in 3 columns. Steel horizontal rules. All numbers in IBM Plex Mono.
 
 ### Page 5: Book Now
-Scheduling interface. Practitioner selection, service selection, date/time. Minimal form with soft borders. Ice-colored submit button (the one moment of color).
+Structured form with 2px borders on inputs. Practitioner and service selection as grid of options. Ice accent submit button.
 
 ### Page 6: Contact
-Location, hours, cancellation policy, questions. Minimal form. Abstract location representation. Everything whisper-quiet.
+Two-column grid. Form left, details right. Dark contact bar. Geometric location block.
 
 ---
 
 ## Technical Rules
 
 - Self-contained HTML with embedded `<style>`
-- Google Fonts CDN (DM Sans, DM Serif Display, IBM Plex Mono)
-- CSS-only interactions (hover, focus)
+- Google Fonts CDN (Inter, IBM Plex Mono) — NO SERIFS
+- CSS-only interactions
 - No external images — CSS textures and minimal SVG only
-- Desktop-first, responsive breakpoints at 960px and 640px
-- **If it doesn't need to be there, remove it.**
+- Desktop-first, responsive at 960px and 640px
+- **Everything on a grid. Everything aligned. Everything structural.**

@@ -3,257 +3,423 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>practitioners — stille</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300&display=swap" rel="stylesheet">
+<title>Practitioners — STILLE</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --white: #f7f7f6;
-  --cloud: #eeeded;
-  --fog: #e0dfdd;
-  --ash: #c8c6c3;
-  --stone: #918f8b;
-  --slate: #5e5c58;
-  --charcoal: #3a3937;
-  --dark: #232221;
-  --ice: #a8bec8;
-  --ice-deep: #7a9bab;
-  --ice-faint: #d4e0e6;
+  --white: #f4f5f6;
+  --silver: #e8eaec;
+  --concrete: #d0d3d6;
+  --steel: #a0a5ab;
+  --graphite: #6b7078;
+  --carbon: #3d4148;
+  --obsidian: #1c1f24;
+  --ice: #8fb5c8;
+  --ice-deep: #5d94ad;
+  --ice-wash: #d8e6ed;
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 300;
-  font-size: 16px;
-  line-height: 1.8;
-  color: var(--slate);
+  font-family: 'Inter', sans-serif;
   background: var(--white);
+  color: var(--carbon);
   -webkit-font-smoothing: antialiased;
 }
 
 /* NAV */
 nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   background: var(--white);
-  border-bottom: 1px solid var(--ash);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 40px;
-  height: 64px;
+  border-bottom: 2px solid var(--steel);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 64px;
+}
+.nav-brand {
+  font-weight: 600; font-size: 18px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--obsidian); text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-weight: 500; font-size: 12px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--graphite); text-decoration: none;
+  position: relative; padding-bottom: 4px;
+}
+.nav-links a:hover { color: var(--obsidian); }
+.nav-links a:hover::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: var(--ice);
+}
+.nav-links a.active { color: var(--obsidian); }
+.nav-links a.active::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: var(--ice);
 }
 
-nav .brand {
-  font-family: 'DM Serif Display', serif;
-  font-size: 20px;
-  color: var(--charcoal);
-  text-decoration: none;
-}
+/* LAYOUT */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+.divider { width: 100%; height: 2px; background: var(--steel); }
 
-nav .links {
-  display: flex;
-  gap: 32px;
-}
-
-nav .links a {
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 400;
-  font-size: 13px;
-  letter-spacing: 0.1em;
-  text-transform: lowercase;
-  color: var(--stone);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-nav .links a:hover { color: var(--charcoal); }
-nav .links a.active { color: var(--charcoal); }
-
-/* HEADER */
+/* PAGE HEADER */
 .page-header {
-  padding: 160px 40px 100px;
-  text-align: center;
+  padding: 144px 0 64px;
+  background: var(--ice-wash);
+  background-image:
+    linear-gradient(var(--steel) 1px, transparent 1px),
+    linear-gradient(90deg, var(--steel) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center;
+  background-blend-mode: overlay;
 }
-
+.page-header .container { position: relative; }
 .page-header h1 {
-  font-family: 'DM Serif Display', serif;
-  font-weight: 400;
-  font-size: 52px;
-  color: var(--charcoal);
-  margin-bottom: 24px;
+  font-weight: 600; font-size: 48px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--obsidian); margin-bottom: 16px;
+}
+.page-header p {
+  font-weight: 300; font-size: 15px; line-height: 1.7;
+  color: var(--graphite); max-width: 560px;
 }
 
-.accent-ice {
-  width: 32px;
-  height: 2px;
-  background: var(--ice);
-  margin: 0 auto 24px;
+/* PRACTITIONER ROW */
+.practitioners { padding: 80px 0 0; }
+
+.practitioner-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  padding: 64px 0;
 }
 
-.page-header .subtitle {
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 300;
-  font-size: 16px;
-  color: var(--stone);
-  letter-spacing: 0.04em;
+.practitioner-row + .practitioner-row {
+  border-top: 2px solid var(--steel);
 }
 
-/* PROFILES */
-.profiles {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 0 24px 120px;
-}
+/* Left column: identity */
+.practitioner-identity {}
 
-.profile {
-  padding: 80px 0;
-}
-
-.profile + .profile {
-  border-top: 1px solid var(--ash);
-}
-
-.profile-name {
-  font-family: 'DM Serif Display', serif;
-  font-weight: 400;
-  font-size: 22px;
-  color: var(--charcoal);
+.practitioner-name {
+  font-weight: 600; font-size: 36px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--obsidian);
   margin-bottom: 8px;
 }
 
-.profile-meta {
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 300;
-  font-size: 13px;
-  color: var(--stone);
-  letter-spacing: 0.06em;
-  text-transform: lowercase;
-  margin-bottom: 32px;
-}
-
-.profile-text {
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 300;
-  font-size: 16px;
-  line-height: 1.8;
-  color: var(--slate);
-  margin-bottom: 32px;
-}
-
-.profile-specialties {
+.practitioner-title {
   font-family: 'IBM Plex Mono', monospace;
-  font-weight: 300;
-  font-size: 13px;
-  color: var(--stone);
-  letter-spacing: 0.02em;
+  font-weight: 400; font-size: 13px; color: var(--steel);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  margin-bottom: 32px;
 }
+
+.practitioner-photo {
+  width: 100%; aspect-ratio: 4/3;
+  background: var(--concrete);
+  border: 2px solid var(--steel);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 32px;
+}
+.practitioner-photo span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px; color: var(--steel); letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.specialties-label {
+  font-weight: 500; font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--graphite); margin-bottom: 12px;
+}
+
+.specialties-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+.specialty-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px; font-weight: 400; color: var(--carbon);
+  background: var(--silver);
+  border: 1px solid var(--steel);
+  padding: 8px 12px;
+}
+
+/* Right column: bio + credentials */
+.practitioner-details { padding-top: 8px; }
+
+.practitioner-bio {
+  font-weight: 300; font-size: 15px; line-height: 1.7;
+  color: var(--graphite); margin-bottom: 32px;
+}
+
+.credentials-label {
+  font-weight: 500; font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--graphite); margin-bottom: 12px;
+}
+
+.credentials-list {
+  list-style: none; margin-bottom: 32px;
+}
+.credentials-list li {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px; color: var(--carbon);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--silver);
+}
+.credentials-list li:last-child { border-bottom: none; }
+
+.approach-block {
+  background: var(--ice-wash);
+  border-left: 4px solid var(--ice);
+  padding: 24px 32px;
+}
+.approach-block .approach-label {
+  font-weight: 500; font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--graphite); margin-bottom: 8px;
+}
+.approach-block p {
+  font-weight: 300; font-size: 14px; line-height: 1.7; color: var(--carbon);
+}
+
+.practitioner-cta {
+  display: inline-block; margin-top: 32px;
+  padding: 14px 36px;
+  background: var(--obsidian); color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-weight: 500; font-size: 13px; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+  border: none; cursor: pointer;
+}
+.practitioner-cta:hover { background: var(--carbon); }
+
+/* CTA SECTION */
+.cta-section {
+  padding: 80px 0;
+  background: var(--silver);
+  text-align: center;
+}
+.cta-section h2 {
+  font-weight: 500; font-size: 20px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--obsidian); margin-bottom: 16px;
+}
+.cta-section p {
+  font-weight: 300; font-size: 15px; color: var(--graphite);
+  margin-bottom: 32px;
+}
+.cta-section a {
+  display: inline-block; padding: 14px 48px;
+  background: var(--ice); color: var(--obsidian);
+  font-weight: 500; font-size: 13px; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+}
+.cta-section a:hover { background: var(--ice-deep); color: var(--white); }
 
 /* FOOTER */
 footer {
-  background: var(--cloud);
-  border-top: 1px solid var(--ash);
-  padding: 80px 40px;
-  text-align: center;
+  background: var(--obsidian); padding: 64px 0 32px;
 }
-
-footer .footer-accent {
-  width: 32px;
-  height: 2px;
-  background: var(--ice);
-  margin: 0 auto 24px;
+.footer-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px;
+  margin-bottom: 48px;
 }
-
-footer .footer-brand {
-  font-family: 'DM Serif Display', serif;
-  font-size: 18px;
-  color: var(--charcoal);
-  margin-bottom: 32px;
+.footer-col h3 {
+  font-weight: 500; font-size: 12px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--white); margin-bottom: 16px;
 }
-
-footer .footer-info {
+.footer-col p, .footer-col a {
   font-family: 'IBM Plex Mono', monospace;
-  font-weight: 300;
-  font-size: 13px;
-  color: var(--stone);
-  line-height: 2;
-}
-
-footer .footer-info a {
-  color: var(--stone);
+  font-size: 13px; line-height: 1.8; color: var(--ice);
   text-decoration: none;
 }
-
-footer .footer-info a:hover { color: var(--charcoal); }
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  border-top: 1px solid var(--carbon);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-bottom span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px; color: var(--graphite);
+}
 
 /* RESPONSIVE */
+@media (max-width: 960px) {
+  .container { padding: 0 32px; }
+  nav { padding: 0 32px; }
+  .practitioner-row { grid-template-columns: 1fr; gap: 32px; }
+  .practitioner-name { font-size: 28px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 640px) {
-  nav { padding: 0 24px; }
-  nav .links { gap: 20px; }
-  nav .links a { font-size: 12px; }
-  .page-header { padding: 140px 24px 80px; }
-  .page-header h1 { font-size: 36px; }
-  .profiles { padding: 0 20px 80px; }
-  .profile { padding: 60px 0; }
+  .container { padding: 0 20px; }
+  nav { padding: 0 20px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 11px; }
+  .page-header h1 { font-size: 32px; }
+  .practitioner-name { font-size: 24px; }
+  .specialties-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
 
 <nav>
-  <a href="index.html" class="brand">Stille</a>
-  <div class="links">
-    <a href="index.html">home</a>
-    <a href="services.html">services</a>
-    <a href="practitioners.html" class="active">practitioners</a>
-    <a href="pricing.html">pricing</a>
-    <a href="book.html">book</a>
-    <a href="contact.html">contact</a>
+  <a href="#" class="nav-brand">STILLE</a>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Services</a>
+    <a href="#" class="active">Practitioners</a>
+    <a href="#">Pricing</a>
+    <a href="#">Book Now</a>
+    <a href="#">Contact</a>
   </div>
 </nav>
 
-<header class="page-header">
-  <h1>practitioners</h1>
-  <div class="accent-ice"></div>
-  <p class="subtitle">hands trained to listen</p>
-</header>
+<section class="page-header">
+  <div class="container">
+    <h1>PRACTITIONERS</h1>
+    <p>Our therapists bring disciplined training and years of clinical experience to every session. Each practitioner holds advanced certifications and a deep commitment to therapeutic precision.</p>
+  </div>
+</section>
+<div class="divider"></div>
 
-<section class="profiles">
+<section class="practitioners">
+  <div class="container">
 
-  <article class="profile">
-    <h2 class="profile-name">Ingrid Solberg</h2>
-    <p class="profile-meta">lead therapist · 12 years</p>
-    <p class="profile-text">Ingrid trained in Oslo before studying traditional Thai bodywork in Chiang Mai. Her approach blends Scandinavian precision with Eastern flow — technical knowledge guided by intuition. She specializes in deep tissue and chronic pain management, and believes that lasting change happens slowly, session by session.</p>
-    <p class="profile-specialties">deep tissue · thai · chronic pain · injury recovery</p>
-  </article>
+    <!-- INGRID SOLBERG -->
+    <div class="practitioner-row">
+      <div class="practitioner-identity">
+        <h2 class="practitioner-name">INGRID SOLBERG</h2>
+        <div class="practitioner-title">Lead Therapist · 14 Years Practice</div>
+        <div class="practitioner-photo"><span>Portrait</span></div>
+        <div class="specialties-label">Specialties</div>
+        <div class="specialties-grid">
+          <div class="specialty-tag">Deep Tissue</div>
+          <div class="specialty-tag">Myofascial Release</div>
+          <div class="specialty-tag">Swedish Massage</div>
+          <div class="specialty-tag">Trigger Point</div>
+          <div class="specialty-tag">Sports Recovery</div>
+          <div class="specialty-tag">Prenatal</div>
+        </div>
+      </div>
+      <div class="practitioner-details">
+        <p class="practitioner-bio">Ingrid trained at the Norwegian School of Sport Sciences in Oslo before completing advanced myofascial certification in Stockholm. Her approach combines Scandinavian deep tissue traditions with modern clinical understanding of fascial anatomy. She works with athletes, chronic pain patients, and anyone seeking structural realignment through disciplined therapeutic touch.</p>
+        <div class="credentials-label">Credentials</div>
+        <ul class="credentials-list">
+          <li>BSc Massage Therapy — Norwegian School of Sport Sciences</li>
+          <li>Advanced Myofascial Release — Karolinska Institute, Stockholm</li>
+          <li>Certified Sports Massage Therapist (CSMT)</li>
+          <li>Licensed Massage Therapist, MT-4821</li>
+        </ul>
+        <div class="approach-block">
+          <div class="approach-label">Approach</div>
+          <p>Structural integration through progressive deep tissue work. Each session builds on the last — addressing compensatory patterns, not just symptoms. Precision over pressure.</p>
+        </div>
+        <a href="#" class="practitioner-cta">Book with Ingrid</a>
+      </div>
+    </div>
 
-  <article class="profile">
-    <h2 class="profile-name">Marcus Lindqvist</h2>
-    <p class="profile-meta">therapist · 8 years</p>
-    <p class="profile-text">Marcus came to bodywork through competitive swimming — years of understanding what the body can endure, and what it needs to recover. His Swedish and sports massage reflects this: thorough, methodical, deeply attuned to the athlete's body.</p>
-    <p class="profile-specialties">swedish · sports recovery · prenatal</p>
-  </article>
+    <!-- MARCUS LINDQVIST -->
+    <div class="practitioner-row">
+      <div class="practitioner-identity">
+        <h2 class="practitioner-name">MARCUS LINDQVIST</h2>
+        <div class="practitioner-title">Senior Therapist · 11 Years Practice</div>
+        <div class="practitioner-photo"><span>Portrait</span></div>
+        <div class="specialties-label">Specialties</div>
+        <div class="specialties-grid">
+          <div class="specialty-tag">Hot Stone</div>
+          <div class="specialty-tag">Aromatherapy</div>
+          <div class="specialty-tag">Lymphatic Drainage</div>
+          <div class="specialty-tag">Swedish Massage</div>
+          <div class="specialty-tag">Reflexology</div>
+          <div class="specialty-tag">Craniosacral</div>
+        </div>
+      </div>
+      <div class="practitioner-details">
+        <p class="practitioner-bio">Marcus studied therapeutic massage at the University of Helsinki and later specialized in thermal stone therapy in Reykjavík. His practice emphasizes the interplay between heat, pressure, and the autonomic nervous system. Known for his meticulous attention to lymphatic pathways, he creates sessions that are both deeply relaxing and clinically effective.</p>
+        <div class="credentials-label">Credentials</div>
+        <ul class="credentials-list">
+          <li>MSc Complementary Therapies — University of Helsinki</li>
+          <li>Thermal Stone Therapy Certification — Reykjavík Wellness Institute</li>
+          <li>Manual Lymphatic Drainage (MLD) Certified</li>
+          <li>Licensed Massage Therapist, MT-5937</li>
+        </ul>
+        <div class="approach-block">
+          <div class="approach-label">Approach</div>
+          <p>Thermal gradient therapy — using heated basalt and cooled marble to guide the nervous system between activation and rest. Each session is calibrated to the client's autonomic state.</p>
+        </div>
+        <a href="#" class="practitioner-cta">Book with Marcus</a>
+      </div>
+    </div>
 
-  <article class="profile">
-    <h2 class="profile-name">Ava Nkomo</h2>
-    <p class="profile-meta">therapist · 5 years</p>
-    <p class="profile-text">Ava's practice centers on presence. She trained at the Swedish Institute in New York, then spent time studying craniosacral therapy. Her sessions are unhurried, each movement intentional. Clients describe her work as deeply calming.</p>
-    <p class="profile-specialties">swedish · hot stone · craniosacral · facials</p>
-  </article>
+    <!-- AVA NKOMO -->
+    <div class="practitioner-row">
+      <div class="practitioner-identity">
+        <h2 class="practitioner-name">AVA NKOMO</h2>
+        <div class="practitioner-title">Therapist · 8 Years Practice</div>
+        <div class="practitioner-photo"><span>Portrait</span></div>
+        <div class="specialties-label">Specialties</div>
+        <div class="specialties-grid">
+          <div class="specialty-tag">Thai Massage</div>
+          <div class="specialty-tag">Stretching Therapy</div>
+          <div class="specialty-tag">Energy Work</div>
+          <div class="specialty-tag">Cupping</div>
+          <div class="specialty-tag">Deep Tissue</div>
+          <div class="specialty-tag">Breathwork</div>
+        </div>
+      </div>
+      <div class="practitioner-details">
+        <p class="practitioner-bio">Ava began her training in Cape Town before spending three years studying traditional Thai massage in Chiang Mai. Her work bridges Eastern movement-based therapy with Western anatomical precision. She specializes in active stretching techniques and fascial mobilization, creating sessions that leave clients feeling both longer and more grounded.</p>
+        <div class="credentials-label">Credentials</div>
+        <ul class="credentials-list">
+          <li>Diploma in Therapeutic Massage — Cape Town School of Massage</li>
+          <li>Traditional Thai Massage — Old Medicine Hospital, Chiang Mai</li>
+          <li>Advanced Cupping Therapy Certification</li>
+          <li>Licensed Massage Therapist, MT-7204</li>
+        </ul>
+        <div class="approach-block">
+          <div class="approach-label">Approach</div>
+          <p>Movement as medicine. Guided stretching, rhythmic compression, and breathwork integration. Sessions are dynamic — the body is never passive. Mobility is the outcome, not just relaxation.</p>
+        </div>
+        <a href="#" class="practitioner-cta">Book with Ava</a>
+      </div>
+    </div>
 
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>BEGIN YOUR PRACTICE</h2>
+    <p>Select your therapist and modality. Every session is built on clinical precision.</p>
+    <a href="#">Book a Session</a>
+  </div>
 </section>
 
 <footer>
-  <div class="footer-accent"></div>
-  <div class="footer-brand">Stille</div>
-  <div class="footer-info">
-    <p>412 stone street, suite 2b</p>
-    <p>monday – saturday · 9:00 – 20:00</p>
-    <p><a href="mailto:hello@stille.co">hello@stille.co</a> · (206) 555-0140</p>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>STILLE</h3>
+        <p>Nordic therapeutic bodywork.<br>Precision. Structure. Stillness.</p>
+      </div>
+      <div class="footer-col">
+        <h3>HOURS</h3>
+        <p>Mon – Fri: 07:00 – 21:00<br>Sat – Sun: 09:00 – 18:00</p>
+      </div>
+      <div class="footer-col">
+        <h3>CONTACT</h3>
+        <p>
+          <a href="#">hello@stille.com</a><br>
+          <a href="#">+1 (406) 555-0192</a><br>
+          412 Granite Avenue, Bozeman MT
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 STILLE</span>
+      <span>All rights reserved</span>
+    </div>
   </div>
 </footer>
 
