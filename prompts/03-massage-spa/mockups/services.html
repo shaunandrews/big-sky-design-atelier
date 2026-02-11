@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>stille — services</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #f7f7f6;
+  --cloud: #eeeded;
+  --fog: #e0dfdd;
+  --ash: #c8c6c3;
+  --stone: #918f8b;
+  --slate: #5e5c58;
+  --charcoal: #3a3937;
+  --dark: #232221;
+  --ice: #a8bec8;
+  --ice-deep: #7a9bab;
+  --ice-faint: #d4e0e6;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--slate);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--ash);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 64px;
+}
+
+.nav-brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+  color: var(--stone);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--charcoal); }
+
+/* PAGE HEADER */
+.page-header {
+  padding-top: 164px;
+  padding-bottom: 80px;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  font-size: 48px;
+  color: var(--charcoal);
+  margin-bottom: 24px;
+}
+
+.accent-ice {
+  width: 32px;
+  height: 2px;
+  background: var(--ice);
+  margin: 0 auto 24px;
+}
+
+.page-header p {
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--stone);
+}
+
+/* SECTIONS */
+.service-section {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 40px 80px;
+}
+
+.section-heading {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--stone);
+  margin-bottom: 32px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background: var(--cloud);
+  border: 1px solid var(--ash);
+  padding: 36px;
+  transition: border-color 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card:hover { border-color: var(--ice); }
+
+.service-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--charcoal);
+  margin-bottom: 12px;
+}
+
+.service-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--stone);
+  margin-bottom: 16px;
+}
+
+.service-card .desc {
+  font-weight: 300;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--slate);
+  line-height: 1.7;
+  margin-top: auto;
+}
+
+/* CTA */
+.cta-section {
+  padding: 60px 40px 100px;
+  text-align: center;
+}
+
+.btn-ice {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  background: var(--ice);
+  color: var(--dark);
+  padding: 14px 32px;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.btn-ice:hover { background: var(--ice-deep); }
+
+/* FOOTER */
+footer {
+  background: var(--cloud);
+  border-top: 1px solid var(--ash);
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.footer-info {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--stone);
+  line-height: 2;
+  margin-bottom: 48px;
+}
+
+.footer-info a {
+  color: var(--stone);
+  text-decoration: none;
+}
+
+.footer-info a:hover { color: var(--charcoal); }
+
+.footer-accent {
+  width: 32px;
+  height: 2px;
+  background: var(--ice);
+  margin: 0 auto 20px;
+}
+
+.footer-brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  color: var(--charcoal);
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  nav { padding: 0 24px; }
+  .nav-links { gap: 20px; }
+  .page-header h1 { font-size: 36px; }
+  .page-header { padding-top: 120px; padding-bottom: 60px; }
+  .service-section { padding: 0 24px 60px; }
+  .services-grid { grid-template-columns: 1fr; }
+  footer { padding: 60px 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="nav-brand">Stille</a>
+  <ul class="nav-links">
+    <li><a href="home.html">home</a></li>
+    <li><a href="services.html">services</a></li>
+    <li><a href="#">practitioners</a></li>
+    <li><a href="#">book</a></li>
+    <li><a href="#">contact</a></li>
+  </ul>
+</nav>
+
+<section class="page-header">
+  <h1>services</h1>
+  <div class="accent-ice"></div>
+  <p>each session begins with listening</p>
+</section>
+
+<!-- MASSAGE -->
+<section class="service-section">
+  <h2 class="section-heading">massage</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>swedish massage</h3>
+      <div class="service-meta">60/90 min · $110/$155</div>
+      <p class="desc">Long, fluid strokes. The foundation.</p>
+    </div>
+    <div class="service-card">
+      <h3>deep tissue</h3>
+      <div class="service-meta">60/90 min · $125/$170</div>
+      <p class="desc">Focused pressure for chronic tension and recovery.</p>
+    </div>
+    <div class="service-card">
+      <h3>thai massage</h3>
+      <div class="service-meta">75 min · $135</div>
+      <p class="desc">Assisted stretching and compression. No oil. Clothed.</p>
+    </div>
+    <div class="service-card">
+      <h3>hot stone</h3>
+      <div class="service-meta">75 min · $130</div>
+      <p class="desc">Heated basalt stones placed along energy lines.</p>
+    </div>
+    <div class="service-card">
+      <h3>prenatal</h3>
+      <div class="service-meta">60 min · $120</div>
+      <p class="desc">Gentle support through the changes of pregnancy.</p>
+    </div>
+    <div class="service-card">
+      <h3>sports recovery</h3>
+      <div class="service-meta">60 min · $130</div>
+      <p class="desc">Targeted work for athletes and active bodies.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FACIALS -->
+<section class="service-section">
+  <h2 class="section-heading">facials</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>classic facial</h3>
+      <div class="service-meta">60 min · $95</div>
+      <p class="desc">Cleanse, exfoliate, nourish. The essentials.</p>
+    </div>
+    <div class="service-card">
+      <h3>deep cleansing</h3>
+      <div class="service-meta">75 min · $120</div>
+      <p class="desc">Extraction and renewal for congested skin.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BODY TREATMENTS -->
+<section class="service-section">
+  <h2 class="section-heading">body treatments</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>body scrub</h3>
+      <div class="service-meta">45 min · $85</div>
+      <p class="desc">Salt or sugar. Skin renewed.</p>
+    </div>
+    <div class="service-card">
+      <h3>wrap</h3>
+      <div class="service-meta">60 min · $100</div>
+      <p class="desc">Detoxifying seaweed or nourishing shea.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <a href="#" class="btn-ice">book now</a>
+</section>
+
+<footer>
+  <div class="footer-info">
+    47 Birchwood Lane, Suite 2, Oslo District<br>
+    Tuesday – Saturday · 9:00 – 19:00<br>
+    <a href="mailto:hello@stille.co">hello@stille.co</a>
+  </div>
+  <div class="footer-accent"></div>
+  <div class="footer-brand">Stille</div>
+</footer>
+
+</body>
+</html>

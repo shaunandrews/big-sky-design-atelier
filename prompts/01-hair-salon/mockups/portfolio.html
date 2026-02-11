@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE WORK — CHOP SHOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --electric: #0055ff;
+  --electric-dim: #0044cc;
+}
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  background: var(--black);
+  color: var(--white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  border-bottom: 4px solid var(--black);
+}
+.nav-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-links a:hover { color: var(--electric); }
+
+/* HEADER */
+.hero {
+  background: var(--white);
+  padding: 80px 40px 40px;
+}
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(72px, 15vw, 180px);
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+  color: var(--black);
+}
+.hero-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  margin-top: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--black);
+}
+
+/* GALLERY GRID */
+.gallery {
+  padding: 40px 40px 80px;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0px;
+}
+
+.work-card {
+  border: 4px solid var(--black);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  transition: none;
+}
+.work-card:hover {
+  border-color: var(--electric);
+  transform: rotate(-1deg);
+  z-index: 10;
+}
+
+/* Card backgrounds */
+.card-black { background: var(--black); color: var(--white); }
+.card-white { background: var(--white); color: var(--black); }
+.card-blue { background: var(--electric); color: var(--black); }
+.card-blue .card-number { color: var(--black); opacity: 0.3; }
+
+/* Sizes */
+.card-tall { grid-row: span 2; min-height: 400px; }
+.card-wide { grid-column: span 2; }
+.card-reg { min-height: 220px; }
+.card-big { grid-column: span 2; grid-row: span 2; min-height: 400px; }
+
+/* Overlaps */
+.overlap-1 { margin-top: -20px; z-index: 3; }
+.overlap-2 { margin-left: -16px; z-index: 4; }
+.overlap-3 { margin-top: -30px; z-index: 5; }
+
+.card-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 120px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  opacity: 0.08;
+  position: absolute;
+  top: 16px;
+  right: 24px;
+}
+.card-black .card-number { color: var(--white); }
+.card-white .card-number { color: var(--black); }
+
+.card-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.card-big .card-title { font-size: 48px; }
+.card-tall .card-title { font-size: 40px; }
+
+.card-credit {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+.card-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+/* CTA */
+.cta-section {
+  background: var(--black);
+  padding: 80px 40px;
+  text-align: center;
+}
+.cta-section h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(48px, 10vw, 120px);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  color: var(--electric);
+  line-height: 1;
+}
+.cta-section p {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--white);
+  margin-top: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  color: var(--white);
+  border-top: 4px solid var(--white);
+  padding: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.footer-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  transform: rotate(-2deg);
+  line-height: 1;
+}
+.footer-info {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.footer-info a {
+  color: var(--electric);
+  text-decoration: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card-wide, .card-big { grid-column: span 2; }
+  nav { padding: 16px 24px; }
+  .hero { padding: 48px 24px 24px; }
+  .gallery { padding: 24px; }
+}
+@media (max-width: 520px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .card-wide, .card-big { grid-column: span 1; }
+  .card-big .card-title { font-size: 36px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 12px; }
+  footer { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">CHOP SHOP</a>
+  <ul class="nav-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="portfolio.html">Work</a></li>
+    <li><a href="stylists.html">Stylists</a></li>
+    <li><a href="booking.html">Book</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1>THE WORK</h1>
+  <p class="hero-sub">10 looks · 4 stylists · no stock photos · just type</p>
+</section>
+
+<section class="gallery">
+  <div class="gallery-grid">
+
+    <div class="work-card card-black card-tall">
+      <span class="card-number">01</span>
+      <span class="card-tag">Cut · Men's</span>
+      <h3 class="card-title">The Undercut</h3>
+      <span class="card-credit">By Alex Rivera</span>
+    </div>
+
+    <div class="work-card card-white card-wide">
+      <span class="card-number">02</span>
+      <span class="card-tag">Color · Full</span>
+      <h3 class="card-title">Platinum Blonde</h3>
+      <span class="card-credit">By Maya Chen</span>
+    </div>
+
+    <div class="work-card card-white card-reg overlap-1">
+      <span class="card-number">03</span>
+      <span class="card-tag">Cut · Women's</span>
+      <h3 class="card-title">Curtain Bangs</h3>
+      <span class="card-credit">By Jordan Okafor</span>
+    </div>
+
+    <div class="work-card card-blue card-reg">
+      <span class="card-number">04</span>
+      <span class="card-tag">Cut · Clipper</span>
+      <h3 class="card-title">The Buzz</h3>
+      <span class="card-credit">By Sam Nakamura</span>
+    </div>
+
+    <div class="work-card card-black card-reg overlap-2">
+      <span class="card-number">05</span>
+      <span class="card-tag">Color · Vivid</span>
+      <h3 class="card-title">Vivid Blue</h3>
+      <span class="card-credit">By Maya Chen</span>
+    </div>
+
+    <div class="work-card card-white card-tall">
+      <span class="card-number">06</span>
+      <span class="card-tag">Cut · Textured</span>
+      <h3 class="card-title">Textured Crop</h3>
+      <span class="card-credit">By Alex Rivera</span>
+    </div>
+
+    <div class="work-card card-black card-big overlap-3">
+      <span class="card-number">07</span>
+      <span class="card-tag">Style · Braids</span>
+      <h3 class="card-title">Box Braids</h3>
+      <span class="card-credit">By Jordan Okafor</span>
+    </div>
+
+    <div class="work-card card-white card-reg">
+      <span class="card-number">08</span>
+      <span class="card-tag">Cut · Layers</span>
+      <h3 class="card-title">The Shag</h3>
+      <span class="card-credit">By Sam Nakamura</span>
+    </div>
+
+    <div class="work-card card-blue card-wide">
+      <span class="card-number">09</span>
+      <span class="card-tag">Color · Technique</span>
+      <h3 class="card-title">Color Melt</h3>
+      <span class="card-credit">By Maya Chen</span>
+    </div>
+
+    <div class="work-card card-black card-reg">
+      <span class="card-number">10</span>
+      <span class="card-tag">Cut · Classic</span>
+      <h3 class="card-title">Classic Pompadour</h3>
+      <span class="card-credit">By Alex Rivera</span>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>FOLLOW @CHOPSHOP</h2>
+  <p>New cuts every week. No filters. No mercy.</p>
+</section>
+
+<footer>
+  <div class="footer-brand">CHOP SHOP</div>
+  <div class="footer-info">
+    742 INDUSTRIAL BLVD<br>
+    BROOKLYN, NY 11222<br>
+    TUE–SAT 10AM–8PM<br>
+    <a href="tel:+17185551234">(718) 555-1234</a><br>
+    <a href="#">@CHOPSHOP</a>
+  </div>
+</footer>
+
+</body>
+</html>

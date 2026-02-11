@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shun 旬 — Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Karla:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #ffffff;
+      --warm-white: #faf8f5;
+      --stone: #f2efe9;
+      --ink: #2c2c2a;
+      --charcoal: #4a4a46;
+      --earth: #8a8680;
+      --sand: #c4bfb6;
+      --bamboo: #a69478;
+      --miso: #c8a96e;
+      --clay: #8b7355;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ——— Navigation ——— */
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+    }
+
+    .logo {
+      font-family: 'Cormorant', serif;
+      font-weight: 400;
+      font-size: 22px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-kanji {
+      font-size: 13px;
+      color: var(--earth);
+      margin-left: 6px;
+      vertical-align: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Karla', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--earth);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ——— Page Header ——— */
+
+    .page-header {
+      padding: 180px 48px 100px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-family: 'Cormorant', serif;
+      font-weight: 300;
+      font-size: 52px;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+    }
+
+    .page-header p {
+      font-family: 'Cormorant', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--earth);
+    }
+
+    /* ——— Contact Grid ——— */
+
+    .contact-section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 48px 120px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    /* Form */
+
+    .form-group {
+      margin-bottom: 36px;
+    }
+
+    .form-label {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--earth);
+      text-transform: lowercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--sand);
+      background: transparent;
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      color: var(--ink);
+      padding: 8px 0;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--bamboo);
+    }
+
+    .form-textarea {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--sand);
+      background: transparent;
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      color: var(--ink);
+      padding: 8px 0;
+      outline: none;
+      resize: vertical;
+      min-height: 100px;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-textarea:focus {
+      border-color: var(--bamboo);
+    }
+
+    .btn-send {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--white);
+      font-family: 'Karla', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: lowercase;
+      text-decoration: none;
+      padding: 12px 28px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      margin-top: 8px;
+    }
+
+    .btn-send:hover {
+      background: var(--charcoal);
+    }
+
+    /* Details */
+
+    .details h3 {
+      font-family: 'Cormorant', serif;
+      font-weight: 400;
+      font-size: 20px;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .detail-item {
+      margin-bottom: 20px;
+    }
+
+    .detail-label {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--earth);
+      text-transform: lowercase;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 300;
+      font-size: 13px;
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    .detail-value a {
+      color: var(--charcoal);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .detail-value a:hover { color: var(--bamboo); }
+
+    .detail-note {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: var(--earth);
+      line-height: 1.7;
+      margin-top: 40px;
+      padding-top: 40px;
+      border-top: 1px solid var(--sand);
+    }
+
+    /* ——— Abstract Map ——— */
+
+    .map-section {
+      padding: 0 48px 140px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .abstract-map {
+      width: 320px;
+      height: 200px;
+      position: relative;
+    }
+
+    .map-line {
+      position: absolute;
+      background: var(--sand);
+    }
+
+    .map-line-h {
+      height: 1px;
+      left: 0;
+      right: 0;
+    }
+
+    .map-line-v {
+      width: 1px;
+      top: 0;
+      bottom: 0;
+    }
+
+    .map-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--bamboo);
+      border-radius: 50%;
+    }
+
+    .map-label {
+      position: absolute;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 300;
+      font-size: 10px;
+      color: var(--earth);
+      letter-spacing: 0.04em;
+    }
+
+    /* ——— Footer ——— */
+
+    footer {
+      border-top: 1px solid var(--sand);
+      padding: 60px 48px;
+      text-align: center;
+    }
+
+    footer svg { margin-bottom: 24px; }
+
+    .footer-content {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 300;
+      font-size: 12px;
+      color: var(--earth);
+      line-height: 2;
+    }
+
+    .footer-content a {
+      color: var(--earth);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-content a:hover { color: var(--ink); }
+
+    /* ——— Responsive ——— */
+
+    @media (max-width: 960px) {
+      nav { padding: 20px 32px; }
+      .nav-links { gap: 20px; }
+      .page-header { padding: 160px 32px 80px; }
+      .page-header h1 { font-size: 44px; }
+      .contact-section { grid-template-columns: 1fr; gap: 60px; max-width: 560px; }
+    }
+
+    @media (max-width: 640px) {
+      nav { flex-direction: column; gap: 16px; padding: 20px 24px; }
+      .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
+      .page-header { padding: 120px 24px 60px; }
+      .page-header h1 { font-size: 36px; }
+      .contact-section { padding: 0 24px 80px; }
+      .map-section { padding: 0 24px 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="home.html" class="logo">Shun<span class="logo-kanji">旬</span></a>
+    <ul class="nav-links">
+      <li><a href="workshops.html">workshops</a></li>
+      <li><a href="the-kitchen.html">the kitchen</a></li>
+      <li><a href="about.html">about</a></li>
+      <li><a href="gift-certificates.html">gift certificates</a></li>
+      <li><a href="book.html">book a class</a></li>
+      <li><a href="contact.html">contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="page-header">
+    <h1>get in touch</h1>
+    <p>questions, custom classes, or just to say hello</p>
+  </section>
+
+  <section class="contact-section">
+
+    <!-- Form -->
+    <div class="contact-form">
+      <form>
+        <div class="form-group">
+          <label class="form-label">name</label>
+          <input type="text" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">email</label>
+          <input type="email" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">message</label>
+          <textarea class="form-textarea"></textarea>
+        </div>
+        <button type="submit" class="btn-send">send</button>
+      </form>
+    </div>
+
+    <!-- Details -->
+    <div class="details">
+      <div class="detail-item">
+        <div class="detail-label">address</div>
+        <div class="detail-value">214 Oak Street, Studio B</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">hours</div>
+        <div class="detail-value">tuesday–saturday · 9am–5pm</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">email</div>
+        <div class="detail-value"><a href="mailto:hello@shun.kitchen">hello@shun.kitchen</a></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">phone</div>
+        <div class="detail-value">(503) 555-0147</div>
+      </div>
+      <p class="detail-note">for private events and custom workshops, please include your group size, preferred dates, and any dietary needs.</p>
+    </div>
+
+  </section>
+
+  <!-- Abstract Location -->
+  <section class="map-section">
+    <div class="abstract-map">
+      <!-- Horizontal streets -->
+      <div class="map-line map-line-h" style="top: 40px;"></div>
+      <div class="map-line map-line-h" style="top: 100px;"></div>
+      <div class="map-line map-line-h" style="top: 160px;"></div>
+      <!-- Vertical streets -->
+      <div class="map-line map-line-v" style="left: 60px;"></div>
+      <div class="map-line map-line-v" style="left: 160px;"></div>
+      <div class="map-line map-line-v" style="left: 260px;"></div>
+      <!-- Location dot -->
+      <div class="map-dot" style="top: 97px; left: 157px;"></div>
+      <!-- Labels -->
+      <div class="map-label" style="top: 80px; left: 172px;">oak st</div>
+      <div class="map-label" style="top: 144px; left: 268px;">main</div>
+    </div>
+  </section>
+
+  <footer>
+    <svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 18 C8 14, 16 14, 16 18 C16 22, 8 22, 8 18Z" stroke="#c4bfb6" stroke-width="1" fill="none"/>
+      <path d="M10 12 C10 9, 12 8, 11.5 5" stroke="#c4bfb6" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <path d="M14 12 C14 9, 16 8, 15.5 5" stroke="#c4bfb6" stroke-width="1" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="footer-content">
+      <p>
+        47 cedar lane, portland, or 97201<br>
+        wednesday – sunday · 10am – 6pm<br>
+        <a href="mailto:hello@shun.kitchen">hello@shun.kitchen</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>stille — book an appointment</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #f7f7f6;
+  --cloud: #eeeded;
+  --fog: #e0dfdd;
+  --ash: #c8c6c3;
+  --stone: #918f8b;
+  --slate: #5e5c58;
+  --charcoal: #3a3937;
+  --dark: #232221;
+  --ice: #a8bec8;
+  --ice-deep: #7a9bab;
+  --ice-faint: #d4e0e6;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--slate);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--ash);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 64px;
+}
+
+.nav-brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+  color: var(--stone);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--charcoal); }
+
+/* LAYOUT */
+.page { padding-top: 64px; }
+
+.header {
+  text-align: center;
+  padding: 100px 40px 80px;
+}
+
+.header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  font-size: 48px;
+  color: var(--charcoal);
+  margin-bottom: 16px;
+}
+
+.accent-ice {
+  width: 32px;
+  height: 2px;
+  background: var(--ice);
+  margin: 0 auto;
+}
+
+/* FORM */
+.form-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 24px 100px;
+}
+
+.form-section {
+  margin-bottom: 64px;
+}
+
+.form-section-title {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--stone);
+  margin-bottom: 32px;
+}
+
+/* PRACTITIONER CARDS */
+.practitioner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.practitioner-card {
+  border: 1px solid var(--ash);
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: border-color 0.3s;
+  text-align: center;
+}
+
+.practitioner-card:hover,
+.practitioner-card:focus-within {
+  border-color: var(--ice);
+}
+
+.practitioner-card input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.practitioner-card input[type="radio"]:checked + .practitioner-inner {
+  /* parent handled via :has where supported */
+}
+
+.practitioner-card:has(input:checked) {
+  border-color: var(--ice);
+  background: var(--ice-faint);
+}
+
+.practitioner-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+}
+
+.practitioner-specialty {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--stone);
+}
+
+.practitioner-card.no-pref {
+  grid-column: 1 / -1;
+}
+
+/* SERVICE SELECT */
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-option {
+  border: 1px solid var(--ash);
+  padding: 20px 24px;
+  cursor: pointer;
+  transition: border-color 0.3s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.service-option:hover {
+  border-color: var(--ice);
+}
+
+.service-option:has(input:checked) {
+  border-color: var(--ice);
+  background: var(--ice-faint);
+}
+
+.service-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.service-name {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--charcoal);
+  text-transform: lowercase;
+}
+
+.service-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--stone);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* DATE & TIME */
+.date-time-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+}
+
+.input-group label {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--stone);
+  margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--charcoal);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ash);
+  padding: 12px 0;
+  outline: none;
+  transition: border-color 0.3s;
+  width: 100%;
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus {
+  border-bottom-color: var(--ice);
+}
+
+.input-group textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.6;
+}
+
+.input-group select {
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0l5 6 5-6' fill='none' stroke='%23918f8b' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+}
+
+/* TIME SLOTS */
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.time-slot {
+  border: 1px solid var(--ash);
+  padding: 10px 0;
+  text-align: center;
+  cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--stone);
+  transition: all 0.3s;
+}
+
+.time-slot:hover {
+  border-color: var(--ice);
+  color: var(--charcoal);
+}
+
+.time-slot:has(input:checked) {
+  border-color: var(--ice);
+  background: var(--ice-faint);
+  color: var(--charcoal);
+}
+
+.time-slot input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* SUBMIT */
+.submit-btn {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  background: var(--ice);
+  color: var(--dark);
+  border: none;
+  padding: 16px 48px;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 16px;
+}
+
+.submit-btn:hover {
+  background: var(--ice-deep);
+}
+
+.submit-wrap {
+  text-align: center;
+  padding: 24px 0;
+}
+
+/* CANCELLATION */
+.cancellation {
+  text-align: center;
+  padding: 48px 24px 100px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.cancellation .divider {
+  width: 48px;
+  height: 1px;
+  background: var(--ash);
+  margin: 0 auto 32px;
+}
+
+.cancellation p {
+  font-size: 14px;
+  color: var(--stone);
+  line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+  background: var(--cloud);
+  border-top: 1px solid var(--ash);
+  padding: 64px 40px;
+  text-align: center;
+}
+
+.footer-brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  color: var(--charcoal);
+  margin-bottom: 16px;
+}
+
+.footer-brand::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--ice);
+  margin: 0 auto 24px;
+}
+
+footer p {
+  font-size: 13px;
+  color: var(--stone);
+  margin-bottom: 4px;
+}
+
+footer a {
+  color: var(--stone);
+  text-decoration: none;
+}
+
+footer a:hover { color: var(--charcoal); }
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  nav { padding: 0 20px; }
+  .nav-links { gap: 20px; }
+  .header { padding: 80px 20px 60px; }
+  .header h1 { font-size: 36px; }
+  .form-container { padding: 0 20px 80px; }
+  .practitioner-grid { grid-template-columns: 1fr; }
+  .date-time-row { grid-template-columns: 1fr; }
+  .time-slots { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="nav-brand">Stille</a>
+  <ul class="nav-links">
+    <li><a href="services.html">services</a></li>
+    <li><a href="practitioners.html">practitioners</a></li>
+    <li><a href="pricing.html">pricing</a></li>
+    <li><a href="book.html">book</a></li>
+    <li><a href="contact.html">contact</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <div class="header">
+    <h1>book an appointment</h1>
+    <div class="accent-ice"></div>
+  </div>
+
+  <form class="form-container" action="#" method="post">
+
+    <!-- PRACTITIONER -->
+    <div class="form-section">
+      <h2 class="form-section-title">choose your practitioner</h2>
+      <div class="practitioner-grid">
+        <label class="practitioner-card">
+          <input type="radio" name="practitioner" value="ingrid">
+          <div class="practitioner-inner">
+            <div class="practitioner-name">Ingrid</div>
+            <div class="practitioner-specialty">deep tissue · sports recovery</div>
+          </div>
+        </label>
+        <label class="practitioner-card">
+          <input type="radio" name="practitioner" value="marcus">
+          <div class="practitioner-inner">
+            <div class="practitioner-name">Marcus</div>
+            <div class="practitioner-specialty">swedish · thai · hot stone</div>
+          </div>
+        </label>
+        <label class="practitioner-card">
+          <input type="radio" name="practitioner" value="ava">
+          <div class="practitioner-inner">
+            <div class="practitioner-name">Ava</div>
+            <div class="practitioner-specialty">facials · prenatal · body treatments</div>
+          </div>
+        </label>
+        <label class="practitioner-card no-pref">
+          <input type="radio" name="practitioner" value="none" checked>
+          <div class="practitioner-inner">
+            <div class="practitioner-name" style="font-family: 'DM Sans', sans-serif; font-weight: 400; font-size: 15px;">no preference</div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- SERVICE -->
+    <div class="form-section">
+      <h2 class="form-section-title">choose your service</h2>
+      <div class="service-list">
+        <label class="service-option">
+          <input type="radio" name="service" value="swedish">
+          <span class="service-name">swedish massage</span>
+          <span class="service-meta">60 min · $120</span>
+        </label>
+        <label class="service-option">
+          <input type="radio" name="service" value="deep-tissue">
+          <span class="service-name">deep tissue</span>
+          <span class="service-meta">60 min · $140</span>
+        </label>
+        <label class="service-option">
+          <input type="radio" name="service" value="thai">
+          <span class="service-name">thai massage</span>
+          <span class="service-meta">90 min · $160</span>
+        </label>
+        <label class="service-option">
+          <input type="radio" name="service" value="hot-stone">
+          <span class="service-name">hot stone</span>
+          <span class="service-meta">75 min · $150</span>
+        </label>
+        <label class="service-option">
+          <input type="radio" name="service" value="prenatal">
+          <span class="service-name">prenatal</span>
+          <span class="service-meta">60 min · $130</span>
+        </label>
+        <label class="service-option">
+          <input type="radio" name="service" value="sports">
+          <span class="service-name">sports recovery</span>
+          <span class="service-meta">60 min · $145</span>
+        </label>
+        <label class="service-option">
+          <input type="radio" name="service" value="classic-facial">
+          <span class="service-name">classic facial</span>
+          <span class="service-meta">50 min · $110</span>
+        </label>
+        <label class="service-option">
+          <input type="radio" name="service" value="deep-facial">
+          <span class="service-name">deep cleansing facial</span>
+          <span class="service-meta">75 min · $145</span>
+        </label>
+        <label class="service-option">
+          <input type="radio" name="service" value="scrub">
+          <span class="service-name">body scrub</span>
+          <span class="service-meta">45 min · $95</span>
+        </label>
+        <label class="service-option">
+          <input type="radio" name="service" value="wrap">
+          <span class="service-name">body wrap</span>
+          <span class="service-meta">60 min · $120</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- DATE & TIME -->
+    <div class="form-section">
+      <h2 class="form-section-title">choose date &amp; time</h2>
+      <div class="date-time-row">
+        <div class="input-group">
+          <label for="date">date</label>
+          <input type="date" id="date" name="date">
+        </div>
+        <div class="input-group">
+          <label>time</label>
+          <div class="time-slots">
+            <label class="time-slot"><input type="radio" name="time" value="9:00">9:00</label>
+            <label class="time-slot"><input type="radio" name="time" value="10:00">10:00</label>
+            <label class="time-slot"><input type="radio" name="time" value="11:00">11:00</label>
+            <label class="time-slot"><input type="radio" name="time" value="12:00">12:00</label>
+            <label class="time-slot"><input type="radio" name="time" value="13:00">1:00</label>
+            <label class="time-slot"><input type="radio" name="time" value="14:00">2:00</label>
+            <label class="time-slot"><input type="radio" name="time" value="15:00">3:00</label>
+            <label class="time-slot"><input type="radio" name="time" value="16:00">4:00</label>
+            <label class="time-slot"><input type="radio" name="time" value="17:00">5:00</label>
+            <label class="time-slot"><input type="radio" name="time" value="18:00">6:00</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAILS -->
+    <div class="form-section">
+      <h2 class="form-section-title">your details</h2>
+      <div class="input-group">
+        <label for="name">name</label>
+        <input type="text" id="name" name="name" autocomplete="name">
+      </div>
+      <div class="input-group">
+        <label for="email">email</label>
+        <input type="email" id="email" name="email" autocomplete="email">
+      </div>
+      <div class="input-group">
+        <label for="phone">phone</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel">
+      </div>
+      <div class="input-group">
+        <label for="notes">anything we should know?</label>
+        <textarea id="notes" name="notes" placeholder="injuries, preferences, pregnancy..."></textarea>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-wrap">
+      <button type="submit" class="submit-btn">book appointment</button>
+    </div>
+
+  </form>
+
+  <!-- CANCELLATION -->
+  <div class="cancellation">
+    <div class="divider"></div>
+    <p>we ask for 24 hours notice for cancellations. late cancellations are charged at 50%. we understand life happens.</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-brand">Stille</div>
+  <p>18 birch lane, suite 2</p>
+  <p>tuesday–saturday · 9am–7pm</p>
+  <p style="margin-top: 8px;"><a href="mailto:hello@stille.com">hello@stille.com</a></p>
+</footer>
+
+</body>
+</html>

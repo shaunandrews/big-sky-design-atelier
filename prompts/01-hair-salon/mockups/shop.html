@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOP — CHOP SHOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --electric: #0055ff;
+  --electric-dim: #0044cc;
+}
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  background: var(--black);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  border-bottom: 4px solid var(--black);
+}
+nav .logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  color: var(--white);
+}
+nav .links {
+  display: flex;
+  gap: 32px;
+}
+nav .links a {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  text-decoration: none;
+}
+nav .links a:hover { color: var(--electric); }
+
+/* HEADER */
+.page-header {
+  padding: 80px 40px 0;
+}
+.page-header h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(100px, 15vw, 200px);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+/* TICKER */
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--electric);
+  color: var(--black);
+  border-top: 4px solid var(--black);
+  border-bottom: 4px solid var(--black);
+  padding: 14px 0;
+  margin-top: 40px;
+}
+.ticker-inner {
+  display: inline-block;
+  animation: scroll-left 20s linear infinite;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* PRODUCT GRID */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 40px;
+  gap: 0;
+}
+
+.product-card {
+  border: 4px solid var(--black);
+  margin: -2px;
+  padding: 40px 32px;
+  background: var(--white);
+  color: var(--black);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 260px;
+  position: relative;
+}
+.product-card:nth-child(even) {
+  background: var(--black);
+  color: var(--white);
+}
+.product-card:hover {
+  background: var(--black);
+  color: var(--white);
+}
+.product-card:nth-child(even):hover {
+  background: var(--white);
+  color: var(--black);
+}
+.product-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.product-card .price {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 36px;
+  color: var(--electric);
+}
+.product-card .desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-top: auto;
+}
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 60px 40px;
+  border-top: 4px solid var(--black);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+footer .footer-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  letter-spacing: -0.03em;
+  transform: rotate(-2deg);
+  color: var(--white);
+}
+footer .footer-info {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  line-height: 2;
+}
+footer a {
+  color: var(--electric);
+  text-decoration: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { flex-direction: column; gap: 16px; text-align: center; }
+  nav .links { gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .page-header { padding: 40px 20px 0; }
+  .product-grid { grid-template-columns: 1fr; padding: 20px; }
+  footer { padding: 40px 20px; flex-direction: column; }
+  footer .footer-brand { font-size: 40px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">CHOP SHOP</a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="shop.html">Shop</a>
+    <a href="contact.html">Contact</a>
+    <a href="booking.html" style="color:var(--electric)">Book Now</a>
+  </div>
+</nav>
+
+<section class="page-header">
+  <h1>SHOP</h1>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    PRODUCTS &bull; TOOLS &bull; STYLE &bull; PRODUCTS &bull; TOOLS &bull; STYLE &bull; PRODUCTS &bull; TOOLS &bull; STYLE &bull; PRODUCTS &bull; TOOLS &bull; STYLE &bull; PRODUCTS &bull; TOOLS &bull; STYLE &bull; PRODUCTS &bull; TOOLS &bull; STYLE &bull; PRODUCTS &bull; TOOLS &bull; STYLE &bull; PRODUCTS &bull; TOOLS &bull; STYLE &bull;
+  </div>
+</div>
+
+<div class="product-grid">
+  <div class="product-card">
+    <h3>Chop Shop Pomade</h3>
+    <div class="price">$24</div>
+    <div class="desc">Medium hold, high shine. Our house blend.</div>
+  </div>
+  <div class="product-card">
+    <h3>Sea Salt Spray</h3>
+    <div class="price">$22</div>
+    <div class="desc">Texture without trying.</div>
+  </div>
+  <div class="product-card">
+    <h3>Matte Clay</h3>
+    <div class="price">$26</div>
+    <div class="desc">Hold without the helmet.</div>
+  </div>
+  <div class="product-card">
+    <h3>Beard Oil</h3>
+    <div class="price">$28</div>
+    <div class="desc">Cedar + sandalwood. Tame the situation.</div>
+  </div>
+  <div class="product-card">
+    <h3>Detangling Brush</h3>
+    <div class="price">$18</div>
+    <div class="desc">The only brush you need.</div>
+  </div>
+  <div class="product-card">
+    <h3>Gift Card</h3>
+    <div class="price">$50–$200</div>
+    <div class="desc">Let them choose.</div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand">CHOP SHOP</div>
+  <div class="footer-info">
+    742 Razor Ave, Brooklyn NY 11211<br>
+    <a href="tel:+17185550199">718-555-0199</a><br>
+    Tue–Sat 10AM–8PM / Sun 11AM–5PM<br>
+    <a href="https://instagram.com/chopshop">@chopshop</a>
+  </div>
+</footer>
+
+</body>
+</html>

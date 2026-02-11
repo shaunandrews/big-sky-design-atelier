@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>practitioners — stille</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #f7f7f6;
+  --cloud: #eeeded;
+  --fog: #e0dfdd;
+  --ash: #c8c6c3;
+  --stone: #918f8b;
+  --slate: #5e5c58;
+  --charcoal: #3a3937;
+  --dark: #232221;
+  --ice: #a8bec8;
+  --ice-deep: #7a9bab;
+  --ice-faint: #d4e0e6;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--slate);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--ash);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 64px;
+}
+
+nav .brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+
+nav .links {
+  display: flex;
+  gap: 32px;
+}
+
+nav .links a {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+  color: var(--stone);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+nav .links a:hover { color: var(--charcoal); }
+nav .links a.active { color: var(--charcoal); }
+
+/* HEADER */
+.page-header {
+  padding: 160px 40px 100px;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  font-size: 52px;
+  color: var(--charcoal);
+  margin-bottom: 24px;
+}
+
+.accent-ice {
+  width: 32px;
+  height: 2px;
+  background: var(--ice);
+  margin: 0 auto 24px;
+}
+
+.page-header .subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--stone);
+  letter-spacing: 0.04em;
+}
+
+/* PROFILES */
+.profiles {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 24px 120px;
+}
+
+.profile {
+  padding: 80px 0;
+}
+
+.profile + .profile {
+  border-top: 1px solid var(--ash);
+}
+
+.profile-name {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+
+.profile-meta {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--stone);
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  margin-bottom: 32px;
+}
+
+.profile-text {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--slate);
+  margin-bottom: 32px;
+}
+
+.profile-specialties {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--stone);
+  letter-spacing: 0.02em;
+}
+
+/* FOOTER */
+footer {
+  background: var(--cloud);
+  border-top: 1px solid var(--ash);
+  padding: 80px 40px;
+  text-align: center;
+}
+
+footer .footer-accent {
+  width: 32px;
+  height: 2px;
+  background: var(--ice);
+  margin: 0 auto 24px;
+}
+
+footer .footer-brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  color: var(--charcoal);
+  margin-bottom: 32px;
+}
+
+footer .footer-info {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--stone);
+  line-height: 2;
+}
+
+footer .footer-info a {
+  color: var(--stone);
+  text-decoration: none;
+}
+
+footer .footer-info a:hover { color: var(--charcoal); }
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  nav { padding: 0 24px; }
+  nav .links { gap: 20px; }
+  nav .links a { font-size: 12px; }
+  .page-header { padding: 140px 24px 80px; }
+  .page-header h1 { font-size: 36px; }
+  .profiles { padding: 0 20px 80px; }
+  .profile { padding: 60px 0; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="brand">Stille</a>
+  <div class="links">
+    <a href="index.html">home</a>
+    <a href="services.html">services</a>
+    <a href="practitioners.html" class="active">practitioners</a>
+    <a href="pricing.html">pricing</a>
+    <a href="book.html">book</a>
+    <a href="contact.html">contact</a>
+  </div>
+</nav>
+
+<header class="page-header">
+  <h1>practitioners</h1>
+  <div class="accent-ice"></div>
+  <p class="subtitle">hands trained to listen</p>
+</header>
+
+<section class="profiles">
+
+  <article class="profile">
+    <h2 class="profile-name">Ingrid Solberg</h2>
+    <p class="profile-meta">lead therapist · 12 years</p>
+    <p class="profile-text">Ingrid trained in Oslo before studying traditional Thai bodywork in Chiang Mai. Her approach blends Scandinavian precision with Eastern flow — technical knowledge guided by intuition. She specializes in deep tissue and chronic pain management, and believes that lasting change happens slowly, session by session.</p>
+    <p class="profile-specialties">deep tissue · thai · chronic pain · injury recovery</p>
+  </article>
+
+  <article class="profile">
+    <h2 class="profile-name">Marcus Lindqvist</h2>
+    <p class="profile-meta">therapist · 8 years</p>
+    <p class="profile-text">Marcus came to bodywork through competitive swimming — years of understanding what the body can endure, and what it needs to recover. His Swedish and sports massage reflects this: thorough, methodical, deeply attuned to the athlete's body.</p>
+    <p class="profile-specialties">swedish · sports recovery · prenatal</p>
+  </article>
+
+  <article class="profile">
+    <h2 class="profile-name">Ava Nkomo</h2>
+    <p class="profile-meta">therapist · 5 years</p>
+    <p class="profile-text">Ava's practice centers on presence. She trained at the Swedish Institute in New York, then spent time studying craniosacral therapy. Her sessions are unhurried, each movement intentional. Clients describe her work as deeply calming.</p>
+    <p class="profile-specialties">swedish · hot stone · craniosacral · facials</p>
+  </article>
+
+</section>
+
+<footer>
+  <div class="footer-accent"></div>
+  <div class="footer-brand">Stille</div>
+  <div class="footer-info">
+    <p>412 stone street, suite 2b</p>
+    <p>monday – saturday · 9:00 – 20:00</p>
+    <p><a href="mailto:hello@stille.co">hello@stille.co</a> · (206) 555-0140</p>
+  </div>
+</footer>
+
+</body>
+</html>

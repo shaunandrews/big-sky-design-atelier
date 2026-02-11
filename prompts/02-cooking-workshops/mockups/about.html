@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shun 旬 — About the Chef</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Karla:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #ffffff;
+      --warm-white: #faf8f5;
+      --stone: #f2efe9;
+      --ink: #2c2c2a;
+      --charcoal: #4a4a46;
+      --earth: #8a8680;
+      --sand: #c4bfb6;
+      --bamboo: #a69478;
+      --miso: #c8a96e;
+      --clay: #8b7355;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ——— Navigation ——— */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+    }
+
+    .logo {
+      font-family: 'Cormorant', serif;
+      font-weight: 400;
+      font-size: 22px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-kanji {
+      font-size: 13px;
+      color: var(--earth);
+      margin-left: 6px;
+      vertical-align: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Karla', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--earth);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-links a.active {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-color: var(--bamboo);
+      text-decoration-thickness: 1px;
+    }
+
+    /* ——— Page ——— */
+
+    main {
+      padding-top: 120px;
+    }
+
+    .page-header {
+      text-align: center;
+      padding: 120px 24px 80px;
+    }
+
+    .accent-line {
+      width: 1px;
+      height: 40px;
+      background: var(--bamboo);
+      margin: 0 auto 32px;
+    }
+
+    .page-header h1 {
+      font-family: 'Cormorant', serif;
+      font-weight: 300;
+      font-size: 48px;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    /* ——— Chef Profile ——— */
+
+    .chef-profile {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 24px 120px;
+    }
+
+    .chef-name {
+      font-family: 'Cormorant', serif;
+      font-weight: 400;
+      font-size: 28px;
+      color: var(--ink);
+      margin-bottom: 48px;
+      text-align: center;
+    }
+
+    .chef-narrative {
+      font-family: 'Cormorant', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.8;
+      color: var(--charcoal);
+      margin-bottom: 40px;
+    }
+
+    .chef-narrative + .chef-narrative {
+      margin-bottom: 40px;
+    }
+
+    /* ——— Training & Specialties ——— */
+
+    .chef-details {
+      padding-top: 64px;
+    }
+
+    .chef-training {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--earth);
+      margin-bottom: 32px;
+    }
+
+    .chef-specialties {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 300;
+      font-size: 13px;
+      color: var(--earth);
+      letter-spacing: 0.02em;
+    }
+
+    /* ——— SVG Illustration ——— */
+
+    .chef-illustration {
+      text-align: center;
+      padding: 64px 0 0;
+    }
+
+    .chef-illustration svg {
+      width: 48px;
+      height: 48px;
+    }
+
+    /* ——— Divider ——— */
+
+    .divider-thin {
+      width: 60px;
+      height: 1px;
+      background: var(--sand);
+      margin: 0 auto;
+    }
+
+    /* ——— Philosophy Quote ——— */
+
+    .philosophy {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 120px 24px 120px;
+      text-align: center;
+    }
+
+    .philosophy blockquote {
+      font-family: 'Cormorant', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 24px;
+      line-height: 1.7;
+      color: var(--charcoal);
+    }
+
+    /* ——— Footer ——— */
+
+    footer {
+      border-top: 1px solid var(--sand);
+      padding: 64px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .footer-col {
+      font-family: 'Karla', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      color: var(--earth);
+      line-height: 1.8;
+    }
+
+    .footer-col a {
+      color: var(--earth);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--ink);
+    }
+
+    .footer-hours {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 300;
+      font-size: 12px;
+    }
+
+    /* ——— Responsive ——— */
+
+    @media (max-width: 960px) {
+      nav {
+        padding: 24px 32px;
+      }
+
+      .page-header {
+        padding: 100px 24px 60px;
+      }
+
+      .chef-profile {
+        padding-bottom: 80px;
+      }
+
+      .philosophy {
+        padding: 80px 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        padding: 20px 24px;
+      }
+
+      .nav-links {
+        gap: 20px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .page-header h1 {
+        font-size: 36px;
+      }
+
+      .chef-name {
+        font-size: 24px;
+      }
+
+      .chef-narrative {
+        font-size: 18px;
+      }
+
+      .philosophy blockquote {
+        font-size: 20px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 32px;
+        padding: 48px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="home.html" class="logo">SHUN <span class="logo-kanji">旬</span></a>
+    <ul class="nav-links">
+      <li><a href="workshops.html">workshops</a></li>
+      <li><a href="kitchen.html">the kitchen</a></li>
+      <li><a href="about.html" class="active">the chef</a></li>
+      <li><a href="gift.html">gifts</a></li>
+      <li><a href="book.html">book a class</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="accent-line"></div>
+      <h1>about the chef</h1>
+    </section>
+
+    <!-- Chef Profile -->
+    <section class="chef-profile">
+      <h2 class="chef-name">kenji nakamura</h2>
+
+      <p class="chef-narrative">I came to cooking through ceramics. My grandmother was a potter in Mashiko, and I spent childhood summers in her workshop watching clay become vessels for food. The vessel led me to what it held.</p>
+
+      <p class="chef-narrative">After training at Tsuji Culinary Institute in Osaka and stages in Lyon and Copenhagen, I found myself drawn not to restaurants but to teaching. There is something about watching someone's hands learn a new skill — the moment the knife finds its rhythm, the first time dough feels right.</p>
+
+      <p class="chef-narrative">I opened Shun because I believe cooking should be seasonal, intentional, and shared. Every class begins with what the market offers that morning. We don't follow recipes — we follow ingredients.</p>
+
+      <div class="chef-details">
+        <p class="chef-training">
+          Tsuji Culinary Institute, Osaka · Stage at L'Auberge du Pont de Collonges, Lyon · Noma, Copenhagen (6 months)
+        </p>
+        <p class="chef-specialties">
+          fermentation · knife technique · japanese home cooking · seasonal vegetables · bread
+        </p>
+      </div>
+
+      <!-- Thin-stroke knife illustration -->
+      <div class="chef-illustration">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#a69478" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 4 L24 30"/>
+          <path d="M20 30 L28 30"/>
+          <path d="M21 30 L21 36 C21 38 22 40 24 40 C26 40 27 38 27 36 L27 30"/>
+          <path d="M22 8 C18 10 16 16 16 24 L24 30"/>
+          <path d="M22 14 L24 14"/>
+          <path d="M20 20 L24 20"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="divider-thin"></div>
+
+    <!-- Philosophy Quote -->
+    <section class="philosophy">
+      <blockquote>The best meal is the simplest one, made with the best ingredients, at exactly the right moment.</blockquote>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-col">
+      <p>shun 旬<br>
+      247 warehouse row<br>
+      portland, oregon</p>
+    </div>
+    <div class="footer-col footer-hours">
+      <p>tue – sat<br>
+      9:00 – 17:00</p>
+    </div>
+    <div class="footer-col">
+      <p><a href="mailto:hello@shun.kitchen">hello@shun.kitchen</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

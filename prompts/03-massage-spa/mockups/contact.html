@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>stille — contact</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #f7f7f6;
+  --cloud: #eeeded;
+  --fog: #e0dfdd;
+  --ash: #c8c6c3;
+  --stone: #918f8b;
+  --slate: #5e5c58;
+  --charcoal: #3a3937;
+  --dark: #232221;
+  --ice: #a8bec8;
+  --ice-deep: #7a9bab;
+  --ice-faint: #d4e0e6;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--slate);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--ash);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 64px;
+}
+
+.nav-brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+  color: var(--stone);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--charcoal); }
+
+/* LAYOUT */
+.page { padding-top: 64px; }
+
+.header {
+  text-align: center;
+  padding: 100px 40px 24px;
+}
+
+.header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  font-size: 48px;
+  color: var(--charcoal);
+  margin-bottom: 16px;
+}
+
+.accent-ice {
+  width: 32px;
+  height: 2px;
+  background: var(--ice);
+  margin: 0 auto;
+}
+
+.header-sub {
+  font-size: 16px;
+  color: var(--stone);
+  margin-top: 24px;
+  font-weight: 300;
+}
+
+/* TWO COLUMN */
+.contact-grid {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 80px 40px 100px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+
+/* FORM */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 28px;
+}
+
+.input-group label {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--stone);
+  margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group textarea {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--charcoal);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ash);
+  padding: 12px 0;
+  outline: none;
+  transition: border-color 0.3s;
+  width: 100%;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  border-bottom-color: var(--ice);
+}
+
+.input-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.send-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  background: var(--charcoal);
+  color: var(--white);
+  border: none;
+  padding: 12px 32px;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 8px;
+}
+
+.send-btn:hover {
+  background: var(--dark);
+}
+
+/* RIGHT COLUMN DETAILS */
+.details h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--stone);
+  margin-bottom: 12px;
+  margin-top: 36px;
+}
+
+.details h3:first-child {
+  margin-top: 0;
+}
+
+.details p {
+  color: var(--slate);
+  font-size: 15px;
+}
+
+.details a {
+  color: var(--slate);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.details a:hover {
+  color: var(--charcoal);
+}
+
+.hours {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--stone);
+  line-height: 2;
+}
+
+.hours span {
+  display: inline-block;
+  min-width: 130px;
+}
+
+.access-note {
+  font-size: 14px;
+  color: var(--stone);
+  margin-top: 36px;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+/* DIVIDER */
+.divider {
+  width: 48px;
+  height: 1px;
+  background: var(--ash);
+  margin: 0 auto;
+}
+
+/* CANCELLATION POLICY */
+.policy-section {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 40px 100px;
+  text-align: center;
+}
+
+.policy-section .divider {
+  margin-bottom: 32px;
+}
+
+.policy-section h2 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--stone);
+  margin-bottom: 24px;
+}
+
+.policy-section p {
+  font-size: 14px;
+  color: var(--stone);
+  line-height: 1.8;
+}
+
+/* LOCATION ABSTRACT */
+.location-section {
+  padding: 64px 40px 100px;
+  text-align: center;
+}
+
+.location-abstract {
+  width: 200px;
+  height: 120px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.location-abstract::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Abstract lines and dot — suggestion of place */
+.loc-line {
+  position: absolute;
+  height: 1px;
+  background: var(--ash);
+  left: 0;
+  right: 0;
+}
+
+.loc-line:nth-child(1) { top: 10px; width: 200px; }
+.loc-line:nth-child(2) { top: 40px; width: 160px; left: 20px; }
+.loc-line:nth-child(3) { top: 70px; width: 180px; left: 10px; }
+.loc-line:nth-child(4) { top: 100px; width: 140px; left: 30px; }
+
+.loc-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ice);
+  top: 52px;
+  left: 90px;
+}
+
+/* FOOTER */
+footer {
+  background: var(--cloud);
+  border-top: 1px solid var(--ash);
+  padding: 64px 40px;
+  text-align: center;
+}
+
+.footer-brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  color: var(--charcoal);
+  margin-bottom: 16px;
+}
+
+.footer-brand::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--ice);
+  margin: 0 auto 24px;
+}
+
+footer p {
+  font-size: 13px;
+  color: var(--stone);
+  margin-bottom: 4px;
+}
+
+footer a {
+  color: var(--stone);
+  text-decoration: none;
+}
+
+footer a:hover { color: var(--charcoal); }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+    padding: 60px 40px 80px;
+  }
+}
+
+@media (max-width: 640px) {
+  nav { padding: 0 20px; }
+  .nav-links { gap: 20px; }
+  .header { padding: 80px 20px 24px; }
+  .header h1 { font-size: 36px; }
+  .contact-grid { padding: 40px 20px 60px; }
+  .policy-section { padding: 0 20px 80px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="nav-brand">Stille</a>
+  <ul class="nav-links">
+    <li><a href="services.html">services</a></li>
+    <li><a href="practitioners.html">practitioners</a></li>
+    <li><a href="pricing.html">pricing</a></li>
+    <li><a href="book.html">book</a></li>
+    <li><a href="contact.html">contact</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <div class="header">
+    <h1>contact</h1>
+    <div class="accent-ice"></div>
+    <p class="header-sub">questions, concerns, or just to say hello</p>
+  </div>
+
+  <div class="contact-grid">
+
+    <!-- LEFT: FORM -->
+    <form action="#" method="post">
+      <div class="input-group">
+        <label for="name">name</label>
+        <input type="text" id="name" name="name" autocomplete="name">
+      </div>
+      <div class="input-group">
+        <label for="email">email</label>
+        <input type="email" id="email" name="email" autocomplete="email">
+      </div>
+      <div class="input-group">
+        <label for="message">message</label>
+        <textarea id="message" name="message"></textarea>
+      </div>
+      <button type="submit" class="send-btn">send</button>
+    </form>
+
+    <!-- RIGHT: DETAILS -->
+    <div class="details">
+      <h3>address</h3>
+      <p>18 birch lane, suite 2</p>
+
+      <h3>hours</h3>
+      <div class="hours">
+        <span>monday</span> — closed<br>
+        <span>tuesday–friday</span> — 9am–7pm<br>
+        <span>saturday</span> — 9am–5pm<br>
+        <span>sunday</span> — 10am–3pm
+      </div>
+
+      <h3>phone</h3>
+      <p><a href="tel:+15551234567">(555) 123-4567</a></p>
+
+      <h3>email</h3>
+      <p><a href="mailto:hello@stille.com">hello@stille.com</a></p>
+
+      <p class="access-note">street parking available. the studio is on the second floor — there is an elevator.</p>
+    </div>
+
+  </div>
+
+  <!-- CANCELLATION POLICY -->
+  <div class="policy-section">
+    <div class="divider"></div>
+    <h2>cancellation policy</h2>
+    <p>full refund with 24 hours notice. 50% charge within 24 hours. no-shows are charged in full. gift certificates do not expire.</p>
+  </div>
+
+  <!-- LOCATION ABSTRACT -->
+  <div class="location-section">
+    <div class="location-abstract">
+      <div class="loc-line"></div>
+      <div class="loc-line"></div>
+      <div class="loc-line"></div>
+      <div class="loc-line"></div>
+      <div class="loc-dot"></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-brand">Stille</div>
+  <p>18 birch lane, suite 2</p>
+  <p style="margin-top: 8px;"><a href="mailto:hello@stille.com">hello@stille.com</a></p>
+</footer>
+
+</body>
+</html>

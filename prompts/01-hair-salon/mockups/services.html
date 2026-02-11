@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SERVICES — CHOP SHOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --electric: #0055ff;
+  --electric-dim: #0044cc;
+}
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  background: var(--black);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  border-bottom: 4px solid var(--black);
+}
+nav .logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  color: var(--white);
+}
+nav .links {
+  display: flex;
+  gap: 32px;
+}
+nav .links a {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  text-decoration: none;
+}
+nav .links a:hover { color: var(--electric); }
+
+/* HEADER */
+.page-header {
+  padding: 80px 40px 40px;
+}
+.page-header h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(80px, 12vw, 160px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--electric);
+}
+.page-header .sub {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(60px, 8vw, 120px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--black);
+  margin-top: -10px;
+}
+
+/* SECTION LABELS */
+.section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 40px 40px 20px;
+  color: var(--electric);
+}
+
+/* SERVICES GRID — INTENTIONALLY IRREGULAR */
+.services-grid {
+  display: grid;
+  padding: 0 40px 40px;
+  gap: 0;
+}
+
+.grid-cuts {
+  grid-template-columns: 1.4fr 1fr;
+  grid-template-rows: auto auto;
+}
+.grid-cuts .card:nth-child(1) { grid-row: 1 / 3; }
+
+.grid-color {
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto;
+}
+.grid-color .card:nth-child(1) { grid-column: 1 / 3; }
+.grid-color .card:nth-child(4) { grid-column: 2 / 4; }
+
+.grid-treatments {
+  grid-template-columns: 1fr 1.8fr 1fr;
+}
+
+/* CARD */
+.card {
+  border: 4px solid var(--black);
+  padding: 32px;
+  margin: -2px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 180px;
+}
+.card.bg-black {
+  background: var(--black);
+  color: var(--white);
+}
+.card.bg-white {
+  background: var(--white);
+  color: var(--black);
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.1;
+}
+.card .price {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 28px;
+  text-align: right;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.card .meta {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  margin-top: 8px;
+  opacity: 0.6;
+}
+.card .desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-top: 16px;
+}
+.card:hover {
+  background: var(--electric);
+  color: var(--black);
+  border-color: var(--black);
+}
+
+/* CTA */
+.cta-section {
+  padding: 60px 40px 80px;
+}
+.cta-button {
+  display: block;
+  width: 100%;
+  background: var(--electric);
+  color: var(--black);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+  padding: 28px 40px;
+  border: 4px solid var(--black);
+  text-decoration: none;
+  cursor: pointer;
+}
+.cta-button:hover {
+  background: var(--black);
+  color: var(--electric);
+}
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 60px 40px;
+  border-top: 4px solid var(--black);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+footer .footer-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  letter-spacing: -0.03em;
+  transform: rotate(-2deg);
+  color: var(--white);
+}
+footer .footer-info {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  line-height: 2;
+}
+footer a {
+  color: var(--electric);
+  text-decoration: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { flex-direction: column; gap: 16px; text-align: center; }
+  nav .links { gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .page-header { padding: 40px 20px 20px; }
+  .section-label { padding: 30px 20px 12px; }
+  .services-grid { padding: 0 20px 20px; }
+  .grid-cuts,
+  .grid-color,
+  .grid-treatments { grid-template-columns: 1fr !important; }
+  .grid-cuts .card:nth-child(1),
+  .grid-color .card:nth-child(1),
+  .grid-color .card:nth-child(4) { grid-column: auto; grid-row: auto; }
+  .card { min-height: auto; }
+  .cta-section { padding: 40px 20px 60px; }
+  footer { padding: 40px 20px; flex-direction: column; }
+  footer .footer-brand { font-size: 40px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">CHOP SHOP</a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="shop.html">Shop</a>
+    <a href="contact.html">Contact</a>
+    <a href="booking.html" style="color:var(--electric)">Book Now</a>
+  </div>
+</nav>
+
+<section class="page-header">
+  <h1>SERVICES</h1>
+  <div class="sub">& PRICING</div>
+</section>
+
+<!-- CUTS -->
+<div class="section-label">CUTS ———</div>
+<div class="services-grid grid-cuts">
+  <div class="card bg-black">
+    <div class="card-top">
+      <h3>The Classic</h3>
+      <span class="price">$55</span>
+    </div>
+    <div class="meta">45 MIN</div>
+    <div class="desc">Precision cut, no bullshit.</div>
+  </div>
+  <div class="card bg-white">
+    <div class="card-top">
+      <h3>The Rework</h3>
+      <span class="price">$70</span>
+    </div>
+    <div class="meta">60 MIN</div>
+    <div class="desc">Complete reshape. New you.</div>
+  </div>
+  <div class="card bg-white">
+    <div class="card-top">
+      <h3>Buzz / Fade</h3>
+      <span class="price">$40</span>
+    </div>
+    <div class="meta">30 MIN</div>
+    <div class="desc">Clean lines, sharp edges.</div>
+  </div>
+  <div class="card bg-black">
+    <div class="card-top">
+      <h3>Kids Cut</h3>
+      <span class="price">$30</span>
+    </div>
+    <div class="meta">30 MIN</div>
+    <div class="desc">Under 12. Same quality, less attitude.</div>
+  </div>
+</div>
+
+<!-- COLOR -->
+<div class="section-label">COLOR ———</div>
+<div class="services-grid grid-color">
+  <div class="card bg-white">
+    <div class="card-top">
+      <h3>Full Color</h3>
+      <span class="price">$120+</span>
+    </div>
+    <div class="meta">90 MIN</div>
+    <div class="desc">Root to tip transformation.</div>
+  </div>
+  <div class="card bg-black">
+    <div class="card-top">
+      <h3>Highlights / Balayage</h3>
+      <span class="price">$150+</span>
+    </div>
+    <div class="meta">120 MIN</div>
+    <div class="desc">Dimension and depth.</div>
+  </div>
+  <div class="card bg-white">
+    <div class="card-top">
+      <h3>Vivid Color</h3>
+      <span class="price">$180+</span>
+    </div>
+    <div class="meta">120 MIN</div>
+    <div class="desc">Electric blue? Hot pink? We don't judge.</div>
+  </div>
+  <div class="card bg-black">
+    <div class="card-top">
+      <h3>Color Correction</h3>
+      <span class="price">$200+</span>
+    </div>
+    <div class="meta">VARIES</div>
+    <div class="desc">Fix what the last place did.</div>
+  </div>
+</div>
+
+<!-- TREATMENTS -->
+<div class="section-label">TREATMENTS ———</div>
+<div class="services-grid grid-treatments">
+  <div class="card bg-black">
+    <div class="card-top">
+      <h3>Deep Condition</h3>
+      <span class="price">$35</span>
+    </div>
+    <div class="meta">30 MIN</div>
+    <div class="desc">Bring it back from the dead.</div>
+  </div>
+  <div class="card bg-white">
+    <div class="card-top">
+      <h3>Keratin Treatment</h3>
+      <span class="price">$250</span>
+    </div>
+    <div class="meta">150 MIN</div>
+    <div class="desc">Smooth operator.</div>
+  </div>
+  <div class="card bg-black">
+    <div class="card-top">
+      <h3>Scalp Treatment</h3>
+      <span class="price">$55</span>
+    </div>
+    <div class="meta">45 MIN</div>
+    <div class="desc">Start at the foundation.</div>
+  </div>
+</div>
+
+<section class="cta-section">
+  <a href="booking.html" class="cta-button">BOOK YOUR SLOT</a>
+</section>
+
+<footer>
+  <div class="footer-brand">CHOP SHOP</div>
+  <div class="footer-info">
+    742 Razor Ave, Brooklyn NY 11211<br>
+    <a href="tel:+17185550199">718-555-0199</a><br>
+    Tue–Sat 10AM–8PM / Sun 11AM–5PM<br>
+    <a href="https://instagram.com/chopshop">@chopshop</a>
+  </div>
+</footer>
+
+</body>
+</html>
