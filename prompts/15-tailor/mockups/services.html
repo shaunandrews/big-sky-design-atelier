@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE PROGRAMME — Красный Портной</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream: #F5F0E8;
+  --cream-light: #FAF7F2;
+  --cream-warm: #EDE7DB;
+  --red: #CC1A1A;
+  --red-dark: #991111;
+  --black: #1A1A1A;
+  --black-soft: #2D2D2D;
+  --charcoal: #444444;
+  --pencil: #888880;
+  --rule: #D4CFC5;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Source Serif 4', 'Georgia', serif;
+  --font-accent: 'Playfair Display', 'Georgia', serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+}
+
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--cream);
+  border-bottom: 3px solid var(--black);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 60px; height: 64px;
+}
+.nav-brand {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+  text-transform: uppercase; letter-spacing: 0.15em; color: var(--red); text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-family: var(--font-display); font-weight: 500; font-size: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.15em; color: var(--black);
+  text-decoration: none; position: relative; padding-bottom: 4px;
+}
+.nav-links a.active::after {
+  content: ''; position: absolute; bottom: 0; left: -4px; right: -4px;
+  height: 3px; background: var(--red); transform: rotate(-3deg);
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+  padding: 140px 60px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.4;
+}
+
+/* Diagonal red bar across header */
+.header-bar {
+  position: absolute;
+  top: 50%;
+  left: -10%;
+  right: -10%;
+  height: 80px;
+  background: var(--red);
+  transform: rotate(-3deg);
+  opacity: 0.12;
+}
+
+.page-header-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.page-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--charcoal);
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 0.95;
+  margin-bottom: 16px;
+}
+
+.page-title span { color: var(--red); }
+
+.page-subtitle {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--charcoal);
+  max-width: 600px;
+}
+
+/* Propaganda stamp */
+.stamp {
+  display: inline-block;
+  border: 3px solid var(--red);
+  padding: 6px 20px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  transform: rotate(-8deg);
+  position: absolute;
+  right: 60px;
+  top: 180px;
+}
+
+/* ── WEDGE DIVIDER ── */
+.wedge-divider {
+  width: 100%;
+  height: 60px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 40%, 100% 100%, 0 60%);
+}
+
+/* ── SERVICE SECTIONS ── */
+.service-section {
+  padding: 100px 60px;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 80px;
+  align-items: start;
+  position: relative;
+}
+
+.service-section:nth-child(even) {
+  grid-template-columns: 1fr 300px;
+}
+
+.service-section + .service-section {
+  border-top: 1px solid var(--rule);
+}
+
+/* Big decree number */
+.service-number-col {
+  position: relative;
+}
+
+.service-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 10rem;
+  color: var(--red);
+  line-height: 0.8;
+  opacity: 0.9;
+}
+
+.service-decree-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--charcoal);
+  margin-top: 8px;
+}
+
+/* Red wedge accent on number */
+.service-number-col::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  width: 60px;
+  height: 80px;
+  background: var(--red);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  opacity: 0.15;
+}
+
+.service-content h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.service-tagline {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--charcoal);
+  margin-bottom: 24px;
+}
+
+.service-divider {
+  width: 100%;
+  height: 3px;
+  background: var(--black);
+  margin-bottom: 24px;
+  transform: rotate(-1deg);
+  transform-origin: left;
+}
+
+.service-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--black-soft);
+  margin-bottom: 32px;
+  max-width: 560px;
+}
+
+/* Provisions list */
+.provisions {
+  list-style: none;
+  margin-bottom: 40px;
+  columns: 2;
+  column-gap: 32px;
+}
+
+.provisions li {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--black-soft);
+  padding: 6px 0;
+  padding-left: 20px;
+  position: relative;
+  break-inside: avoid;
+}
+
+.provisions li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* Price block */
+.price-block {
+  display: inline-block;
+  position: relative;
+  padding: 24px 40px;
+  border: 3px solid var(--black);
+  background: var(--cream-light);
+}
+
+.price-block::before {
+  content: '';
+  position: absolute;
+  top: -6px; left: -6px; right: -6px; bottom: -6px;
+  border: 1px solid var(--red);
+  pointer-events: none;
+}
+
+.price-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--charcoal);
+  margin-bottom: 4px;
+}
+
+.price-value {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: 2.8rem;
+  color: var(--red);
+  line-height: 1;
+}
+
+.price-note {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--pencil);
+  margin-top: 4px;
+}
+
+.price-from {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--charcoal);
+}
+
+/* ── FEATURED TIER — RED PANEL ── */
+.featured-tier {
+  background: var(--red);
+  color: var(--cream-light);
+  padding: 80px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.featured-tier::before {
+  content: 'FLAGSHIP';
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12rem;
+  text-transform: uppercase;
+  color: var(--red-dark);
+  top: 50%;
+  right: -2%;
+  transform: rotate(-12deg) translateY(-50%);
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  opacity: 0.3;
+  white-space: nowrap;
+}
+
+.featured-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.featured-tier h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.featured-tier .service-tagline {
+  color: var(--cream-warm);
+  opacity: 0.85;
+}
+
+.featured-tier .service-divider {
+  background: var(--cream-light);
+  opacity: 0.4;
+}
+
+.featured-tier .service-text {
+  color: var(--cream-warm);
+}
+
+.featured-tier .provisions li {
+  color: var(--cream-warm);
+}
+
+.featured-tier .provisions li::before {
+  color: var(--cream-light);
+}
+
+.featured-price {
+  text-align: center;
+}
+
+.featured-price .price-label {
+  color: var(--cream-warm);
+  font-size: 0.75rem;
+  margin-bottom: 8px;
+}
+
+.featured-price .price-value {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: 5rem;
+  color: var(--cream-light);
+  line-height: 1;
+}
+
+.featured-price .price-note {
+  color: var(--cream-warm);
+  opacity: 0.7;
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+
+.btn-cream {
+  background: var(--cream-light);
+  color: var(--red);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  padding: 16px 40px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 32px;
+}
+
+/* ── ADDITIONAL SERVICES GRID ── */
+.additional {
+  padding: 100px 60px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.additional-header {
+  margin-bottom: 64px;
+}
+
+.additional-header h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+
+.additional-header p {
+  font-family: var(--font-accent);
+  font-style: italic;
+  color: var(--charcoal);
+  font-size: 1.1rem;
+}
+
+.add-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.add-card {
+  border: 2px solid var(--black);
+  padding: 32px 24px;
+  position: relative;
+  background: var(--cream-light);
+}
+
+.add-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 32px; height: 32px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.add-card h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.add-card p {
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.add-price {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--red);
+}
+
+.add-price-note {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--pencil);
+}
+
+/* ── CTA ── */
+.cta-section {
+  padding: 40px 60px 80px;
+}
+
+.cta-bar {
+  background: var(--black);
+  color: var(--cream-light);
+  padding: 60px;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-bar::before {
+  content: '';
+  position: absolute;
+  top: -30px; bottom: -30px; left: 30%;
+  width: 120px;
+  background: var(--red);
+  transform: rotate(-12deg);
+  opacity: 0.2;
+}
+
+.cta-bar h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: var(--cream-light);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  padding: 16px 40px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  position: relative;
+  z-index: 1;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black);
+  color: var(--cream-light);
+  padding: 48px 60px 32px;
+  border-top: 4px solid var(--red);
+}
+
+.footer-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--red);
+}
+
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--pencil);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .page-title { font-size: 4rem; }
+  .stamp { display: none; }
+  .service-section, .service-section:nth-child(even) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .service-number { font-size: 6rem; }
+  .featured-inner { grid-template-columns: 1fr; gap: 48px; }
+  .add-grid { grid-template-columns: 1fr 1fr; }
+  .provisions { columns: 1; }
+}
+
+@media (max-width: 640px) {
+  nav { padding: 0 24px; }
+  .nav-links { gap: 16px; }
+  .page-header { padding: 120px 24px 60px; }
+  .page-title { font-size: 2.8rem; }
+  .service-section, .additional, .cta-section { padding-left: 24px; padding-right: 24px; }
+  .service-number { font-size: 5rem; }
+  .service-content h2 { font-size: 2rem; }
+  .add-grid { grid-template-columns: 1fr; }
+  .cta-bar { flex-direction: column; gap: 24px; text-align: center; padding: 40px 24px; }
+  .featured-tier { padding: 60px 24px; }
+  .featured-price .price-value { font-size: 3.5rem; }
+  footer { padding: 32px 24px; }
+  .footer-inner { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="nav-brand">Красный Портной</a>
+  <ul class="nav-links">
+    <li><a href="home.html">Manifesto</a></li>
+    <li><a href="services.html" class="active">Programme</a></li>
+    <li><a href="process.html">The Method</a></li>
+    <li><a href="#">The Arsenal</a></li>
+    <li><a href="#">Join</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="header-bar"></div>
+  <div class="stamp">✦ Official Programme ✦</div>
+  <div class="page-header-content">
+    <div class="page-label">SERVICES INDEX · КРАСНЫЙ ПОРТНОЙ</div>
+    <h1 class="page-title">THE<br><span>PROGRAMME</span></h1>
+    <p class="page-subtitle">Four revolutionary decrees. Each a commitment to craft, precision, and the rejection of the mass-produced.</p>
+  </div>
+</header>
+
+<div class="wedge-divider"></div>
+
+<!-- DECREE I — BESPOKE SUITING -->
+<section class="service-section">
+  <div class="service-number-col">
+    <div class="service-number">01</div>
+    <div class="service-decree-label">Decree I</div>
+  </div>
+  <div class="service-content">
+    <h2>Bespoke Suiting</h2>
+    <p class="service-tagline">The complete revolutionary garment</p>
+    <div class="service-divider"></div>
+    <p class="service-text">
+      Hand-cut from a single bolt of cloth, shaped by 40+ individual measurements, and constructed over three fittings. This is not tailoring — this is architecture for the human form. Every bespoke suit from Красный Портной is a declaration of individuality against the factory line.
+    </p>
+    <ul class="provisions">
+      <li>Full pattern drafted from scratch</li>
+      <li>Hand-stitched canvas construction</li>
+      <li>Three structured fittings</li>
+      <li>Choice of 500+ fabrics</li>
+      <li>Hand-finished buttonholes</li>
+      <li>Personalized lining & monogram</li>
+      <li>Lifetime structural adjustments</li>
+      <li>Delivery in 6–8 weeks</li>
+    </ul>
+    <div class="price-block">
+      <div class="price-label">Starting From</div>
+      <div class="price-value">£2,800</div>
+      <div class="price-note">Two-piece suit · fabric included</div>
+    </div>
+  </div>
+</section>
+
+<!-- DECREE II — ALTERATIONS -->
+<section class="service-section">
+  <div class="service-number-col">
+    <div class="service-number">02</div>
+    <div class="service-decree-label">Decree II</div>
+  </div>
+  <div class="service-content">
+    <h2>Alterations &amp; Restructuring</h2>
+    <p class="service-tagline">Reclaim what the factory abandoned</p>
+    <div class="service-divider"></div>
+    <p class="service-text">
+      The revolution does not waste. We disassemble, reimagine, and rebuild. From simple hem adjustments to complete garment restructuring — shoulders narrowed, waists taken in, trousers recut. Every alteration restores the intent the garment was born with.
+    </p>
+    <ul class="provisions">
+      <li>Jacket sleeve shortening / lengthening</li>
+      <li>Trouser tapering & hemming</li>
+      <li>Shoulder reconstruction</li>
+      <li>Waist suppression & letting out</li>
+      <li>Relining & recanvassing</li>
+      <li>Zipper replacement</li>
+    </ul>
+    <div class="price-block">
+      <div class="price-label">Starting From</div>
+      <div class="price-value">£45</div>
+      <div class="price-note">Simple alterations · complex quoted individually</div>
+    </div>
+  </div>
+</section>
+
+<!-- DECREE III — REPAIRS -->
+<section class="service-section">
+  <div class="service-number-col">
+    <div class="service-number">03</div>
+    <div class="service-decree-label">Decree III</div>
+  </div>
+  <div class="service-content">
+    <h2>Repairs &amp; Restoration</h2>
+    <p class="service-tagline">No garment left behind</p>
+    <div class="service-divider"></div>
+    <p class="service-text">
+      Moth damage, torn seams, worn elbows, broken closures — these are not death sentences. They are opportunities for renewal. Our restoration work honours the original construction while reinforcing for decades more service. Invisible mending. Visible commitment.
+    </p>
+    <ul class="provisions">
+      <li>Invisible darning & reweaving</li>
+      <li>Seam repair & reinforcement</li>
+      <li>Elbow & knee patching</li>
+      <li>Button replacement & matching</li>
+      <li>Leather & suede repair</li>
+      <li>Vintage garment restoration</li>
+    </ul>
+    <div class="price-block">
+      <div class="price-label">Starting From</div>
+      <div class="price-value">£30</div>
+      <div class="price-note">Assessment required · quotes within 24hrs</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED: BRIDAL & FORMAL -->
+<section class="featured-tier">
+  <div class="featured-inner">
+    <div>
+      <div class="service-decree-label" style="color: var(--cream-warm); opacity: 0.7;">Decree IV — Flagship Programme</div>
+      <h2>Bridal &amp; Formal</h2>
+      <p class="service-tagline">Ceremony demands precision</p>
+      <div class="service-divider"></div>
+      <p class="service-text">
+        Wedding suits, evening gowns, black tie, white tie, military dress — the moments that demand perfection. Every formal commission receives our highest level of craft: extended consultations, premium fabric access, additional fittings, and a dedicated tailor from first measurement to final pressing.
+      </p>
+      <ul class="provisions">
+        <li>Extended consultation process</li>
+        <li>Premium & luxury fabric access</li>
+        <li>Four structured fittings</li>
+        <li>Complementary shirt commission</li>
+        <li>Emergency alterations before event</li>
+        <li>Garment storage & pressing</li>
+        <li>Post-event cleaning & preservation</li>
+        <li>Heirloom-quality construction</li>
+      </ul>
+    </div>
+    <div class="featured-price">
+      <div class="price-label">Commissions From</div>
+      <div class="price-value">£4,200</div>
+      <div class="price-note">Complete formal package · 10–12 week lead time</div>
+      <a href="#" class="btn-cream">Request Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ADDITIONAL SERVICES -->
+<section class="additional">
+  <div class="additional-header">
+    <h2>Supplementary Provisions</h2>
+    <p>Individual operations available alongside any decree</p>
+  </div>
+  <div class="add-grid">
+    <div class="add-card">
+      <h3>Bespoke Shirts</h3>
+      <p>Cut from your personal pattern. Single-needle construction, mother-of-pearl buttons.</p>
+      <div class="add-price">£280</div>
+      <div class="add-price-note">per shirt · min. order 3</div>
+    </div>
+    <div class="add-card">
+      <h3>Waistcoats</h3>
+      <p>Single or double-breasted. Matching or contrast fabric. Adjustable back strap.</p>
+      <div class="add-price">£480</div>
+      <div class="add-price-note">standalone commission</div>
+    </div>
+    <div class="add-card">
+      <h3>Overcoats</h3>
+      <p>Full-length or three-quarter. Heavy cashmere, tweed, or technical fabrics.</p>
+      <div class="add-price">£3,200</div>
+      <div class="add-price-note">starting from</div>
+    </div>
+    <div class="add-card">
+      <h3>Trousers</h3>
+      <p>Independent trouser commissions. Flat-front, pleated, or high-waisted construction.</p>
+      <div class="add-price">£680</div>
+      <div class="add-price-note">per pair</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bar">
+    <h3>Ready to Enlist?</h3>
+    <a href="#" class="btn-primary">Request Appointment</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Красный Портной</div>
+    <div class="footer-copy">© 2026 · Every Stitch a Declaration.</div>
+  </div>
+</footer>
+
+</body>
+</html>

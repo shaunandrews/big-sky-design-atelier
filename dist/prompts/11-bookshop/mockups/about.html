@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — FORM &amp; FOLIO</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0 !important; }
+:root {
+  --white: #FFFFFF; --off-white: #F5F3EF; --warm-gray: #E8E4DD;
+  --black: #1A1A1A; --dark-gray: #3D3D3B; --mid-gray: #8A8A82; --light-gray: #C8C4BC;
+  --bauhaus-red: #D62828; --bauhaus-yellow: #F2B705; --bauhaus-blue: #1D4E89;
+  --bauhaus-red-light: #F5E0E0; --bauhaus-yellow-light: #FDF4DC; --bauhaus-blue-light: #DDE6F0;
+}
+body { font-family: 'DM Sans', sans-serif; color: var(--dark-gray); background: var(--white); font-size: 1.0625rem; line-height: 1.65; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; background: var(--white); border-bottom: 1px solid var(--light-gray); z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 64px; }
+.nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--black); text-decoration: none; }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { text-decoration: none; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--black); padding: 20px 0; border-bottom: 3px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.nav-links a.active-blue { border-bottom-color: var(--bauhaus-blue); }
+.nav-links a.clr-red:hover { color: var(--bauhaus-red); }
+.nav-links a.clr-yellow:hover { color: var(--bauhaus-yellow); }
+.nav-links a.clr-blue:hover { color: var(--bauhaus-blue); }
+
+/* HERO */
+.hero { margin-top: 64px; padding: 80px 48px; display: grid; grid-template-columns: 4fr 8fr; gap: 64px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+.hero-label { font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 16px; }
+.hero h1 { font-family: 'DM Serif Display', serif; font-size: 4rem; line-height: 1.05; letter-spacing: -0.02em; color: var(--black); }
+.hero-text { padding-top: 24px; }
+.hero-text p { margin-bottom: 24px; max-width: 640px; }
+
+/* PHILOSOPHY */
+.philosophy { padding: 120px 48px; background: var(--bauhaus-blue-light); border-top: 3px solid var(--bauhaus-blue); }
+.philosophy-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 5fr 7fr; gap: 64px; }
+.section-title { font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 32px; }
+.philosophy blockquote { font-family: 'DM Serif Display', serif; font-size: 2rem; line-height: 1.3; color: var(--black); border-left: 4px solid var(--bauhaus-blue); padding-left: 32px; margin-bottom: 24px; }
+.philosophy cite { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mid-gray); font-style: normal; }
+.phil-comp { position: relative; min-height: 300px; }
+.phil-comp .pc1 { position: absolute; width: 240px; height: 240px; border: 3px solid var(--bauhaus-blue); top: 0; left: 0; }
+.phil-comp .pc2 { position: absolute; width: 180px; height: 180px; border: 3px solid var(--bauhaus-red); top: 60px; left: 60px; }
+.phil-comp .pc3 { position: absolute; width: 120px; height: 120px; background: var(--bauhaus-yellow); top: 120px; left: 120px; }
+.phil-comp .pc4 { position: absolute; width: 60px; height: 60px; background: var(--bauhaus-blue); top: 180px; left: 180px; }
+
+/* CURRICULUM WHEEL */
+.wheel-section { padding: 120px 48px; max-width: 1200px; margin: 0 auto; text-align: center; }
+.wheel-container { display: flex; justify-content: center; align-items: center; margin: 64px auto; }
+.wheel { position: relative; width: 400px; height: 400px; }
+.wheel-ring { position: absolute; border: 3px solid; display: flex; align-items: center; justify-content: center; }
+.wheel-ring.outer { width: 400px; height: 400px; border-color: var(--bauhaus-blue); top: 0; left: 0; clip-path: circle(50%); background: var(--bauhaus-blue-light); }
+.wheel-ring.mid { width: 280px; height: 280px; border-color: var(--bauhaus-red); top: 60px; left: 60px; clip-path: circle(50%); background: var(--bauhaus-red-light); z-index: 1; }
+.wheel-ring.inner { width: 160px; height: 160px; border-color: var(--bauhaus-yellow); top: 120px; left: 120px; clip-path: circle(50%); background: var(--bauhaus-yellow-light); z-index: 2; }
+.wheel-core { position: absolute; width: 80px; height: 80px; background: var(--black); top: 160px; left: 160px; clip-path: circle(50%); z-index: 3; display: flex; align-items: center; justify-content: center; }
+.wheel-core span { color: var(--white); font-family: 'DM Serif Display', serif; font-size: 0.75rem; }
+/* Ring labels */
+.wheel-label { position: absolute; font-family: 'JetBrains Mono', monospace; font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; z-index: 4; }
+.wl-1 { top: 12px; left: 50%; transform: translateX(-50%); color: var(--bauhaus-blue); }
+.wl-2 { top: 75px; left: 50%; transform: translateX(-50%); color: var(--bauhaus-red); }
+.wl-3 { top: 135px; left: 50%; transform: translateX(-50%); color: var(--bauhaus-yellow); }
+.wl-r { right: -120px; top: 50%; transform: translateY(-50%); color: var(--mid-gray); writing-mode: vertical-rl; font-size: 0.75rem; }
+.wl-l { left: -120px; top: 50%; transform: translateY(-50%); color: var(--mid-gray); writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); font-size: 0.75rem; }
+/* Axis lines */
+.wheel-axis { position: absolute; background: var(--light-gray); z-index: 5; }
+.axis-h { width: 400px; height: 1px; top: 200px; left: 0; }
+.axis-v { width: 1px; height: 400px; top: 0; left: 200px; }
+
+/* FACULTY */
+.faculty { padding: 120px 48px; background: var(--off-white); }
+.faculty-inner { max-width: 1200px; margin: 0 auto; }
+.faculty-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; margin-top: 48px; }
+.faculty-card { text-align: center; }
+.portrait { width: 160px; height: 160px; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; }
+.portrait-circle { width: 160px; height: 160px; background: var(--bauhaus-blue); clip-path: circle(50%); }
+.portrait-square { width: 140px; height: 140px; background: var(--bauhaus-red); }
+.portrait-triangle { width: 0; height: 0; border-left: 80px solid transparent; border-right: 80px solid transparent; border-bottom: 140px solid var(--bauhaus-yellow); }
+.portrait-diamond { width: 120px; height: 120px; background: var(--black); transform: rotate(45deg); }
+.faculty-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--black); margin-bottom: 4px; }
+.faculty-card .role { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 12px; }
+.faculty-card p { font-size: 0.875rem; color: var(--dark-gray); max-width: 240px; margin: 0 auto; }
+
+/* PARTNERSHIPS */
+.partnerships { padding: 80px 48px; max-width: 1200px; margin: 0 auto; }
+.partner-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+.partner-card { padding: 32px; border: 1px solid var(--light-gray); border-top: 4px solid var(--bauhaus-blue); transition: transform 0.2s, box-shadow 0.2s; }
+.partner-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--black); }
+.partner-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--black); margin-bottom: 8px; }
+.partner-card .partner-type { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--bauhaus-blue); margin-bottom: 12px; }
+.partner-card p { font-size: 0.875rem; }
+
+/* TIMELINE */
+.timeline { padding: 80px 48px; background: var(--bauhaus-blue-light); border-top: 3px solid var(--bauhaus-blue); }
+.timeline-inner { max-width: 1200px; margin: 0 auto; }
+.timeline-items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 48px; position: relative; }
+.timeline-items::before { content: ''; position: absolute; top: 12px; left: 0; right: 0; height: 2px; background: var(--bauhaus-blue); }
+.timeline-item { position: relative; padding-top: 32px; }
+.timeline-item::before { content: '●'; position: absolute; top: 0; left: 0; color: var(--bauhaus-blue); font-size: 1.25rem; background: var(--bauhaus-blue-light); padding-right: 8px; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; font-weight: 500; color: var(--bauhaus-blue); margin-bottom: 8px; }
+.timeline-item h4 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--black); margin-bottom: 4px; }
+.timeline-item p { font-size: 0.875rem; color: var(--dark-gray); }
+
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid var(--light-gray); position: relative; margin: 0; }
+.divider::after { content: "●"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: var(--white); padding: 0 16px; color: var(--bauhaus-blue); font-size: 1rem; }
+
+/* FOOTER */
+footer { background: var(--off-white); padding: 80px 48px 48px; border-top: 3px solid var(--bauhaus-red); box-shadow: inset 0 3px 0 var(--bauhaus-blue), inset 0 6px 0 var(--bauhaus-yellow); }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.footer-col h4 { font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 16px; }
+.footer-col p, .footer-col a { font-size: 0.875rem; color: var(--mid-gray); text-decoration: none; line-height: 2; display: block; }
+.footer-col a:hover { color: var(--black); }
+.footer-tagline { text-align: center; margin-top: 64px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--light-gray); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .philosophy-inner { grid-template-columns: 1fr; }
+  .faculty-grid { grid-template-columns: repeat(2, 1fr); }
+  .partner-grid { grid-template-columns: 1fr 1fr; }
+  .timeline-items { grid-template-columns: repeat(2, 1fr); }
+  .wheel { width: 300px; height: 300px; }
+  .wheel-ring.outer { width: 300px; height: 300px; }
+  .wheel-ring.mid { width: 210px; height: 210px; top: 45px; left: 45px; }
+  .wheel-ring.inner { width: 120px; height: 120px; top: 90px; left: 90px; }
+  .wheel-core { width: 60px; height: 60px; top: 120px; left: 120px; }
+  .axis-h { width: 300px; top: 150px; }
+  .axis-v { height: 300px; left: 150px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  nav { padding: 0 24px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.6875rem; }
+  .hero { padding: 48px 24px; }
+  .hero h1 { font-size: 2.5rem; }
+  .philosophy { padding: 64px 24px; }
+  .philosophy blockquote { font-size: 1.5rem; }
+  .wheel-section { padding: 64px 24px; }
+  .faculty { padding: 64px 24px; }
+  .faculty-grid { grid-template-columns: 1fr; }
+  .partnerships { padding: 48px 24px; }
+  .partner-grid { grid-template-columns: 1fr; }
+  .timeline { padding: 48px 24px; }
+  .timeline-items { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  footer { padding: 48px 24px 32px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">FORM &amp; FOLIO</a>
+  <div class="nav-links">
+    <a href="browse.html" class="clr-red">▲ Browse</a>
+    <a href="events.html" class="clr-yellow">■ Events</a>
+    <a href="about.html" class="clr-blue active-blue">● About</a>
+    <a href="visit.html" class="clr-yellow">■ Visit</a>
+    <a href="contact.html" class="clr-blue">● Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-label">● Our Philosophy</div>
+    <h1>Form Follows<br>the Reader</h1>
+  </div>
+  <div class="hero-text">
+    <p>FORM & FOLIO opened in 2018 with a radical premise: a bookshop is a classroom. Every shelf is a syllabus, every display a lesson in composition. We borrow from Bauhaus pedagogy — where material, color, and structure aren't decoration but the very substance of understanding.</p>
+    <p>We believe browsing is a form of study. That the physical arrangement of books teaches as much as their contents. That a well-composed shelf can change how you think about reading itself.</p>
+  </div>
+</section>
+
+<!-- PHILOSOPHY / MANIFESTO -->
+<section class="philosophy">
+  <div class="philosophy-inner">
+    <div>
+      <div class="section-title">● Manifesto</div>
+      <blockquote>The ultimate aim of all creative activity is the book.</blockquote>
+      <cite>— Adapted from Walter Gropius, 1919</cite>
+      <div style="margin-top: 48px;">
+        <p>We hold three principles sacred:</p>
+        <p style="margin-top: 16px;"><strong style="color: var(--bauhaus-red);">▲ Form.</strong> The shape of a book — its binding, its margins, its typographic rhythm — carries meaning before a single word is read.</p>
+        <p style="margin-top: 16px;"><strong style="color: var(--bauhaus-yellow);">■ Community.</strong> Reading alone is contemplation. Reading together is curriculum. Our events, clubs, and workshops make the private act collective.</p>
+        <p style="margin-top: 16px;"><strong style="color: var(--bauhaus-blue);">● Knowledge.</strong> Every genre is a discipline. Fiction teaches empathy through structure. Non-fiction builds understanding through evidence. Poetry distills language to its essence.</p>
+      </div>
+    </div>
+    <div class="phil-comp">
+      <div class="pc1"></div>
+      <div class="pc2"></div>
+      <div class="pc3"></div>
+      <div class="pc4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM WHEEL -->
+<section class="wheel-section">
+  <div class="section-title">● The Curriculum Wheel</div>
+  <p style="max-width: 560px; margin: 0 auto;">Our organizational model mirrors the Bauhaus teaching diagram — concentric rings of discipline radiating from a core purpose: the reader.</p>
+  <div class="wheel-container">
+    <div class="wheel">
+      <div class="wheel-ring outer"></div>
+      <div class="wheel-ring mid"></div>
+      <div class="wheel-ring inner"></div>
+      <div class="wheel-core"><span>Reader</span></div>
+      <div class="wheel-axis axis-h"></div>
+      <div class="wheel-axis axis-v"></div>
+      <span class="wheel-label wl-1">Knowledge · Non-Fiction · Reference</span>
+      <span class="wheel-label wl-2">Narrative · Fiction · Poetry</span>
+      <span class="wheel-label wl-3">Events · Community · Craft</span>
+      <span class="wheel-label wl-r">Theory → Practice</span>
+      <span class="wheel-label wl-l">Individual → Collective</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FACULTY -->
+<section class="faculty">
+  <div class="faculty-inner">
+    <div class="section-title">● Faculty</div>
+    <p style="max-width: 640px; margin-bottom: 16px;">Our staff are teachers, curators, and readers. Each brings a discipline to the shop floor.</p>
+    <div class="faculty-grid">
+      <div class="faculty-card">
+        <div class="portrait"><div class="portrait-circle"></div></div>
+        <h3>Elena Voss</h3>
+        <div class="role">Director · Founder</div>
+        <p>Former librarian turned bookseller. Believes every shelf tells a story about stories.</p>
+      </div>
+      <div class="faculty-card">
+        <div class="portrait"><div class="portrait-square"></div></div>
+        <h3>Marcus Chen</h3>
+        <div class="role">Head of Fiction</div>
+        <p>Reads 200 novels a year. Curates by structure and voice, never by trend.</p>
+      </div>
+      <div class="faculty-card">
+        <div class="portrait"><div class="portrait-triangle"></div></div>
+        <h3>Aisha Okafor</h3>
+        <div class="role">Events & Community</div>
+        <p>Programs author readings and workshops that treat literature as living curriculum.</p>
+      </div>
+      <div class="faculty-card">
+        <div class="portrait"><div class="portrait-diamond"></div></div>
+        <h3>Tomás Reyes</h3>
+        <div class="role">Non-Fiction & Café</div>
+        <p>Philosopher, barista, and defender of the long footnote. Runs our reading room.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline">
+  <div class="timeline-inner">
+    <div class="section-title">● History</div>
+    <div class="timeline-items">
+      <div class="timeline-item">
+        <div class="year">2018</div>
+        <h4>Opening Day</h4>
+        <p>400 sq ft, 2,000 titles, one idea: the bookshop as Bauhaus workshop.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="year">2020</div>
+        <h4>The Pivot</h4>
+        <p>Launched virtual reading groups and mail-order curriculum boxes during lockdown.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="year">2022</div>
+        <h4>Expansion</h4>
+        <p>Moved to current space: 1,800 sq ft with café, event space, and letterpress studio.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="year">2025</div>
+        <h4>Recognition</h4>
+        <p>Named "Most Beautifully Organized Bookshop" by Publishers Weekly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERSHIPS -->
+<section class="partnerships">
+  <div class="section-title">● Community Partnerships</div>
+  <div class="partner-grid">
+    <div class="partner-card">
+      <div class="partner-type">● Education</div>
+      <h3>Brooklyn Literacy Council</h3>
+      <p>Co-host weekly literacy tutoring sessions and donate 500+ books annually to under-resourced schools.</p>
+    </div>
+    <div class="partner-card">
+      <div class="partner-type">● Arts</div>
+      <h3>Pratt Institute MFA</h3>
+      <p>Visiting artist residencies and student exhibitions in our gallery wall space each semester.</p>
+    </div>
+    <div class="partner-card">
+      <div class="partner-type">● Publishing</div>
+      <h3>Ugly Duckling Presse</h3>
+      <p>Exclusive local stockist for their handmade editions. Joint letterpress workshops quarterly.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <a href="#">▲ Browse</a>
+      <a href="#">■ Events</a>
+      <a href="#">● About</a>
+      <a href="#">■ Visit</a>
+      <a href="#">● Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <p>248 Geometric Ave</p>
+      <p>Brooklyn, NY 11215</p>
+      <p>Mon–Sat 10am–9pm</p>
+      <p>Sun 11am–6pm</p>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="#">hello@formandfolio.com</a>
+      <a href="#">Instagram</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-tagline">A lesson in form</div>
+</footer>
+
+</body>
+</html>

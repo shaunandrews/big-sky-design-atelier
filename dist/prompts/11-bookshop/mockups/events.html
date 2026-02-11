@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events — FORM &amp; FOLIO</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0 !important; }
+:root {
+  --white: #FFFFFF; --off-white: #F5F3EF; --warm-gray: #E8E4DD;
+  --black: #1A1A1A; --dark-gray: #3D3D3B; --mid-gray: #8A8A82; --light-gray: #C8C4BC;
+  --bauhaus-red: #D62828; --bauhaus-yellow: #F2B705; --bauhaus-blue: #1D4E89;
+  --bauhaus-red-light: #F5E0E0; --bauhaus-yellow-light: #FDF4DC; --bauhaus-blue-light: #DDE6F0;
+}
+body { font-family: 'DM Sans', sans-serif; color: var(--dark-gray); background: var(--white); font-size: 1.0625rem; line-height: 1.65; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; background: var(--white); border-bottom: 1px solid var(--light-gray); z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 64px; }
+.nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--black); text-decoration: none; }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { text-decoration: none; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--black); padding: 20px 0; border-bottom: 3px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.nav-links a:hover { color: var(--bauhaus-red); }
+.nav-links a.active-yellow { border-bottom-color: var(--bauhaus-yellow); }
+.nav-links a.clr-red:hover { color: var(--bauhaus-red); }
+.nav-links a.clr-yellow:hover { color: var(--bauhaus-yellow); }
+.nav-links a.clr-blue:hover { color: var(--bauhaus-blue); }
+
+/* HERO */
+.hero { margin-top: 64px; padding: 80px 48px; display: grid; grid-template-columns: 5fr 7fr; gap: 48px; max-width: 1200px; margin-left: auto; margin-right: auto; position: relative; }
+.hero-label { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 16px; }
+.hero h1 { font-family: 'DM Serif Display', serif; font-size: 4rem; line-height: 1.05; letter-spacing: -0.02em; color: var(--black); margin-bottom: 24px; }
+.hero p { max-width: 420px; }
+.hero-comp { position: relative; min-height: 320px; }
+.hero-comp .block { position: absolute; }
+.hero-comp .b1 { width: 200px; height: 200px; background: var(--bauhaus-yellow); top: 0; right: 40px; }
+.hero-comp .b2 { width: 120px; height: 280px; background: var(--bauhaus-red); top: 24px; right: 160px; opacity: 0.85; }
+.hero-comp .b3 { width: 160px; height: 80px; background: var(--bauhaus-blue); bottom: 0; right: 80px; }
+.hero-comp .b4 { width: 48px; height: 48px; background: var(--black); top: 80px; right: 0; }
+.hero-comp .b5 { width: 80px; height: 3px; background: var(--bauhaus-yellow); top: 260px; right: 280px; }
+
+/* SCHEDULE */
+.section-pad { padding: 80px 48px; max-width: 1200px; margin: 0 auto; }
+.section-title { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 48px; }
+
+.calendar { display: grid; grid-template-columns: 120px 1fr; gap: 0; }
+.cal-week { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mid-gray); padding: 24px 16px 24px 0; border-top: 1px solid var(--light-gray); text-align: right; }
+.cal-events { border-top: 1px solid var(--light-gray); padding: 24px 0 24px 24px; display: flex; flex-wrap: wrap; gap: 16px; }
+.event-block { padding: 24px; border-left: 4px solid var(--bauhaus-yellow); background: var(--bauhaus-yellow-light); flex: 1; min-width: 240px; position: relative; transition: transform 0.2s, box-shadow 0.2s; }
+.event-block:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--black); }
+.event-block.type-reading { border-left-color: var(--bauhaus-red); background: var(--bauhaus-red-light); }
+.event-block.type-workshop { border-left-color: var(--bauhaus-blue); background: var(--bauhaus-blue-light); }
+.event-shape { font-size: 0.875rem; margin-right: 8px; }
+.event-type { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 8px; display: flex; align-items: center; }
+.event-block h3 { font-family: 'DM Serif Display', serif; font-size: 1.25rem; line-height: 1.2; color: var(--black); margin-bottom: 8px; }
+.event-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--mid-gray); letter-spacing: 0.05em; }
+
+/* FEATURED EVENT */
+.featured { padding: 80px 48px; background: var(--bauhaus-yellow-light); border-top: 3px solid var(--bauhaus-yellow); }
+.featured-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
+.featured-badge { display: inline-block; background: var(--bauhaus-yellow); color: var(--black); font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 24px; margin-bottom: 24px; }
+.featured h2 { font-family: 'DM Serif Display', serif; font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.02em; color: var(--black); margin-bottom: 16px; }
+.featured-art { position: relative; height: 280px; }
+.featured-art .fa1 { position: absolute; width: 200px; height: 200px; border: 4px solid var(--bauhaus-yellow); top: 0; left: 0; }
+.featured-art .fa2 { position: absolute; width: 160px; height: 160px; border: 4px solid var(--bauhaus-red); top: 40px; left: 40px; }
+.featured-art .fa3 { position: absolute; width: 120px; height: 120px; background: var(--bauhaus-blue); top: 80px; left: 80px; }
+.featured-art .fa4 { position: absolute; width: 48px; height: 3px; background: var(--bauhaus-red); top: 240px; left: 0; }
+
+/* EVENT TYPES LEGEND */
+.legend { display: flex; gap: 32px; margin-bottom: 48px; padding: 24px; border: 1px solid var(--light-gray); background: var(--white); }
+.legend-item { display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mid-gray); }
+.shape-reading { color: var(--bauhaus-red); font-size: 1rem; }
+.shape-club { color: var(--bauhaus-yellow); font-size: 1rem; }
+.shape-workshop { color: var(--bauhaus-blue); font-size: 1rem; }
+
+/* ARCHIVE */
+.archive { background: var(--off-white); padding: 80px 48px; }
+.archive-inner { max-width: 1200px; margin: 0 auto; }
+.archive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.archive-item { padding: 24px; border: 1px solid var(--light-gray); background: var(--white); opacity: 0.7; transition: opacity 0.2s; }
+.archive-item:hover { opacity: 1; }
+.archive-item h4 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--black); margin-bottom: 4px; }
+.archive-item .archive-date { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--mid-gray); letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid var(--light-gray); position: relative; margin: 0; }
+.divider::after { content: "■"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: var(--white); padding: 0 16px; color: var(--bauhaus-yellow); font-size: 1rem; }
+
+/* CTA */
+.btn-primary { display: inline-block; background: var(--black); color: var(--white); padding: 14px 32px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--black); }
+.btn-yellow { background: var(--bauhaus-yellow); color: var(--black); }
+
+/* FOOTER */
+footer { background: var(--off-white); padding: 80px 48px 48px; border-top: 3px solid var(--bauhaus-red); box-shadow: inset 0 3px 0 var(--bauhaus-blue), inset 0 6px 0 var(--bauhaus-yellow); }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.footer-col h4 { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 16px; }
+.footer-col p, .footer-col a { font-size: 0.875rem; color: var(--mid-gray); text-decoration: none; line-height: 2; display: block; }
+.footer-col a:hover { color: var(--black); }
+.footer-tagline { text-align: center; margin-top: 64px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--light-gray); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 64px 32px; }
+  .hero-comp { min-height: 200px; }
+  .featured-inner { grid-template-columns: 1fr; }
+  .archive-grid { grid-template-columns: repeat(2, 1fr); }
+  .calendar { grid-template-columns: 80px 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .legend { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  nav { padding: 0 24px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.6875rem; }
+  .hero h1 { font-size: 2.5rem; }
+  .hero { padding: 48px 24px; }
+  .section-pad { padding: 48px 24px; }
+  .featured { padding: 48px 24px; }
+  .archive { padding: 48px 24px; }
+  .calendar { grid-template-columns: 1fr; }
+  .cal-week { text-align: left; padding: 16px 0 0; border-top: 2px solid var(--bauhaus-yellow); }
+  .cal-events { padding: 16px 0 32px; }
+  .archive-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .featured h2 { font-size: 2rem; }
+  footer { padding: 48px 24px 32px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">FORM &amp; FOLIO</a>
+  <div class="nav-links">
+    <a href="browse.html" class="clr-red">▲ Browse</a>
+    <a href="events.html" class="clr-yellow active-yellow">■ Events</a>
+    <a href="about.html" class="clr-blue">● About</a>
+    <a href="visit.html" class="clr-yellow">■ Visit</a>
+    <a href="contact.html" class="clr-blue">● Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-label">■ Curriculum Schedule</div>
+    <h1>The Semester<br>in Session</h1>
+    <p>Every event is a lesson. Author readings dissect narrative form, book clubs interrogate structure, workshops build craft. Enroll in what moves you.</p>
+    <br>
+    <a href="#schedule" class="btn-primary btn-yellow">View Full Schedule</a>
+  </div>
+  <div class="hero-comp">
+    <div class="block b1"></div>
+    <div class="block b2"></div>
+    <div class="block b3"></div>
+    <div class="block b4"></div>
+    <div class="block b5"></div>
+  </div>
+</section>
+
+<!-- FEATURED EVENT -->
+<section class="featured">
+  <div class="featured-inner">
+    <div>
+      <div class="featured-badge">■ Featured Event</div>
+      <h2>Ocean Vuong: On Earth We're Briefly Gorgeous</h2>
+      <p style="margin-bottom: 8px;">An evening of reading and conversation about the intersection of poetry and prose, form and feeling.</p>
+      <div class="event-meta" style="margin-bottom: 24px;">FEB 28, 2026 · 7:00 PM · 40 SEATS</div>
+      <a href="#" class="btn-primary">Register Now</a>
+    </div>
+    <div class="featured-art">
+      <div class="fa1"></div>
+      <div class="fa2"></div>
+      <div class="fa3"></div>
+      <div class="fa4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="section-pad" id="schedule">
+  <div class="section-title">Upcoming Events</div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="shape-reading">▲</span> Author Reading</div>
+    <div class="legend-item"><span class="shape-club">■</span> Book Club</div>
+    <div class="legend-item"><span class="shape-workshop">●</span> Workshop</div>
+  </div>
+
+  <div class="calendar">
+    <div class="cal-week">Week 09<br><span style="font-size: 0.625rem;">FEB 23–MAR 1</span></div>
+    <div class="cal-events">
+      <div class="event-block type-reading">
+        <div class="event-type"><span class="event-shape" style="color:var(--bauhaus-red);">▲</span> Author Reading</div>
+        <h3>Carmen Maria Machado</h3>
+        <p style="font-size:0.875rem; margin-bottom:8px;">Short fiction as architecture — walls, rooms, and the spaces between.</p>
+        <div class="event-meta">TUE FEB 24 · 7:00 PM · FREE</div>
+      </div>
+      <div class="event-block">
+        <div class="event-type"><span class="event-shape" style="color:var(--bauhaus-yellow);">■</span> Book Club</div>
+        <h3>The Yellow Wallpaper Study</h3>
+        <p style="font-size:0.875rem; margin-bottom:8px;">Form as confinement: close-reading Gilman's geometric prose.</p>
+        <div class="event-meta">THU FEB 26 · 6:30 PM · 12 SEATS</div>
+      </div>
+    </div>
+
+    <div class="cal-week">Week 10<br><span style="font-size: 0.625rem;">MAR 2–8</span></div>
+    <div class="cal-events">
+      <div class="event-block type-workshop">
+        <div class="event-type"><span class="event-shape" style="color:var(--bauhaus-blue);">●</span> Workshop</div>
+        <h3>Letterpress Fundamentals</h3>
+        <p style="font-size:0.875rem; margin-bottom:8px;">Hands on type: set, ink, and press. Material meets meaning.</p>
+        <div class="event-meta">SAT MAR 7 · 10:00 AM · $45 · 8 SEATS</div>
+      </div>
+      <div class="event-block type-reading">
+        <div class="event-type"><span class="event-shape" style="color:var(--bauhaus-red);">▲</span> Author Reading</div>
+        <h3>Hala Alyan: Salt Houses</h3>
+        <p style="font-size:0.875rem; margin-bottom:8px;">Displacement and the architecture of memory across generations.</p>
+        <div class="event-meta">WED MAR 4 · 7:00 PM · FREE</div>
+      </div>
+    </div>
+
+    <div class="cal-week">Week 11<br><span style="font-size: 0.625rem;">MAR 9–15</span></div>
+    <div class="cal-events">
+      <div class="event-block">
+        <div class="event-type"><span class="event-shape" style="color:var(--bauhaus-yellow);">■</span> Book Club</div>
+        <h3>Invisible Cities Seminar</h3>
+        <p style="font-size:0.875rem; margin-bottom:8px;">Calvino's taxonomy of imagined places — geometry of the unreal.</p>
+        <div class="event-meta">THU MAR 12 · 6:30 PM · 12 SEATS</div>
+      </div>
+      <div class="event-block type-workshop">
+        <div class="event-type"><span class="event-shape" style="color:var(--bauhaus-blue);">●</span> Workshop</div>
+        <h3>Bookbinding: Coptic Stitch</h3>
+        <p style="font-size:0.875rem; margin-bottom:8px;">Ancient binding technique, modern application. Bring your own content.</p>
+        <div class="event-meta">SAT MAR 14 · 2:00 PM · $55 · 6 SEATS</div>
+      </div>
+    </div>
+
+    <div class="cal-week">Week 12<br><span style="font-size: 0.625rem;">MAR 16–22</span></div>
+    <div class="cal-events">
+      <div class="event-block type-reading">
+        <div class="event-type"><span class="event-shape" style="color:var(--bauhaus-red);">▲</span> Author Reading</div>
+        <h3>Jenny Offill: Weather</h3>
+        <p style="font-size:0.875rem; margin-bottom:8px;">Fragment as form. The novel as weather system — unstable, shifting, real.</p>
+        <div class="event-meta">TUE MAR 17 · 7:00 PM · FREE</div>
+      </div>
+      <div class="event-block">
+        <div class="event-type"><span class="event-shape" style="color:var(--bauhaus-yellow);">■</span> Book Club</div>
+        <h3>Dept. of Speculation</h3>
+        <p style="font-size:0.875rem; margin-bottom:8px;">Offill double-feature: crystalline sentences, seismic emotions.</p>
+        <div class="event-meta">THU MAR 19 · 6:30 PM · 12 SEATS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ARCHIVE -->
+<section class="archive">
+  <div class="archive-inner">
+    <div class="section-title">Past Events · Archive</div>
+    <div class="archive-grid">
+      <div class="archive-item">
+        <div class="event-type"><span class="event-shape" style="color:var(--bauhaus-red);">▲</span> Reading</div>
+        <h4>Anne Carson: Lecture on Absence</h4>
+        <div class="archive-date">JAN 15, 2026</div>
+      </div>
+      <div class="archive-item">
+        <div class="event-type"><span class="event-shape" style="color:var(--bauhaus-blue);">●</span> Workshop</div>
+        <h4>Risograph Zine Making</h4>
+        <div class="archive-date">JAN 10, 2026</div>
+      </div>
+      <div class="archive-item">
+        <div class="event-type"><span class="event-shape" style="color:var(--bauhaus-yellow);">■</span> Book Club</div>
+        <h4>If on a Winter's Night a Traveler</h4>
+        <div class="archive-date">DEC 18, 2025</div>
+      </div>
+      <div class="archive-item">
+        <div class="event-type"><span class="event-shape" style="color:var(--bauhaus-red);">▲</span> Reading</div>
+        <h4>Maggie Nelson: On Blue</h4>
+        <div class="archive-date">DEC 4, 2025</div>
+      </div>
+      <div class="archive-item">
+        <div class="event-type"><span class="event-shape" style="color:var(--bauhaus-blue);">●</span> Workshop</div>
+        <h4>Paper Marbling Studio</h4>
+        <div class="archive-date">NOV 22, 2025</div>
+      </div>
+      <div class="archive-item">
+        <div class="event-type"><span class="event-shape" style="color:var(--bauhaus-yellow);">■</span> Book Club</div>
+        <h4>The Master and Margarita</h4>
+        <div class="archive-date">NOV 13, 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <a href="#">▲ Browse</a>
+      <a href="#">■ Events</a>
+      <a href="#">● About</a>
+      <a href="#">■ Visit</a>
+      <a href="#">● Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <p>248 Geometric Ave</p>
+      <p>Brooklyn, NY 11215</p>
+      <p>Mon–Sat 10am–9pm</p>
+      <p>Sun 11am–6pm</p>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="#">hello@formandfolio.com</a>
+      <a href="#">Instagram</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-tagline">A lesson in form</div>
+</footer>
+
+</body>
+</html>

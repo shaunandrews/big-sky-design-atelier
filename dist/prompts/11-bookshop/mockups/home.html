@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORM & FOLIO — A Lesson in Form</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0 !important; }
+
+:root {
+  --white: #FFFFFF;
+  --off-white: #F5F3EF;
+  --warm-gray: #E8E4DD;
+  --black: #1A1A1A;
+  --dark-gray: #3D3D3B;
+  --mid-gray: #8A8A82;
+  --light-gray: #C8C4BC;
+  --bauhaus-red: #D62828;
+  --bauhaus-yellow: #F2B705;
+  --bauhaus-blue: #1D4E89;
+  --bauhaus-red-light: #F5E0E0;
+  --bauhaus-yellow-light: #FDF4DC;
+  --bauhaus-blue-light: #DDE6F0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark-gray);
+  background: var(--white);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--light-gray);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 72px;
+}
+.brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem;
+  color: var(--black);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.nav-items { display: flex; gap: 40px; }
+.nav-items a {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--black);
+  padding: 24px 0;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-items a.active-red { border-bottom-color: var(--bauhaus-red); }
+.nav-items a:hover .shape-red, .nav-items a.active-red { color: var(--bauhaus-red); }
+.nav-items a:hover .shape-yellow { color: var(--bauhaus-yellow); }
+.nav-items a:hover .shape-blue { color: var(--bauhaus-blue); }
+.shape-red { color: var(--bauhaus-red); margin-right: 6px; }
+.shape-yellow { color: var(--bauhaus-yellow); margin-right: 6px; }
+.shape-blue { color: var(--bauhaus-blue); margin-right: 6px; }
+
+/* LAYOUT */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+main { padding-top: 72px; }
+
+/* HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 48px;
+  align-items: center;
+  min-height: 600px;
+  padding: 120px 0 80px;
+}
+.hero-text .label {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 24px;
+}
+.hero-text h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 4rem;
+  line-height: 1.05;
+  color: var(--black);
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+}
+.hero-text p {
+  max-width: 400px;
+  margin-bottom: 40px;
+  color: var(--dark-gray);
+}
+.btn-primary {
+  display: inline-block;
+  background: var(--black);
+  color: var(--white);
+  padding: 14px 32px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--black);
+}
+.btn-secondary {
+  display: inline-block;
+  background: transparent;
+  color: var(--black);
+  padding: 14px 32px;
+  border: 2px solid var(--black);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--black);
+}
+
+/* HERO COMPOSITION — Geometric book stack */
+.hero-composition {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+}
+.book-rect {
+  position: absolute;
+}
+.book-rect.r1 { width: 200px; height: 280px; background: var(--bauhaus-red); top: 40px; left: 80px; }
+.book-rect.r2 { width: 160px; height: 240px; background: var(--bauhaus-blue); top: 80px; left: 200px; z-index: 2; }
+.book-rect.r3 { width: 180px; height: 260px; background: var(--bauhaus-yellow); top: 120px; left: 20px; z-index: 1; }
+.book-rect.r4 { width: 100px; height: 320px; background: var(--off-white); border: 2px solid var(--light-gray); top: 60px; left: 340px; }
+.book-rect.r5 { width: 120px; height: 180px; background: var(--bauhaus-red-light); top: 260px; left: 240px; z-index: 3; }
+.book-rect.r6 { width: 60px; height: 400px; background: var(--black); top: 20px; right: 40px; opacity: 0.9; }
+.book-rect.r7 { width: 40px; height: 360px; background: var(--warm-gray); top: 60px; right: 110px; }
+/* Diagonal accent */
+.hero-composition::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--bauhaus-yellow) 50%, transparent 50%);
+}
+
+/* DIVIDER */
+.divider {
+  border: none;
+  border-top: 1px solid var(--light-gray);
+  position: relative;
+  margin: 80px 0;
+}
+.divider::after {
+  content: "●";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--white);
+  padding: 0 16px;
+  color: var(--bauhaus-blue);
+  font-size: 1rem;
+}
+.divider.on-offwhite::after { background: var(--off-white); }
+.divider.red::after { content: "▲"; color: var(--bauhaus-red); }
+.divider.yellow::after { content: "■"; color: var(--bauhaus-yellow); }
+
+/* SECTION LABELS */
+.section-label {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 48px;
+}
+h2.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  color: var(--black);
+  letter-spacing: -0.02em;
+  margin-bottom: 48px;
+}
+
+/* STAFF PICKS — ALBERS FRAMES */
+.picks-section { padding: 120px 0; }
+.picks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.albers-frame {
+  padding: 6px;
+  background: var(--bauhaus-red);
+}
+.albers-frame .inner {
+  padding: 6px;
+  background: var(--bauhaus-yellow);
+}
+.albers-frame .content {
+  background: var(--white);
+  padding: 32px;
+}
+.albers-frame.blue-outer { background: var(--bauhaus-blue); }
+.albers-frame.blue-outer .inner { background: var(--bauhaus-red); }
+.albers-frame.yellow-outer { background: var(--bauhaus-yellow); }
+.albers-frame.yellow-outer .inner { background: var(--bauhaus-blue); }
+.pick-cover {
+  width: 100%;
+  height: 200px;
+  margin-bottom: 24px;
+}
+.pick-cover.red { background: var(--bauhaus-red); }
+.pick-cover.blue { background: var(--bauhaus-blue); }
+.pick-cover.yellow { background: var(--bauhaus-yellow); }
+.pick-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+.pick-author {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark-gray);
+  font-size: 0.9375rem;
+  margin-bottom: 8px;
+}
+.pick-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+}
+
+/* EVENTS — YELLOW DOMINANT */
+.events-section {
+  background: var(--bauhaus-yellow-light);
+  border-top: 3px solid var(--bauhaus-yellow);
+  padding: 120px 0;
+}
+.events-grid {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 48px;
+}
+.events-list { display: flex; flex-direction: column; gap: 32px; }
+.event-card {
+  background: var(--white);
+  padding: 32px;
+  border-left: 4px solid var(--bauhaus-yellow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.event-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.1);
+}
+.event-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bauhaus-yellow);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.event-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+.event-card p {
+  font-size: 0.9375rem;
+  color: var(--dark-gray);
+}
+.event-type {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-top: 12px;
+}
+
+/* NEWSLETTER */
+.newsletter-section {
+  padding: 120px 0;
+  background: var(--bauhaus-blue-light);
+  border-top: 3px solid var(--bauhaus-blue);
+}
+.newsletter-inner {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 64px;
+  align-items: center;
+}
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.newsletter-form input[type="email"],
+.newsletter-form input[type="text"] {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  padding: 16px 24px;
+  border: 2px solid var(--black);
+  background: var(--white);
+  color: var(--black);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.newsletter-form input:focus {
+  border-color: var(--bauhaus-blue);
+}
+.newsletter-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.geo-input-wrapper {
+  position: relative;
+}
+.geo-input-wrapper::before {
+  content: "●";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--bauhaus-blue);
+  font-size: 0.75rem;
+}
+.geo-input-wrapper input {
+  padding-left: 32px !important;
+}
+.btn-yellow {
+  display: inline-block;
+  background: var(--bauhaus-yellow);
+  color: var(--black);
+  padding: 16px 32px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  align-self: flex-start;
+}
+.btn-yellow:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--black);
+}
+
+/* FOOTER */
+footer {
+  background: var(--off-white);
+  padding: 80px 0 48px;
+  border-top: 3px solid var(--bauhaus-red);
+  box-shadow: inset 0 3px 0 var(--bauhaus-blue), inset 0 6px 0 var(--bauhaus-yellow);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin-bottom: 64px;
+}
+.footer-col h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 24px;
+}
+.footer-col a, .footer-col p {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--dark-gray);
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+.footer-col a:hover { color: var(--bauhaus-blue); }
+.footer-tagline {
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  padding-top: 48px;
+  border-top: 1px solid var(--light-gray);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .container { padding: 0 24px; }
+  .hero { grid-template-columns: 1fr; min-height: auto; padding: 120px 0 48px; }
+  .hero-composition { height: 360px; }
+  .hero-text h1 { font-size: 3rem; }
+  .picks-grid { grid-template-columns: repeat(2, 1fr); }
+  .events-grid { grid-template-columns: 1fr; }
+  .newsletter-inner { grid-template-columns: 1fr; gap: 32px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .hero-text h1 { font-size: 2.25rem; }
+  .hero-composition { height: 280px; }
+  .book-rect.r1 { width: 140px; height: 200px; left: 40px; }
+  .book-rect.r2 { width: 120px; height: 180px; left: 120px; }
+  .book-rect.r3 { width: 130px; height: 190px; left: 0; }
+  .book-rect.r4 { width: 70px; height: 240px; left: 240px; }
+  .book-rect.r5 { width: 90px; height: 140px; left: 160px; }
+  .book-rect.r6 { width: 40px; height: 300px; }
+  .book-rect.r7 { width: 30px; height: 260px; }
+  .picks-grid { grid-template-columns: 1fr; }
+  .nav-items { gap: 20px; }
+  .nav-items a { font-size: 0.6875rem; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .newsletter-form .form-row { grid-template-columns: 1fr; }
+  h2.section-title { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="brand">FORM & FOLIO</a>
+  <div class="nav-items">
+    <a href="browse.html"><span class="shape-red">▲</span>BROWSE</a>
+    <a href="#events"><span class="shape-yellow">■</span>EVENTS</a>
+    <a href="staff-picks.html"><span class="shape-red">▲</span>PICKS</a>
+    <a href="#about"><span class="shape-blue">●</span>ABOUT</a>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="hero container">
+    <div class="hero-text">
+      <p class="label">Independent Bookshop &amp; Design Classroom</p>
+      <h1>Where every shelf is a composition</h1>
+      <p>Books arranged by color theory. Browsing as Bauhaus exercise. A shop that teaches you to see — through spines, planes, and the geometry of good reading.</p>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="browse.html" class="btn-primary">Browse the Catalog</a>
+        <a href="staff-picks.html" class="btn-secondary">Staff Picks</a>
+      </div>
+    </div>
+    <div class="hero-composition">
+      <div class="book-rect r1"></div>
+      <div class="book-rect r2"></div>
+      <div class="book-rect r3"></div>
+      <div class="book-rect r4"></div>
+      <div class="book-rect r5"></div>
+      <div class="book-rect r6"></div>
+      <div class="book-rect r7"></div>
+    </div>
+  </section>
+
+  <div class="container"><hr class="divider red"></div>
+
+  <!-- STAFF PICKS -->
+  <section class="picks-section container">
+    <p class="section-label">▲ Curated Selections</p>
+    <h2 class="section-title">Staff Picks This Month</h2>
+    <div class="picks-grid">
+      <div class="albers-frame">
+        <div class="inner">
+          <div class="content">
+            <div class="pick-cover red"></div>
+            <p class="pick-title">The Remainder</p>
+            <p class="pick-author">Alia Trabucco Zerán</p>
+            <p class="pick-meta">▲ Fiction · $16.95</p>
+          </div>
+        </div>
+      </div>
+      <div class="albers-frame blue-outer">
+        <div class="inner">
+          <div class="content">
+            <div class="pick-cover blue"></div>
+            <p class="pick-title">Ways of Seeing</p>
+            <p class="pick-author">John Berger</p>
+            <p class="pick-meta">● Non-fiction · $14.00</p>
+          </div>
+        </div>
+      </div>
+      <div class="albers-frame yellow-outer">
+        <div class="inner">
+          <div class="content">
+            <div class="pick-cover yellow"></div>
+            <p class="pick-title">Exercises in Style</p>
+            <p class="pick-author">Raymond Queneau</p>
+            <p class="pick-meta">▲ Fiction · $13.95</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 48px; text-align: center;">
+      <a href="staff-picks.html" class="btn-secondary">View All Picks</a>
+    </div>
+  </section>
+
+  <div class="container"><hr class="divider yellow"></div>
+
+  <!-- EVENTS -->
+  <section class="events-section" id="events">
+    <div class="container">
+      <div class="events-grid">
+        <div>
+          <p class="section-label">■ Upcoming</p>
+          <h2 class="section-title">Events &amp; Workshops</h2>
+          <p style="margin-bottom: 32px;">Each gathering is a lesson. Each reading, a composition exercise.</p>
+          <a href="#" class="btn-primary" style="background: var(--bauhaus-yellow); color: var(--black);">Full Calendar</a>
+        </div>
+        <div class="events-list">
+          <div class="event-card">
+            <p class="event-date">■ Feb 14, 2026 · 7:00 PM</p>
+            <h3>Reading: Carmen Maria Machado</h3>
+            <p>The author reads from her new collection, followed by an audience Q&amp;A on narrative structure as spatial form.</p>
+            <p class="event-type">■ Author Reading</p>
+          </div>
+          <div class="event-card">
+            <p class="event-date">■ Feb 21, 2026 · 2:00 PM</p>
+            <h3>Workshop: The Geometry of the Essay</h3>
+            <p>A Bauhaus-inspired writing workshop exploring how visual composition principles apply to nonfiction prose.</p>
+            <p class="event-type">■ Workshop</p>
+          </div>
+          <div class="event-card">
+            <p class="event-date">■ Feb 28, 2026 · 6:30 PM</p>
+            <h3>Book Club: Invisible Cities</h3>
+            <p>Italo Calvino's architectural prose as a lesson in point, line, and plane.</p>
+            <p class="event-type">■ Book Club</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-inner">
+        <div>
+          <p class="section-label">● Stay Informed</p>
+          <h2 class="section-title">The Weekly Composition</h2>
+          <p>Our newsletter: new arrivals, event previews, and a weekly design exercise. Delivered like a lesson plan.</p>
+        </div>
+        <form class="newsletter-form" onsubmit="return false;">
+          <div class="form-row">
+            <div class="geo-input-wrapper">
+              <input type="text" placeholder="First name" aria-label="First name">
+            </div>
+            <div class="geo-input-wrapper">
+              <input type="text" placeholder="Last name" aria-label="Last name">
+            </div>
+          </div>
+          <div class="geo-input-wrapper">
+            <input type="email" placeholder="Email address" aria-label="Email address" style="width:100%;">
+          </div>
+          <button type="submit" class="btn-yellow">Subscribe to the Lesson</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="browse.html">▲ Browse</a>
+        <a href="#">■ Events</a>
+        <a href="staff-picks.html">▲ Staff Picks</a>
+        <a href="#">● About</a>
+        <a href="#">● Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <p>248 Composition Street</p>
+        <p>Brooklyn, NY 11215</p>
+        <p style="margin-top: 16px;">Mon–Sat: 10am–9pm</p>
+        <p>Sun: 11am–7pm</p>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">Newsletter</a>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter</a>
+        <p style="margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--mid-gray);">hello@formandfolio.com</p>
+      </div>
+    </div>
+    <p class="footer-tagline">A lesson in form · © 2026 Form &amp; Folio</p>
+  </div>
+</footer>
+
+</body>
+</html>

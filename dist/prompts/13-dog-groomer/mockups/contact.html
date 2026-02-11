@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — BLOK & BORSTEL</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FFFFFF;
+  --off-white: #F5F5F0;
+  --mondrian-red: #D40920;
+  --mondrian-yellow: #FCBA04;
+  --mondrian-blue: #1356A2;
+  --black: #1A1A1A;
+  --text-primary: #1A1A1A;
+  --text-on-red: #FFFFFF;
+  --text-on-blue: #FFFFFF;
+  --text-on-yellow: #1A1A1A;
+  --gray: #888880;
+  --light-gray: #D4D0C8;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--text-primary); }
+.wrapper { max-width: 1400px; margin: 0 auto; }
+
+/* NAV */
+nav {
+  background: var(--black);
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto auto auto 60px;
+  gap: 4px;
+}
+nav .logo {
+  background: var(--black); padding: 16px 24px;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem;
+  color: var(--white); letter-spacing: 0.15em; text-transform: uppercase;
+  display: flex; align-items: center; text-decoration: none; white-space: nowrap;
+}
+nav a.nav-link {
+  background: var(--black); padding: 16px 20px;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.85rem;
+  color: var(--white); letter-spacing: 0.15em; text-transform: uppercase;
+  text-decoration: none; display: flex; align-items: center; white-space: nowrap;
+}
+nav a.nav-link:hover { background: var(--mondrian-red); }
+nav a.nav-link.active { background: var(--mondrian-blue); }
+nav .nav-accent { background: var(--mondrian-red); }
+
+/* HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-rows: 100px 60px;
+  gap: 4px; background: var(--black); border: 4px solid var(--black);
+}
+.hero > * { background: var(--white); padding: 24px; }
+.hero-title {
+  grid-row: 1/3; display: flex; flex-direction: column; justify-content: center;
+}
+.hero-title h1 {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 3.5rem;
+  text-transform: uppercase; letter-spacing: 0.08em; line-height: 1;
+}
+.hero-title p { margin-top: 12px; color: var(--gray); line-height: 1.6; }
+
+/* DIVIDERS */
+.divider { display: grid; gap: 4px; background: var(--black); height: 24px; border: 4px solid var(--black); }
+.divider-1 { grid-template-columns: 3fr 1fr 2fr; }
+.divider-1 > :nth-child(1) { background: var(--white); }
+.divider-1 > :nth-child(2) { background: var(--mondrian-yellow); }
+.divider-1 > :nth-child(3) { background: var(--white); }
+.divider-2 { grid-template-columns: 1fr 4fr 1fr; }
+.divider-2 > :nth-child(1) { background: var(--mondrian-red); }
+.divider-2 > :nth-child(2) { background: var(--white); }
+.divider-2 > :nth-child(3) { background: var(--mondrian-blue); }
+.divider-3 { grid-template-columns: 2fr 1fr 3fr; }
+.divider-3 > :nth-child(1) { background: var(--white); }
+.divider-3 > :nth-child(2) { background: var(--mondrian-blue); }
+.divider-3 > :nth-child(3) { background: var(--white); }
+
+/* MAP - Abstract Mondrian */
+.map-section {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  grid-template-rows: auto;
+  gap: 4px; background: var(--black); border: 4px solid var(--black);
+  position: relative;
+}
+.map-section::before {
+  content: ''; position: absolute; width: 12px; height: 12px;
+  background: var(--mondrian-red); top: -2px; right: -2px; z-index: 10;
+}
+.map-section > * { background: var(--white); padding: 24px; }
+
+.map-label {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.2rem;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  display: flex; align-items: flex-start;
+}
+
+/* Abstract map grid - streets as black lines, buildings as colored cells */
+.abstract-map {
+  display: grid;
+  grid-template-columns: 2fr 1fr 3fr 1fr 2fr;
+  grid-template-rows: 60px 40px 80px 30px 60px;
+  gap: 4px; background: var(--black); padding: 0;
+  min-height: 300px;
+}
+.abstract-map > * { background: var(--off-white); }
+.map-you-are-here {
+  background: var(--mondrian-red) !important;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  color: var(--text-on-red); font-size: 0.7rem; text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.map-park { background: var(--mondrian-yellow) !important; }
+.map-water { background: var(--mondrian-blue) !important; }
+.map-building { background: var(--white) !important; }
+.map-street { background: var(--light-gray) !important; }
+
+/* CONTACT INFO */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr;
+  grid-template-rows: auto auto;
+  gap: 4px; background: var(--black); border: 4px solid var(--black);
+  position: relative;
+}
+.contact-grid::after {
+  content: ''; position: absolute; width: 12px; height: 12px;
+  background: var(--mondrian-yellow); bottom: -2px; left: -2px; z-index: 10;
+}
+.contact-grid > * { background: var(--white); padding: 24px; }
+.contact-label {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--gray);
+  margin-bottom: 8px;
+}
+.contact-value {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* HOURS - Weekly Mondrian composition */
+.hours-section {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4px; background: var(--black); border: 4px solid var(--black);
+  position: relative;
+}
+.hours-section::before {
+  content: ''; position: absolute; width: 12px; height: 12px;
+  background: var(--mondrian-blue); top: -2px; left: -2px; z-index: 10;
+}
+.hours-section > * { background: var(--white); padding: 24px; }
+
+.hours-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+  grid-template-rows: 50px 60px 60px;
+  gap: 4px; background: var(--black); padding: 0;
+}
+.hours-grid > * {
+  background: var(--white); padding: 12px 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.day-label {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.8rem;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.day-open {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 0.85rem;
+}
+.day-close {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 0.85rem;
+}
+.day-closed {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray);
+}
+
+/* CONTACT FORM */
+.form-section {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  grid-template-rows: 60px auto auto auto auto 80px;
+  gap: 4px; background: var(--black); border: 4px solid var(--black);
+  position: relative;
+}
+.form-section::after {
+  content: ''; position: absolute; width: 12px; height: 12px;
+  background: var(--mondrian-red); bottom: -2px; right: -2px; z-index: 10;
+}
+.form-section > * { background: var(--white); padding: 24px; }
+
+label {
+  display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--gray); margin-bottom: 8px;
+}
+input[type="text"], input[type="email"], textarea {
+  width: 100%; padding: 12px 16px;
+  border: 4px solid var(--black); background: var(--white);
+  font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 1rem;
+  color: var(--text-primary); outline: none;
+  -webkit-appearance: none; appearance: none;
+}
+input:focus, textarea:focus { border-color: var(--mondrian-blue); }
+textarea { resize: vertical; min-height: 120px; font-family: 'Inter', sans-serif; }
+
+.submit-cell {
+  background: var(--mondrian-red) !important;
+  display: flex; align-items: center; justify-content: center;
+}
+.submit-cell button {
+  background: none; border: 4px solid var(--white); color: var(--white);
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 16px 48px; cursor: pointer; width: 100%;
+}
+.submit-cell button:hover { background: var(--black); border-color: var(--black); }
+
+.section-label {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.2rem;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  display: flex; align-items: center;
+}
+
+/* FOOTER */
+footer {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 3fr;
+  gap: 4px; background: var(--black); border: 4px solid var(--black);
+}
+footer > * { padding: 24px; }
+.footer-brand { background: var(--black); color: var(--white); font-family: 'Space Grotesk', sans-serif; }
+.footer-brand h3 { font-weight: 700; font-size: 1rem; letter-spacing: 0.15em; text-transform: uppercase; }
+.footer-brand p { font-family: 'Inter', sans-serif; font-size: 0.85rem; margin-top: 8px; opacity: 0.7; }
+.footer-yellow { background: var(--mondrian-yellow); }
+.footer-blue { background: var(--mondrian-blue); color: var(--text-on-blue); font-family: 'Inter', sans-serif; font-size: 0.85rem; line-height: 1.8; }
+.footer-nav { background: var(--black); color: var(--white); font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; }
+.footer-nav a { color: var(--white); text-decoration: none; display: block; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-weight: 500; }
+.footer-nav a:hover { color: var(--mondrian-yellow); }
+.footer-copy {
+  grid-column: 1/-1; background: var(--black); color: var(--white);
+  font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem;
+  letter-spacing: 0.1em; padding: 8px 24px; text-align: right;
+}
+
+@media (max-width: 768px) {
+  nav { grid-template-columns: 1fr; }
+  nav .nav-accent { display: none; }
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .hero-title { grid-row: auto; }
+  .hero-title h1 { font-size: 2.5rem; }
+  .map-section { grid-template-columns: 1fr; }
+  .abstract-map { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .hours-section { grid-template-columns: 1fr; }
+  .hours-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .form-section { grid-template-columns: 1fr; }
+  footer { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .hero-title h1 { font-size: 2rem; }
+  .abstract-map { grid-template-columns: 1fr 1fr; }
+  .hours-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<nav>
+  <a class="logo" href="index.html">BLOK &amp; BORSTEL</a>
+  <span></span>
+  <a class="nav-link" href="index.html">Home</a>
+  <a class="nav-link" href="services.html">Services</a>
+  <a class="nav-link" href="gallery.html">Gallery</a>
+  <a class="nav-link" href="booking.html">Book</a>
+  <a class="nav-link active" href="contact.html">Contact</a>
+  <span class="nav-accent"></span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-title">
+    <h1>Find Us</h1>
+    <p>Every great composition has a location. Ours is at the intersection of geometry and grooming.</p>
+  </div>
+  <div style="background:var(--mondrian-blue);padding:24px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--text-on-blue);font-size:1.6rem;">✦</div>
+  <div style="background:var(--mondrian-yellow);"></div>
+  <div style="background:var(--white);"></div>
+  <div style="background:var(--white);padding:24px;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gray);display:flex;align-items:center;">Amsterdam</div>
+  <div style="background:var(--mondrian-red);"></div>
+</section>
+
+<div class="divider divider-1"><span></span><span></span><span></span></div>
+
+<!-- ABSTRACT MAP -->
+<section class="map-section">
+  <div class="map-label">Location</div>
+  <div class="abstract-map">
+    <!-- Row 1 -->
+    <div class="map-building"></div>
+    <div class="map-street"></div>
+    <div class="map-park"></div>
+    <div class="map-street"></div>
+    <div class="map-building"></div>
+    <!-- Row 2 -->
+    <div class="map-street"></div>
+    <div class="map-building"></div>
+    <div class="map-street"></div>
+    <div class="map-building"></div>
+    <div class="map-street"></div>
+    <!-- Row 3 -->
+    <div class="map-building"></div>
+    <div class="map-street"></div>
+    <div class="map-you-are-here" style="grid-column:3;grid-row:3;">BLOK &amp;<br>BORSTEL</div>
+    <div class="map-street"></div>
+    <div class="map-water"></div>
+    <!-- Row 4 -->
+    <div class="map-street"></div>
+    <div class="map-building"></div>
+    <div class="map-street"></div>
+    <div class="map-building"></div>
+    <div class="map-street"></div>
+    <!-- Row 5 -->
+    <div class="map-water"></div>
+    <div class="map-street"></div>
+    <div class="map-building"></div>
+    <div class="map-street"></div>
+    <div class="map-park"></div>
+  </div>
+</section>
+
+<div class="divider divider-2"><span></span><span></span><span></span></div>
+
+<!-- CONTACT INFO -->
+<section class="contact-grid">
+  <div>
+    <div class="contact-label">Address</div>
+    <div class="contact-value">Prinsengracht 263<br>1016 GV Amsterdam<br>The Netherlands</div>
+  </div>
+  <div style="background:var(--mondrian-yellow);">
+    <div class="contact-label">Phone</div>
+    <div class="contact-value">+31 20 555 0100</div>
+  </div>
+  <div style="background:var(--mondrian-blue);color:var(--text-on-blue);">
+    <div class="contact-label" style="color:rgba(255,255,255,0.7);">Email</div>
+    <div class="contact-value" style="color:var(--text-on-blue);">hallo@blokborstel.nl</div>
+  </div>
+  <div>
+    <div class="contact-label">Getting Here</div>
+    <div class="contact-value" style="font-size:0.95rem;">Tram 13, 17 — Westermarkt stop. 5-minute walk along the canal. Look for the black grid lines on the facade.</div>
+  </div>
+  <div style="background:var(--mondrian-red);color:var(--text-on-red);">
+    <div class="contact-label" style="color:rgba(255,255,255,0.7);">Parking</div>
+    <div class="contact-value" style="color:var(--text-on-red);">Street parking available. Garage: Q-Park Museumplein (15 min walk).</div>
+  </div>
+  <div style="background:var(--off-white);"></div>
+</section>
+
+<div class="divider divider-3"><span></span><span></span><span></span></div>
+
+<!-- HOURS - Weekly Mondrian Composition -->
+<section class="hours-section">
+  <div class="section-label" style="background:var(--mondrian-yellow);color:var(--text-on-yellow);">Hours</div>
+  <div class="hours-grid">
+    <!-- Day labels -->
+    <div style="background:var(--black);color:var(--white);"><span class="day-label">Mon</span></div>
+    <div style="background:var(--black);color:var(--white);"><span class="day-label">Tue</span></div>
+    <div style="background:var(--black);color:var(--white);"><span class="day-label">Wed</span></div>
+    <div style="background:var(--black);color:var(--white);"><span class="day-label">Thu</span></div>
+    <div style="background:var(--black);color:var(--white);"><span class="day-label">Fri</span></div>
+    <div style="background:var(--mondrian-yellow);"><span class="day-label">Sat</span></div>
+    <div style="background:var(--mondrian-red);color:var(--text-on-red);"><span class="day-label">Sun</span></div>
+    <!-- Open times -->
+    <div><span class="day-open">9:00</span></div>
+    <div><span class="day-open">9:00</span></div>
+    <div><span class="day-open">9:00</span></div>
+    <div><span class="day-open">9:00</span></div>
+    <div><span class="day-open">9:00</span></div>
+    <div style="background:var(--mondrian-yellow);"><span class="day-open">10:00</span></div>
+    <div style="background:var(--mondrian-red);color:var(--text-on-red);"><span class="day-closed">Closed</span></div>
+    <!-- Close times -->
+    <div><span class="day-close">18:00</span></div>
+    <div><span class="day-close">18:00</span></div>
+    <div><span class="day-close">18:00</span></div>
+    <div><span class="day-close">18:00</span></div>
+    <div><span class="day-close">18:00</span></div>
+    <div style="background:var(--mondrian-yellow);"><span class="day-close">16:00</span></div>
+    <div style="background:var(--mondrian-red);"></div>
+  </div>
+</section>
+
+<div class="divider divider-1"><span></span><span></span><span></span></div>
+
+<!-- CONTACT FORM -->
+<form class="form-section">
+  <div class="section-label" style="background:var(--mondrian-blue);color:var(--text-on-blue);grid-column:1/-1;">Send a Message</div>
+
+  <div style="background:var(--mondrian-yellow);padding:24px;">
+    <label style="color:var(--text-on-yellow);">Name</label>
+  </div>
+  <div style="padding:24px;">
+    <input type="text" name="name" placeholder="Your name" required>
+  </div>
+
+  <div style="background:var(--off-white);padding:24px;">
+    <label>Email</label>
+  </div>
+  <div style="padding:24px;">
+    <input type="email" name="email" placeholder="your@email.com" required>
+  </div>
+
+  <div style="background:var(--off-white);padding:24px;">
+    <label>Subject</label>
+  </div>
+  <div style="padding:24px;">
+    <input type="text" name="subject" placeholder="Regarding a composition...">
+  </div>
+
+  <div style="background:var(--off-white);padding:24px;">
+    <label>Message</label>
+  </div>
+  <div style="padding:24px;">
+    <textarea name="message" placeholder="Describe your inquiry in geometric terms..."></textarea>
+  </div>
+
+  <div style="background:var(--mondrian-blue);"></div>
+  <div class="submit-cell">
+    <button type="submit">Send Composition</button>
+  </div>
+</form>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <h3>BLOK &amp; BORSTEL</h3>
+    <p>Neo-Plastic grooming since 2024.</p>
+  </div>
+  <div class="footer-yellow"></div>
+  <div class="footer-blue">Mon–Fri 9–6<br>Sat 10–4<br>Sun Closed</div>
+  <div class="footer-nav">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="booking.html">Book</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 BLOK &amp; BORSTEL — Every groom is a composition</div>
+</footer>
+
+</div>
+</body>
+</html>

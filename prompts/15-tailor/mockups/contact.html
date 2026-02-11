@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE DISPATCH — КРАСНЫЙ ПОРТНОЙ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream: #F5F0E8; --cream-light: #FAF7F2; --cream-warm: #EDE7DB;
+  --red: #CC1A1A; --red-dark: #991111; --red-light: #E84242;
+  --black: #1A1A1A; --black-soft: #2D2D2D; --charcoal: #444444;
+  --pencil: #888880; --rule: #D4CFC5;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Source Serif 4', 'Georgia', serif;
+  --font-accent: 'Playfair Display', 'Georgia', serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+}
+
+body { background: var(--cream); color: var(--black); font-family: var(--font-body); font-size: 1.05rem; line-height: 1.65; overflow-x: hidden; }
+
+nav { background: var(--cream); border-bottom: 3px solid var(--black); padding: 18px 60px; display: flex; justify-content: space-between; align-items: center; position: relative; }
+nav::after { content: ''; position: absolute; bottom: -6px; left: 0; right: 0; height: 1px; background: var(--red); }
+.nav-brand { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--black); text-decoration: none; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-family: var(--font-display); font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; color: var(--charcoal); text-decoration: none; }
+.nav-links a.active { color: var(--red); position: relative; }
+.nav-links a.active::after { content: ''; position: absolute; bottom: -4px; left: -4px; right: -4px; height: 3px; background: var(--red); transform: rotate(-3deg); }
+
+/* HERO WITH DIAGONAL BANNER */
+.hero { position: relative; padding: 80px 60px 60px; overflow: hidden; }
+.hero-banner {
+  position: absolute;
+  top: 30px;
+  left: -40px;
+  right: -40px;
+  background: var(--red);
+  padding: 18px 80px;
+  transform: rotate(-3deg);
+  z-index: 2;
+}
+.hero-banner span {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--cream-light);
+}
+.hero-content { padding-top: 60px; }
+.hero-label { font-family: var(--font-display); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; color: var(--red); margin-bottom: 16px; }
+.hero h1 { font-family: var(--font-display); font-size: 7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.0; color: var(--black); }
+.hero h1 span { color: var(--red); }
+.hero-sub { font-family: var(--font-accent); font-size: 1.5rem; font-style: italic; color: var(--charcoal); margin-top: 20px; max-width: 600px; }
+
+/* MAIN GRID: FORM + INFO */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  max-width: 1400px;
+  margin: 0 60px 0;
+}
+
+/* FORM */
+.form-panel {
+  padding: 60px 48px;
+  border: 3px solid var(--black);
+  background: var(--cream-light);
+  position: relative;
+}
+.form-panel::before {
+  content: '';
+  position: absolute;
+  top: -6px; left: -6px; right: -6px; bottom: -6px;
+  border: 1px solid var(--red);
+  pointer-events: none;
+}
+.form-panel h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--black);
+  margin-bottom: 4px;
+}
+.form-panel h2 span { color: var(--red); }
+.form-panel .form-sub {
+  font-family: var(--font-accent);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--charcoal);
+  margin-bottom: 32px;
+}
+.form-stamp {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 80px;
+  height: 80px;
+  border: 3px solid var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+}
+.form-stamp span {
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--red);
+  text-align: center;
+  line-height: 1.3;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--red);
+  margin-bottom: 6px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--cream);
+  border: 2px solid var(--black);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  border-radius: 0;
+}
+.form-group textarea { height: 80px; resize: vertical; }
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.btn-submit {
+  display: inline-block;
+  background: var(--red);
+  color: var(--cream-light);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 16px 48px;
+  border: none;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  margin-top: 8px;
+}
+
+/* INFO PANEL */
+.info-panel {
+  padding: 60px 48px;
+  border: 3px solid var(--black);
+  border-left: none;
+  background: var(--cream-warm);
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.info-block h3 {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--red);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--black);
+}
+.info-block p, .info-block address {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-style: normal;
+  color: var(--black-soft);
+  line-height: 1.6;
+}
+.info-block .mono {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--charcoal);
+}
+.hours-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+.hours-grid .day { color: var(--black); font-weight: 500; }
+.hours-grid .time { color: var(--charcoal); }
+.rush-badge {
+  display: inline-block;
+  border: 3px solid var(--red);
+  padding: 16px 20px;
+  position: relative;
+}
+.rush-badge::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 30px; height: 30px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.rush-badge h4 {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+.rush-badge p {
+  font-size: 0.85rem;
+  color: var(--charcoal);
+}
+
+/* CONSTRUCTIVIST MAP */
+.map-section {
+  margin: 0 60px;
+  position: relative;
+  height: 320px;
+  background: var(--cream-warm);
+  border: 3px solid var(--black);
+  overflow: hidden;
+}
+.map-section::before {
+  content: '';
+  position: absolute;
+  top: -6px; left: -6px; right: -6px; bottom: -6px;
+  border: 1px solid var(--red);
+  pointer-events: none;
+  z-index: 3;
+}
+/* Geometric composition as map */
+.map-grid-lines {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.6;
+}
+.map-block-1 {
+  position: absolute;
+  top: 20px; left: 40px;
+  width: 200px; height: 120px;
+  background: var(--black);
+  opacity: 0.08;
+}
+.map-block-2 {
+  position: absolute;
+  top: 80px; left: 180px;
+  width: 300px; height: 80px;
+  background: var(--black);
+  opacity: 0.06;
+}
+.map-block-3 {
+  position: absolute;
+  top: 40px; right: 100px;
+  width: 250px; height: 160px;
+  background: var(--black);
+  opacity: 0.05;
+}
+.map-diagonal {
+  position: absolute;
+  top: 60px; left: 100px;
+  width: 400px; height: 3px;
+  background: var(--charcoal);
+  transform: rotate(-15deg);
+  opacity: 0.3;
+}
+.map-diagonal-2 {
+  position: absolute;
+  top: 140px; left: 200px;
+  width: 300px; height: 2px;
+  background: var(--charcoal);
+  transform: rotate(8deg);
+  opacity: 0.2;
+}
+/* Pin */
+.map-pin {
+  position: absolute;
+  top: 50%;
+  left: 45%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+.map-pin-marker {
+  width: 40px;
+  height: 40px;
+  background: var(--red);
+  clip-path: polygon(50% 0, 100% 35%, 80% 100%, 50% 75%, 20% 100%, 0 35%);
+}
+.map-pin-label {
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--red);
+  background: var(--cream-light);
+  padding: 4px 12px;
+  border: 2px solid var(--red);
+}
+.map-coords {
+  position: absolute;
+  bottom: 16px;
+  right: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--pencil);
+}
+.map-north {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--black);
+  opacity: 0.15;
+}
+/* Red wedge on map */
+.map-wedge {
+  position: absolute;
+  bottom: 0;
+  left: 60px;
+  width: 80px;
+  height: 140px;
+  background: var(--red);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  opacity: 0.12;
+}
+
+/* CORPORATE */
+.corporate {
+  padding: 60px;
+  background: var(--cream);
+  position: relative;
+}
+.corporate::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--black);
+}
+.corporate-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  max-width: 1200px;
+}
+.corporate h2 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+.corporate h2 span { color: var(--red); }
+.corporate-sub {
+  font-family: var(--font-accent);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--charcoal);
+  margin-bottom: 24px;
+}
+.corporate p {
+  color: var(--black-soft);
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+.corporate-list {
+  list-style: none;
+  margin-top: 16px;
+}
+.corporate-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.95rem;
+  position: relative;
+  padding-left: 20px;
+}
+.corporate-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--red);
+  font-weight: bold;
+}
+
+footer { background: var(--black); color: var(--cream-warm); padding: 48px 60px; display: flex; justify-content: space-between; align-items: center; border-top: 4px solid var(--red); }
+footer .footer-brand { font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; }
+footer .footer-tagline { font-family: var(--font-accent); font-size: 0.85rem; font-style: italic; color: var(--pencil); }
+
+@media (max-width: 900px) {
+  nav { padding: 14px 24px; }
+  .hero { padding: 60px 24px 40px; }
+  .hero h1 { font-size: 3.5rem; }
+  .hero-banner { padding: 12px 40px; }
+  .hero-banner span { font-size: 0.9rem; }
+  .contact-grid { grid-template-columns: 1fr; margin: 0 24px; }
+  .info-panel { border-left: 3px solid var(--black); border-top: none; }
+  .map-section { margin: 0 24px; height: 240px; }
+  .corporate { padding: 40px 24px; }
+  .corporate-grid { grid-template-columns: 1fr; gap: 32px; }
+  footer { padding: 32px 24px; flex-direction: column; gap: 8px; }
+}
+@media (max-width: 500px) {
+  .hero h1 { font-size: 2.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-stamp { display: none; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.7rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">КРАСНЫЙ ПОРТНОЙ</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Manifesto</a></li>
+    <li><a href="services.html">Programme</a></li>
+    <li><a href="fabrics.html">Materials</a></li>
+    <li><a href="pricing.html">Plan</a></li>
+    <li><a href="about.html">Biography</a></li>
+    <li><a href="contact.html" class="active">Dispatch</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-banner"><span>★ ENLIST — JOIN THE REVOLUTION — ENLIST ★</span></div>
+  <div class="hero-content">
+    <div class="hero-label">Депеша — Official Dispatch Channel</div>
+    <h1>THE <span>DISPATCH</span></h1>
+    <p class="hero-sub">Every revolution begins with a single appointment. Make yours.</p>
+  </div>
+</section>
+
+<!-- FORM + INFO -->
+<section class="contact-grid">
+  <div class="form-panel">
+    <div class="form-stamp"><span>FORM<br>№ 7</span></div>
+    <h2>ENROLLMENT <span>FORM</span></h2>
+    <p class="form-sub">Complete your application to join the movement</p>
+    <form>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name (Comrade)</label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Telephone</label>
+          <input type="tel" placeholder="+1 (555) 000-0000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Electronic Correspondence</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Service Required</label>
+          <select>
+            <option>Initial Consultation</option>
+            <option>Made to Measure</option>
+            <option>Full Bespoke</option>
+            <option>Commission</option>
+            <option>Alterations</option>
+            <option>Corporate Programme</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="text" placeholder="DD / MM / YYYY">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Preferred Time</label>
+        <select>
+          <option>Morning (09:00–12:00)</option>
+          <option>Afternoon (12:00–17:00)</option>
+          <option>Evening (17:00–19:00)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mission Brief</label>
+        <textarea placeholder="Describe your requirements — garment type, occasion, timeline, special requests..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">SUBMIT DISPATCH →</button>
+    </form>
+  </div>
+
+  <div class="info-panel">
+    <div class="info-block">
+      <h3>Headquarters</h3>
+      <address>
+        The Red Tailor Workshop<br>
+        47 Revolution Street, Suite 3<br>
+        Brooklyn, New York 11201
+      </address>
+      <p class="mono" style="margin-top: 8px;">40.6892° N, 73.9857° W</p>
+    </div>
+
+    <div class="info-block">
+      <h3>Hours of Operation</h3>
+      <div class="hours-grid">
+        <span class="day">Monday</span><span class="time">09:00 — 18:00</span>
+        <span class="day">Tuesday</span><span class="time">09:00 — 18:00</span>
+        <span class="day">Wednesday</span><span class="time">09:00 — 18:00</span>
+        <span class="day">Thursday</span><span class="time">09:00 — 19:00</span>
+        <span class="day">Friday</span><span class="time">09:00 — 19:00</span>
+        <span class="day">Saturday</span><span class="time">10:00 — 16:00</span>
+        <span class="day">Sunday</span><span class="time">By appointment only</span>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <h3>Direct Lines</h3>
+      <p class="mono">TEL: +1 (718) 555-0147</p>
+      <p class="mono">FAX: +1 (718) 555-0148</p>
+      <p class="mono">MAIL: dispatch@krasnyportnoy.com</p>
+    </div>
+
+    <div class="rush-badge">
+      <h4>⚡ Rush Service</h4>
+      <p>Emergency alterations and expedited bespoke available. 40% surcharge applies. Call the direct line.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section">
+  <div class="map-grid-lines"></div>
+  <div class="map-block-1"></div>
+  <div class="map-block-2"></div>
+  <div class="map-block-3"></div>
+  <div class="map-diagonal"></div>
+  <div class="map-diagonal-2"></div>
+  <div class="map-wedge"></div>
+  <div class="map-pin">
+    <div class="map-pin-marker"></div>
+    <div class="map-pin-label">КРАСНЫЙ ПОРТНОЙ — HQ</div>
+  </div>
+  <div class="map-coords">40.6892° N — 73.9857° W</div>
+  <div class="map-north">N ↑</div>
+</div>
+
+<!-- CORPORATE -->
+<section class="corporate">
+  <div class="corporate-grid">
+    <div>
+      <h2>CORPORATE <span>ACCOUNTS</span></h2>
+      <p class="corporate-sub">Outfitting the vanguard — group programmes for organizations</p>
+      <p>We maintain corporate accounts for firms, creative agencies, wedding parties, and organizations requiring coordinated tailoring programmes. Volume pricing, dedicated scheduling, and on-site fitting services available.</p>
+      <p>All corporate clients receive a dedicated account officer, priority scheduling, and access to exclusive fabric selections reserved for institutional orders.</p>
+    </div>
+    <div>
+      <h3 style="font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--red); margin-bottom: 16px;">Programme Includes</h3>
+      <ul class="corporate-list">
+        <li>Dedicated account manager</li>
+        <li>Volume pricing (5+ garments)</li>
+        <li>On-site fitting sessions</li>
+        <li>Coordinated fabric and style selection</li>
+        <li>Group fitting scheduling</li>
+        <li>Corporate gift certificates</li>
+        <li>Annual wardrobe planning</li>
+        <li>Priority rush service</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">КРАСНЫЙ ПОРТНОЙ — The Red Tailor</div>
+  <div class="footer-tagline">Every Stitch a Declaration. Every Suit a Revolution.</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coming Attractions — Reel Noir Records</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --color-cream: #FAF7F2;
+  --color-white: #FFFFFF;
+  --color-paper: #F0EDE6;
+  --color-black: #1A1A1A;
+  --color-ink: #2D2D2D;
+  --color-charcoal: #4A4A4A;
+  --color-vermillion: #D4230E;
+  --color-vermillion-dark: #A81B0B;
+  --color-vermillion-light: #F2D4D0;
+  --color-smoke: #E8E5DE;
+  --color-shadow-deep: rgba(26,26,26,0.20);
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Space Mono', 'SF Mono', monospace;
+  --grid-margin: clamp(24px, 5vw, 80px);
+  --max-width: 1400px;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.nav {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px var(--grid-margin);
+  border-bottom: 2px solid var(--color-black);
+  z-index: 100;
+  position: relative;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-black);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { color: var(--color-charcoal); text-decoration: none; }
+.nav-links a:hover, .nav-links a.active { color: var(--color-vermillion); }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--grid-margin);
+}
+
+/* ===== MARQUEE HEADER ===== */
+.marquee-header {
+  background: var(--color-black);
+  color: var(--color-cream);
+  padding: 12px 0;
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  gap: 48px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 0 var(--grid-margin);
+}
+.marquee-track .star { color: var(--color-vermillion); }
+
+/* ===== PREMIERE — FEATURED ARRIVAL ===== */
+.premiere {
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+.premiere::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -60px;
+  width: 400px; height: 400px;
+  background: var(--color-black);
+  clip-path: polygon(25% 0%, 100% 0%, 100% 75%, 0% 100%);
+  opacity: 0.05;
+}
+
+.premiere-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-vermillion);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.premiere-label::before {
+  content: '';
+  width: 40px; height: 2px;
+  background: var(--color-vermillion);
+}
+
+.premiere-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.premiere-art {
+  height: 500px;
+  position: relative;
+  background: var(--color-black);
+  box-shadow: 16px 8px 0 var(--color-shadow-deep);
+  border: 3px solid var(--color-black);
+  overflow: hidden;
+}
+.premiere-art::before {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  background: var(--color-vermillion);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+}
+.premiere-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 8px,
+    rgba(250,247,242,0.06) 8px, rgba(250,247,242,0.06) 12px
+  );
+}
+.premiere-art-inner {
+  position: absolute;
+  width: 90px; height: 90px;
+  background: var(--color-black);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 2;
+}
+.premiere-art-label {
+  position: absolute;
+  bottom: 24px; left: 24px;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--color-cream);
+  z-index: 3;
+  line-height: 1;
+  text-shadow: 3px 3px 0 var(--color-black);
+}
+
+.premiere-details {
+  position: relative;
+  z-index: 1;
+}
+.premiere-artist {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 12px;
+}
+.premiere-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+  color: var(--color-black);
+  margin-bottom: 24px;
+}
+.premiere-title em {
+  color: var(--color-vermillion);
+  font-style: italic;
+}
+.premiere-desc {
+  color: var(--color-charcoal);
+  max-width: 420px;
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+.premiere-meta {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.premiere-price {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-white);
+  background: var(--color-vermillion);
+  padding: 8px 20px;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+.premiere-format {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+}
+.premiere-cta {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+  background: var(--color-black);
+  padding: 16px 36px;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+.premiere-cta:hover { background: var(--color-vermillion); }
+
+/* ===== COMING ATTRACTIONS TITLE ===== */
+.section-divider {
+  background: var(--color-black);
+  clip-path: polygon(0 30%, 100% 0, 100% 70%, 0 100%);
+  height: 80px;
+  margin: 0;
+}
+
+.section-header-bar {
+  background: var(--color-black);
+  color: var(--color-cream);
+  padding: 40px var(--grid-margin);
+  text-align: center;
+}
+.section-header-bar h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+.section-header-bar h2 span { display: inline-block; }
+.section-header-bar h2 span:nth-child(odd) {
+  transform: translateY(-0.08em) rotate(-2deg);
+  color: var(--color-vermillion);
+}
+.section-header-bar h2 span:nth-child(even) {
+  transform: translateY(0.1em) rotate(1deg);
+}
+.section-header-bar .sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-top: 12px;
+}
+
+/* ===== ARRIVALS TIMELINE ===== */
+.arrivals-timeline {
+  padding: 64px 0;
+}
+
+.date-group {
+  margin-bottom: 64px;
+}
+.date-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-vermillion);
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--color-black);
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.date-label::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: var(--color-black);
+}
+
+.arrival-row {
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  gap: 32px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-smoke);
+  transition: background 0.2s;
+}
+.arrival-row:hover { background: var(--color-paper); }
+
+.arrival-art-mini {
+  width: 200px;
+  height: 140px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 8px 4px 0 var(--color-shadow-deep);
+  border: 2px solid var(--color-black);
+}
+
+/* Mini cover styles */
+.mini-1 { background: var(--color-black); }
+.mini-1::before {
+  content: ''; position: absolute;
+  width: 80px; height: 80px;
+  background: var(--color-vermillion); border-radius: 50%;
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+}
+.mini-2 { background: var(--color-vermillion); }
+.mini-2::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg, transparent 0px, transparent 12px, var(--color-black) 12px, var(--color-black) 14px);
+}
+.mini-3 { background: var(--color-paper); }
+.mini-3::before {
+  content: ''; position: absolute;
+  width: 100%; height: 50%; bottom: 0;
+  background: var(--color-black);
+  clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 100%);
+}
+.mini-4 { background: linear-gradient(135deg, var(--color-black) 50%, var(--color-cream) 50%); }
+.mini-5 { background: var(--color-ink); }
+.mini-5::before {
+  content: ''; position: absolute;
+  width: 0; height: 0;
+  border-left: 80px solid transparent;
+  border-right: 80px solid transparent;
+  border-bottom: 120px solid var(--color-vermillion);
+  top: 10px; left: 50%; transform: translateX(-50%);
+}
+.mini-6 { background: linear-gradient(to bottom, var(--color-vermillion) 40%, var(--color-black) 40%); }
+.mini-7 { background: var(--color-cream); }
+.mini-7::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, var(--color-black) 0px, var(--color-black) 3px, var(--color-cream) 3px, var(--color-cream) 20px);
+}
+.mini-8 { background: var(--color-black); }
+.mini-8::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(-45deg, transparent 0px, transparent 20px, var(--color-vermillion) 20px, var(--color-vermillion) 24px);
+}
+.mini-8::after {
+  content: ''; position: absolute;
+  width: 80px; height: 80px;
+  background: var(--color-cream); border-radius: 50%;
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+}
+
+.arrival-info { min-width: 0; }
+.arrival-artist {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 4px;
+}
+.arrival-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--color-black);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.arrival-genre {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 8px;
+}
+.arrival-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid;
+}
+.badge-new {
+  color: var(--color-vermillion);
+  border-color: var(--color-vermillion);
+}
+.badge-limited {
+  color: var(--color-white);
+  background: var(--color-vermillion);
+  border-color: var(--color-vermillion);
+}
+.badge-preorder {
+  color: var(--color-black);
+  border-color: var(--color-black);
+}
+
+.arrival-right {
+  text-align: right;
+}
+.arrival-price {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-white);
+  background: var(--color-vermillion);
+  padding: 4px 14px;
+  transform: rotate(-2deg);
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+.arrival-format {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+}
+.arrival-urgency {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--color-vermillion);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* ===== PRE-ORDERS ===== */
+.preorder-section {
+  background: var(--color-paper);
+  padding: 80px 0;
+  position: relative;
+}
+.preorder-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--color-black) 1px, transparent 1px);
+  background-size: 8px 8px;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.preorder-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.preorder-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-transform: uppercase;
+  color: var(--color-black);
+  letter-spacing: 0.06em;
+}
+.preorder-header .sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-top: 8px;
+}
+
+.preorder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 32px;
+}
+
+.preorder-card {
+  background: var(--color-white);
+  border: 2px solid var(--color-black);
+  box-shadow: 12px 6px 0 var(--color-shadow-deep);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.preorder-card:hover {
+  transform: translate(-4px,-4px);
+  box-shadow: 16px 10px 0 var(--color-shadow-deep);
+}
+
+.preorder-art {
+  height: 280px;
+  position: relative;
+  overflow: hidden;
+}
+
+.preorder-slash {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 32px;
+  background: var(--color-vermillion);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.preorder-info {
+  padding: 20px;
+  border-top: 2px solid var(--color-black);
+}
+.preorder-artist {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 4px;
+}
+.preorder-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-black);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.preorder-date {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-charcoal);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.preorder-countdown {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-vermillion);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+.preorder-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.preorder-price {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-white);
+  background: var(--color-vermillion);
+  padding: 4px 12px;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+.preorder-btn {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--color-black);
+  color: var(--color-cream);
+  padding: 8px 16px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.preorder-btn:hover { background: var(--color-vermillion); }
+
+/* ===== LIMITED EDITIONS ===== */
+.limited-section {
+  padding: 80px 0 100px;
+}
+.limited-header {
+  margin-bottom: 48px;
+}
+.limited-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+.limited-header h2 em {
+  color: var(--color-vermillion);
+  font-style: italic;
+}
+.limited-header .sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-top: 8px;
+}
+
+.limited-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.limited-card {
+  border: 2px solid var(--color-black);
+  background: var(--color-white);
+  box-shadow: 10px 5px 0 var(--color-shadow-deep);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s;
+}
+.limited-card:hover {
+  transform: translate(-3px,-3px);
+  box-shadow: 14px 9px 0 var(--color-shadow-deep);
+}
+
+.limited-art {
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.limited-stock {
+  position: absolute;
+  top: 10px; left: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--color-black);
+  color: var(--color-cream);
+  padding: 4px 10px;
+  z-index: 5;
+}
+.limited-stock.low {
+  background: var(--color-vermillion);
+  color: var(--color-white);
+}
+
+.limited-info {
+  padding: 16px;
+  border-top: 2px solid var(--color-black);
+}
+.limited-artist {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 2px;
+}
+.limited-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--color-black);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+.limited-edition-label {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--color-vermillion);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.limited-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.limited-price {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-white);
+  background: var(--color-vermillion);
+  padding: 3px 10px;
+  transform: rotate(-2deg);
+  display: inline-block;
+  font-size: 0.85rem;
+}
+
+/* FOOTER */
+.footer {
+  background: var(--color-black);
+  color: var(--color-cream);
+  text-align: center;
+  padding: 60px var(--grid-margin) 32px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 2.2;
+  text-transform: uppercase;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
+.footer-divider {
+  width: 60px; height: 2px;
+  background: var(--color-vermillion);
+  margin: 16px auto;
+}
+.footer-line { opacity: 0.4; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .premiere-content { grid-template-columns: 1fr; }
+  .premiere-art { height: 350px; }
+  .arrival-row { grid-template-columns: 120px 1fr auto; gap: 20px; }
+  .arrival-art-mini { width: 120px; height: 90px; }
+  .nav-links { gap: 16px; font-size: 0.75rem; }
+}
+@media (max-width: 600px) {
+  .arrival-row { grid-template-columns: 1fr; }
+  .arrival-art-mini { width: 100%; height: 160px; }
+  .arrival-right { text-align: left; margin-top: 8px; }
+  .preorder-grid, .limited-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="home.html" class="nav-logo">Reel Noir</a>
+  <ul class="nav-links">
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="new-arrivals.html" class="active">New Arrivals</a></li>
+    <li><a href="#">Events</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Cart (0)</a></li>
+  </ul>
+</nav>
+
+<!-- MARQUEE -->
+<div class="marquee-header">
+  <div class="marquee-track">
+    <span class="star">★</span> <span>Coming Attractions</span>
+    <span class="star">★</span> <span>New This Week</span>
+    <span class="star">★</span> <span>Pre-Orders Open</span>
+    <span class="star">★</span> <span>Limited Editions</span>
+    <span class="star">★</span> <span>Coming Attractions</span>
+    <span class="star">★</span> <span>New This Week</span>
+  </div>
+</div>
+
+<!-- PREMIERE FEATURE -->
+<section class="premiere">
+  <div class="container">
+    <div class="premiere-label">Now Premiering</div>
+    <div class="premiere-content">
+      <div class="premiere-art">
+        <div class="premiere-art-inner"></div>
+        <span class="premiere-art-label">Vertigo<br>Heights</span>
+      </div>
+      <div class="premiere-details">
+        <div class="premiere-artist">Midnight Satellite</div>
+        <h1 class="premiere-title">Vertigo <em>Heights</em></h1>
+        <p class="premiere-desc">A sweeping electronic odyssey through spiraling synths and shadowed atmospheres. The debut LP from Portland's most enigmatic producer — pressed on 180g vermillion vinyl, limited to 500 copies.</p>
+        <div class="premiere-meta">
+          <span class="premiere-price">$34.99</span>
+          <span class="premiere-format">180g Vinyl · LP · Limited Edition</span>
+        </div>
+        <a href="#" class="premiere-cta">Pre-Order Now ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider"></div>
+
+<!-- COMING ATTRACTIONS HEADER -->
+<div class="section-header-bar">
+  <h2><span>Coming</span> <span>Attractions</span></h2>
+  <div class="sub">Recently stocked · Updated weekly</div>
+</div>
+
+<!-- ARRIVALS TIMELINE -->
+<section class="arrivals-timeline">
+  <div class="container">
+
+    <div class="date-group">
+      <div class="date-label">This Week — February 10, 2026</div>
+
+      <div class="arrival-row">
+        <div class="arrival-art-mini mini-1"></div>
+        <div class="arrival-info">
+          <div class="arrival-artist">The Parallax View</div>
+          <div class="arrival-title">Diagonal Noir</div>
+          <div class="arrival-genre">Post-Punk · 2023 · Vinyl LP</div>
+          <span class="arrival-badge badge-new">New Arrival</span>
+        </div>
+        <div class="arrival-right">
+          <div class="arrival-price">$24.99</div>
+          <div class="arrival-format">Vinyl · LP</div>
+        </div>
+      </div>
+
+      <div class="arrival-row">
+        <div class="arrival-art-mini mini-2"></div>
+        <div class="arrival-info">
+          <div class="arrival-artist">Clara Silhouette</div>
+          <div class="arrival-title">Paper Mountains</div>
+          <div class="arrival-genre">Ambient · 2024 · Vinyl 2xLP</div>
+          <span class="arrival-badge badge-limited">Limited · 300 Copies</span>
+        </div>
+        <div class="arrival-right">
+          <div class="arrival-price">$38.99</div>
+          <div class="arrival-format">Vinyl · 2xLP</div>
+          <div class="arrival-urgency">Only 12 left</div>
+        </div>
+      </div>
+
+      <div class="arrival-row">
+        <div class="arrival-art-mini mini-3"></div>
+        <div class="arrival-info">
+          <div class="arrival-artist">Bassline Noir</div>
+          <div class="arrival-title">The Great Divide</div>
+          <div class="arrival-genre">Jazz · 1972 · Vinyl LP (Reissue)</div>
+          <span class="arrival-badge badge-new">New Arrival</span>
+        </div>
+        <div class="arrival-right">
+          <div class="arrival-price">$44.99</div>
+          <div class="arrival-format">Vinyl · LP</div>
+        </div>
+      </div>
+
+      <div class="arrival-row">
+        <div class="arrival-art-mini mini-4"></div>
+        <div class="arrival-info">
+          <div class="arrival-artist">Phantom Circuit</div>
+          <div class="arrival-title">Spiral Staircase</div>
+          <div class="arrival-genre">Post-Punk · 1981 · Vinyl LP</div>
+          <span class="arrival-badge badge-new">New Arrival</span>
+        </div>
+        <div class="arrival-right">
+          <div class="arrival-price">$38.99</div>
+          <div class="arrival-format">Vinyl · LP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="date-group">
+      <div class="date-label">Last Week — February 3, 2026</div>
+
+      <div class="arrival-row">
+        <div class="arrival-art-mini mini-5"></div>
+        <div class="arrival-info">
+          <div class="arrival-artist">Stone Cathedral</div>
+          <div class="arrival-title">Monument</div>
+          <div class="arrival-genre">Rock · 1969 · Vinyl LP (Original Press)</div>
+          <span class="arrival-badge badge-limited">Rare · 1 Copy</span>
+        </div>
+        <div class="arrival-right">
+          <div class="arrival-price">$52.99</div>
+          <div class="arrival-format">Vinyl · LP</div>
+          <div class="arrival-urgency">Last copy</div>
+        </div>
+      </div>
+
+      <div class="arrival-row">
+        <div class="arrival-art-mini mini-6"></div>
+        <div class="arrival-info">
+          <div class="arrival-artist">Solar Wound</div>
+          <div class="arrival-title">Eclipse</div>
+          <div class="arrival-genre">Soul · 1974 · Vinyl LP</div>
+          <span class="arrival-badge badge-new">New Arrival</span>
+        </div>
+        <div class="arrival-right">
+          <div class="arrival-price">$28.99</div>
+          <div class="arrival-format">Vinyl · LP</div>
+        </div>
+      </div>
+
+      <div class="arrival-row">
+        <div class="arrival-art-mini mini-7"></div>
+        <div class="arrival-info">
+          <div class="arrival-artist">Venetian Dark</div>
+          <div class="arrival-title">Blinds</div>
+          <div class="arrival-genre">Goth · 1986 · Vinyl LP</div>
+          <span class="arrival-badge badge-new">New Arrival</span>
+        </div>
+        <div class="arrival-right">
+          <div class="arrival-price">$34.99</div>
+          <div class="arrival-format">Vinyl · LP</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRE-ORDERS -->
+<section class="preorder-section">
+  <div class="container">
+    <div class="preorder-header">
+      <h2>Pre-Orders</h2>
+      <div class="sub">Reserve your copy before release</div>
+    </div>
+    <div class="preorder-grid">
+
+      <article class="preorder-card">
+        <div class="preorder-slash">Pre-Order</div>
+        <div class="preorder-art mini-8"></div>
+        <div class="preorder-info">
+          <div class="preorder-artist">Neon Requiem</div>
+          <div class="preorder-title">Last Broadcast</div>
+          <div class="preorder-date">Release: March 14, 2026</div>
+          <div class="preorder-countdown">● 31 days until release</div>
+          <div class="preorder-meta">
+            <span class="preorder-price">$29.99</span>
+            <button class="preorder-btn">Reserve ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="preorder-card">
+        <div class="preorder-slash">Pre-Order</div>
+        <div class="preorder-art mini-5"></div>
+        <div class="preorder-info">
+          <div class="preorder-artist">Glass Hammer</div>
+          <div class="preorder-title">Fracture Lines</div>
+          <div class="preorder-date">Release: April 2, 2026</div>
+          <div class="preorder-countdown">● 50 days until release</div>
+          <div class="preorder-meta">
+            <span class="preorder-price">$32.99</span>
+            <button class="preorder-btn">Reserve ↗</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="preorder-card">
+        <div class="preorder-slash">Pre-Order</div>
+        <div class="preorder-art mini-1"></div>
+        <div class="preorder-info">
+          <div class="preorder-artist">The Cold Angles</div>
+          <div class="preorder-title">Geometry of Shadows</div>
+          <div class="preorder-date">Release: April 18, 2026</div>
+          <div class="preorder-countdown">● 66 days until release</div>
+          <div class="preorder-meta">
+            <span class="preorder-price">$27.99</span>
+            <button class="preorder-btn">Reserve ↗</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- LIMITED EDITIONS -->
+<section class="limited-section">
+  <div class="container">
+    <div class="limited-header">
+      <h2>Limited <em>Editions</em></h2>
+      <div class="sub">Numbered pressings · When they're gone, they're gone</div>
+    </div>
+    <div class="limited-grid">
+
+      <article class="limited-card">
+        <div class="limited-art mini-2">
+          <div class="limited-stock low">3 Left</div>
+        </div>
+        <div class="limited-info">
+          <div class="limited-artist">Midnight Satellite</div>
+          <div class="limited-title">Vertigo Heights</div>
+          <div class="limited-edition-label">Limited to 500 · Vermillion Vinyl</div>
+          <div class="limited-meta">
+            <span class="limited-price">$34.99</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="limited-card">
+        <div class="limited-art mini-6">
+          <div class="limited-stock">18 Left</div>
+        </div>
+        <div class="limited-info">
+          <div class="limited-artist">Solar Wound</div>
+          <div class="limited-title">Eclipse (Deluxe)</div>
+          <div class="limited-edition-label">Limited to 250 · Gold Vinyl + Poster</div>
+          <div class="limited-meta">
+            <span class="limited-price">$48.99</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="limited-card">
+        <div class="limited-art mini-3">
+          <div class="limited-stock low">1 Left</div>
+        </div>
+        <div class="limited-info">
+          <div class="limited-artist">Clara Silhouette</div>
+          <div class="limited-title">Paper Mountains (Boxset)</div>
+          <div class="limited-edition-label">Limited to 100 · 3xLP + Art Prints</div>
+          <div class="limited-meta">
+            <span class="limited-price">$89.99</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="limited-card">
+        <div class="limited-art mini-4">
+          <div class="limited-stock">42 Left</div>
+        </div>
+        <div class="limited-info">
+          <div class="limited-artist">The Parallax View</div>
+          <div class="limited-title">Diagonal Noir (Clear)</div>
+          <div class="limited-edition-label">Limited to 300 · Clear Vinyl</div>
+          <div class="limited-meta">
+            <span class="limited-price">$31.99</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-logo">Reel Noir Records</div>
+  <div class="footer-divider"></div>
+  <div class="footer-line">© 2026 Reel Noir Records · Portland, OR</div>
+</footer>
+
+</body>
+</html>

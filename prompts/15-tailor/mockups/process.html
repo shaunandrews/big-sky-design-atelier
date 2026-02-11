@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE FIVE-YEAR PLAN — Красный Портной</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream: #F5F0E8;
+  --cream-light: #FAF7F2;
+  --cream-warm: #EDE7DB;
+  --red: #CC1A1A;
+  --red-dark: #991111;
+  --black: #1A1A1A;
+  --black-soft: #2D2D2D;
+  --charcoal: #444444;
+  --pencil: #888880;
+  --rule: #D4CFC5;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Source Serif 4', 'Georgia', serif;
+  --font-accent: 'Playfair Display', 'Georgia', serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+}
+
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--cream);
+  border-bottom: 3px solid var(--black);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 60px; height: 64px;
+}
+.nav-brand {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+  text-transform: uppercase; letter-spacing: 0.15em; color: var(--red); text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-family: var(--font-display); font-weight: 500; font-size: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.15em; color: var(--black);
+  text-decoration: none; position: relative; padding-bottom: 4px;
+}
+.nav-links a.active::after {
+  content: ''; position: absolute; bottom: 0; left: -4px; right: -4px;
+  height: 3px; background: var(--red); transform: rotate(-3deg);
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+  padding: 140px 60px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.4;
+}
+
+/* Giant background text */
+.page-header::after {
+  content: 'МЕТОД';
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18rem;
+  text-transform: uppercase;
+  color: var(--cream-warm);
+  bottom: -40px;
+  right: -40px;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.page-header-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.page-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--charcoal);
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 0.95;
+  margin-bottom: 16px;
+}
+
+.page-title span { color: var(--red); }
+
+.page-subtitle {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--charcoal);
+  max-width: 640px;
+}
+
+.header-stamp {
+  display: inline-block;
+  border: 3px solid var(--red);
+  padding: 6px 20px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  transform: rotate(-8deg);
+  position: absolute;
+  right: 60px;
+  top: 180px;
+  z-index: 2;
+}
+
+/* ── WEDGE ── */
+.wedge-divider {
+  width: 100%;
+  height: 60px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 40%, 100% 100%, 0 60%);
+}
+
+/* ── TIMELINE INTRO ── */
+.timeline-intro {
+  padding: 80px 60px;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.timeline-intro h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+}
+
+.timeline-intro p {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--charcoal);
+  line-height: 1.6;
+}
+
+/* ── PROCESS STEPS ── */
+.process-steps {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 60px 100px;
+  position: relative;
+}
+
+/* Vertical timeline line */
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1px);
+  width: 3px;
+  height: 100%;
+  background: var(--rule);
+  z-index: 0;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 1fr 120px 1fr;
+  gap: 0;
+  align-items: start;
+  margin-bottom: 80px;
+  position: relative;
+}
+
+/* Alternate layout */
+.step:nth-child(odd) .step-content { grid-column: 1; text-align: right; padding-right: 48px; }
+.step:nth-child(odd) .step-number-col { grid-column: 2; }
+.step:nth-child(odd) .step-detail { grid-column: 3; padding-left: 48px; }
+
+.step:nth-child(even) .step-content { grid-column: 3; text-align: left; padding-left: 48px; }
+.step:nth-child(even) .step-number-col { grid-column: 2; grid-row: 1; }
+.step:nth-child(even) .step-detail { grid-column: 1; text-align: right; padding-right: 48px; }
+
+/* Center number column */
+.step-number-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.step-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 4.5rem;
+  color: var(--red);
+  line-height: 1;
+  background: var(--cream);
+  padding: 8px 0;
+  position: relative;
+}
+
+/* Red wedge under number */
+.step-number::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 32px;
+  background: var(--red);
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+  margin: 4px auto 0;
+  opacity: 0.3;
+}
+
+.step-phase {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--pencil);
+  margin-top: 4px;
+  background: var(--cream);
+  padding: 4px 0;
+}
+
+.step-content h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.step-content .step-tagline {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--charcoal);
+  margin-bottom: 16px;
+}
+
+.step-divider {
+  width: 48px;
+  height: 3px;
+  background: var(--black);
+  margin-bottom: 16px;
+}
+
+.step:nth-child(odd) .step-divider { margin-left: auto; }
+
+.step-content p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--black-soft);
+}
+
+/* Detail sidebar — specs */
+.step-detail {
+  padding-top: 8px;
+}
+
+.step-spec {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--pencil);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.step-spec strong {
+  color: var(--black);
+  font-weight: 500;
+}
+
+.step-duration {
+  display: inline-block;
+  background: var(--cream-warm);
+  border: 1px solid var(--rule);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--charcoal);
+  padding: 4px 12px;
+  margin-top: 8px;
+}
+
+/* ── FABRIC REVOLUTION SECTION ── */
+.fabric-section {
+  background: var(--black);
+  color: var(--cream-light);
+  padding: 100px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.fabric-section::before {
+  content: 'ТКАНЬ';
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16rem;
+  text-transform: uppercase;
+  color: var(--black-soft);
+  bottom: -20px;
+  right: -3%;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  opacity: 0.25;
+}
+
+.fabric-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.fabric-header {
+  margin-bottom: 64px;
+}
+
+.fabric-header .fabric-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+.fabric-header h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+
+.fabric-header p {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--pencil);
+  max-width: 560px;
+}
+
+.fabric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.fabric-card {
+  border: 2px solid var(--charcoal);
+  padding: 32px 24px;
+  position: relative;
+}
+
+.fabric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--red);
+}
+
+.fabric-origin {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--pencil);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.fabric-card h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cream-light);
+  margin-bottom: 8px;
+}
+
+.fabric-card p {
+  font-size: 0.85rem;
+  color: var(--pencil);
+  line-height: 1.5;
+}
+
+.fabric-weight {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--red);
+  margin-top: 12px;
+}
+
+/* ── FITTING STAGES ── */
+.fittings {
+  padding: 100px 60px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.fittings-header {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+.fittings-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 5rem;
+  color: var(--red);
+  line-height: 1;
+}
+
+.fittings-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.fitting-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 48px;
+  padding: 40px 0;
+  border-top: 2px solid var(--rule);
+  align-items: start;
+}
+
+.fitting-label {
+  position: relative;
+}
+
+.fitting-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3rem;
+  color: var(--red);
+  line-height: 1;
+}
+
+.fitting-stage {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--charcoal);
+  margin-top: 4px;
+}
+
+/* Diagonal bar accent */
+.fitting-label::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 64px;
+  height: 4px;
+  background: var(--red);
+  transform: rotate(-12deg);
+  transform-origin: left;
+  opacity: 0.4;
+}
+
+.fitting-body h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.fitting-body p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--black-soft);
+  margin-bottom: 16px;
+  max-width: 640px;
+}
+
+.fitting-checklist {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.fitting-checklist li {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--charcoal);
+  padding: 4px 12px;
+  background: var(--cream-warm);
+  border: 1px solid var(--rule);
+}
+
+/* ── COMPLETION ── */
+.completion {
+  padding: 60px;
+  text-align: center;
+  position: relative;
+}
+
+.completion-bar {
+  background: var(--red);
+  padding: 64px 60px;
+  clip-path: polygon(0 12%, 100% 0, 100% 88%, 0 100%);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.completion-bar h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--cream-light);
+  margin-bottom: 12px;
+}
+
+.completion-bar p {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--cream-light);
+  opacity: 0.9;
+  margin-bottom: 32px;
+}
+
+.btn-cream {
+  background: var(--cream-light);
+  color: var(--red);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  padding: 16px 40px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black);
+  color: var(--cream-light);
+  padding: 48px 60px 32px;
+  border-top: 4px solid var(--red);
+}
+
+.footer-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--red);
+}
+
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--pencil);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .page-title { font-size: 4rem; }
+  .page-header::after { font-size: 10rem; }
+  .header-stamp { display: none; }
+  .step { grid-template-columns: 80px 1fr; }
+  .step:nth-child(odd) .step-content,
+  .step:nth-child(even) .step-content { grid-column: 2; text-align: left; padding: 0; }
+  .step:nth-child(odd) .step-number-col,
+  .step:nth-child(even) .step-number-col { grid-column: 1; grid-row: 1; }
+  .step:nth-child(odd) .step-detail,
+  .step:nth-child(even) .step-detail { grid-column: 2; text-align: left; padding: 0; }
+  .step:nth-child(odd) .step-divider { margin-left: 0; }
+  .process-steps::before { left: 38px; }
+  .step-number { font-size: 3rem; }
+  .fabric-grid { grid-template-columns: 1fr 1fr; }
+  .fitting-row { grid-template-columns: 100px 1fr; gap: 24px; }
+}
+
+@media (max-width: 640px) {
+  nav { padding: 0 24px; }
+  .nav-links { gap: 16px; }
+  .page-header { padding: 120px 24px 60px; }
+  .page-title { font-size: 2.8rem; }
+  .page-header::after { display: none; }
+  .process-steps { padding: 0 24px 60px; }
+  .step { grid-template-columns: 1fr; margin-bottom: 48px; }
+  .step:nth-child(odd) .step-number-col,
+  .step:nth-child(even) .step-number-col { grid-column: 1; align-items: flex-start; }
+  .step:nth-child(odd) .step-content,
+  .step:nth-child(even) .step-content { grid-column: 1; }
+  .step:nth-child(odd) .step-detail,
+  .step:nth-child(even) .step-detail { grid-column: 1; }
+  .process-steps::before { display: none; }
+  .fabric-section { padding: 60px 24px; }
+  .fabric-grid { grid-template-columns: 1fr; }
+  .fabric-header h2 { font-size: 2.4rem; }
+  .fittings { padding: 60px 24px; }
+  .fitting-row { grid-template-columns: 1fr; gap: 16px; }
+  .fittings-number { font-size: 3rem; }
+  .fittings-title { font-size: 1.8rem; }
+  .completion { padding: 40px 24px; }
+  .completion-bar h2 { font-size: 2rem; }
+  .timeline-intro { padding: 60px 24px; }
+  footer { padding: 32px 24px; }
+  .footer-inner { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="nav-brand">Красный Портной</a>
+  <ul class="nav-links">
+    <li><a href="home.html">Manifesto</a></li>
+    <li><a href="services.html">Programme</a></li>
+    <li><a href="process.html" class="active">The Method</a></li>
+    <li><a href="#">The Arsenal</a></li>
+    <li><a href="#">Join</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="header-stamp">✦ Classified Method ✦</div>
+  <div class="page-header-content">
+    <div class="page-label">PROCESS · THE FIVE-YEAR PLAN</div>
+    <h1 class="page-title">THE<br><span>FIVE-YEAR</span><br>PLAN</h1>
+    <p class="page-subtitle">From first consultation to final pressing — the seven stages of bespoke construction, documented as revolutionary campaign.</p>
+  </div>
+</header>
+
+<div class="wedge-divider"></div>
+
+<!-- INTRO -->
+<section class="timeline-intro">
+  <h2>The Campaign Timeline</h2>
+  <p>Every bespoke garment follows the same disciplined path. Seven stages, six to eight weeks, zero compromise. This is the method — tested, proven, revolutionary.</p>
+</section>
+
+<!-- PROCESS STEPS -->
+<section class="process-steps">
+
+  <!-- STEP 01 -->
+  <div class="step">
+    <div class="step-content">
+      <h3>The Consultation</h3>
+      <p class="step-tagline">Intelligence gathering begins</p>
+      <div class="step-divider"></div>
+      <p>We listen before we measure. Your life, your work, your ambitions — the suit must serve all of it. We discuss style, fabric, occasion, and intent. Nothing is assumed. Everything is questioned.</p>
+    </div>
+    <div class="step-number-col">
+      <div class="step-number">01</div>
+      <div class="step-phase">Phase I</div>
+    </div>
+    <div class="step-detail">
+      <div class="step-spec"><strong>Duration:</strong> 60–90 min</div>
+      <div class="step-spec"><strong>Location:</strong> Atelier or client premises</div>
+      <div class="step-spec"><strong>Output:</strong> Style brief & fabric shortlist</div>
+      <div class="step-duration">Week 1</div>
+    </div>
+  </div>
+
+  <!-- STEP 02 -->
+  <div class="step">
+    <div class="step-content">
+      <h3>Measurement &amp; Analysis</h3>
+      <p class="step-tagline">The body mapped as terrain</p>
+      <div class="step-divider"></div>
+      <p>Over 40 individual measurements taken. Posture analysis. Shoulder slope. Stance width. We document asymmetries the mirror can't see. The tape measure is our instrument of precision.</p>
+    </div>
+    <div class="step-number-col">
+      <div class="step-number">02</div>
+      <div class="step-phase">Phase II</div>
+    </div>
+    <div class="step-detail">
+      <div class="step-spec"><strong>Measurements:</strong> 40+ data points</div>
+      <div class="step-spec"><strong>Analysis:</strong> Posture, gait, stance</div>
+      <div class="step-spec"><strong>Output:</strong> Individual pattern block</div>
+      <div class="step-duration">Week 1</div>
+    </div>
+  </div>
+
+  <!-- STEP 03 -->
+  <div class="step">
+    <div class="step-content">
+      <h3>Fabric Selection</h3>
+      <p class="step-tagline">The material revolution</p>
+      <div class="step-divider"></div>
+      <p>From the mills of Biella to the looms of Huddersfield — 500+ bolts await. We guide you through weight, weave, and character. The fabric is not decoration. It is the foundation of everything that follows.</p>
+    </div>
+    <div class="step-number-col">
+      <div class="step-number">03</div>
+      <div class="step-phase">Phase III</div>
+    </div>
+    <div class="step-detail">
+      <div class="step-spec"><strong>Library:</strong> 500+ fabrics</div>
+      <div class="step-spec"><strong>Mills:</strong> Loro Piana, Dormeuil, Holland & Sherry</div>
+      <div class="step-spec"><strong>Output:</strong> Fabric commissioned & cut</div>
+      <div class="step-duration">Week 1–2</div>
+    </div>
+  </div>
+
+  <!-- STEP 04 -->
+  <div class="step">
+    <div class="step-content">
+      <h3>Pattern Drafting</h3>
+      <p class="step-tagline">The blueprint of intent</p>
+      <div class="step-divider"></div>
+      <p>Your personal pattern is drafted by hand — no digital shortcuts, no generic blocks. Every line accounts for your body's architecture. The pattern is your permanent record, stored indefinitely for future commissions.</p>
+    </div>
+    <div class="step-number-col">
+      <div class="step-number">04</div>
+      <div class="step-phase">Phase IV</div>
+    </div>
+    <div class="step-detail">
+      <div class="step-spec"><strong>Method:</strong> Hand-drafted, full bespoke</div>
+      <div class="step-spec"><strong>Adjustments:</strong> Unique to client</div>
+      <div class="step-spec"><strong>Archive:</strong> Pattern stored permanently</div>
+      <div class="step-duration">Week 2–3</div>
+    </div>
+  </div>
+
+  <!-- STEP 05 -->
+  <div class="step">
+    <div class="step-content">
+      <h3>First Fitting</h3>
+      <p class="step-tagline">The skeleton takes form</p>
+      <div class="step-divider"></div>
+      <p>The baste fitting. The garment exists in raw canvas — unfinished but alive. We check shoulder line, chest drape, lapel roll, body length. Corrections are marked directly on the cloth. This is where craft meets reality.</p>
+    </div>
+    <div class="step-number-col">
+      <div class="step-number">05</div>
+      <div class="step-phase">Phase V</div>
+    </div>
+    <div class="step-detail">
+      <div class="step-spec"><strong>State:</strong> Canvas baste</div>
+      <div class="step-spec"><strong>Checks:</strong> Balance, drape, proportion</div>
+      <div class="step-spec"><strong>Marks:</strong> Chalk corrections on cloth</div>
+      <div class="step-duration">Week 3–4</div>
+    </div>
+  </div>
+
+  <!-- STEP 06 -->
+  <div class="step">
+    <div class="step-content">
+      <h3>Second Fitting</h3>
+      <p class="step-tagline">Refinement under pressure</p>
+      <div class="step-divider"></div>
+      <p>The forward fitting. The suit is now in its final fabric. Sleeves set, pockets placed, buttons positioned. We refine the silhouette — millimetre by millimetre. The garment begins to speak.</p>
+    </div>
+    <div class="step-number-col">
+      <div class="step-number">06</div>
+      <div class="step-phase">Phase VI</div>
+    </div>
+    <div class="step-detail">
+      <div class="step-spec"><strong>State:</strong> Forward fitting in cloth</div>
+      <div class="step-spec"><strong>Checks:</strong> Sleeve pitch, pocket placement</div>
+      <div class="step-spec"><strong>Detail:</strong> Buttonhole & lining confirmed</div>
+      <div class="step-duration">Week 5–6</div>
+    </div>
+  </div>
+
+  <!-- STEP 07 -->
+  <div class="step">
+    <div class="step-content">
+      <h3>Final Fitting &amp; Delivery</h3>
+      <p class="step-tagline">The revolution, complete</p>
+      <div class="step-divider"></div>
+      <p>Hand-finished buttonholes. Pressed and steamed. The final fitting confirms perfection — or we adjust until it does. Your suit is delivered in a garment bag with care instructions, and your pattern is archived for the future.</p>
+    </div>
+    <div class="step-number-col">
+      <div class="step-number">07</div>
+      <div class="step-phase">Phase VII</div>
+    </div>
+    <div class="step-detail">
+      <div class="step-spec"><strong>State:</strong> Finished garment</div>
+      <div class="step-spec"><strong>Includes:</strong> Garment bag, care guide</div>
+      <div class="step-spec"><strong>Guarantee:</strong> Lifetime structural adjustments</div>
+      <div class="step-duration">Week 6–8</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FABRIC REVOLUTION -->
+<section class="fabric-section">
+  <div class="fabric-inner">
+    <div class="fabric-header">
+      <div class="fabric-label">The Arsenal — Material Intelligence</div>
+      <h2>The Fabric<br>Revolution</h2>
+      <p>We source from the world's finest mills. Each fabric is selected not for its label, but for its character, durability, and suitability to purpose.</p>
+    </div>
+    <div class="fabric-grid">
+      <div class="fabric-card">
+        <div class="fabric-origin">BIELLA, ITALY</div>
+        <h3>Super 130s Wool</h3>
+        <p>Year-round worsted. Sharp drape, natural recovery. The foundation of modern suiting.</p>
+        <div class="fabric-weight">260–280 g/m</div>
+      </div>
+      <div class="fabric-card">
+        <div class="fabric-origin">HUDDERSFIELD, UK</div>
+        <h3>Flannel</h3>
+        <p>Soft-handle, milled finish. Autumn and winter staple. Forgiving on the body, commanding in presence.</p>
+        <div class="fabric-weight">340–400 g/m</div>
+      </div>
+      <div class="fabric-card">
+        <div class="fabric-origin">ISLE OF HARRIS, UK</div>
+        <h3>Harris Tweed</h3>
+        <p>Hand-woven, estate-certified. Impervious to weather and time. For those who build to last.</p>
+        <div class="fabric-weight">420–480 g/m</div>
+      </div>
+      <div class="fabric-card">
+        <div class="fabric-origin">PRATO, ITALY</div>
+        <h3>Cashmere Blend</h3>
+        <p>Cashmere-wool for elevated handle. Featherweight warmth, exceptional drape. Reserved for flagship commissions.</p>
+        <div class="fabric-weight">240–300 g/m</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FITTING STAGES DETAIL -->
+<section class="fittings">
+  <div class="fittings-header">
+    <span class="fittings-number">III</span>
+    <h2 class="fittings-title">Fitting Protocol</h2>
+  </div>
+
+  <div class="fitting-row">
+    <div class="fitting-label">
+      <div class="fitting-num">F1</div>
+      <div class="fitting-stage">Baste</div>
+    </div>
+    <div class="fitting-body">
+      <h3>The Skeleton Fitting</h3>
+      <p>Canvas and muslin. The garment's bones are tested against the body. Structural adjustments are made at this stage — shoulder width, chest suppression, body length, button stance.</p>
+      <ul class="fitting-checklist">
+        <li>Shoulder balance</li>
+        <li>Chest drape</li>
+        <li>Lapel roll</li>
+        <li>Back pitch</li>
+        <li>Body length</li>
+        <li>Gorge position</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="fitting-row">
+    <div class="fitting-label">
+      <div class="fitting-num">F2</div>
+      <div class="fitting-stage">Forward</div>
+    </div>
+    <div class="fitting-body">
+      <h3>The Refinement Fitting</h3>
+      <p>Now in final cloth. The silhouette sharpens. Sleeves are set, pockets positioned, and proportions fine-tuned. This fitting reveals character — the suit begins to express its wearer.</p>
+      <ul class="fitting-checklist">
+        <li>Sleeve pitch & length</li>
+        <li>Pocket placement</li>
+        <li>Trouser break</li>
+        <li>Collar sit</li>
+        <li>Button spacing</li>
+        <li>Lining confirmation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="fitting-row">
+    <div class="fitting-label">
+      <div class="fitting-num">F3</div>
+      <div class="fitting-stage">Final</div>
+    </div>
+    <div class="fitting-body">
+      <h3>The Completion Fitting</h3>
+      <p>Fully finished. Every buttonhole hand-stitched, every edge pressed. The final fitting is confirmation — or the beginning of final adjustments. We do not deliver until perfection is achieved.</p>
+      <ul class="fitting-checklist">
+        <li>Buttonhole quality</li>
+        <li>Pressing & finish</li>
+        <li>Movement test</li>
+        <li>Final adjustments</li>
+        <li>Delivery & care brief</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="completion">
+  <div class="completion-bar">
+    <h2>Begin Your Commission</h2>
+    <p>The five-year plan starts with a single appointment.</p>
+    <a href="#" class="btn-cream">Request Consultation</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Красный Портной</div>
+    <div class="footer-copy">© 2026 · Every Stitch a Declaration.</div>
+  </div>
+</footer>
+
+</body>
+</html>

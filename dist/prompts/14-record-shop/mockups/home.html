@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reel Noir Records — Every Record Tells a Story</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --color-cream: #FAF7F2;
+  --color-white: #FFFFFF;
+  --color-paper: #F0EDE6;
+  --color-black: #1A1A1A;
+  --color-ink: #2D2D2D;
+  --color-charcoal: #4A4A4A;
+  --color-vermillion: #D4230E;
+  --color-vermillion-dark: #A81B0B;
+  --color-vermillion-light: #F2D4D0;
+  --color-smoke: #E8E5DE;
+  --color-shadow-deep: rgba(26,26,26,0.20);
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Space Mono', 'SF Mono', monospace;
+  --grid-margin: clamp(24px, 5vw, 80px);
+  --max-width: 1400px;
+  --angle: -5deg;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* NAV */
+.nav {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px var(--grid-margin);
+  border-bottom: 2px solid var(--color-black);
+  position: relative;
+  z-index: 100;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-black);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--color-charcoal);
+  text-decoration: none;
+  position: relative;
+}
+.nav-links a:hover { color: var(--color-vermillion); }
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: var(--color-vermillion);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after { width: 100%; }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--grid-margin);
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 80px 0;
+}
+
+/* Floating cut-paper shapes */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -40px;
+  width: 500px; height: 500px;
+  background: var(--color-black);
+  clip-path: polygon(20% 0%, 100% 0%, 100% 80%, 0% 100%);
+  z-index: 1;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 60px; left: 10%;
+  width: 180px; height: 180px;
+  background: var(--color-vermillion);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 20;
+  padding: 0 var(--grid-margin);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 10vw, 9rem);
+  line-height: 0.95;
+  color: var(--color-black);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  max-width: 900px;
+}
+.hero-title span { display: inline-block; }
+.hero-title .word-reel {
+  transform: translateY(-0.08em) rotate(-3deg);
+  color: var(--color-vermillion);
+}
+.hero-title .word-noir {
+  transform: translateY(0.12em) rotate(1.5deg);
+}
+.hero-title .word-records {
+  font-size: 0.45em;
+  letter-spacing: 0.2em;
+  display: block;
+  margin-top: 16px;
+  transform: rotate(-1deg);
+  color: var(--color-charcoal);
+}
+
+.hero-tagline {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-top: 40px;
+  max-width: 420px;
+  line-height: 1.8;
+}
+
+/* Diagonal vermillion slash */
+.hero-slash {
+  position: absolute;
+  top: 30%;
+  right: 20%;
+  width: 8px;
+  height: 320px;
+  background: var(--color-vermillion);
+  transform: rotate(-25deg);
+  z-index: 2;
+}
+
+/* Small shapes */
+.hero-shape-sm {
+  position: absolute;
+  width: 60px; height: 140px;
+  background: var(--color-black);
+  top: 20%;
+  right: 35%;
+  transform: rotate(20deg);
+  z-index: 2;
+}
+
+/* ===== DIAGONAL DIVIDER ===== */
+.diagonal-divider {
+  width: 100%;
+  height: 80px;
+  background: var(--color-black);
+  clip-path: polygon(0 40%, 100% 0, 100% 60%, 0 100%);
+  margin: 0;
+}
+
+/* ===== NOW SHOWING — NEW ARRIVALS ===== */
+.now-showing {
+  padding: 80px 0 60px;
+  position: relative;
+}
+
+.section-header {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  color: var(--color-black);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 48px;
+}
+.section-header span { display: inline-block; }
+.section-header span:nth-child(odd) {
+  transform: translateY(-0.1em) rotate(-2deg);
+  color: var(--color-vermillion);
+}
+.section-header span:nth-child(even) {
+  transform: translateY(0.15em) rotate(1deg);
+}
+
+.marquee-bar {
+  background: var(--color-black);
+  color: var(--color-cream);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 12px var(--grid-margin);
+  margin-bottom: 48px;
+  display: flex;
+  gap: 40px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-bar span { opacity: 0.6; }
+.marquee-bar span.active { opacity: 1; color: var(--color-vermillion); }
+
+.arrivals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+/* Album Card — Movie Poster */
+.album-card {
+  background: var(--color-white);
+  box-shadow: 12px 6px 0 var(--color-shadow-deep);
+  border: 2px solid var(--color-black);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+.album-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 16px 10px 0 var(--color-shadow-deep);
+}
+
+.album-art {
+  height: 320px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CSS-only album covers */
+.album-art-1 {
+  background: var(--color-black);
+}
+.album-art-1::before {
+  content: '';
+  position: absolute;
+  width: 200px; height: 200px;
+  background: var(--color-vermillion);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.album-art-1::after {
+  content: '';
+  position: absolute;
+  width: 60px; height: 60px;
+  background: var(--color-black);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.album-art-2 {
+  background: var(--color-vermillion);
+}
+.album-art-2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0px, transparent 20px,
+    var(--color-black) 20px, var(--color-black) 22px
+  );
+}
+
+.album-art-3 {
+  background: var(--color-paper);
+}
+.album-art-3::before {
+  content: '';
+  position: absolute;
+  width: 100%; height: 50%;
+  bottom: 0;
+  background: var(--color-black);
+  clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 100%);
+}
+.album-art-3::after {
+  content: '';
+  position: absolute;
+  width: 120px; height: 120px;
+  background: var(--color-vermillion);
+  top: 20%; right: 15%;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+.album-art-4 {
+  background: linear-gradient(135deg, var(--color-black) 50%, var(--color-cream) 50%);
+}
+.album-art-4::before {
+  content: '';
+  position: absolute;
+  width: 80px; height: 80px;
+  background: var(--color-vermillion);
+  border-radius: 50%;
+  bottom: 20%; left: 20%;
+}
+
+.album-art-title {
+  position: absolute;
+  bottom: 16px; left: 16px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-cream);
+  z-index: 5;
+  text-shadow: 2px 2px 0 var(--color-black);
+}
+
+/* Vermillion slash on card */
+.album-card .slash {
+  position: absolute;
+  top: 12px; right: -10px;
+  width: 6px; height: 60px;
+  background: var(--color-vermillion);
+  transform: rotate(-20deg);
+  z-index: 5;
+}
+
+.album-info {
+  padding: 20px;
+  border-top: 2px solid var(--color-black);
+}
+.album-artist {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 4px;
+}
+.album-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-black);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.album-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.album-price {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-white);
+  background: var(--color-vermillion);
+  padding: 4px 12px;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+.album-format {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-charcoal);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ===== GENRE SPOTLIGHT ===== */
+.genre-spotlight {
+  padding: 80px 0;
+  position: relative;
+}
+
+.genre-section {
+  background: var(--color-black);
+  color: var(--color-cream);
+  padding: 80px var(--grid-margin);
+  margin: 0 calc(var(--grid-margin) * -1);
+  position: relative;
+  clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+}
+
+.genre-section .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.genre-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-vermillion);
+  margin-bottom: 16px;
+}
+
+.genre-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+.genre-title em {
+  color: var(--color-vermillion);
+  font-style: italic;
+}
+
+.genre-description {
+  color: #999;
+  line-height: 1.7;
+  margin-bottom: 32px;
+  max-width: 480px;
+}
+
+.genre-cta {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+  border: 2px solid var(--color-cream);
+  padding: 14px 32px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.genre-cta:hover {
+  background: var(--color-vermillion);
+  border-color: var(--color-vermillion);
+}
+
+.genre-art {
+  position: relative;
+  height: 400px;
+}
+.genre-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 8px,
+    rgba(250,247,242,0.08) 8px, rgba(250,247,242,0.08) 12px
+  );
+  z-index: 2;
+}
+.genre-art-block {
+  position: absolute;
+  background: var(--color-vermillion);
+}
+.genre-art-block:nth-child(1) {
+  width: 70%; height: 60%;
+  top: 10%; left: 0;
+}
+.genre-art-block:nth-child(2) {
+  width: 50%; height: 40%;
+  bottom: 5%; right: 0;
+  background: var(--color-ink);
+}
+.genre-art-block:nth-child(3) {
+  width: 30%; height: 30%;
+  top: 0; right: 10%;
+  background: var(--color-cream);
+}
+.genre-art-label {
+  position: absolute;
+  bottom: 20%;
+  left: 10%;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--color-cream);
+  z-index: 3;
+  transform: rotate(-5deg);
+}
+
+/* ===== STORE PLAYLIST ===== */
+.playlist-section {
+  padding: 80px 0 100px;
+}
+
+.playlist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 48px;
+}
+
+.playlist-now {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-vermillion);
+}
+
+.playlist-tracks {
+  list-style: none;
+  border-top: 2px solid var(--color-black);
+}
+.playlist-track {
+  display: grid;
+  grid-template-columns: 40px 1fr 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-smoke);
+  transition: background 0.2s;
+}
+.playlist-track:hover {
+  background: var(--color-paper);
+}
+.track-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-charcoal);
+}
+.track-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-black);
+}
+.track-artist {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--color-charcoal);
+}
+.track-duration {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-charcoal);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--color-black);
+  color: var(--color-cream);
+  text-align: center;
+  padding: 80px var(--grid-margin) 40px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 2.4;
+  text-transform: uppercase;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+.footer-line { opacity: 0.4; }
+.footer-line.accent { color: var(--color-vermillion); opacity: 1; }
+.footer-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--color-vermillion);
+  margin: 24px auto;
+}
+
+/* HALFTONE OVERLAY */
+.halftone-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--color-black) 1px, transparent 1px);
+  background-size: 8px 8px;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .hero::before { width: 300px; height: 300px; right: -80px; }
+  .hero::after { width: 100px; height: 100px; }
+  .hero-slash, .hero-shape-sm { display: none; }
+  .genre-section .container { grid-template-columns: 1fr; }
+  .genre-art { height: 280px; }
+  .playlist-track { grid-template-columns: 30px 1fr auto; }
+  .track-artist { display: none; }
+  .nav-links { gap: 16px; font-size: 0.75rem; }
+}
+
+@media (max-width: 600px) {
+  .arrivals-grid { grid-template-columns: 1fr; }
+  .hero { min-height: 70vh; }
+  .genre-section { clip-path: polygon(0 2%, 100% 0, 100% 98%, 0 100%); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="home.html" class="nav-logo">Reel Noir</a>
+  <ul class="nav-links">
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="new-arrivals.html">New Arrivals</a></li>
+    <li><a href="#">Events</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Cart (0)</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="halftone-overlay"></div>
+  <div class="hero-slash"></div>
+  <div class="hero-shape-sm"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">
+      <span class="word-reel">Reel</span>
+      <span class="word-noir">Noir</span>
+      <span class="word-records">Records</span>
+    </h1>
+    <p class="hero-tagline">Every record tells a story. Every story deserves a title sequence.</p>
+  </div>
+</section>
+
+<!-- DIAGONAL DIVIDER -->
+<div class="diagonal-divider"></div>
+
+<!-- NOW SHOWING — NEW ARRIVALS -->
+<section class="now-showing">
+  <div class="marquee-bar">
+    <span class="active">★ Now Showing ★</span>
+    <span>New This Week</span>
+    <span>Curated by the house</span>
+    <span>★ Now Showing ★</span>
+    <span>New This Week</span>
+    <span>Curated by the house</span>
+  </div>
+  <div class="container">
+    <h2 class="section-header">
+      <span>Now</span> <span>Showing</span>
+    </h2>
+    <div class="arrivals-grid">
+      <!-- Card 1 -->
+      <article class="album-card">
+        <div class="slash"></div>
+        <div class="album-art album-art-1">
+          <span class="album-art-title">Vertigo</span>
+        </div>
+        <div class="album-info">
+          <div class="album-artist">Midnight Satellite</div>
+          <div class="album-title">Vertigo Heights</div>
+          <div class="album-meta">
+            <span class="album-price">$28.99</span>
+            <span class="album-format">Vinyl · LP</span>
+          </div>
+        </div>
+      </article>
+      <!-- Card 2 -->
+      <article class="album-card">
+        <div class="slash"></div>
+        <div class="album-art album-art-2">
+          <span class="album-art-title">Lines</span>
+        </div>
+        <div class="album-info">
+          <div class="album-artist">The Parallax View</div>
+          <div class="album-title">Diagonal Noir</div>
+          <div class="album-meta">
+            <span class="album-price">$24.99</span>
+            <span class="album-format">Vinyl · LP</span>
+          </div>
+        </div>
+      </article>
+      <!-- Card 3 -->
+      <article class="album-card">
+        <div class="slash"></div>
+        <div class="album-art album-art-3">
+          <span class="album-art-title">Summit</span>
+        </div>
+        <div class="album-info">
+          <div class="album-artist">Clara Silhouette</div>
+          <div class="album-title">Paper Mountains</div>
+          <div class="album-meta">
+            <span class="album-price">$32.99</span>
+            <span class="album-format">Vinyl · 2xLP</span>
+          </div>
+        </div>
+      </article>
+      <!-- Card 4 -->
+      <article class="album-card">
+        <div class="slash"></div>
+        <div class="album-art album-art-4">
+          <span class="album-art-title">Split</span>
+        </div>
+        <div class="album-info">
+          <div class="album-artist">Bassline Noir</div>
+          <div class="album-title">The Great Divide</div>
+          <div class="album-meta">
+            <span class="album-price">$26.99</span>
+            <span class="album-format">Vinyl · LP</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GENRE SPOTLIGHT -->
+<section class="genre-spotlight">
+  <div class="genre-section">
+    <div class="container">
+      <div>
+        <div class="genre-label">Genre Spotlight</div>
+        <h2 class="genre-title">Post-Punk &<br><em>Cold Wave</em></h2>
+        <p class="genre-description">Dark rhythms. Angular guitars. The sound of rain on concrete. This month we spotlight the bands that made noir a sound — from Bauhaus to Lebanon Hanover.</p>
+        <a href="shop.html" class="genre-cta">Browse Collection →</a>
+      </div>
+      <div class="genre-art">
+        <div class="genre-art-block"></div>
+        <div class="genre-art-block"></div>
+        <div class="genre-art-block"></div>
+        <span class="genre-art-label">Cold<br>Wave</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORE PLAYLIST -->
+<section class="playlist-section">
+  <div class="container">
+    <div class="playlist-header">
+      <h2 class="section-header">
+        <span>Store</span> <span>Playlist</span>
+      </h2>
+      <span class="playlist-now">● Now Playing</span>
+    </div>
+    <ul class="playlist-tracks">
+      <li class="playlist-track">
+        <span class="track-num">01</span>
+        <span class="track-title">Bela Lugosi's Dead</span>
+        <span class="track-artist">Bauhaus</span>
+        <span class="track-duration">9:36</span>
+      </li>
+      <li class="playlist-track">
+        <span class="track-num">02</span>
+        <span class="track-title">Atmosphere</span>
+        <span class="track-artist">Joy Division</span>
+        <span class="track-duration">4:10</span>
+      </li>
+      <li class="playlist-track">
+        <span class="track-num">03</span>
+        <span class="track-title">Spellbound</span>
+        <span class="track-artist">Siouxsie and the Banshees</span>
+        <span class="track-duration">3:22</span>
+      </li>
+      <li class="playlist-track">
+        <span class="track-num">04</span>
+        <span class="track-title">A Forest</span>
+        <span class="track-artist">The Cure</span>
+        <span class="track-duration">5:54</span>
+      </li>
+      <li class="playlist-track">
+        <span class="track-num">05</span>
+        <span class="track-title">Gallowdance</span>
+        <span class="track-artist">Lebanon Hanover</span>
+        <span class="track-duration">4:47</span>
+      </li>
+      <li class="playlist-track">
+        <span class="track-num">06</span>
+        <span class="track-title">She Past Away</span>
+        <span class="track-artist">Kasvetli Kutlama</span>
+        <span class="track-duration">3:58</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">Reel Noir Records</div>
+  <div class="footer-divider"></div>
+  <div class="footer-line">237 Shadow Lane · Portland, OR 97214</div>
+  <div class="footer-line">Monday–Saturday · 10am–8pm</div>
+  <div class="footer-line">Sunday · 11am–6pm</div>
+  <div class="footer-divider"></div>
+  <div class="footer-line accent">Every record tells a story</div>
+  <div class="footer-line">© 2026 Reel Noir Records</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events — Reel Noir Records</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --color-cream: #FAF7F2;
+  --color-white: #FFFFFF;
+  --color-paper: #F0EDE6;
+  --color-black: #1A1A1A;
+  --color-ink: #2D2D2D;
+  --color-charcoal: #4A4A4A;
+  --color-vermillion: #D4230E;
+  --color-vermillion-dark: #A81B0B;
+  --color-smoke: #E8E5DE;
+  --color-shadow-deep: rgba(26,26,26,0.20);
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Space Mono', 'SF Mono', monospace;
+  --tracking-wide: 0.08em;
+  --tracking-ultra: 0.2em;
+  --grid-margin: clamp(24px, 5vw, 80px);
+  --max-width: 1400px;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* NAV */
+.nav {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px var(--grid-margin);
+  border-bottom: 2px solid var(--color-black);
+  position: relative;
+  z-index: 100;
+}
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-black);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { color: var(--color-charcoal); text-decoration: none; position: relative; }
+.nav-links a:hover { color: var(--color-vermillion); }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 2px; background: var(--color-vermillion);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-links .active { color: var(--color-vermillion); }
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--grid-margin); }
+
+/* MARQUEE HERO */
+.marquee-hero {
+  background: var(--color-black);
+  padding: 80px var(--grid-margin) 72px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+}
+.marquee-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 6px,
+    rgba(250,247,242,0.03) 6px, rgba(250,247,242,0.03) 10px
+  );
+  pointer-events: none;
+}
+.marquee-now {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: var(--color-vermillion);
+  margin-bottom: 24px;
+  position: relative;
+  display: inline-block;
+}
+.marquee-now::before, .marquee-now::after {
+  content: '★';
+  margin: 0 12px;
+}
+.marquee-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 7rem);
+  color: var(--color-cream);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+  position: relative;
+}
+.marquee-title span {
+  display: inline-block;
+}
+.marquee-title .red { color: var(--color-vermillion); }
+.marquee-sub {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-smoke);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  position: relative;
+}
+
+/* NOW SHOWING — Featured event */
+.now-showing {
+  padding: 80px 0 48px;
+  position: relative;
+}
+.now-showing-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: var(--color-vermillion);
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 32px;
+}
+.now-showing-label::before {
+  content: ''; width: 40px; height: 2px; background: var(--color-vermillion);
+}
+.featured-event {
+  background: var(--color-white);
+  border: 2px solid var(--color-black);
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  box-shadow: 14px 7px 0 var(--color-shadow-deep);
+  position: relative;
+}
+.featured-event::after {
+  content: 'TONIGHT';
+  position: absolute;
+  top: -14px; right: 32px;
+  background: var(--color-vermillion);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-wide);
+  padding: 6px 16px;
+  transform: rotate(-2deg);
+}
+.featured-date {
+  background: var(--color-black);
+  color: var(--color-cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  position: relative;
+}
+.featured-date::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 8px,
+    rgba(250,247,242,0.05) 8px, rgba(250,247,242,0.05) 12px
+  );
+  pointer-events: none;
+}
+.featured-date .month {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  position: relative; z-index: 1;
+}
+.featured-date .day {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  line-height: 1;
+  position: relative; z-index: 1;
+}
+.featured-date .weekday {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-vermillion);
+  position: relative; z-index: 1;
+}
+.featured-info {
+  padding: 48px;
+}
+.featured-time {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-vermillion);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.featured-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--color-black);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.featured-type {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--color-smoke);
+}
+.featured-desc {
+  font-size: 0.95rem;
+  color: var(--color-charcoal);
+  line-height: 1.7;
+  max-width: 500px;
+}
+.featured-admission {
+  display: inline-block;
+  background: var(--color-black);
+  color: var(--color-cream);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  padding: 10px 24px;
+  margin-top: 24px;
+}
+
+/* SHOWTIME SCHEDULE */
+.schedule {
+  padding: 64px 0;
+}
+.schedule-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 40px;
+  border-bottom: 2px solid var(--color-black);
+  padding-bottom: 16px;
+}
+.schedule-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--color-black);
+}
+.schedule-month {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+}
+
+/* Showtime cards */
+.showtime-card {
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  gap: 32px;
+  align-items: start;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--color-smoke);
+  position: relative;
+}
+.showtime-date {
+  text-align: center;
+}
+.showtime-date .day {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--color-black);
+  line-height: 1;
+}
+.showtime-date .weekday {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-top: 4px;
+}
+.showtime-details h3 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  color: var(--color-black);
+  margin-bottom: 4px;
+}
+.showtime-details .type {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-vermillion);
+  margin-bottom: 8px;
+}
+.showtime-details p {
+  font-size: 0.875rem;
+  color: var(--color-charcoal);
+  line-height: 1.6;
+  max-width: 480px;
+}
+.showtime-time {
+  text-align: right;
+  min-width: 100px;
+}
+.showtime-time .time {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-black);
+}
+.showtime-time .price {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-charcoal);
+  margin-top: 4px;
+}
+
+/* RECORD STORE DAY — Special marquee */
+.rsd-banner {
+  background: var(--color-vermillion);
+  color: var(--color-white);
+  padding: 48px var(--grid-margin);
+  text-align: center;
+  position: relative;
+  clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%);
+  margin: 32px 0;
+}
+.rsd-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
+  background-size: 6px 6px;
+  pointer-events: none;
+}
+.rsd-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 12px;
+  position: relative;
+}
+.rsd-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  text-transform: uppercase;
+  line-height: 1.1;
+  position: relative;
+}
+.rsd-date {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: var(--tracking-wide);
+  margin-top: 16px;
+  position: relative;
+}
+
+/* ARCHIVE FOOTAGE — Past events */
+.archive {
+  padding: 64px 0 80px;
+}
+.archive-header {
+  margin-bottom: 40px;
+}
+.archive-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 8px;
+}
+.archive-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--color-black);
+}
+.archive-title::after {
+  content: '';
+  display: block;
+  width: 60px; height: 3px;
+  background: var(--color-vermillion);
+  margin-top: 12px;
+}
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.archive-card {
+  background: var(--color-paper);
+  padding: 28px;
+  position: relative;
+  border: 1px solid var(--color-smoke);
+}
+.archive-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 8px,
+    rgba(26,26,26,0.04) 8px, rgba(26,26,26,0.04) 12px
+  );
+  pointer-events: none;
+}
+.archive-card .date {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 8px;
+  position: relative;
+}
+.archive-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  color: var(--color-black);
+  margin-bottom: 8px;
+  position: relative;
+}
+.archive-card p {
+  font-size: 0.825rem;
+  color: var(--color-charcoal);
+  line-height: 1.5;
+  position: relative;
+}
+.archive-card .footage-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  opacity: 0.5;
+  margin-top: 16px;
+  position: relative;
+}
+
+/* CREDITS FOOTER */
+.credits-footer {
+  background: var(--color-black);
+  color: var(--color-cream);
+  text-align: center;
+  padding: 80px var(--grid-margin) 48px;
+  position: relative;
+}
+.credits-footer::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 4px; background: var(--color-vermillion);
+}
+.credits-line {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 12px;
+}
+.credits-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-cream);
+  margin-bottom: 8px;
+}
+.credits-divider { width: 40px; height: 2px; background: var(--color-vermillion); margin: 24px auto; }
+.credits-footer a { color: var(--color-smoke); text-decoration: none; }
+.credits-footer a:hover { color: var(--color-vermillion); }
+.credits-legal {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-charcoal);
+  margin-top: 40px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .featured-event { grid-template-columns: 1fr; }
+  .featured-date { padding: 32px; flex-direction: row; gap: 16px; }
+  .featured-date .day { font-size: 3rem; }
+  .showtime-card { grid-template-columns: 70px 1fr; gap: 16px; }
+  .showtime-time { grid-column: 2; text-align: left; }
+  .marquee-hero { clip-path: none; padding: 60px var(--grid-margin) 52px; }
+  .rsd-banner { clip-path: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-brand">Reel Noir Records</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Shop</a></li>
+    <li><a href="events.html" class="active">Events</a></li>
+    <li><a href="sell-trade.html">Sell & Trade</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- MARQUEE HERO -->
+<header class="marquee-hero">
+  <div class="marquee-now">★ Now Showing ★</div>
+  <h1 class="marquee-title">
+    <span>Live </span><span class="red">at </span><span>the </span><span class="red">Reel</span>
+  </h1>
+  <div class="marquee-sub">Listening Parties · DJ Sets · In-Store Performances</div>
+</header>
+
+<!-- NOW SHOWING — Featured Event -->
+<section class="now-showing container">
+  <div class="now-showing-label">Now Showing — Featured Screening</div>
+  <div class="featured-event">
+    <div class="featured-date">
+      <span class="month">Feb</span>
+      <span class="day">14</span>
+      <span class="weekday">Saturday</span>
+    </div>
+    <div class="featured-info">
+      <div class="featured-time">Doors at 7:30 PM · Starts at 8:00 PM</div>
+      <h2 class="featured-name">Blue Note After Dark: A Valentine's Listening Session</h2>
+      <div class="featured-type">Listening Party · Jazz · Free Admission</div>
+      <p class="featured-desc">We dim the lights, press play on a stack of Blue Note originals — Coltrane, Miles, Monk — and let the music do the talking. Full hi-fi setup. BYO wine. Limited to 30 seats. Reserve yours at the counter or call ahead.</p>
+      <span class="featured-admission">Free — Reserve Your Seat</span>
+    </div>
+  </div>
+</section>
+
+<!-- UPCOMING SCHEDULE -->
+<section class="schedule container">
+  <div class="schedule-header">
+    <h2 class="schedule-title">Coming Attractions</h2>
+    <span class="schedule-month">February / March 2026</span>
+  </div>
+
+  <div class="showtime-card">
+    <div class="showtime-date">
+      <div class="day">21</div>
+      <div class="weekday">Fri</div>
+    </div>
+    <div class="showtime-details">
+      <div class="type">DJ Night</div>
+      <h3>Wax Poetics: DJ Rena Spins Deep Funk</h3>
+      <p>All-vinyl set. Northern soul, rare funk, and breaks you've never heard. Come early — the floor fills fast.</p>
+    </div>
+    <div class="showtime-time">
+      <div class="time">9:00 PM</div>
+      <div class="price">$5 Cover</div>
+    </div>
+  </div>
+
+  <div class="showtime-card">
+    <div class="showtime-date">
+      <div class="day">28</div>
+      <div class="weekday">Fri</div>
+    </div>
+    <div class="showtime-details">
+      <div class="type">Listening Party</div>
+      <h3>First Pressing Friday: Joni Mitchell — Blue</h3>
+      <p>We play the original 1971 Reprise pressing side-by-side with the 2024 remaster. Hear the difference. Argue about it. Drinks provided.</p>
+    </div>
+    <div class="showtime-time">
+      <div class="time">7:30 PM</div>
+      <div class="price">Free</div>
+    </div>
+  </div>
+
+  <div class="showtime-card">
+    <div class="showtime-date">
+      <div class="day">07</div>
+      <div class="weekday">Sat</div>
+    </div>
+    <div class="showtime-details">
+      <div class="type">In-Store Performance</div>
+      <h3>The Nighthawks — Live & Acoustic</h3>
+      <p>Local jazz trio performs original compositions inspired by film noir soundtracks. Intimate. Intense. Unmissable.</p>
+    </div>
+    <div class="showtime-time">
+      <div class="time">6:00 PM</div>
+      <div class="price">Free</div>
+    </div>
+  </div>
+
+  <div class="showtime-card">
+    <div class="showtime-date">
+      <div class="day">14</div>
+      <div class="weekday">Sat</div>
+    </div>
+    <div class="showtime-details">
+      <div class="type">DJ Night</div>
+      <h3>Soundtrack Saturday: Film Scores on Wax</h3>
+      <p>Morricone to Mancini. Herrmann to Schifrin. DJ Carlo plays nothing but original soundtrack pressings all night.</p>
+    </div>
+    <div class="showtime-time">
+      <div class="time">8:00 PM</div>
+      <div class="price">$5 Cover</div>
+    </div>
+  </div>
+
+  <div class="showtime-card">
+    <div class="showtime-date">
+      <div class="day">21</div>
+      <div class="weekday">Sat</div>
+    </div>
+    <div class="showtime-details">
+      <div class="type">Workshop</div>
+      <h3>Vinyl Care Clinic: Clean, Store, Protect</h3>
+      <p>Bring your dirtiest records. We'll teach you the right way to clean, store, and handle your collection. Cleaning supplies demo included.</p>
+    </div>
+    <div class="showtime-time">
+      <div class="time">2:00 PM</div>
+      <div class="price">Free</div>
+    </div>
+  </div>
+</section>
+
+<!-- RECORD STORE DAY -->
+<section class="rsd-banner">
+  <div class="rsd-label">Special Event — Mark Your Calendar</div>
+  <h2 class="rsd-title">Record Store Day 2026</h2>
+  <div class="rsd-date">Saturday, April 18 · Doors Open at 8:00 AM</div>
+</section>
+
+<!-- ARCHIVE FOOTAGE -->
+<section class="archive container">
+  <div class="archive-header">
+    <div class="archive-label">From the Archive — Past Screenings</div>
+    <h2 class="archive-title">Archive Footage</h2>
+  </div>
+  <div class="archive-grid">
+    <div class="archive-card">
+      <div class="date">January 24, 2026</div>
+      <h3>Crate Digger's Ball: New Year Edition</h3>
+      <p>Three DJs, six hours, zero digital files. The floor was packed from open to close. Highlight: a 20-minute Fela Kuti deep cut that had the whole room swaying.</p>
+      <div class="footage-stamp">Reel 026-01-24 · Archived</div>
+    </div>
+    <div class="archive-card">
+      <div class="date">January 10, 2026</div>
+      <h3>First Pressing Friday: Kind of Blue</h3>
+      <p>Columbia 6-eye mono pressing vs. the Classic Records 200g reissue. The room was split. The mono won by a hair. As it should.</p>
+      <div class="footage-stamp">Reel 026-01-10 · Archived</div>
+    </div>
+    <div class="archive-card">
+      <div class="date">December 20, 2025</div>
+      <h3>Holiday Noir: A Christmas Listening Party</h3>
+      <p>Vince Guaraldi, Ella Fitzgerald, and a surprise Coltrane Christmas set. Mulled wine. Snow outside. Blue notes inside.</p>
+      <div class="footage-stamp">Reel 025-12-20 · Archived</div>
+    </div>
+    <div class="archive-card">
+      <div class="date">December 06, 2025</div>
+      <h3>DJ Night: Soundtrack to a Heist</h3>
+      <p>DJ Marcello played nothing but crime film soundtracks. Lalo Schifrin's Bullitt opener had three people air-driving. Legendary.</p>
+      <div class="footage-stamp">Reel 025-12-06 · Archived</div>
+    </div>
+    <div class="archive-card">
+      <div class="date">November 15, 2025</div>
+      <h3>The Great Debate: Analog vs. Digital</h3>
+      <p>Blind A/B test. 30 participants. Vinyl won 18–12. The audiophiles were smug. The streamers were quiet. Good night.</p>
+      <div class="footage-stamp">Reel 025-11-15 · Archived</div>
+    </div>
+    <div class="archive-card">
+      <div class="date">October 31, 2025</div>
+      <h3>Halloween Noir: Spooky Scores After Dark</h3>
+      <p>Goblin's Suspiria on a dark store. Carpenter's Halloween on a candlelit turntable. Some people screamed. Nobody left.</p>
+      <div class="footage-stamp">Reel 025-10-31 · Archived</div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDITS FOOTER -->
+<footer class="credits-footer">
+  <div class="credits-line">A Production Of</div>
+  <div class="credits-title">Reel Noir Records</div>
+  <div class="credits-divider"></div>
+  <div class="credits-line">237 North Michigan Avenue, Chicago IL 60601</div>
+  <div class="credits-line" style="margin-top:4px;">Mon–Sat 10am–8pm &nbsp;·&nbsp; Sun 11am–6pm</div>
+  <div class="credits-divider"></div>
+  <div class="credits-line">
+    <a href="index.html">Shop</a> &nbsp;·&nbsp;
+    <a href="events.html">Events</a> &nbsp;·&nbsp;
+    <a href="sell-trade.html">Sell & Trade</a> &nbsp;·&nbsp;
+    <a href="about.html">About</a> &nbsp;·&nbsp;
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="credits-legal">© 2026 Reel Noir Records. All rights reserved. Every record tells a story.</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOK & BORSTEL — Dog Grooming as Art</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FFFFFF;
+  --off-white: #F5F5F0;
+  --mondrian-red: #D40920;
+  --mondrian-yellow: #FCBA04;
+  --mondrian-blue: #1356A2;
+  --black: #1A1A1A;
+  --grid-line: #1A1A1A;
+  --text-primary: #1A1A1A;
+  --gray: #888880;
+  --light-gray: #D4D0C8;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.page-wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ========== NAV ========== */
+.nav {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr 1fr 1fr 80px;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+}
+
+.nav > * {
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+}
+
+.nav-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.nav-link {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-primary);
+  justify-content: center;
+  position: relative;
+}
+
+.nav-link:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+.nav-link.active {
+  background: var(--mondrian-red);
+  color: var(--white);
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-link:nth-child(2)::before { background: var(--mondrian-red); }
+.nav-link:nth-child(3)::before { background: var(--mondrian-yellow); }
+.nav-link:nth-child(4)::before { background: var(--mondrian-blue); }
+.nav-link:nth-child(5)::before { background: var(--mondrian-red); }
+
+.nav-accent {
+  background: var(--mondrian-yellow) !important;
+  padding: 0;
+}
+
+/* ========== HERO ========== */
+.hero {
+  display: grid;
+  grid-template-columns: 3fr 1fr 2fr;
+  grid-template-rows: 320px 180px 120px;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  border-top: 0;
+  position: relative;
+}
+
+.hero > * {
+  background: var(--white);
+  padding: 32px;
+}
+
+.hero-title {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-title h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 4.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.hero-title p {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  margin-top: 16px;
+  color: var(--gray);
+  max-width: 440px;
+}
+
+.hero-red {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+  background: var(--mondrian-red) !important;
+  color: var(--white);
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-red p {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-dog-cell {
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-yellow {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+  background: var(--mondrian-yellow) !important;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-yellow h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-yellow p {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.hero-blue {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+  background: var(--mondrian-blue) !important;
+  padding: 0;
+}
+
+.hero-cta-cell {
+  grid-column: 1 / 2;
+  grid-row: 3 / 4;
+  display: flex;
+  align-items: center;
+}
+
+.hero-cta-cell a {
+  display: inline-block;
+  background: var(--mondrian-red);
+  color: var(--white);
+  padding: 16px 32px;
+  border: 4px solid var(--black);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.hero-cta-cell a:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+.hero-info {
+  grid-column: 2 / 4;
+  grid-row: 3 / 4;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--gray);
+}
+
+/* Geometric Dog */
+.geo-dog {
+  width: 140px;
+  height: 180px;
+  position: relative;
+}
+
+.geo-dog .body {
+  width: 90px;
+  height: 65px;
+  background: var(--black);
+  position: absolute;
+  top: 55px;
+  left: 25px;
+}
+
+.geo-dog .head {
+  width: 55px;
+  height: 55px;
+  background: var(--black);
+  position: absolute;
+  top: 10px;
+  left: 40px;
+}
+
+.geo-dog .ear {
+  width: 22px;
+  height: 32px;
+  background: var(--mondrian-red);
+  position: absolute;
+  top: 0;
+  left: 72px;
+}
+
+.geo-dog .snout {
+  width: 20px;
+  height: 14px;
+  background: var(--mondrian-yellow);
+  position: absolute;
+  top: 48px;
+  left: 55px;
+}
+
+.geo-dog .tail {
+  width: 8px;
+  height: 45px;
+  background: var(--mondrian-yellow);
+  position: absolute;
+  top: 30px;
+  left: 10px;
+  transform: rotate(-20deg);
+}
+
+.geo-dog .collar {
+  width: 90px;
+  height: 8px;
+  background: var(--mondrian-blue);
+  position: absolute;
+  top: 118px;
+  left: 25px;
+}
+
+.geo-dog .legs {
+  display: flex;
+  gap: 48px;
+  position: absolute;
+  bottom: 0;
+  left: 22px;
+}
+
+.geo-dog .leg {
+  width: 8px;
+  height: 44px;
+  background: var(--black);
+}
+
+/* ========== RIETVELD JOINT ========== */
+.rietveld-joint {
+  position: relative;
+}
+
+.rietveld-joint::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--mondrian-red);
+  top: -6px;
+  left: -6px;
+  z-index: 10;
+}
+
+/* ========== DIVIDER 1 ========== */
+.divider-1 {
+  display: grid;
+  grid-template-columns: 5fr 1fr 3fr;
+  gap: 4px;
+  background: var(--black);
+  height: 24px;
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+
+.divider-1 > :nth-child(1) { background: var(--white); }
+.divider-1 > :nth-child(2) { background: var(--mondrian-yellow); }
+.divider-1 > :nth-child(3) { background: var(--white); }
+
+/* ========== PHILOSOPHY ========== */
+.philosophy {
+  display: grid;
+  grid-template-columns: 1fr 4fr 2fr;
+  grid-template-rows: auto;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+
+.philosophy > * {
+  background: var(--white);
+  padding: 40px;
+}
+
+.phil-accent {
+  background: var(--mondrian-blue) !important;
+  padding: 0;
+  min-height: 200px;
+}
+
+.phil-content h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.phil-content p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 560px;
+}
+
+.phil-content p + p {
+  margin-top: 16px;
+}
+
+.phil-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.phil-side blockquote {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--gray);
+  border-left: 4px solid var(--mondrian-red);
+  padding-left: 16px;
+}
+
+/* ========== DIVIDER 2 ========== */
+.divider-2 {
+  display: grid;
+  grid-template-columns: 2fr 1fr 6fr;
+  gap: 4px;
+  background: var(--black);
+  height: 24px;
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+
+.divider-2 > :nth-child(1) { background: var(--white); }
+.divider-2 > :nth-child(2) { background: var(--mondrian-red); }
+.divider-2 > :nth-child(3) { background: var(--white); }
+
+/* ========== SERVICES PREVIEW ========== */
+.services-header {
+  display: grid;
+  grid-template-columns: 2fr 5fr 1fr;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+
+.services-header > * {
+  background: var(--white);
+  padding: 32px;
+}
+
+.services-header-accent {
+  background: var(--mondrian-red) !important;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.services-header-accent span {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.services-header-text h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.services-header-text p {
+  color: var(--gray);
+}
+
+.services-header-yellow {
+  background: var(--mondrian-yellow) !important;
+  padding: 0;
+}
+
+/* Service Cards Row */
+.services-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+
+.service-card {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  grid-template-rows: 80px 1fr;
+  gap: 4px;
+  background: var(--black);
+}
+
+.service-card > * {
+  background: var(--white);
+  padding: 16px;
+}
+
+.service-card .card-color {
+  padding: 0;
+}
+
+.service-card:nth-child(1) .card-color { background: var(--mondrian-red); }
+.service-card:nth-child(2) .card-color { background: var(--mondrian-yellow); }
+.service-card:nth-child(3) .card-color { background: var(--mondrian-blue); }
+
+.service-card .card-title-cell {
+  display: flex;
+  align-items: center;
+}
+
+.service-card .card-title-cell h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.service-card .card-desc {
+  grid-column: 1 / -1;
+}
+
+.service-card .card-desc p {
+  font-size: 0.9rem;
+  color: var(--gray);
+  margin-bottom: 12px;
+}
+
+.service-card .card-price {
+  display: inline-block;
+  background: var(--black);
+  color: var(--white);
+  padding: 6px 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.service-card:hover .card-desc {
+  background: var(--off-white);
+}
+
+/* ========== DIVIDER 3 ========== */
+.divider-3 {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 4fr;
+  gap: 4px;
+  background: var(--black);
+  height: 24px;
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+
+.divider-3 > :nth-child(1) { background: var(--mondrian-blue); }
+.divider-3 > :nth-child(2) { background: var(--white); }
+.divider-3 > :nth-child(3) { background: var(--white); }
+.divider-3 > :nth-child(4) { background: var(--white); }
+
+/* ========== FEATURED COMPOSITIONS ========== */
+.featured {
+  display: grid;
+  grid-template-columns: 4fr 3fr;
+  grid-template-rows: 200px 260px;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+
+.featured > * {
+  background: var(--white);
+  padding: 32px;
+}
+
+.featured-main {
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.featured-main h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.featured-main p {
+  font-size: 1rem;
+  max-width: 400px;
+  color: var(--gray);
+  margin-bottom: 24px;
+}
+
+.featured-yellow {
+  background: var(--mondrian-yellow) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-yellow h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.featured-yellow p {
+  font-size: 0.9rem;
+}
+
+.featured-bottom {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-bottom h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.featured-bottom p {
+  font-size: 0.9rem;
+  color: var(--gray);
+}
+
+/* ========== CTA SECTION ========== */
+.cta-section {
+  display: grid;
+  grid-template-columns: 1fr 3fr 2fr 1fr;
+  grid-template-rows: 160px;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+
+.cta-section > * {
+  background: var(--white);
+  padding: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.cta-blue {
+  background: var(--mondrian-blue) !important;
+  padding: 0;
+}
+
+.cta-main {
+  justify-content: center;
+  flex-direction: column;
+}
+
+.cta-main h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.cta-main a {
+  display: inline-block;
+  background: var(--mondrian-red);
+  color: var(--white);
+  padding: 16px 40px;
+  border: 4px solid var(--black);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.cta-main a:hover {
+  background: var(--black);
+}
+
+.cta-dog-cell {
+  justify-content: center;
+}
+
+.cta-yellow {
+  background: var(--mondrian-yellow) !important;
+  padding: 0;
+}
+
+/* Small geo dog variant */
+.geo-dog-sm {
+  width: 100px;
+  height: 130px;
+  position: relative;
+}
+
+.geo-dog-sm .body {
+  width: 64px;
+  height: 46px;
+  background: var(--black);
+  position: absolute;
+  top: 40px;
+  left: 18px;
+}
+
+.geo-dog-sm .head {
+  width: 40px;
+  height: 40px;
+  background: var(--black);
+  position: absolute;
+  top: 8px;
+  left: 28px;
+}
+
+.geo-dog-sm .ear {
+  width: 16px;
+  height: 24px;
+  background: var(--mondrian-blue);
+  position: absolute;
+  top: 0;
+  left: 52px;
+}
+
+.geo-dog-sm .tail {
+  width: 6px;
+  height: 32px;
+  background: var(--mondrian-red);
+  position: absolute;
+  top: 24px;
+  left: 6px;
+  transform: rotate(-25deg);
+}
+
+.geo-dog-sm .legs {
+  display: flex;
+  gap: 34px;
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+}
+
+.geo-dog-sm .leg {
+  width: 6px;
+  height: 32px;
+  background: var(--black);
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  display: grid;
+  grid-template-columns: 3fr 2fr 1fr 2fr;
+  grid-template-rows: auto auto 32px;
+  gap: 4px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  border-top: 0;
+}
+
+.footer > * {
+  background: var(--black);
+  color: var(--white);
+  padding: 24px;
+}
+
+.footer-brand {
+  grid-row: 1 / 3;
+}
+
+.footer-brand h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.footer-brand p {
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+.footer-hours h4,
+.footer-contact h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  color: var(--mondrian-yellow);
+}
+
+.footer-hours p,
+.footer-contact p {
+  font-size: 0.85rem;
+  color: var(--light-gray);
+  line-height: 1.8;
+}
+
+.footer-blue {
+  background: var(--mondrian-blue) !important;
+  grid-row: 1 / 3;
+  padding: 0;
+  min-width: 60px;
+}
+
+.footer-contact a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.footer-contact a:hover {
+  text-decoration: underline;
+}
+
+.footer-strip-1 {
+  background: var(--white) !important;
+  padding: 0;
+}
+
+.footer-strip-2 {
+  background: var(--white) !important;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.footer-strip-red {
+  background: var(--mondrian-red) !important;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.footer-strip-3 {
+  background: var(--mondrian-yellow) !important;
+  padding: 0;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .nav {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  .nav > *:first-child { grid-column: 1 / -1; }
+  .nav-accent { display: none; }
+
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto;
+  }
+  .hero-title { grid-column: 1 / -1; }
+  .hero-title h1 { font-size: 3rem; }
+  .hero-red { grid-column: 1 / 2; grid-row: 2 / 3; }
+  .hero-dog-cell { grid-column: 2 / 3; grid-row: 2 / 3; min-height: 200px; }
+  .hero-yellow { grid-column: 1 / -1; grid-row: 3 / 4; }
+  .hero-blue { display: none; }
+  .hero-cta-cell { grid-column: 1 / 2; grid-row: 4 / 5; }
+  .hero-info { grid-column: 2 / 3; grid-row: 4 / 5; flex-direction: column; gap: 8px; font-size: 0.8rem; }
+
+  .philosophy { grid-template-columns: 1fr; }
+  .phil-accent { min-height: 40px; }
+
+  .services-header { grid-template-columns: 1fr 2fr; }
+  .services-header-yellow { display: none; }
+
+  .services-row { grid-template-columns: 1fr; }
+
+  .featured {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+  .featured-main { grid-row: auto; }
+
+  .cta-section {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  .cta-blue { display: none; }
+  .cta-main { grid-column: 1 / -1; }
+  .cta-yellow { display: none; }
+
+  .footer {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto 32px;
+  }
+  .footer-brand { grid-column: 1 / -1; grid-row: 1 / 2; }
+  .footer-blue { display: none; }
+  .footer-strip-1 { display: none; }
+  .footer-strip-3 { display: none; }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto auto;
+  }
+  .hero-title h1 { font-size: 2.2rem; }
+  .hero-red { grid-column: 1; grid-row: 2; }
+  .hero-dog-cell { grid-column: 1; grid-row: 3; min-height: 200px; }
+  .hero-yellow { grid-column: 1; grid-row: 4; }
+  .hero-cta-cell { grid-column: 1; grid-row: 5; }
+  .hero-info { display: none; }
+
+  .services-header { grid-template-columns: 1fr; }
+  .services-header-accent { min-height: 80px; }
+
+  .service-card { grid-template-columns: 60px 1fr; grid-template-rows: 60px 1fr; }
+
+  .cta-section {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .cta-dog-cell { display: none; }
+
+  .footer { grid-template-columns: 1fr; }
+  .footer-brand { grid-column: 1; }
+}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="home.html" class="nav-logo" style="background:var(--white)">Blok &amp; Borstel</a>
+    <a href="home.html" class="nav-link active">Home</a>
+    <a href="services.html" class="nav-link">Services</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="#" class="nav-link">Book</a>
+    <div class="nav-accent"></div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-title">
+      <h1>Blok &amp;<br>Borstel</h1>
+      <p>Geometric precision for every breed. Dog grooming elevated to Neo-Plastic perfection.</p>
+    </div>
+    <div class="hero-red">
+      <p>Where every cut is a composition</p>
+    </div>
+    <div class="hero-dog-cell">
+      <div class="geo-dog">
+        <div class="ear"></div>
+        <div class="head"></div>
+        <div class="snout"></div>
+        <div class="body"></div>
+        <div class="collar"></div>
+        <div class="tail"></div>
+        <div class="legs">
+          <div class="leg"></div>
+          <div class="leg"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-yellow">
+      <h2>Now Accepting Compositions</h2>
+      <p>Book your dog's transformation into pure geometric harmony.</p>
+    </div>
+    <div class="hero-blue"></div>
+    <div class="hero-cta-cell">
+      <a href="#">Book a Session</a>
+    </div>
+    <div class="hero-info">
+      <span>Mon–Sat 9:00–18:00</span>
+      <span>+31 20 555 0199</span>
+      <span>Amsterdam, NL</span>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider-1"><div></div><div></div><div></div></div>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy">
+    <div class="phil-accent"></div>
+    <div class="phil-content">
+      <h2>Our Philosophy</h2>
+      <p>We reject the chaos of the untrimmed coat. We reject the curved, the organic, the unstructured. Every dog that enters Blok &amp; Borstel leaves as a composition — a harmony of vertical and horizontal planes, accented only in primary colors.</p>
+      <p>The universal beauty of the right angle applies as much to a Schnauzer's beard as it does to a canvas. Mondrian never groomed a dog, but if he had, this is how.</p>
+    </div>
+    <div class="phil-side">
+      <blockquote>"The emotion of beauty is always obstructed by the appearance of the object. Therefore the object must be eliminated from the picture."<br><br>— Piet Mondrian<br>(on why we don't use dog photos)</blockquote>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider-2"><div></div><div></div><div></div></div>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="services-header">
+    <div class="services-header-accent">
+      <span>III</span>
+    </div>
+    <div class="services-header-text">
+      <h2>Featured Compositions</h2>
+      <p>Our most requested works of geometric grooming art.</p>
+    </div>
+    <div class="services-header-yellow"></div>
+  </section>
+
+  <section class="services-row">
+    <!-- Card 1 -->
+    <div class="service-card">
+      <div class="card-color"></div>
+      <div class="card-title-cell"><h3>The Composition in Clean</h3></div>
+      <div class="card-desc">
+        <p>A full wash and restructuring. Your dog emerges as pure, balanced form — free of chaos and loose fur.</p>
+        <span class="card-price">€ 45</span>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="service-card">
+      <div class="card-color"></div>
+      <div class="card-title-cell"><h3>Neoplastic Nail Trim</h3></div>
+      <div class="card-desc">
+        <p>Precision cutting at perfect right angles. Each nail a study in vertical-horizontal equilibrium.</p>
+        <span class="card-price">€ 20</span>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="service-card">
+      <div class="card-color"></div>
+      <div class="card-title-cell"><h3>The Boogie Woogie Blowout</h3></div>
+      <div class="card-desc">
+        <p>Our signature style — a rhythmic, syncopated blow-dry that channels Broadway Boogie Woogie energy.</p>
+        <span class="card-price">€ 60</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider-3"><div></div><div></div><div></div><div></div></div>
+
+  <!-- FEATURED COMPOSITIONS -->
+  <section class="featured">
+    <div class="featured-main">
+      <h2>Grooming as Art</h2>
+      <p>Each session at Blok &amp; Borstel produces a unique composition. We don't follow trends — we follow the universal principles of Neo-Plasticism. Straight lines, primary colors, and the abolition of the superfluous.</p>
+      <a href="services.html" style="display:inline-block;background:var(--black);color:var(--white);padding:14px 28px;border:4px solid var(--black);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;">View All Services</a>
+    </div>
+    <div class="featured-yellow">
+      <h3>Composition No. 47</h3>
+      <p>A Standard Poodle, restructured into pure geometric harmony. Red accents at the ears, blue collar element.</p>
+    </div>
+    <div class="featured-bottom">
+      <h3>Composition No. 12</h3>
+      <p>A Yorkshire Terrier reduced to essential planes. Yellow highlights, black structural lines throughout.</p>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <div class="cta-blue"></div>
+    <div class="cta-main">
+      <h2>Ready for Transformation?</h2>
+      <a href="#">Book Your Composition</a>
+    </div>
+    <div class="cta-dog-cell">
+      <div class="geo-dog-sm">
+        <div class="ear"></div>
+        <div class="head"></div>
+        <div class="body"></div>
+        <div class="tail"></div>
+        <div class="legs">
+          <div class="leg"></div>
+          <div class="leg"></div>
+        </div>
+      </div>
+    </div>
+    <div class="cta-yellow"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <h3>Blok &amp; Borstel</h3>
+      <p>Dog grooming elevated to Neo-Plastic art. Every cut a composition. Every dog a masterpiece of geometric harmony.</p>
+    </div>
+    <div class="footer-hours">
+      <h4>Hours</h4>
+      <p>Monday – Friday: 9:00 – 18:00<br>Saturday: 10:00 – 16:00<br>Sunday: Closed</p>
+    </div>
+    <div class="footer-blue"></div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p><a href="tel:+31205550199">+31 20 555 0199</a><br><a href="mailto:woof@blokborstel.nl">woof@blokborstel.nl</a><br>Keizersgracht 412<br>1016 GC Amsterdam</p>
+    </div>
+    <div class="footer-strip-1"></div>
+    <div class="footer-strip-2">© 2026 BLOK & BORSTEL</div>
+    <div class="footer-strip-red">DE STIJL</div>
+    <div class="footer-strip-3"></div>
+  </footer>
+
+</div>
+</body>
+</html>

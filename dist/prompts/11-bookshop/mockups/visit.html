@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visit — FORM &amp; FOLIO</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0 !important; }
+:root {
+  --white: #FFFFFF; --off-white: #F5F3EF; --warm-gray: #E8E4DD;
+  --black: #1A1A1A; --dark-gray: #3D3D3B; --mid-gray: #8A8A82; --light-gray: #C8C4BC;
+  --bauhaus-red: #D62828; --bauhaus-yellow: #F2B705; --bauhaus-blue: #1D4E89;
+  --bauhaus-red-light: #F5E0E0; --bauhaus-yellow-light: #FDF4DC; --bauhaus-blue-light: #DDE6F0;
+}
+body { font-family: 'DM Sans', sans-serif; color: var(--dark-gray); background: var(--white); font-size: 1.0625rem; line-height: 1.65; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; background: var(--white); border-bottom: 1px solid var(--light-gray); z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 64px; }
+.nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--black); text-decoration: none; }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { text-decoration: none; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--black); padding: 20px 0; border-bottom: 3px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.nav-links a.active-yellow { border-bottom-color: var(--bauhaus-yellow); }
+.nav-links a.clr-red:hover { color: var(--bauhaus-red); }
+.nav-links a.clr-yellow:hover { color: var(--bauhaus-yellow); }
+.nav-links a.clr-blue:hover { color: var(--bauhaus-blue); }
+
+/* HERO */
+.hero { margin-top: 64px; padding: 80px 48px; display: grid; grid-template-columns: 5fr 7fr; gap: 64px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+.hero-label { font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 16px; }
+.hero h1 { font-family: 'DM Serif Display', serif; font-size: 4rem; line-height: 1.05; letter-spacing: -0.02em; color: var(--black); margin-bottom: 24px; }
+.hero-right { display: flex; flex-direction: column; justify-content: center; }
+
+/* GEO MAP */
+.geo-map { position: relative; width: 100%; aspect-ratio: 4/3; background: var(--off-white); border: 1px solid var(--light-gray); overflow: hidden; }
+.geo-map .street-h { position: absolute; height: 2px; background: var(--light-gray); }
+.geo-map .street-v { position: absolute; width: 2px; background: var(--light-gray); }
+.geo-map .sh1 { top: 33%; left: 0; width: 100%; }
+.geo-map .sh2 { top: 66%; left: 0; width: 100%; }
+.geo-map .sv1 { left: 25%; top: 0; height: 100%; }
+.geo-map .sv2 { left: 50%; top: 0; height: 100%; }
+.geo-map .sv3 { left: 75%; top: 0; height: 100%; }
+.geo-map .block-park { position: absolute; top: 5%; left: 52%; width: 22%; height: 26%; background: var(--bauhaus-blue-light); border: 1px solid var(--bauhaus-blue); }
+.geo-map .block-park::after { content: 'PROSPECT PARK'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; letter-spacing: 0.1em; color: var(--bauhaus-blue); text-transform: uppercase; }
+.geo-map .pin { position: absolute; top: 38%; left: 30%; width: 24px; height: 24px; background: var(--bauhaus-yellow); z-index: 2; }
+.geo-map .pin::after { content: '■'; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); color: var(--bauhaus-yellow); font-size: 1.25rem; }
+.geo-map .pin-label { position: absolute; top: 44%; left: 28%; font-family: 'JetBrains Mono', monospace; font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--black); z-index: 2; font-weight: 500; }
+.geo-map .street-name { position: absolute; font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; color: var(--mid-gray); letter-spacing: 0.08em; text-transform: uppercase; }
+.geo-map .sn1 { top: 31%; left: 3%; }
+.geo-map .sn2 { top: 64%; left: 3%; }
+.geo-map .sn3 { top: 3%; left: 26%; writing-mode: vertical-rl; }
+.geo-map .neighbor { position: absolute; bottom: 8%; right: 8%; }
+.geo-map .neighbor span { font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; color: var(--mid-gray); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* HOURS */
+.info-section { padding: 80px 48px; max-width: 1200px; margin: 0 auto; }
+.section-title { font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 48px; }
+.hours-grid { display: grid; grid-template-columns: 3fr 9fr; gap: 0; }
+.hours-day { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mid-gray); padding: 16px 24px 16px 0; border-bottom: 1px solid var(--light-gray); text-align: right; }
+.hours-time { padding: 16px 0 16px 24px; border-bottom: 1px solid var(--light-gray); font-size: 1rem; }
+.hours-time.highlight { background: var(--bauhaus-yellow-light); border-left: 3px solid var(--bauhaus-yellow); font-weight: 500; }
+
+/* LOCATION DETAILS */
+.location-band { padding: 80px 48px; background: var(--bauhaus-yellow-light); border-top: 3px solid var(--bauhaus-yellow); }
+.location-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.loc-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--black); margin-bottom: 16px; }
+.loc-card p { font-size: 0.9375rem; margin-bottom: 8px; }
+.loc-card .meta { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--mid-gray); letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* CAFÉ */
+.cafe { padding: 120px 48px; max-width: 1200px; margin: 0 auto; }
+.cafe-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; }
+.cafe-intro h2 { font-family: 'DM Serif Display', serif; font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.02em; color: var(--black); margin-bottom: 16px; }
+.menu-section { margin-bottom: 32px; }
+.menu-section h4 { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--bauhaus-yellow); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--bauhaus-yellow); }
+.menu-item { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--warm-gray); }
+.menu-item .item-name { font-size: 0.9375rem; color: var(--black); }
+.menu-item .item-price { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--mid-gray); letter-spacing: 0.05em; }
+
+/* NEIGHBORHOOD */
+.neighborhood { padding: 80px 48px; background: var(--off-white); }
+.neighborhood-inner { max-width: 1200px; margin: 0 auto; }
+.neighborhood-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+.spot { padding: 24px; border-left: 3px solid var(--bauhaus-blue); background: var(--white); }
+.spot h4 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--black); margin-bottom: 4px; }
+.spot .spot-type { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--bauhaus-blue); margin-bottom: 8px; }
+.spot p { font-size: 0.875rem; }
+.spot .spot-dist { font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; color: var(--mid-gray); margin-top: 8px; }
+
+/* ACCESSIBILITY */
+.access { padding: 80px 48px; max-width: 1200px; margin: 0 auto; }
+.access-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+.access-item { padding: 32px; border: 2px solid var(--bauhaus-blue); background: var(--bauhaus-blue-light); }
+.access-item .access-icon { font-size: 1.5rem; color: var(--bauhaus-blue); margin-bottom: 16px; }
+.access-item h4 { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--black); margin-bottom: 8px; }
+.access-item p { font-size: 0.875rem; }
+
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid var(--light-gray); position: relative; margin: 0; }
+.divider::after { content: "■"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: var(--white); padding: 0 16px; color: var(--bauhaus-yellow); font-size: 1rem; }
+
+/* FOOTER */
+footer { background: var(--off-white); padding: 80px 48px 48px; border-top: 3px solid var(--bauhaus-red); box-shadow: inset 0 3px 0 var(--bauhaus-blue), inset 0 6px 0 var(--bauhaus-yellow); }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.footer-col h4 { font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 16px; }
+.footer-col p, .footer-col a { font-size: 0.875rem; color: var(--mid-gray); text-decoration: none; line-height: 2; display: block; }
+.footer-col a:hover { color: var(--black); }
+.footer-tagline { text-align: center; margin-top: 64px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--light-gray); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .location-inner { grid-template-columns: 1fr 1fr; }
+  .cafe-grid { grid-template-columns: 1fr; }
+  .neighborhood-grid { grid-template-columns: repeat(2, 1fr); }
+  .access-grid { grid-template-columns: 1fr 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  nav { padding: 0 24px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.6875rem; }
+  .hero { padding: 48px 24px; }
+  .hero h1 { font-size: 2.5rem; }
+  .info-section { padding: 48px 24px; }
+  .location-band { padding: 48px 24px; }
+  .location-inner { grid-template-columns: 1fr; }
+  .cafe { padding: 48px 24px; }
+  .neighborhood { padding: 48px 24px; }
+  .neighborhood-grid { grid-template-columns: 1fr; }
+  .access { padding: 48px 24px; }
+  .access-grid { grid-template-columns: 1fr; }
+  .hours-grid { grid-template-columns: 1fr 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  footer { padding: 48px 24px 32px; }
+  .cafe-intro h2 { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">FORM &amp; FOLIO</a>
+  <div class="nav-links">
+    <a href="browse.html" class="clr-red">▲ Browse</a>
+    <a href="events.html" class="clr-yellow">■ Events</a>
+    <a href="about.html" class="clr-blue">● About</a>
+    <a href="visit.html" class="clr-yellow active-yellow">■ Visit</a>
+    <a href="contact.html" class="clr-blue">● Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-label">■ Find Us</div>
+    <h1>Come<br>Study</h1>
+    <p>248 Geometric Avenue, Park Slope, Brooklyn. A storefront classroom with coffee, natural light, and 8,000 carefully arranged titles.</p>
+  </div>
+  <div class="hero-right">
+    <div class="geo-map">
+      <div class="street-h sh1"></div>
+      <div class="street-h sh2"></div>
+      <div class="street-v sv1"></div>
+      <div class="street-v sv2"></div>
+      <div class="street-v sv3"></div>
+      <div class="block-park"></div>
+      <div class="pin"></div>
+      <div class="pin-label">Form & Folio</div>
+      <span class="street-name sn1">5th Street</span>
+      <span class="street-name sn2">7th Street</span>
+      <span class="street-name sn3">5th Avenue</span>
+      <div class="neighbor"><span>Park Slope</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION DETAILS -->
+<section class="location-band">
+  <div class="location-inner">
+    <div class="loc-card">
+      <h3>Address</h3>
+      <p>248 Geometric Avenue</p>
+      <p>Park Slope, Brooklyn</p>
+      <p>New York, NY 11215</p>
+      <div class="meta" style="margin-top: 16px;">F/G to 7th Ave · R to 9th St</div>
+    </div>
+    <div class="loc-card">
+      <h3>Contact</h3>
+      <p>(718) 555-0142</p>
+      <p>hello@formandfolio.com</p>
+      <div class="meta" style="margin-top: 16px;">Walk-ins welcome · Events RSVP online</div>
+    </div>
+    <div class="loc-card">
+      <h3>Parking</h3>
+      <p>Street parking available on 5th Ave and side streets.</p>
+      <div class="meta" style="margin-top: 16px;">Bike rack · Citi Bike at 5th Ave & 3rd St</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="info-section">
+  <div class="section-title">■ Hours</div>
+  <div class="hours-grid">
+    <div class="hours-day">Monday</div><div class="hours-time">10:00 AM — 9:00 PM</div>
+    <div class="hours-day">Tuesday</div><div class="hours-time">10:00 AM — 9:00 PM</div>
+    <div class="hours-day">Wednesday</div><div class="hours-time">10:00 AM — 9:00 PM</div>
+    <div class="hours-day">Thursday</div><div class="hours-time highlight">10:00 AM — 10:00 PM &nbsp; ■ Late night browsing</div>
+    <div class="hours-day">Friday</div><div class="hours-time highlight">10:00 AM — 10:00 PM &nbsp; ■ Late night browsing</div>
+    <div class="hours-day">Saturday</div><div class="hours-time">9:00 AM — 9:00 PM</div>
+    <div class="hours-day">Sunday</div><div class="hours-time">11:00 AM — 6:00 PM</div>
+  </div>
+  <p style="margin-top: 24px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--mid-gray); letter-spacing: 0.05em; text-transform: uppercase;">Café opens 30 min before shop · Last coffee order 30 min before close</p>
+</section>
+
+<hr class="divider">
+
+<!-- CAFÉ MENU -->
+<section class="cafe">
+  <div class="cafe-grid">
+    <div class="cafe-intro">
+      <div class="section-title">■ The Reading Room Café</div>
+      <h2>Coffee for the Contemplative</h2>
+      <p>Our café is not a side business — it's an extension of the reading experience. Single-origin beans, minimal menu, maximum focus. Every drink designed to pair with a long sit.</p>
+      <div style="margin-top: 32px; padding: 24px; background: var(--bauhaus-yellow-light); border-left: 4px solid var(--bauhaus-yellow);">
+        <p style="font-size: 0.875rem;"><strong>House rule:</strong> No laptops at window seats during weekend hours. Those are for readers.</p>
+      </div>
+    </div>
+    <div>
+      <div class="menu-section">
+        <h4>■ Coffee</h4>
+        <div class="menu-item"><span class="item-name">Drip (12oz / 16oz)</span><span class="item-price">$3.50 / $4.50</span></div>
+        <div class="menu-item"><span class="item-name">Pour Over</span><span class="item-price">$5.00</span></div>
+        <div class="menu-item"><span class="item-name">Espresso</span><span class="item-price">$3.00</span></div>
+        <div class="menu-item"><span class="item-name">Americano</span><span class="item-price">$4.00</span></div>
+        <div class="menu-item"><span class="item-name">Latte</span><span class="item-price">$5.50</span></div>
+        <div class="menu-item"><span class="item-name">Cappuccino</span><span class="item-price">$5.00</span></div>
+        <div class="menu-item"><span class="item-name">Cold Brew</span><span class="item-price">$5.00</span></div>
+      </div>
+      <div class="menu-section">
+        <h4>■ Tea & Other</h4>
+        <div class="menu-item"><span class="item-name">Loose Leaf Tea (pot)</span><span class="item-price">$4.50</span></div>
+        <div class="menu-item"><span class="item-name">Matcha Latte</span><span class="item-price">$6.00</span></div>
+        <div class="menu-item"><span class="item-name">Hot Chocolate</span><span class="item-price">$5.00</span></div>
+        <div class="menu-item"><span class="item-name">Sparkling Water</span><span class="item-price">$2.50</span></div>
+      </div>
+      <div class="menu-section">
+        <h4>■ Light Fare</h4>
+        <div class="menu-item"><span class="item-name">Almond Croissant</span><span class="item-price">$4.50</span></div>
+        <div class="menu-item"><span class="item-name">Banana Bread</span><span class="item-price">$3.50</span></div>
+        <div class="menu-item"><span class="item-name">Granola Bowl</span><span class="item-price">$6.00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEIGHBORHOOD -->
+<section class="neighborhood">
+  <div class="neighborhood-inner">
+    <div class="section-title">■ Neighborhood Guide</div>
+    <p style="max-width: 640px; margin-bottom: 16px;">Park Slope rewards the curious. Here are a few of our neighbors we love.</p>
+    <div class="neighborhood-grid">
+      <div class="spot">
+        <div class="spot-type">● Food</div>
+        <h4>Al di Là Trattoria</h4>
+        <p>Northern Italian. The kind of meal that pairs with whatever you just bought from us.</p>
+        <div class="spot-dist">3 MIN WALK</div>
+      </div>
+      <div class="spot">
+        <div class="spot-type">● Park</div>
+        <h4>Prospect Park</h4>
+        <p>Olmsted & Vaux's masterwork. Bring a blanket and your new book.</p>
+        <div class="spot-dist">5 MIN WALK</div>
+      </div>
+      <div class="spot">
+        <div class="spot-type">● Culture</div>
+        <h4>Brooklyn Museum</h4>
+        <p>World-class collection. Check the current Bauhaus-adjacent exhibitions.</p>
+        <div class="spot-dist">12 MIN WALK</div>
+      </div>
+      <div class="spot">
+        <div class="spot-type">● Records</div>
+        <h4>Academy Records</h4>
+        <p>Vinyl neighbors. Classical and jazz specialists — the audio equivalent of our shelves.</p>
+        <div class="spot-dist">2 MIN WALK</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESSIBILITY -->
+<section class="access">
+  <div class="section-title">● Accessibility</div>
+  <p style="max-width: 640px; margin-bottom: 16px;">Every reader is welcome. Our space is designed for access.</p>
+  <div class="access-grid">
+    <div class="access-item">
+      <div class="access-icon">◧</div>
+      <h4>Wheelchair Access</h4>
+      <p>Step-free entry, wide aisles (36"+), accessible restroom on ground floor.</p>
+    </div>
+    <div class="access-item">
+      <div class="access-icon">◉</div>
+      <h4>Visual</h4>
+      <p>Large print section, high-contrast signage, magnifying glasses available at front desk.</p>
+    </div>
+    <div class="access-item">
+      <div class="access-icon">◈</div>
+      <h4>Sensory</h4>
+      <p>Quiet hours: Tues & Wed mornings (10–12). Reduced lighting, no background music.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <a href="#">▲ Browse</a>
+      <a href="#">■ Events</a>
+      <a href="#">● About</a>
+      <a href="#">■ Visit</a>
+      <a href="#">● Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <p>248 Geometric Ave</p>
+      <p>Brooklyn, NY 11215</p>
+      <p>Mon–Sat 10am–9pm</p>
+      <p>Sun 11am–6pm</p>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="#">hello@formandfolio.com</a>
+      <a href="#">Instagram</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-tagline">A lesson in form</div>
+</footer>
+
+</body>
+</html>

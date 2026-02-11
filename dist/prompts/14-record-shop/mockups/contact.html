@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Reel Noir Records</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --color-cream: #FAF7F2;
+  --color-white: #FFFFFF;
+  --color-paper: #F0EDE6;
+  --color-black: #1A1A1A;
+  --color-ink: #2D2D2D;
+  --color-charcoal: #4A4A4A;
+  --color-vermillion: #D4230E;
+  --color-vermillion-dark: #A81B0B;
+  --color-smoke: #E8E5DE;
+  --color-shadow-deep: rgba(26,26,26,0.20);
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Space Mono', 'SF Mono', monospace;
+  --tracking-wide: 0.08em;
+  --tracking-ultra: 0.2em;
+  --grid-margin: clamp(24px, 5vw, 80px);
+  --max-width: 1400px;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.nav {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px var(--grid-margin);
+  border-bottom: 2px solid var(--color-black);
+  position: relative; z-index: 100;
+}
+.nav-brand { font-family: var(--font-display); font-size: 1.25rem; color: var(--color-black); text-decoration: none; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { color: var(--color-charcoal); text-decoration: none; position: relative; }
+.nav-links a:hover { color: var(--color-vermillion); }
+.nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--color-vermillion); transition: width 0.3s ease; }
+.nav-links a:hover::after { width: 100%; }
+.nav-links .active { color: var(--color-vermillion); }
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--grid-margin); }
+
+/* HERO */
+.hero {
+  padding: 80px 0 48px;
+}
+.hero-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: var(--color-vermillion);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-label::before { content: ''; width: 40px; height: 2px; background: var(--color-vermillion); }
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  color: var(--color-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  margin-bottom: 16px;
+}
+.hero h1 span { display: inline-block; }
+.hero h1 .tilt { transform: rotate(-2deg); color: var(--color-vermillion); }
+.hero-sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.125rem;
+  color: var(--color-charcoal);
+  max-width: 500px;
+}
+
+/* MAIN GRID — Info + Map */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  padding: 32px 0 80px;
+}
+
+/* INFO COLUMN */
+.info-block {
+  margin-bottom: 40px;
+}
+.info-label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--color-smoke);
+}
+.info-block h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-black);
+  margin-bottom: 8px;
+}
+.info-block p, .info-block address {
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  font-style: normal;
+  line-height: 1.7;
+}
+.info-block a {
+  color: var(--color-vermillion);
+  text-decoration: none;
+}
+.info-block a:hover { text-decoration: underline; }
+
+/* SHOWTIMES — Hours */
+.showtimes {
+  background: var(--color-white);
+  border: 1px solid var(--color-smoke);
+  padding: 32px;
+  box-shadow: 10px 5px 0 var(--color-shadow-deep);
+  margin-bottom: 40px;
+}
+.showtimes-header {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: var(--color-vermillion);
+  margin-bottom: 20px;
+}
+.showtime-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px dotted var(--color-smoke);
+  font-size: 0.9rem;
+}
+.showtime-row:last-child { border-bottom: none; }
+.showtime-row .day {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-charcoal);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+.showtime-row .hours {
+  font-weight: 600;
+  color: var(--color-black);
+}
+.showtime-row.today .day { color: var(--color-vermillion); }
+.showtime-row.today .hours { color: var(--color-vermillion); }
+.now-showing-badge {
+  display: inline-block;
+  background: var(--color-vermillion);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.5rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  padding: 2px 8px;
+  margin-left: 8px;
+  transform: rotate(-1deg);
+}
+
+/* NOIR MAP — Geometric composition */
+.noir-map {
+  background: var(--color-black);
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 14px 7px 0 var(--color-shadow-deep);
+}
+.noir-map::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 6px,
+    rgba(250,247,242,0.04) 6px, rgba(250,247,242,0.04) 10px
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+/* Grid streets */
+.map-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.map-street-h {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: rgba(250,247,242,0.08);
+}
+.map-street-v {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: rgba(250,247,242,0.08);
+}
+/* Major streets — thicker */
+.map-street-h.major { height: 2px; background: rgba(250,247,242,0.15); }
+.map-street-v.major { width: 2px; background: rgba(250,247,242,0.15); }
+/* The pin */
+.map-pin {
+  position: absolute;
+  top: 42%; left: 55%;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+}
+.map-pin-dot {
+  width: 16px; height: 16px;
+  background: var(--color-vermillion);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+.map-pin-ring {
+  width: 40px; height: 40px;
+  border: 2px solid var(--color-vermillion);
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.3;
+}
+.map-pin-label {
+  position: absolute;
+  top: 30px; left: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: var(--color-vermillion);
+  white-space: nowrap;
+}
+/* Diagonal accent */
+.map-diagonal {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 30%;
+  background: var(--color-vermillion);
+  clip-path: polygon(0 60%, 100% 100%, 0 100%);
+  opacity: 0.08;
+  z-index: 1;
+}
+/* Street labels */
+.map-label {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.45rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: rgba(250,247,242,0.25);
+  z-index: 2;
+}
+/* Lake */
+.map-lake {
+  position: absolute;
+  top: 0; right: 0;
+  width: 35%; height: 100%;
+  background: rgba(250,247,242,0.03);
+  clip-path: polygon(30% 0, 100% 0, 100% 100%, 10% 100%);
+  z-index: 1;
+}
+
+/* CONTACT FORM — "Leave a Message" */
+.message-section {
+  background: var(--color-black);
+  color: var(--color-cream);
+  padding: 80px var(--grid-margin);
+  clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%);
+  position: relative;
+}
+.message-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 8px,
+    rgba(250,247,242,0.03) 8px, rgba(250,247,242,0.03) 12px
+  );
+  pointer-events: none;
+}
+.message-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.message-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: var(--color-smoke);
+  margin-bottom: 8px;
+}
+.message-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--color-cream);
+  margin-bottom: 12px;
+}
+.message-title::after {
+  content: '';
+  display: block;
+  width: 60px; height: 3px;
+  background: var(--color-vermillion);
+  margin-top: 12px;
+}
+.message-sub {
+  font-size: 0.95rem;
+  color: var(--color-smoke);
+  max-width: 500px;
+  margin-bottom: 32px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.form-group { display: flex; flex-direction: column; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-smoke);
+  margin-bottom: 8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(250,247,242,0.06);
+  border: 1px solid rgba(250,247,242,0.15);
+  border-radius: 0;
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-cream);
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--color-vermillion);
+  box-shadow: inset 0 0 0 1px var(--color-vermillion);
+}
+.form-group textarea { min-height: 140px; resize: vertical; }
+.form-group select option { background: var(--color-black); color: var(--color-cream); }
+.btn-send {
+  display: inline-block;
+  background: var(--color-vermillion);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0;
+  padding: 16px 40px;
+  cursor: pointer;
+  margin-top: 24px;
+  box-shadow: 8px 4px 0 rgba(250,247,242,0.1);
+}
+.btn-send:hover { background: var(--color-vermillion-dark); }
+
+/* ADDITIONAL INQUIRIES */
+.inquiries {
+  padding: 64px 0 80px;
+}
+.inquiries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.inquiry-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-smoke);
+  padding: 32px 28px;
+  box-shadow: 10px 5px 0 var(--color-shadow-deep);
+  position: relative;
+}
+.inquiry-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: var(--color-black);
+}
+.inquiry-card.accent::before { background: var(--color-vermillion); }
+.inquiry-type {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 12px;
+}
+.inquiry-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-black);
+  margin-bottom: 8px;
+}
+.inquiry-card p {
+  font-size: 0.875rem;
+  color: var(--color-charcoal);
+  line-height: 1.6;
+}
+.inquiry-card .contact-method {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-vermillion);
+  margin-top: 12px;
+  display: block;
+}
+
+/* CREDITS FOOTER */
+.credits-footer {
+  background: var(--color-black);
+  color: var(--color-cream);
+  text-align: center;
+  padding: 80px var(--grid-margin) 48px;
+  position: relative;
+}
+.credits-footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--color-vermillion); }
+.footer-line { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--color-charcoal); margin-bottom: 12px; }
+.footer-title { font-family: var(--font-display); font-size: 1.5rem; color: var(--color-cream); margin-bottom: 8px; }
+.footer-divider { width: 40px; height: 2px; background: var(--color-vermillion); margin: 24px auto; }
+.credits-footer a { color: var(--color-smoke); text-decoration: none; }
+.credits-footer a:hover { color: var(--color-vermillion); }
+.footer-legal { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: var(--tracking-wide); color: var(--color-charcoal); margin-top: 40px; }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  .noir-map { aspect-ratio: 4/3; }
+  .form-grid { grid-template-columns: 1fr; }
+  .message-section { clip-path: none; padding: 60px var(--grid-margin); }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand">Reel Noir Records</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Shop</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="sell-trade.html">Sell & Trade</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero container">
+  <div class="hero-label">Now Showing — Location & Hours</div>
+  <h1><span>Find </span><span class="tilt">the </span><span>Shop</span></h1>
+  <p class="hero-sub">Walk in. Call ahead. Drop a line. However you reach us, we're here — spinning records and waiting to talk about music.</p>
+</header>
+
+<!-- CONTACT GRID -->
+<section class="container">
+  <div class="contact-grid">
+    <div>
+      <!-- ADDRESS -->
+      <div class="info-block">
+        <div class="info-label">Location</div>
+        <h3>Reel Noir Records</h3>
+        <address>
+          237 North Michigan Avenue<br>
+          Chicago, IL 60601<br>
+          <a href="tel:+13125550199">(312) 555-0199</a><br>
+          <a href="mailto:hello@reelnoirrecords.com">hello@reelnoirrecords.com</a>
+        </address>
+      </div>
+
+      <!-- HOURS -->
+      <div class="showtimes">
+        <div class="showtimes-header">★ Now Showing — Regular Hours ★</div>
+        <div class="showtime-row">
+          <span class="day">Monday</span>
+          <span class="hours">10:00 AM – 8:00 PM</span>
+        </div>
+        <div class="showtime-row">
+          <span class="day">Tuesday</span>
+          <span class="hours">10:00 AM – 8:00 PM</span>
+        </div>
+        <div class="showtime-row">
+          <span class="day">Wednesday</span>
+          <span class="hours">10:00 AM – 8:00 PM</span>
+        </div>
+        <div class="showtime-row">
+          <span class="day">Thursday</span>
+          <span class="hours">10:00 AM – 9:00 PM</span>
+        </div>
+        <div class="showtime-row">
+          <span class="day">Friday</span>
+          <span class="hours">10:00 AM – 10:00 PM</span>
+        </div>
+        <div class="showtime-row">
+          <span class="day">Saturday</span>
+          <span class="hours">10:00 AM – 10:00 PM</span>
+        </div>
+        <div class="showtime-row">
+          <span class="day">Sunday</span>
+          <span class="hours">11:00 AM – 6:00 PM</span>
+        </div>
+      </div>
+
+      <!-- PHONE HOLDS -->
+      <div class="info-block">
+        <div class="info-label">Phone Holds</div>
+        <h3>Reserve by Phone</h3>
+        <p>Spotted something on our Discogs or Instagram? Call us at <a href="tel:+13125550199">(312) 555-0199</a> and we'll hold it for 48 hours. After that, it goes back on the shelf. The clock is ticking.</p>
+      </div>
+    </div>
+
+    <!-- NOIR MAP -->
+    <div>
+      <div class="noir-map">
+        <div class="map-lake"></div>
+        <div class="map-grid">
+          <!-- Horizontal streets -->
+          <div class="map-street-h" style="top:20%"></div>
+          <div class="map-street-h major" style="top:35%"></div>
+          <div class="map-street-h" style="top:50%"></div>
+          <div class="map-street-h" style="top:65%"></div>
+          <div class="map-street-h major" style="top:80%"></div>
+          <!-- Vertical streets -->
+          <div class="map-street-v" style="left:15%"></div>
+          <div class="map-street-v" style="left:30%"></div>
+          <div class="map-street-v major" style="left:45%"></div>
+          <div class="map-street-v" style="left:60%"></div>
+          <div class="map-street-v" style="left:75%"></div>
+        </div>
+        <!-- Labels -->
+        <span class="map-label" style="top:32%; left:8%">Michigan Ave</span>
+        <span class="map-label" style="top:48%; left:48%; transform:rotate(-90deg)">Randolph St</span>
+        <span class="map-label" style="top:12%; right:8%; color:rgba(250,247,242,0.12)">Lake Michigan</span>
+        <!-- Pin -->
+        <div class="map-pin">
+          <div class="map-pin-ring"></div>
+          <div class="map-pin-dot"></div>
+          <div class="map-pin-label">237 N Michigan</div>
+        </div>
+        <div class="map-diagonal"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAVE A MESSAGE -->
+<section class="message-section">
+  <div class="message-inner">
+    <div class="message-label">Correspondence Dept.</div>
+    <h2 class="message-title">Leave a Message at the Front Desk</h2>
+    <p class="message-sub">Want-list submissions, press inquiries, love letters, anonymous tips — whatever's on your mind, drop it here. We read everything.</p>
+    <form class="form-grid">
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <select id="subject">
+          <option>General Inquiry</option>
+          <option>Want-List Submission</option>
+          <option>Phone Hold Request</option>
+          <option>Press & Media</option>
+          <option>Wholesale Inquiry</option>
+          <option>Event Booking</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone (Optional)</label>
+        <input type="tel" id="phone" placeholder="(555) 000-0000">
+      </div>
+      <div class="form-group full">
+        <label for="message">Your Message</label>
+        <textarea id="message" placeholder="What's on your mind? Looking for a specific pressing? Have a collection to sell? Just want to talk records? We're listening..."></textarea>
+      </div>
+      <div class="form-group">
+        <button type="submit" class="btn-send">Send Message ↗</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ADDITIONAL INQUIRIES -->
+<section class="inquiries container">
+  <div class="inquiries-grid">
+    <div class="inquiry-card accent">
+      <div class="inquiry-type">Want Lists</div>
+      <h3>Submit Your Want List</h3>
+      <p>Looking for something specific? Send us your want list and we'll keep an eye out. When it comes through the door, you'll be the first to know.</p>
+      <span class="contact-method">wantlist@reelnoirrecords.com</span>
+    </div>
+    <div class="inquiry-card">
+      <div class="inquiry-type">Wholesale</div>
+      <h3>Wholesale & Bulk Orders</h3>
+      <p>DJs, venues, and fellow dealers — we do bulk pricing on select inventory. Minimum 20 units. Get in touch for a current availability sheet.</p>
+      <span class="contact-method">wholesale@reelnoirrecords.com</span>
+    </div>
+    <div class="inquiry-card">
+      <div class="inquiry-type">Press & Media</div>
+      <h3>Press Inquiries</h3>
+      <p>Writing a story? Shooting a feature? We're happy to talk records, the shop, or the state of vinyl culture. Press kit available on request.</p>
+      <span class="contact-method">press@reelnoirrecords.com</span>
+    </div>
+  </div>
+</section>
+
+<!-- CREDITS FOOTER -->
+<footer class="credits-footer">
+  <div class="footer-line">A Production Of</div>
+  <div class="footer-title">Reel Noir Records</div>
+  <div class="footer-divider"></div>
+  <div class="footer-line">237 North Michigan Avenue, Chicago IL 60601</div>
+  <div class="footer-line" style="margin-top:4px;">Mon–Sat 10am–8pm &nbsp;·&nbsp; Sun 11am–6pm</div>
+  <div class="footer-divider"></div>
+  <div class="footer-line">
+    <a href="index.html">Shop</a> &nbsp;·&nbsp;
+    <a href="events.html">Events</a> &nbsp;·&nbsp;
+    <a href="sell-trade.html">Sell & Trade</a> &nbsp;·&nbsp;
+    <a href="about.html">About</a> &nbsp;·&nbsp;
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-legal">© 2026 Reel Noir Records. All rights reserved. Every record tells a story.</div>
+</footer>
+
+</body>
+</html>

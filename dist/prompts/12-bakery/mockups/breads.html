@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breads & Pastries — LA MASA SAGRADA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FDF6EC;
+  --warm-white: #FFF9F0;
+  --adobe: #F5E6D0;
+  --tile-bg: #E8DCC8;
+  --espresso: #2C1810;
+  --dark-clay: #4A3228;
+  --warm-gray: #8B7D6B;
+  --clay-border: #C4A882;
+  --terracotta: #C44B28;
+  --terracotta-deep: #9E3A1E;
+  --cobalt: #1B4F8A;
+  --cobalt-deep: #143D6B;
+  --marigold: #E8A917;
+  --marigold-bright: #F5BD1F;
+  --sage: #6B8E5A;
+  --chile-red: #D4342E;
+  --masa-gold: #D4A043;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  background: var(--cream);
+  color: var(--dark-clay);
+  line-height: 1.75;
+  font-size: 1.1rem;
+}
+
+/* ========== NAV ========== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--cream);
+  border-bottom: 1px solid var(--clay-border);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--espresso);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--espresso);
+  text-decoration: none;
+  transition: color 0.3s;
+  padding-bottom: 6px;
+}
+
+.nav-links a:hover { color: var(--terracotta); }
+
+.nav-links a.active {
+  color: var(--terracotta);
+  border-bottom: 3px solid var(--terracotta);
+}
+
+.mural-band {
+  height: 8px;
+  background: linear-gradient(to right, var(--terracotta) 25%, var(--cobalt) 25% 50%, var(--marigold) 50% 75%, var(--sage) 75%);
+}
+
+/* ========== PAGE HEADER ========== */
+.page-header {
+  text-align: center;
+  padding: 96px 32px 64px;
+  position: relative;
+  background: var(--adobe);
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--cobalt) 2px, transparent 2px),
+    radial-gradient(circle at 0% 0%, var(--terracotta) 2px, transparent 2px),
+    radial-gradient(circle at 100% 0%, var(--terracotta) 2px, transparent 2px),
+    radial-gradient(circle at 0% 100%, var(--terracotta) 2px, transparent 2px),
+    radial-gradient(circle at 100% 100%, var(--terracotta) 2px, transparent 2px),
+    linear-gradient(0deg, var(--clay-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--clay-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  color: var(--espresso);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  position: relative;
+  line-height: 1.1;
+}
+
+.page-header p {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--warm-gray);
+  margin-top: 16px;
+  position: relative;
+}
+
+/* decorative wheat circles */
+.header-deco {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+  position: relative;
+}
+
+.header-deco span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.header-deco span:nth-child(1) { background: var(--terracotta); }
+.header-deco span:nth-child(2) { background: var(--cobalt); }
+.header-deco span:nth-child(3) { background: var(--marigold); }
+.header-deco span:nth-child(4) { background: var(--sage); }
+
+/* papel picado bottom on header */
+.page-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background:
+    linear-gradient(315deg, var(--cream) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(45deg, var(--cream) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+  background-color: var(--terracotta);
+}
+
+/* ========== CATEGORY NAV ========== */
+.category-nav {
+  padding: 48px 32px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cat-pill {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 12px 28px;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+  position: relative;
+  color: var(--espresso);
+  background: var(--warm-white);
+}
+
+.cat-pill::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cat-pill:hover::after,
+.cat-pill.active::after { opacity: 1; }
+
+.cat-pill--terracotta::after {
+  background: repeating-linear-gradient(90deg, var(--terracotta) 0 8px, var(--marigold) 8px 16px, var(--cobalt) 16px 24px, var(--cream) 24px 32px);
+}
+.cat-pill--terracotta.active,
+.cat-pill--terracotta:hover { color: var(--terracotta); border-color: var(--terracotta); }
+
+.cat-pill--cobalt::after {
+  background: repeating-linear-gradient(90deg, var(--cobalt) 0 8px, var(--terracotta) 8px 16px, var(--marigold) 16px 24px, var(--cream) 24px 32px);
+}
+.cat-pill--cobalt.active,
+.cat-pill--cobalt:hover { color: var(--cobalt); border-color: var(--cobalt); }
+
+.cat-pill--marigold::after {
+  background: repeating-linear-gradient(90deg, var(--marigold) 0 8px, var(--cobalt) 8px 16px, var(--terracotta) 16px 24px, var(--cream) 24px 32px);
+}
+.cat-pill--marigold.active,
+.cat-pill--marigold:hover { color: var(--marigold-bright); border-color: var(--marigold); }
+
+.cat-pill--sage::after {
+  background: repeating-linear-gradient(90deg, var(--sage) 0 8px, var(--marigold) 8px 16px, var(--terracotta) 16px 24px, var(--cream) 24px 32px);
+}
+.cat-pill--sage.active,
+.cat-pill--sage:hover { color: var(--sage); border-color: var(--sage); }
+
+/* ========== SECTIONS ========== */
+.category-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 32px 32px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--espresso);
+  letter-spacing: 0.03em;
+  display: inline-block;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.section-header p {
+  font-style: italic;
+  color: var(--warm-gray);
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+/* accent underlines per category */
+.section-header--terracotta h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  background: var(--terracotta);
+}
+
+.section-header--cobalt h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  background: var(--cobalt);
+}
+
+.section-header--marigold h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  background: var(--marigold);
+}
+
+.section-header--sage h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  background: var(--sage);
+}
+
+/* ========== TALAVERA TILE GRID ========== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--cobalt);
+  padding: 6px;
+  border-radius: 2px;
+}
+
+/* category-specific grid "grout" colors */
+.grid--terracotta { background: var(--terracotta); }
+.grid--cobalt { background: var(--cobalt); }
+.grid--marigold { background: var(--marigold); }
+.grid--sage { background: var(--sage); }
+
+/* ========== PRODUCT CARD ========== */
+.product-card {
+  background: var(--warm-white);
+  padding: 0;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(44, 24, 16, 0.15);
+  z-index: 2;
+}
+
+/* slight hand-placed rotation */
+.product-card:nth-child(odd) { transform: rotate(-0.3deg); }
+.product-card:nth-child(even) { transform: rotate(0.3deg); }
+.product-card:nth-child(3n) { transform: rotate(0deg); }
+.product-card:hover { transform: translateY(-4px) rotate(0deg) !important; }
+
+/* pattern top — each gets a unique CSS pattern */
+.pattern-top {
+  height: 100px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pattern variants */
+.pattern-concentric {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 20px, var(--terracotta) 20px, var(--terracotta) 22px, transparent 22px),
+    radial-gradient(circle at 50% 50%, transparent 35px, var(--marigold) 35px, var(--marigold) 37px, transparent 37px),
+    radial-gradient(circle at 50% 50%, var(--adobe) 12px, transparent 12px);
+  background-color: var(--warm-white);
+  background-size: 80px 80px;
+}
+
+.pattern-zigzag {
+  background:
+    linear-gradient(135deg, var(--cobalt) 25%, transparent 25%) -12px 0,
+    linear-gradient(225deg, var(--cobalt) 25%, transparent 25%) -12px 0,
+    linear-gradient(315deg, var(--cobalt) 25%, transparent 25%),
+    linear-gradient(45deg, var(--cobalt) 25%, transparent 25%);
+  background-size: 24px 24px;
+  background-color: var(--adobe);
+}
+
+.pattern-diamonds {
+  background:
+    linear-gradient(45deg, var(--terracotta) 25%, transparent 25%, transparent 75%, var(--terracotta) 75%),
+    linear-gradient(45deg, var(--terracotta) 25%, transparent 25%, transparent 75%, var(--terracotta) 75%);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+  background-color: var(--adobe);
+}
+
+.pattern-stripes {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--marigold),
+    var(--marigold) 6px,
+    var(--warm-white) 6px,
+    var(--warm-white) 12px,
+    var(--terracotta) 12px,
+    var(--terracotta) 18px,
+    var(--warm-white) 18px,
+    var(--warm-white) 24px
+  );
+}
+
+.pattern-dots {
+  background:
+    radial-gradient(circle, var(--sage) 4px, transparent 4px);
+  background-size: 20px 20px;
+  background-color: var(--adobe);
+}
+
+.pattern-cross {
+  background:
+    linear-gradient(var(--cobalt) 2px, transparent 2px),
+    linear-gradient(90deg, var(--cobalt) 2px, transparent 2px);
+  background-size: 24px 24px;
+  background-position: center center;
+  background-color: var(--warm-white);
+}
+
+.pattern-scales {
+  background:
+    radial-gradient(circle at 50% 0%, transparent 18px, var(--marigold) 18px, var(--marigold) 20px, transparent 20px);
+  background-size: 40px 24px;
+  background-color: var(--adobe);
+}
+
+.pattern-herringbone {
+  background:
+    linear-gradient(135deg, var(--sage) 22%, transparent 22%),
+    linear-gradient(225deg, var(--sage) 22%, transparent 22%),
+    linear-gradient(315deg, var(--sage) 22%, transparent 22%),
+    linear-gradient(45deg, var(--sage) 22%, transparent 22%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 0, 10px 10px, 10px 10px;
+  background-color: var(--warm-white);
+}
+
+.pattern-waves {
+  background:
+    radial-gradient(ellipse at 50% -20%, transparent 70%, var(--terracotta) 70%, var(--terracotta) 73%, transparent 73%),
+    radial-gradient(ellipse at 50% 120%, transparent 70%, var(--terracotta) 70%, var(--terracotta) 73%, transparent 73%);
+  background-size: 40px 20px;
+  background-color: var(--adobe);
+}
+
+.pattern-checks {
+  background:
+    conic-gradient(var(--cobalt) 25%, var(--warm-white) 25% 50%, var(--cobalt) 50% 75%, var(--warm-white) 75%);
+  background-size: 24px 24px;
+}
+
+.pattern-sunburst {
+  background:
+    repeating-conic-gradient(var(--marigold) 0deg 10deg, var(--warm-white) 10deg 20deg);
+  background-position: center;
+}
+
+.pattern-triangle {
+  background:
+    linear-gradient(60deg, var(--sage) 25%, transparent 25.5%, transparent 75%, var(--sage) 75%),
+    linear-gradient(-60deg, var(--sage) 25%, transparent 25.5%, transparent 75%, var(--sage) 75%);
+  background-size: 28px 48px;
+  background-color: var(--adobe);
+}
+
+.card-body {
+  padding: 24px;
+}
+
+.card-body h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--dark-clay);
+  margin-bottom: 8px;
+}
+
+.card-body .origin {
+  font-size: 0.95rem;
+  color: var(--warm-gray);
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.card-body .price {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.price--terracotta { color: var(--terracotta); }
+.price--cobalt { color: var(--cobalt); }
+.price--marigold { color: var(--marigold); }
+.price--sage { color: var(--sage); }
+
+/* ========== PAPEL PICADO DIVIDERS ========== */
+.papel-divider {
+  position: relative;
+  height: 24px;
+  margin: 32px auto;
+  max-width: 1200px;
+}
+
+.papel-divider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 32px;
+  right: 32px;
+  height: 24px;
+  background:
+    linear-gradient(135deg, var(--cream) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(225deg, var(--cream) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+}
+
+.papel-divider::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 32px;
+  right: 32px;
+  height: 24px;
+  background:
+    linear-gradient(315deg, var(--cream) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(45deg, var(--cream) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+}
+
+.papel-divider--terracotta::before,
+.papel-divider--terracotta::after { background-color: var(--terracotta); }
+.papel-divider--cobalt::before,
+.papel-divider--cobalt::after { background-color: var(--cobalt); }
+.papel-divider--marigold::before,
+.papel-divider--marigold::after { background-color: var(--marigold); }
+.papel-divider--sage::before,
+.papel-divider--sage::after { background-color: var(--sage); }
+
+/* ========== PULL QUOTE ========== */
+.pull-quote {
+  text-align: center;
+  padding: 64px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pull-quote blockquote {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: var(--espresso);
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  border: 3px solid var(--espresso);
+  border-image: repeating-linear-gradient(90deg, var(--terracotta) 0px 8px, var(--marigold) 8px 16px, var(--cobalt) 16px 24px, var(--cream) 24px 32px) 3;
+  padding: 48px;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  background: var(--espresso);
+  color: var(--adobe);
+  margin-top: 48px;
+}
+
+footer .mural-band { height: 8px; }
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+
+footer h4 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--marigold);
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+
+footer p, footer li {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.9rem;
+  color: var(--warm-gray);
+  line-height: 1.8;
+}
+
+footer ul { list-style: none; }
+
+footer a {
+  color: var(--adobe);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+footer a:hover { color: var(--marigold); }
+
+.footer-bottom {
+  text-align: center;
+  padding: 24px 32px;
+  border-top: 1px solid var(--dark-clay);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.8rem;
+  color: var(--warm-gray);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .nav-inner { flex-direction: column; gap: 12px; }
+  .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+  .category-nav { gap: 4px; }
+  .cat-pill { padding: 10px 16px; font-size: 0.75rem; }
+  .pull-quote blockquote { padding: 24px; }
+}
+
+@media (max-width: 480px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .category-nav { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">LA MASA SAGRADA</a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#" class="active">Breads</a></li>
+      <li><a href="#">Custom Orders</a></li>
+      <li><a href="#">Our Story</a></li>
+      <li><a href="#">Classes</a></li>
+      <li><a href="#">Wholesale</a></li>
+      <li><a href="#">Visit</a></li>
+    </ul>
+  </div>
+  <div class="mural-band"></div>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <h1>Breads &amp; Pastries</h1>
+  <p>Traditions shaped by hand, kissed by fire, shared with love</p>
+  <div class="header-deco">
+    <span></span><span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- CATEGORY NAV -->
+<div class="category-nav">
+  <a href="#pan-dulce" class="cat-pill cat-pill--terracotta active">Pan Dulce</a>
+  <a href="#sourdough" class="cat-pill cat-pill--cobalt">Sourdough</a>
+  <a href="#viennoiserie" class="cat-pill cat-pill--marigold">Viennoiserie</a>
+  <a href="#seasonal" class="cat-pill cat-pill--sage">Seasonal</a>
+</div>
+
+<!-- ============ PAN DULCE ============ -->
+<section id="pan-dulce" class="category-section">
+  <div class="section-header section-header--terracotta">
+    <h2>Pan Dulce</h2>
+    <p>The sweet breads of Mexico — baked daily since 1987</p>
+  </div>
+  <div class="product-grid grid--terracotta">
+
+    <div class="product-card">
+      <div class="pattern-top pattern-concentric"></div>
+      <div class="card-body">
+        <h3>Conchas</h3>
+        <p class="origin">Named for their shell-shaped sugar crust, conchas are the soul of every Mexican panadería. Ours follow our abuela's recipe — pillow-soft brioche crowned with vanilla or chocolate topping.</p>
+        <p class="price price--terracotta">$3.50</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="pattern-top pattern-diamonds"></div>
+      <div class="card-body">
+        <h3>Orejas</h3>
+        <p class="origin">Flaky layers of laminated dough folded into an ear shape, caramelized until golden. A Mexican cousin of the French palmier, brought to Oaxaca by 19th-century bakers.</p>
+        <p class="price price--terracotta">$3.00</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="pattern-top pattern-stripes"></div>
+      <div class="card-body">
+        <h3>Cuernos</h3>
+        <p class="origin">Buttery horn-shaped rolls with a hint of orange blossom water. Every morning we shape each cuerno by hand — 72 layers of dough and Mexican butter.</p>
+        <p class="price price--terracotta">$3.25</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="pattern-top pattern-waves"></div>
+      <div class="card-body">
+        <h3>Polvorones</h3>
+        <p class="origin">Crumbly shortbread cookies dusted in cinnamon sugar, these "dust makers" melt on your tongue. Made with lard rendered in-house for authentic texture.</p>
+        <p class="price price--terracotta">$2.50</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PAPEL PICADO DIVIDER -->
+<div class="papel-divider papel-divider--cobalt"></div>
+
+<!-- ============ SOURDOUGH ============ -->
+<section id="sourdough" class="category-section">
+  <div class="section-header section-header--cobalt">
+    <h2>Sourdough</h2>
+    <p>Wild-fermented with our 36-year-old starter, "La Abuela"</p>
+  </div>
+  <div class="product-grid grid--cobalt">
+
+    <div class="product-card">
+      <div class="pattern-top pattern-cross"></div>
+      <div class="card-body">
+        <h3>Country Boule</h3>
+        <p class="origin">Our signature round loaf with a crackling dark crust and open, tangy crumb. 48-hour cold ferment using heritage wheat milled in Sonora.</p>
+        <p class="price price--cobalt">$9.00</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="pattern-top pattern-zigzag"></div>
+      <div class="card-body">
+        <h3>Baguette Tradicional</h3>
+        <p class="origin">Crisp mahogany crust gives way to a honeycomb interior. Shaped at dawn, scored by hand, baked on stone — the French technique with New Mexican soul.</p>
+        <p class="price price--cobalt">$6.50</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="pattern-top pattern-checks"></div>
+      <div class="card-body">
+        <h3>Masa Madre Focaccia</h3>
+        <p class="origin">Olive oil-drenched flatbread dimpled and topped with roasted garlic, chile flakes, and herbs from our courtyard garden. Sourdough tang meets Mediterranean warmth.</p>
+        <p class="price price--cobalt">$8.00</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PAPEL PICADO DIVIDER -->
+<div class="papel-divider papel-divider--marigold"></div>
+
+<!-- ============ VIENNOISERIE ============ -->
+<section id="viennoiserie" class="category-section">
+  <div class="section-header section-header--marigold">
+    <h2>Viennoiserie</h2>
+    <p>Laminated by hand — 72 butter layers in every fold</p>
+  </div>
+  <div class="product-grid grid--marigold">
+
+    <div class="product-card">
+      <div class="pattern-top pattern-sunburst"></div>
+      <div class="card-body">
+        <h3>Croissant Clásico</h3>
+        <p class="origin">Three-day process: French technique, Mexican butter from Chiapas. Shattering layers that leave golden flakes on your shirt — the mark of a proper croissant.</p>
+        <p class="price price--marigold">$5.50</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="pattern-top pattern-scales"></div>
+      <div class="card-body">
+        <h3>Pain au Chocolat</h3>
+        <p class="origin">Two bars of Oaxacan single-origin chocolate wrapped in croissant dough. The chocolate melts into dark, bittersweet rivers through each buttery layer.</p>
+        <p class="price price--marigold">$6.00</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="pattern-top pattern-concentric"></div>
+      <div class="card-body">
+        <h3>Almond Croissant</h3>
+        <p class="origin">Day-old croissants reborn: split, soaked in orange-blossom syrup, filled with frangipane, topped with sliced almonds and powdered sugar. Indulgent, intentional.</p>
+        <p class="price price--marigold">$6.50</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PAPEL PICADO DIVIDER -->
+<div class="papel-divider papel-divider--sage"></div>
+
+<!-- ============ SEASONAL ============ -->
+<section id="seasonal" class="category-section">
+  <div class="section-header section-header--sage">
+    <h2>Seasonal</h2>
+    <p>What the land and the calendar bring — available while they last</p>
+  </div>
+  <div class="product-grid grid--sage">
+
+    <div class="product-card">
+      <div class="pattern-top pattern-herringbone"></div>
+      <div class="card-body">
+        <h3>Empanadas de Calabaza</h3>
+        <p class="origin">Winter squash from Embudo Valley, roasted with piloncillo and canela, folded into hand-crimped pastry. A New Mexican tradition since the acequia days.</p>
+        <p class="price price--sage">$4.50</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="pattern-top pattern-triangle"></div>
+      <div class="card-body">
+        <h3>Rosca de Reyes</h3>
+        <p class="origin">Our Three Kings bread, studded with candied citrus and figs, appears each January. Find the hidden figurine and you host the tamale party. Tradition demands it.</p>
+        <p class="price price--sage">$24.00</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="pattern-top pattern-dots"></div>
+      <div class="card-body">
+        <h3>Pan de Muerto</h3>
+        <p class="origin">Orange-scented bread shaped with crossed bones and a teardrop center, dusted in sugar. Baked for Día de los Muertos to honor those who've crossed over.</p>
+        <p class="price price--sage">$8.00</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<div class="pull-quote">
+  <blockquote>Every loaf carries the memory of hands that shaped it</blockquote>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="mural-band"></div>
+  <div class="footer-inner">
+    <div>
+      <h4>LA MASA SAGRADA</h4>
+      <p>A family panadería honoring the traditions of Mexican baking and the craft of slow fermentation. Every loaf tells a story.</p>
+      <p style="margin-top: 16px;">
+        <strong>Hours</strong><br>
+        Tue–Sat: 7:00am – 3:00pm<br>
+        Sun: 8:00am – 1:00pm<br>
+        Mon: Closed (we rest)
+      </p>
+    </div>
+    <div>
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Breads &amp; Pastries</a></li>
+        <li><a href="#">Custom Orders</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Classes</a></li>
+        <li><a href="#">Wholesale</a></li>
+        <li><a href="#">Visit</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Find Us</h4>
+      <p>
+        328 Acequia Madre<br>
+        Santa Fe, NM 87501<br><br>
+        <a href="tel:+15055551987">(505) 555-1987</a><br>
+        <a href="mailto:hola@lamasasagrada.com">hola@lamasasagrada.com</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 La Masa Sagrada. All rights reserved. Baked with love in Santa Fe.
+  </div>
+</footer>
+
+</body>
+</html>

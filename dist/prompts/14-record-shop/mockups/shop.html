@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — Reel Noir Records</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --color-cream: #FAF7F2;
+  --color-white: #FFFFFF;
+  --color-paper: #F0EDE6;
+  --color-black: #1A1A1A;
+  --color-ink: #2D2D2D;
+  --color-charcoal: #4A4A4A;
+  --color-vermillion: #D4230E;
+  --color-vermillion-dark: #A81B0B;
+  --color-smoke: #E8E5DE;
+  --color-shadow-deep: rgba(26,26,26,0.20);
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Space Mono', 'SF Mono', monospace;
+  --grid-margin: clamp(24px, 5vw, 80px);
+  --max-width: 1400px;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* NAV */
+.nav {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px var(--grid-margin);
+  border-bottom: 2px solid var(--color-black);
+  position: relative;
+  z-index: 100;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-black);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--color-charcoal);
+  text-decoration: none;
+}
+.nav-links a:hover { color: var(--color-vermillion); }
+.nav-links a.active { color: var(--color-vermillion); }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--grid-margin);
+}
+
+/* PAGE HEADER */
+.page-header {
+  padding: 60px 0 40px;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::after {
+  content: '';
+  position: absolute;
+  top: -20px; right: -40px;
+  width: 300px; height: 300px;
+  background: var(--color-black);
+  clip-path: polygon(30% 0%, 100% 0%, 100% 70%, 0% 100%);
+  z-index: 0;
+  opacity: 0.06;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.95;
+  color: var(--color-black);
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+.page-title span { display: inline-block; }
+.page-title .accent {
+  color: var(--color-vermillion);
+  transform: rotate(-2deg) translateY(-0.05em);
+}
+
+.page-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-top: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* FILTER BAR */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 24px 0;
+  border-top: 2px solid var(--color-black);
+  border-bottom: 1px solid var(--color-smoke);
+  margin-bottom: 48px;
+  align-items: center;
+}
+.filter-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-right: 8px;
+}
+.filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  background: transparent;
+  border: 1px solid var(--color-smoke);
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--color-black);
+  color: var(--color-cream);
+  border-color: var(--color-black);
+}
+.filter-btn.active-red {
+  background: var(--color-vermillion);
+  color: var(--color-white);
+  border-color: var(--color-vermillion);
+}
+
+.filter-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--color-smoke);
+  margin: 0 12px;
+}
+
+/* SORT */
+.sort-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.result-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-charcoal);
+  letter-spacing: 0.05em;
+}
+.sort-options {
+  display: flex;
+  gap: 16px;
+}
+.sort-options a {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-charcoal);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.sort-options a:hover, .sort-options a.active { color: var(--color-vermillion); }
+
+/* VENETIAN BLIND BACKGROUND STRIPE */
+.shop-grid-wrapper {
+  position: relative;
+}
+.shop-grid-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 40px,
+    rgba(26,26,26,0.03) 40px, rgba(26,26,26,0.03) 44px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ALBUM GRID */
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 36px;
+  position: relative;
+  z-index: 1;
+  padding-bottom: 80px;
+}
+
+/* ALBUM CARD */
+.album-card {
+  background: var(--color-white);
+  box-shadow: 12px 6px 0 var(--color-shadow-deep);
+  border: 2px solid var(--color-black);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.album-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 16px 10px 0 var(--color-shadow-deep);
+}
+
+/* CSS Album Art Compositions */
+.album-art {
+  height: 340px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Styles for varied covers */
+.cover-1 { background: var(--color-black); }
+.cover-1::before {
+  content: ''; position: absolute;
+  width: 180px; height: 180px;
+  background: var(--color-vermillion);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+}
+.cover-1::after {
+  content: ''; position: absolute;
+  width: 50px; height: 50px;
+  background: var(--color-black);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.cover-2 { background: var(--color-vermillion); }
+.cover-2::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg, transparent 0px, transparent 18px, var(--color-black) 18px, var(--color-black) 20px);
+}
+
+.cover-3 { background: var(--color-paper); }
+.cover-3::before {
+  content: ''; position: absolute;
+  width: 100%; height: 55%; bottom: 0;
+  background: var(--color-black);
+  clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 100%);
+}
+.cover-3::after {
+  content: ''; position: absolute;
+  width: 100px; height: 100px;
+  background: var(--color-vermillion);
+  top: 15%; right: 15%;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+.cover-4 { background: linear-gradient(135deg, var(--color-black) 50%, var(--color-cream) 50%); }
+.cover-4::before {
+  content: ''; position: absolute;
+  width: 80px; height: 80px;
+  background: var(--color-vermillion);
+  border-radius: 50%;
+  bottom: 25%; left: 25%;
+}
+
+.cover-5 { background: var(--color-cream); }
+.cover-5::before {
+  content: ''; position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--color-black) 2px, transparent 2px) 0 0 / 100% 60px,
+    linear-gradient(90deg, var(--color-black) 2px, transparent 2px) 0 0 / 60px 100%;
+}
+.cover-5::after {
+  content: ''; position: absolute;
+  width: 140px; height: 140px;
+  background: var(--color-vermillion);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%) rotate(45deg);
+}
+
+.cover-6 { background: var(--color-black); }
+.cover-6::before {
+  content: ''; position: absolute;
+  width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0px, transparent 30px,
+    var(--color-vermillion) 30px, var(--color-vermillion) 34px
+  );
+}
+.cover-6::after {
+  content: ''; position: absolute;
+  width: 160px; height: 160px;
+  background: var(--color-cream);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.cover-7 { background: var(--color-ink); }
+.cover-7::before {
+  content: ''; position: absolute;
+  width: 0; height: 0;
+  border-left: 170px solid transparent;
+  border-right: 170px solid transparent;
+  border-bottom: 300px solid var(--color-vermillion);
+  top: 20px; left: 50%;
+  transform: translateX(-50%);
+}
+
+.cover-8 {
+  background: linear-gradient(to bottom, var(--color-vermillion) 40%, var(--color-black) 40%);
+}
+.cover-8::before {
+  content: ''; position: absolute;
+  width: 200px; height: 200px;
+  border: 8px solid var(--color-cream);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.cover-9 { background: var(--color-cream); }
+.cover-9::before {
+  content: ''; position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, var(--color-black) 0px, var(--color-black) 4px, var(--color-cream) 4px, var(--color-cream) 28px);
+}
+.cover-9::after {
+  content: ''; position: absolute;
+  width: 120px; height: 200px;
+  background: var(--color-vermillion);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%) rotate(15deg);
+}
+
+/* Album art title overlay */
+.art-title {
+  position: absolute;
+  bottom: 16px; left: 16px; right: 16px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--color-cream);
+  z-index: 5;
+  text-shadow: 2px 2px 0 rgba(26,26,26,0.6);
+  line-height: 1.1;
+}
+
+/* Card slash */
+.card-slash {
+  position: absolute;
+  top: 10px; right: -8px;
+  width: 5px; height: 55px;
+  background: var(--color-vermillion);
+  transform: rotate(-20deg);
+  z-index: 6;
+}
+
+.album-info {
+  padding: 20px;
+  border-top: 2px solid var(--color-black);
+}
+.album-artist {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 4px;
+}
+.album-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-black);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+.album-genre {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 14px;
+}
+.album-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.album-price {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-white);
+  background: var(--color-vermillion);
+  padding: 4px 12px;
+  transform: rotate(-2deg);
+  display: inline-block;
+  font-size: 0.95rem;
+}
+.album-format {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-charcoal);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.add-btn {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--color-black);
+  color: var(--color-cream);
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.add-btn:hover { background: var(--color-vermillion); }
+
+/* SALE SLASH */
+.on-sale .album-art::after {
+  content: 'SALE';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%) rotate(-35deg);
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--color-vermillion);
+  opacity: 0.7;
+  letter-spacing: 0.1em;
+  z-index: 10;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+}
+
+/* SIDEBAR PROGRAM */
+.shop-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 24px;
+  padding-top: 8px;
+}
+
+.sidebar-section {
+  margin-bottom: 36px;
+}
+.sidebar-title {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-vermillion);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-smoke);
+}
+.sidebar-list {
+  list-style: none;
+}
+.sidebar-list li {
+  margin-bottom: 8px;
+}
+.sidebar-list a {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--color-charcoal);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.sidebar-list a:hover { color: var(--color-vermillion); }
+.sidebar-list .count {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-smoke);
+  margin-left: 4px;
+}
+
+/* FOOTER */
+.footer {
+  background: var(--color-black);
+  color: var(--color-cream);
+  text-align: center;
+  padding: 60px var(--grid-margin) 32px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 2.2;
+  text-transform: uppercase;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
+.footer-divider {
+  width: 60px; height: 2px;
+  background: var(--color-vermillion);
+  margin: 16px auto;
+}
+.footer-line { opacity: 0.4; }
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .shop-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; display: flex; gap: 32px; flex-wrap: wrap; }
+  .sidebar-section { margin-bottom: 16px; }
+}
+@media (max-width: 700px) {
+  .album-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .album-art { height: 240px; }
+  .filter-bar { gap: 6px; }
+  .filter-divider { display: none; }
+  .nav-links { gap: 16px; font-size: 0.75rem; }
+}
+@media (max-width: 500px) {
+  .album-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="home.html" class="nav-logo">Reel Noir</a>
+  <ul class="nav-links">
+    <li><a href="shop.html" class="active">Shop</a></li>
+    <li><a href="new-arrivals.html">New Arrivals</a></li>
+    <li><a href="#">Events</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Cart (0)</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1 class="page-title"><span class="accent">The</span> <span>Collection</span></h1>
+    <p class="page-subtitle">248 titles · Vinyl · CD · Cassette</p>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <span class="filter-label">Genre</span>
+    <a href="#" class="filter-btn active">All</a>
+    <a href="#" class="filter-btn">Jazz</a>
+    <a href="#" class="filter-btn">Post-Punk</a>
+    <a href="#" class="filter-btn">Soul</a>
+    <a href="#" class="filter-btn">Electronic</a>
+    <a href="#" class="filter-btn">Rock</a>
+    <span class="filter-divider"></span>
+    <span class="filter-label">Decade</span>
+    <a href="#" class="filter-btn">60s</a>
+    <a href="#" class="filter-btn">70s</a>
+    <a href="#" class="filter-btn">80s</a>
+    <a href="#" class="filter-btn">90s</a>
+    <span class="filter-divider"></span>
+    <span class="filter-label">Format</span>
+    <a href="#" class="filter-btn active-red">Vinyl</a>
+    <a href="#" class="filter-btn">CD</a>
+    <a href="#" class="filter-btn">Cassette</a>
+  </div>
+
+  <div class="shop-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Program</div>
+        <ul class="sidebar-list">
+          <li><a href="#">Jazz & Blues <span class="count">42</span></a></li>
+          <li><a href="#">Post-Punk & Goth <span class="count">38</span></a></li>
+          <li><a href="#">Soul & Funk <span class="count">35</span></a></li>
+          <li><a href="#">Electronic <span class="count">31</span></a></li>
+          <li><a href="#">Classic Rock <span class="count">28</span></a></li>
+          <li><a href="#">Ambient <span class="count">22</span></a></li>
+          <li><a href="#">Soundtrack <span class="count">19</span></a></li>
+          <li><a href="#">Hip-Hop <span class="count">18</span></a></li>
+          <li><a href="#">World <span class="count">15</span></a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Price</div>
+        <ul class="sidebar-list">
+          <li><a href="#">Under $15</a></li>
+          <li><a href="#">$15 – $25</a></li>
+          <li><a href="#">$25 – $40</a></li>
+          <li><a href="#">$40+</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- GRID -->
+    <div>
+      <div class="sort-bar">
+        <span class="result-count">Showing 248 titles</span>
+        <div class="sort-options">
+          <a href="#" class="active">Newest</a>
+          <a href="#">Price ↑</a>
+          <a href="#">Price ↓</a>
+          <a href="#">A–Z</a>
+        </div>
+      </div>
+      <div class="shop-grid-wrapper">
+        <div class="album-grid">
+
+          <article class="album-card">
+            <div class="card-slash"></div>
+            <div class="album-art cover-1"><span class="art-title">Vertigo Heights</span></div>
+            <div class="album-info">
+              <div class="album-artist">Midnight Satellite</div>
+              <div class="album-name">Vertigo Heights</div>
+              <div class="album-genre">Electronic · 2024</div>
+              <div class="album-meta">
+                <span class="album-price">$28.99</span>
+                <span class="album-format">Vinyl · LP</span>
+              </div>
+              <button class="add-btn">Add to Cart ↗</button>
+            </div>
+          </article>
+
+          <article class="album-card on-sale">
+            <div class="card-slash"></div>
+            <div class="album-art cover-2"><span class="art-title">Diagonal Noir</span></div>
+            <div class="album-info">
+              <div class="album-artist">The Parallax View</div>
+              <div class="album-name">Diagonal Noir</div>
+              <div class="album-genre">Post-Punk · 2023</div>
+              <div class="album-meta">
+                <span class="album-price">$19.99</span>
+                <span class="album-format">Vinyl · LP</span>
+              </div>
+              <button class="add-btn">Add to Cart ↗</button>
+            </div>
+          </article>
+
+          <article class="album-card">
+            <div class="card-slash"></div>
+            <div class="album-art cover-3"><span class="art-title">Paper Mountains</span></div>
+            <div class="album-info">
+              <div class="album-artist">Clara Silhouette</div>
+              <div class="album-name">Paper Mountains</div>
+              <div class="album-genre">Ambient · 2024</div>
+              <div class="album-meta">
+                <span class="album-price">$32.99</span>
+                <span class="album-format">Vinyl · 2xLP</span>
+              </div>
+              <button class="add-btn">Add to Cart ↗</button>
+            </div>
+          </article>
+
+          <article class="album-card">
+            <div class="card-slash"></div>
+            <div class="album-art cover-4"><span class="art-title">The Great Divide</span></div>
+            <div class="album-info">
+              <div class="album-artist">Bassline Noir</div>
+              <div class="album-name">The Great Divide</div>
+              <div class="album-genre">Jazz · 1972</div>
+              <div class="album-meta">
+                <span class="album-price">$44.99</span>
+                <span class="album-format">Vinyl · LP</span>
+              </div>
+              <button class="add-btn">Add to Cart ↗</button>
+            </div>
+          </article>
+
+          <article class="album-card">
+            <div class="card-slash"></div>
+            <div class="album-art cover-5"><span class="art-title">Grid Theory</span></div>
+            <div class="album-info">
+              <div class="album-artist">The Moderns</div>
+              <div class="album-name">Grid Theory</div>
+              <div class="album-genre">Electronic · 1983</div>
+              <div class="album-meta">
+                <span class="album-price">$26.99</span>
+                <span class="album-format">Vinyl · LP</span>
+              </div>
+              <button class="add-btn">Add to Cart ↗</button>
+            </div>
+          </article>
+
+          <article class="album-card">
+            <div class="card-slash"></div>
+            <div class="album-art cover-6"><span class="art-title">Spiral Staircase</span></div>
+            <div class="album-info">
+              <div class="album-artist">Phantom Circuit</div>
+              <div class="album-name">Spiral Staircase</div>
+              <div class="album-genre">Post-Punk · 1981</div>
+              <div class="album-meta">
+                <span class="album-price">$38.99</span>
+                <span class="album-format">Vinyl · LP</span>
+              </div>
+              <button class="add-btn">Add to Cart ↗</button>
+            </div>
+          </article>
+
+          <article class="album-card">
+            <div class="card-slash"></div>
+            <div class="album-art cover-7"><span class="art-title">Monument</span></div>
+            <div class="album-info">
+              <div class="album-artist">Stone Cathedral</div>
+              <div class="album-name">Monument</div>
+              <div class="album-genre">Rock · 1969</div>
+              <div class="album-meta">
+                <span class="album-price">$52.99</span>
+                <span class="album-format">Vinyl · LP</span>
+              </div>
+              <button class="add-btn">Add to Cart ↗</button>
+            </div>
+          </article>
+
+          <article class="album-card on-sale">
+            <div class="card-slash"></div>
+            <div class="album-art cover-8"><span class="art-title">Eclipse</span></div>
+            <div class="album-info">
+              <div class="album-artist">Solar Wound</div>
+              <div class="album-name">Eclipse</div>
+              <div class="album-genre">Soul · 1974</div>
+              <div class="album-meta">
+                <span class="album-price">$14.99</span>
+                <span class="album-format">Vinyl · LP</span>
+              </div>
+              <button class="add-btn">Add to Cart ↗</button>
+            </div>
+          </article>
+
+          <article class="album-card">
+            <div class="card-slash"></div>
+            <div class="album-art cover-9"><span class="art-title">Blinds</span></div>
+            <div class="album-info">
+              <div class="album-artist">Venetian Dark</div>
+              <div class="album-name">Blinds</div>
+              <div class="album-genre">Goth · 1986</div>
+              <div class="album-meta">
+                <span class="album-price">$34.99</span>
+                <span class="album-format">Vinyl · LP</span>
+              </div>
+              <button class="add-btn">Add to Cart ↗</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-logo">Reel Noir Records</div>
+  <div class="footer-divider"></div>
+  <div class="footer-line">© 2026 Reel Noir Records · Portland, OR</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse — FORM & FOLIO</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0 !important; }
+
+:root {
+  --white: #FFFFFF;
+  --off-white: #F5F3EF;
+  --warm-gray: #E8E4DD;
+  --black: #1A1A1A;
+  --dark-gray: #3D3D3B;
+  --mid-gray: #8A8A82;
+  --light-gray: #C8C4BC;
+  --bauhaus-red: #D62828;
+  --bauhaus-yellow: #F2B705;
+  --bauhaus-blue: #1D4E89;
+  --bauhaus-red-light: #F5E0E0;
+  --bauhaus-yellow-light: #FDF4DC;
+  --bauhaus-blue-light: #DDE6F0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark-gray);
+  background: var(--white);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--light-gray);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 72px;
+}
+.brand { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--black); text-decoration: none; letter-spacing: -0.02em; }
+.nav-items { display: flex; gap: 40px; }
+.nav-items a {
+  font-weight: 500; font-size: 0.8125rem; letter-spacing: 0.12em;
+  text-transform: uppercase; text-decoration: none; color: var(--black);
+  padding: 24px 0; border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-items a.active-red { border-bottom-color: var(--bauhaus-red); }
+.shape-red { color: var(--bauhaus-red); margin-right: 6px; }
+.shape-yellow { color: var(--bauhaus-yellow); margin-right: 6px; }
+.shape-blue { color: var(--bauhaus-blue); margin-right: 6px; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+main { padding-top: 72px; }
+
+/* PAGE HEADER */
+.page-header {
+  padding: 80px 0 48px;
+  border-bottom: 1px solid var(--light-gray);
+}
+.page-header .label {
+  font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--mid-gray); margin-bottom: 24px;
+}
+.page-header h1 {
+  font-family: 'DM Serif Display', serif; font-size: 4rem;
+  line-height: 1.05; color: var(--black); letter-spacing: -0.02em;
+}
+
+/* FILTERS */
+.filters-bar {
+  display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--light-gray);
+}
+.filter-group {
+  display: flex; gap: 8px; align-items: center;
+}
+.filter-group-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--mid-gray);
+  margin-right: 8px;
+}
+.filter-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px;
+  border: 2px solid var(--light-gray);
+  background: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700; font-size: 0.75rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--dark-gray);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-tag:hover, .filter-tag.active {
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--black);
+}
+.filter-tag.red { border-color: var(--bauhaus-red); color: var(--bauhaus-red); }
+.filter-tag.red:hover, .filter-tag.red.active { background: var(--bauhaus-red); color: var(--white); }
+.filter-tag.yellow { border-color: var(--bauhaus-yellow); color: var(--bauhaus-yellow); }
+.filter-tag.yellow:hover, .filter-tag.yellow.active { background: var(--bauhaus-yellow); color: var(--black); }
+.filter-tag.blue { border-color: var(--bauhaus-blue); color: var(--bauhaus-blue); }
+.filter-tag.blue:hover, .filter-tag.blue.active { background: var(--bauhaus-blue); color: var(--white); }
+.filter-sep {
+  width: 1px; height: 32px; background: var(--light-gray); margin: 0 8px;
+}
+.filter-tag.format {
+  border-color: var(--dark-gray);
+}
+.filter-tag.format:hover, .filter-tag.format.active {
+  background: var(--black); color: var(--white);
+}
+
+/* BOOK GRID */
+.catalog-area {
+  padding: 48px 0 120px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--light-gray) 0px, var(--light-gray) 1px,
+    transparent 1px, transparent 48px
+  );
+  background-position: center;
+}
+.results-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--mid-gray);
+  margin-bottom: 32px;
+}
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.book-card {
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  transition: transform 0.2s, box-shadow 0.2s, border-left-color 0.2s;
+  position: relative;
+}
+.book-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.08);
+}
+.book-card:hover.genre-red { border-left: 3px solid var(--bauhaus-red); }
+.book-card:hover.genre-blue { border-left: 3px solid var(--bauhaus-blue); }
+.book-card:hover.genre-yellow { border-left: 3px solid var(--bauhaus-yellow); }
+
+.cover-plane {
+  width: 100%; height: 8px;
+}
+.cover-plane.red { background: var(--bauhaus-red); }
+.cover-plane.blue { background: var(--bauhaus-blue); }
+.cover-plane.yellow { background: var(--bauhaus-yellow); }
+
+/* Extended cover — the large color rectangle */
+.cover-block {
+  width: 100%;
+  height: 180px;
+  position: relative;
+  overflow: hidden;
+}
+.cover-block.red { background: var(--bauhaus-red); }
+.cover-block.blue { background: var(--bauhaus-blue); }
+.cover-block.yellow { background: var(--bauhaus-yellow); }
+/* Inner composition on cover */
+.cover-block .inner-rect {
+  position: absolute;
+}
+.cover-block .ir1 { width: 60%; height: 40%; bottom: 0; right: 0; background: rgba(255,255,255,0.1); }
+.cover-block .ir2 { width: 30%; height: 70%; top: 10%; left: 10%; background: rgba(0,0,0,0.1); }
+
+.card-body { padding: 24px; }
+.card-body .book-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.125rem; line-height: 1.2;
+  color: var(--black); margin-bottom: 4px;
+}
+.card-body .book-author {
+  font-size: 0.875rem; color: var(--dark-gray);
+  margin-bottom: 16px;
+}
+.card-body .book-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.card-body .book-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem; letter-spacing: 0.05em;
+  color: var(--black); font-weight: 500;
+}
+.card-body .book-genre {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--mid-gray);
+}
+
+/* FOOTER */
+footer {
+  background: var(--off-white);
+  padding: 80px 0 48px;
+  border-top: 3px solid var(--bauhaus-red);
+  box-shadow: inset 0 3px 0 var(--bauhaus-blue), inset 0 6px 0 var(--bauhaus-yellow);
+}
+.footer-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 48px; margin-bottom: 64px;
+}
+.footer-col h4 {
+  font-weight: 700; font-size: 0.875rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--mid-gray); margin-bottom: 24px;
+}
+.footer-col a, .footer-col p {
+  display: block; font-size: 0.9375rem; color: var(--dark-gray);
+  text-decoration: none; margin-bottom: 12px;
+}
+.footer-col a:hover { color: var(--bauhaus-blue); }
+.footer-tagline {
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--mid-gray);
+  padding-top: 48px; border-top: 1px solid var(--light-gray);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .container { padding: 0 24px; }
+  .page-header h1 { font-size: 3rem; }
+  .book-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .page-header h1 { font-size: 2.25rem; }
+  .book-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-items { gap: 20px; }
+  .nav-items a { font-size: 0.6875rem; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .filters-bar { gap: 8px; }
+  .filter-sep { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="brand">FORM & FOLIO</a>
+  <div class="nav-items">
+    <a href="browse.html" class="active-red"><span class="shape-red">▲</span>BROWSE</a>
+    <a href="#"><span class="shape-yellow">■</span>EVENTS</a>
+    <a href="staff-picks.html"><span class="shape-red">▲</span>PICKS</a>
+    <a href="#"><span class="shape-blue">●</span>ABOUT</a>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="page-header">
+      <p class="label">▲ The Catalog</p>
+      <h1>Browse by form</h1>
+    </div>
+
+    <div class="filters-bar">
+      <span class="filter-group-label">Genre</span>
+      <div class="filter-group">
+        <span class="filter-tag red active">▲ Fiction</span>
+        <span class="filter-tag blue">● Non-Fiction</span>
+        <span class="filter-tag yellow">■ Poetry</span>
+      </div>
+      <div class="filter-sep"></div>
+      <span class="filter-group-label">Format</span>
+      <div class="filter-group">
+        <span class="filter-tag format">Hardcover</span>
+        <span class="filter-tag format">Paperback</span>
+        <span class="filter-tag format">Chapbook</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="catalog-area">
+    <div class="container">
+      <p class="results-meta">Showing 12 of 248 titles · Sorted by ▲ Fiction first</p>
+      <div class="book-grid">
+
+        <div class="book-card genre-red">
+          <div class="cover-block red"><div class="inner-rect ir1"></div><div class="inner-rect ir2"></div></div>
+          <div class="card-body">
+            <p class="book-title">The Remainder</p>
+            <p class="book-author">Alia Trabucco Zerán</p>
+            <div class="book-bottom">
+              <span class="book-price">$16.95</span>
+              <span class="book-genre">▲ Fiction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card genre-red">
+          <div class="cover-block red" style="background: #B82020;"><div class="inner-rect ir1"></div></div>
+          <div class="card-body">
+            <p class="book-title">Fever Dream</p>
+            <p class="book-author">Samanta Schweblin</p>
+            <div class="book-bottom">
+              <span class="book-price">$14.00</span>
+              <span class="book-genre">▲ Fiction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card genre-blue">
+          <div class="cover-block blue"><div class="inner-rect ir2"></div></div>
+          <div class="card-body">
+            <p class="book-title">Ways of Seeing</p>
+            <p class="book-author">John Berger</p>
+            <div class="book-bottom">
+              <span class="book-price">$14.00</span>
+              <span class="book-genre">● Non-fiction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card genre-red">
+          <div class="cover-block red" style="background: #E84040;"><div class="inner-rect ir1"></div><div class="inner-rect ir2"></div></div>
+          <div class="card-body">
+            <p class="book-title">Her Body and Other Parties</p>
+            <p class="book-author">Carmen Maria Machado</p>
+            <div class="book-bottom">
+              <span class="book-price">$15.95</span>
+              <span class="book-genre">▲ Fiction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card genre-blue">
+          <div class="cover-block blue" style="background: #163D6B;"><div class="inner-rect ir1"></div></div>
+          <div class="card-body">
+            <p class="book-title">Concerning the Spiritual in Art</p>
+            <p class="book-author">Wassily Kandinsky</p>
+            <div class="book-bottom">
+              <span class="book-price">$12.00</span>
+              <span class="book-genre">● Non-fiction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card genre-red">
+          <div class="cover-block red"><div class="inner-rect ir2"></div></div>
+          <div class="card-body">
+            <p class="book-title">Exercises in Style</p>
+            <p class="book-author">Raymond Queneau</p>
+            <div class="book-bottom">
+              <span class="book-price">$13.95</span>
+              <span class="book-genre">▲ Fiction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card genre-yellow">
+          <div class="cover-block yellow"><div class="inner-rect ir1"></div><div class="inner-rect ir2"></div></div>
+          <div class="card-body">
+            <p class="book-title">Bluets</p>
+            <p class="book-author">Maggie Nelson</p>
+            <div class="book-bottom">
+              <span class="book-price">$15.95</span>
+              <span class="book-genre">■ Poetry</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card genre-red">
+          <div class="cover-block red" style="background: #C42222;"><div class="inner-rect ir1"></div></div>
+          <div class="card-body">
+            <p class="book-title">Invisible Cities</p>
+            <p class="book-author">Italo Calvino</p>
+            <div class="book-bottom">
+              <span class="book-price">$15.00</span>
+              <span class="book-genre">▲ Fiction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card genre-blue">
+          <div class="cover-block blue"><div class="inner-rect ir1"></div><div class="inner-rect ir2"></div></div>
+          <div class="card-body">
+            <p class="book-title">Interaction of Color</p>
+            <p class="book-author">Josef Albers</p>
+            <div class="book-bottom">
+              <span class="book-price">$35.00</span>
+              <span class="book-genre">● Non-fiction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card genre-red">
+          <div class="cover-block red" style="background: #D64545;"><div class="inner-rect ir2"></div></div>
+          <div class="card-body">
+            <p class="book-title">The New York Trilogy</p>
+            <p class="book-author">Paul Auster</p>
+            <div class="book-bottom">
+              <span class="book-price">$16.00</span>
+              <span class="book-genre">▲ Fiction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card genre-yellow">
+          <div class="cover-block yellow" style="background: #DAA204;"><div class="inner-rect ir1"></div></div>
+          <div class="card-body">
+            <p class="book-title">The Collected Poems</p>
+            <p class="book-author">Frank O'Hara</p>
+            <div class="book-bottom">
+              <span class="book-price">$22.00</span>
+              <span class="book-genre">■ Poetry</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card genre-red">
+          <div class="cover-block red"><div class="inner-rect ir1"></div><div class="inner-rect ir2"></div></div>
+          <div class="card-body">
+            <p class="book-title">If on a Winter's Night a Traveler</p>
+            <p class="book-author">Italo Calvino</p>
+            <div class="book-bottom">
+              <span class="book-price">$16.00</span>
+              <span class="book-genre">▲ Fiction</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="browse.html">▲ Browse</a>
+        <a href="#">■ Events</a>
+        <a href="staff-picks.html">▲ Staff Picks</a>
+        <a href="#">● About</a>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <p>248 Composition Street</p>
+        <p>Brooklyn, NY 11215</p>
+        <p style="margin-top: 16px;">Mon–Sat: 10am–9pm</p>
+        <p>Sun: 11am–7pm</p>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">Newsletter</a>
+        <a href="#">Instagram</a>
+        <p style="margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--mid-gray);">hello@formandfolio.com</p>
+      </div>
+    </div>
+    <p class="footer-tagline">A lesson in form · © 2026 Form &amp; Folio</p>
+  </div>
+</footer>
+
+</body>
+</html>

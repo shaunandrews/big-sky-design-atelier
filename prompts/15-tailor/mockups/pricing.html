@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE PLAN — КРАСНЫЙ ПОРТНОЙ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream: #F5F0E8; --cream-light: #FAF7F2; --cream-warm: #EDE7DB;
+  --red: #CC1A1A; --red-dark: #991111; --red-light: #E84242;
+  --black: #1A1A1A; --black-soft: #2D2D2D; --charcoal: #444444;
+  --pencil: #888880; --rule: #D4CFC5;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Source Serif 4', 'Georgia', serif;
+  --font-accent: 'Playfair Display', 'Georgia', serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+}
+
+body { background: var(--cream); color: var(--black); font-family: var(--font-body); font-size: 1.05rem; line-height: 1.65; overflow-x: hidden; }
+
+/* NAV */
+nav { background: var(--cream); border-bottom: 3px solid var(--black); padding: 18px 60px; display: flex; justify-content: space-between; align-items: center; position: relative; }
+nav::after { content: ''; position: absolute; bottom: -6px; left: 0; right: 0; height: 1px; background: var(--red); }
+.nav-brand { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--black); text-decoration: none; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-family: var(--font-display); font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; color: var(--charcoal); text-decoration: none; }
+.nav-links a.active { color: var(--red); position: relative; }
+.nav-links a.active::after { content: ''; position: absolute; bottom: -4px; left: -4px; right: -4px; height: 3px; background: var(--red); transform: rotate(-3deg); }
+
+/* HERO */
+.hero { position: relative; padding: 100px 60px 80px; overflow: hidden; }
+.hero-label { font-family: var(--font-display); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; color: var(--red); margin-bottom: 16px; }
+.hero h1 { font-family: var(--font-display); font-size: 7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.0; color: var(--black); }
+.hero h1 span { color: var(--red); }
+.hero-sub { font-family: var(--font-accent); font-size: 1.5rem; font-style: italic; color: var(--charcoal); margin-top: 20px; letter-spacing: 0.02em; max-width: 600px; }
+.hero-diagonal { position: absolute; top: 60px; right: -30px; width: 280px; height: 50px; background: var(--red); transform: rotate(-12deg); }
+.hero-stamp { position: absolute; bottom: 20px; right: 80px; width: 140px; height: 140px; border: 4px solid var(--red); display: flex; align-items: center; justify-content: center; transform: rotate(-8deg); }
+.hero-stamp span { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--red); text-align: center; line-height: 1.3; }
+
+/* INTRO */
+.intro { padding: 0 60px 60px; max-width: 800px; }
+.intro p { font-size: 1.15rem; line-height: 1.75; color: var(--charcoal); }
+
+/* PRICING TIERS */
+.tiers-section { padding: 0 60px 80px; }
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  max-width: 1200px;
+}
+
+.tier {
+  border: 3px solid var(--black);
+  padding: 48px 36px;
+  position: relative;
+  background: var(--cream-light);
+}
+.tier + .tier { border-left: none; }
+
+.tier-number {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 700;
+  color: var(--rule);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.tier-name {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--black);
+  margin-bottom: 4px;
+}
+.tier-russian {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--pencil);
+  margin-bottom: 24px;
+}
+.tier-price {
+  font-family: var(--font-accent);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 4px;
+}
+.tier-price-note {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--pencil);
+  margin-bottom: 32px;
+}
+.tier-divider {
+  width: 100%;
+  height: 4px;
+  background: var(--black);
+  margin-bottom: 24px;
+  position: relative;
+}
+.tier-divider::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 40px;
+  height: 20px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 70% 100%, 0 100%);
+}
+.tier-includes-label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+.tier-list {
+  list-style: none;
+  margin-bottom: 32px;
+}
+.tier-list li {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  padding-left: 20px;
+}
+.tier-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--red);
+  font-weight: bold;
+}
+.tier-time {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--charcoal);
+  padding: 12px 16px;
+  background: var(--cream-warm);
+  border-left: 3px solid var(--black);
+}
+.tier-time strong {
+  color: var(--black);
+}
+.tier-cta {
+  display: block;
+  margin-top: 24px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 14px 32px;
+  text-decoration: none;
+  border: 3px solid var(--black);
+  color: var(--black);
+  background: transparent;
+}
+
+/* FEATURED TIER */
+.tier.featured {
+  background: var(--red);
+  border-color: var(--red-dark);
+}
+.tier.featured .tier-number { color: rgba(255,255,255,0.15); }
+.tier.featured .tier-name { color: var(--cream-light); }
+.tier.featured .tier-russian { color: rgba(255,255,255,0.5); }
+.tier.featured .tier-price { color: var(--cream-light); }
+.tier.featured .tier-price-note { color: rgba(255,255,255,0.5); }
+.tier.featured .tier-divider { background: var(--cream-light); }
+.tier.featured .tier-divider::after { background: var(--black); }
+.tier.featured .tier-includes-label { color: var(--cream-light); }
+.tier.featured .tier-list li { color: var(--cream-light); border-bottom-color: rgba(255,255,255,0.2); }
+.tier.featured .tier-list li::before { color: var(--cream-light); }
+.tier.featured .tier-time { background: var(--red-dark); color: var(--cream-light); border-left-color: var(--cream-light); }
+.tier.featured .tier-time strong { color: var(--cream-light); }
+.tier.featured .tier-cta { background: var(--cream-light); color: var(--red); border-color: var(--cream-light); }
+.tier.featured::before {
+  content: '★ RECOMMENDED';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  background: var(--black);
+  color: var(--cream-light);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-align: center;
+  padding: 8px;
+}
+
+/* DIAGONAL DIVIDER */
+.diagonal-divider {
+  width: 100%;
+  height: 80px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 40%, 100% 100%, 0 60%);
+  margin: 40px 0;
+}
+
+/* ALTERATIONS SECTION */
+.alterations {
+  padding: 60px 60px 80px;
+  position: relative;
+}
+.alterations h2 {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+.alterations h2 span { color: var(--red); }
+.alterations-sub {
+  font-family: var(--font-accent);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--charcoal);
+  margin-bottom: 40px;
+}
+.alt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1200px;
+}
+.alt-card {
+  padding: 32px;
+  border: 2px solid var(--black);
+  background: var(--cream-light);
+  position: relative;
+}
+.alt-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30px;
+  height: 30px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.alt-card-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.alt-card-price {
+  font-family: var(--font-accent);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+.alt-card-time {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--pencil);
+}
+
+/* TURNAROUND */
+.turnaround {
+  padding: 60px;
+  background: var(--cream-warm);
+  position: relative;
+}
+.turnaround::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--black);
+}
+.turnaround h2 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--black);
+  margin-bottom: 32px;
+}
+.turnaround-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  max-width: 1200px;
+}
+.turnaround-item {
+  text-align: left;
+}
+.turnaround-weeks {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1;
+}
+.turnaround-label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--black);
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+.turnaround-note {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--charcoal);
+}
+.turnaround-rush {
+  margin-top: 32px;
+  padding: 20px 24px;
+  border: 3px solid var(--red);
+  display: inline-block;
+}
+.turnaround-rush span {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--red);
+}
+.turnaround-rush p {
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  margin-top: 4px;
+}
+
+/* FOOTER */
+footer { background: var(--black); color: var(--cream-warm); padding: 48px 60px; display: flex; justify-content: space-between; align-items: center; border-top: 4px solid var(--red); }
+footer .footer-brand { font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; }
+footer .footer-tagline { font-family: var(--font-accent); font-size: 0.85rem; font-style: italic; color: var(--pencil); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 14px 24px; }
+  .hero { padding: 60px 24px 60px; }
+  .hero h1 { font-size: 3.5rem; }
+  .hero-diagonal, .hero-stamp { display: none; }
+  .intro { padding: 0 24px 40px; }
+  .tiers-section { padding: 0 24px 60px; }
+  .tiers-grid { grid-template-columns: 1fr; }
+  .tier + .tier { border-left: 3px solid var(--black); border-top: none; }
+  .tier.featured + .tier { border-left: 3px solid var(--black); }
+  .alterations { padding: 40px 24px 60px; }
+  .alt-grid { grid-template-columns: 1fr; }
+  .turnaround { padding: 40px 24px; }
+  .turnaround-grid { grid-template-columns: repeat(2, 1fr); }
+  footer { padding: 32px 24px; flex-direction: column; gap: 8px; }
+}
+@media (max-width: 500px) {
+  .hero h1 { font-size: 2.5rem; }
+  .turnaround-grid { grid-template-columns: 1fr; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.7rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">КРАСНЫЙ ПОРТНОЙ</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Manifesto</a></li>
+    <li><a href="services.html">Programme</a></li>
+    <li><a href="fabrics.html">Materials</a></li>
+    <li><a href="pricing.html" class="active">Plan</a></li>
+    <li><a href="about.html">Biography</a></li>
+    <li><a href="contact.html">Dispatch</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-diagonal"></div>
+  <div class="hero-stamp"><span>TRANSPARENT<br>PRICING<br>POLICY</span></div>
+  <div class="hero-label">Пятилетний План — The Five-Year Plan</div>
+  <h1>THE <span>PLAN</span></h1>
+  <p class="hero-sub">No hidden costs. No bourgeois markups. The revolution demands transparency.</p>
+</section>
+
+<div class="intro">
+  <p>Our pricing is structured as three tiers of service — each a complete programme of construction. Every price includes fabric consultation, pattern drafting, fittings, and finishing. The only variable is the depth of customization and the intimacy of the process.</p>
+</div>
+
+<!-- MAIN TIERS -->
+<section class="tiers-section">
+  <div class="tiers-grid">
+
+    <div class="tier">
+      <div class="tier-number">01</div>
+      <div class="tier-name">Made to Measure</div>
+      <div class="tier-russian">ПО МЕРКЕ</div>
+      <div class="tier-price">$1,200</div>
+      <div class="tier-price-note">Starting price • Fabric included</div>
+      <div class="tier-divider"></div>
+      <div class="tier-includes-label">Provisions Include</div>
+      <ul class="tier-list">
+        <li>Base pattern adjusted to measurements</li>
+        <li>Choice from curated fabric library</li>
+        <li>Standard construction details</li>
+        <li>One fitting session</li>
+        <li>Hand-finished buttonholes</li>
+        <li>Monogram on interior lining</li>
+      </ul>
+      <div class="tier-time"><strong>Turnaround:</strong> 4–5 weeks</div>
+      <a href="contact.html" class="tier-cta">Begin Process →</a>
+    </div>
+
+    <div class="tier featured">
+      <div class="tier-number">02</div>
+      <div class="tier-name">Full Bespoke</div>
+      <div class="tier-russian">НА ЗАКАЗ</div>
+      <div class="tier-price">$3,500</div>
+      <div class="tier-price-note">Starting price • Fabric included</div>
+      <div class="tier-divider"></div>
+      <div class="tier-includes-label">Provisions Include</div>
+      <ul class="tier-list">
+        <li>Individual pattern drafted from scratch</li>
+        <li>Full fabric arsenal access</li>
+        <li>Complete hand-tailored canvas construction</li>
+        <li>Three fitting sessions minimum</li>
+        <li>Hand-stitched lapels, buttonholes, edges</li>
+        <li>Custom lining, buttons, and details</li>
+        <li>Lifetime minor alterations</li>
+        <li>Pattern stored permanently on file</li>
+      </ul>
+      <div class="tier-time"><strong>Turnaround:</strong> 8–10 weeks</div>
+      <a href="contact.html" class="tier-cta">Enlist Now →</a>
+    </div>
+
+    <div class="tier">
+      <div class="tier-number">03</div>
+      <div class="tier-name">Commission</div>
+      <div class="tier-russian">КОМИССИЯ</div>
+      <div class="tier-price">$6,000</div>
+      <div class="tier-price-note">Starting price • Premium fabric included</div>
+      <div class="tier-divider"></div>
+      <div class="tier-includes-label">Provisions Include</div>
+      <ul class="tier-list">
+        <li>Everything in Full Bespoke, plus:</li>
+        <li>Exclusive mill-run fabric sourcing</li>
+        <li>Full wardrobe consultation</li>
+        <li>Unlimited fittings</li>
+        <li>Complementary shirt & accessories</li>
+        <li>Travel fitting service (within 200km)</li>
+        <li>Priority scheduling</li>
+        <li>Annual wardrobe review</li>
+      </ul>
+      <div class="tier-time"><strong>Turnaround:</strong> 10–14 weeks</div>
+      <a href="contact.html" class="tier-cta">Request Audience →</a>
+    </div>
+
+  </div>
+</section>
+
+<div class="diagonal-divider"></div>
+
+<!-- ALTERATIONS -->
+<section class="alterations">
+  <h2>ALTERATION <span>SERVICES</span></h2>
+  <p class="alterations-sub">Rehabilitation of existing garments — from minor corrections to complete restructuring</p>
+  <div class="alt-grid">
+    <div class="alt-card">
+      <div class="alt-card-name">Trouser Hemming</div>
+      <div class="alt-card-price">$45</div>
+      <div class="alt-card-time">2–3 days</div>
+    </div>
+    <div class="alt-card">
+      <div class="alt-card-name">Jacket Sleeves</div>
+      <div class="alt-card-price">$85</div>
+      <div class="alt-card-time">3–5 days</div>
+    </div>
+    <div class="alt-card">
+      <div class="alt-card-name">Take In / Let Out</div>
+      <div class="alt-card-price">$120</div>
+      <div class="alt-card-time">5–7 days</div>
+    </div>
+    <div class="alt-card">
+      <div class="alt-card-name">Reline Jacket</div>
+      <div class="alt-card-price">$250</div>
+      <div class="alt-card-time">7–10 days</div>
+    </div>
+    <div class="alt-card">
+      <div class="alt-card-name">Full Restructure</div>
+      <div class="alt-card-price">$450+</div>
+      <div class="alt-card-time">2–3 weeks</div>
+    </div>
+    <div class="alt-card">
+      <div class="alt-card-name">Emergency Repair</div>
+      <div class="alt-card-price">$75+</div>
+      <div class="alt-card-time">Same day available</div>
+    </div>
+  </div>
+</section>
+
+<!-- TURNAROUND -->
+<section class="turnaround">
+  <h2>Production Timeline</h2>
+  <div class="turnaround-grid">
+    <div class="turnaround-item">
+      <div class="turnaround-weeks">4–5</div>
+      <div class="turnaround-label">Made to Measure</div>
+      <div class="turnaround-note">Pattern adjustment, single fitting, machine + hand finishing</div>
+    </div>
+    <div class="turnaround-item">
+      <div class="turnaround-weeks">8–10</div>
+      <div class="turnaround-label">Full Bespoke</div>
+      <div class="turnaround-note">Pattern creation, canvas construction, three fittings, full hand work</div>
+    </div>
+    <div class="turnaround-item">
+      <div class="turnaround-weeks">10–14</div>
+      <div class="turnaround-label">Commission</div>
+      <div class="turnaround-note">Fabric sourcing, full bespoke process, accessories, wardrobe planning</div>
+    </div>
+    <div class="turnaround-item">
+      <div class="turnaround-weeks">2–3</div>
+      <div class="turnaround-label">Alterations</div>
+      <div class="turnaround-note">Standard turnaround. Same-day rush available for simple repairs</div>
+    </div>
+  </div>
+  <div class="turnaround-rush">
+    <span>⚡ Rush Service Available</span>
+    <p>Emergency and rush orders accepted at 40% surcharge. Contact us for expedited timelines.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">КРАСНЫЙ ПОРТНОЙ — The Red Tailor</div>
+  <div class="footer-tagline">Every Stitch a Declaration. Every Suit a Revolution.</div>
+</footer>
+
+</body>
+</html>

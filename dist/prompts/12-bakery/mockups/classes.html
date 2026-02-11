@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classes — LA MASA SAGRADA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FDF6EC;
+  --warm-white: #FFF9F0;
+  --adobe: #F5E6D0;
+  --tile-bg: #E8DCC8;
+  --espresso: #2C1810;
+  --dark-clay: #4A3228;
+  --warm-gray: #8B7D6B;
+  --clay-border: #C4A882;
+  --terracotta: #C44B28;
+  --terracotta-deep: #9E3A1E;
+  --cobalt: #1B4F8A;
+  --cobalt-deep: #143D6B;
+  --marigold: #E8A917;
+  --marigold-bright: #F5BD1F;
+  --sage: #6B8E5A;
+  --chile-red: #D4342E;
+  --masa-gold: #D4A043;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Libre Baskerville', serif;
+  background: var(--cream);
+  color: var(--dark-clay);
+  line-height: 1.75;
+  font-size: 1.1rem;
+}
+
+/* ── NAV ── */
+nav {
+  background: var(--cream);
+  border-bottom: 1px solid var(--clay-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--espresso);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--espresso);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--terracotta); }
+.nav-links a.active {
+  color: var(--marigold);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--marigold);
+}
+.mural-band {
+  height: 8px;
+  background: linear-gradient(to right, var(--terracotta) 0% 25%, var(--cobalt) 25% 50%, var(--marigold) 50% 75%, var(--sage) 75% 100%);
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+  text-align: center;
+  padding: 96px 32px 64px;
+}
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 5rem;
+  letter-spacing: 0.06em;
+  color: var(--espresso);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.page-header p {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--warm-gray);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ── PAPEL PICADO DIVIDERS ── */
+.papel-picado {
+  position: relative;
+  height: 24px;
+}
+.papel-picado--marigold {
+  background:
+    linear-gradient(135deg, var(--cream) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(225deg, var(--cream) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+  background-color: var(--marigold);
+}
+.papel-picado--terracotta {
+  background:
+    linear-gradient(135deg, var(--cream) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(225deg, var(--cream) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+  background-color: var(--terracotta);
+}
+.papel-picado--cobalt {
+  background:
+    linear-gradient(135deg, var(--cream) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(225deg, var(--cream) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+  background-color: var(--cobalt);
+}
+
+/* ── SECTION UTIL ── */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 96px 32px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 2.5rem;
+  letter-spacing: 0.03em;
+  color: var(--espresso);
+  text-align: center;
+  margin-bottom: 48px;
+}
+.section-title::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: var(--marigold);
+  margin: 16px auto 0;
+}
+
+/* ── CLASS CARD GRID ── */
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.class-card {
+  background: var(--warm-white);
+  border: 2px solid var(--clay-border);
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+.class-card:hover {
+  border-color: var(--espresso);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(44,24,16,0.12);
+}
+.class-card:nth-child(odd) { transform: rotate(-0.4deg); }
+.class-card:nth-child(even) { transform: rotate(0.3deg); }
+.class-card:hover { transform: translateY(-4px) rotate(0deg) !important; }
+
+/* Pattern tops — each card unique */
+.card-pattern {
+  height: 64px;
+  width: 100%;
+}
+
+/* 1: Papel picado marigold */
+.pattern-papel {
+  background:
+    linear-gradient(315deg, var(--warm-white) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(45deg, var(--warm-white) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+  background-color: var(--marigold);
+}
+
+/* 2: Talavera tile */
+.pattern-talavera {
+  background-color: var(--tile-bg);
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--marigold) 2px, transparent 2px),
+    radial-gradient(circle at 0% 0%, var(--terracotta) 2px, transparent 2px),
+    radial-gradient(circle at 100% 0%, var(--terracotta) 2px, transparent 2px),
+    radial-gradient(circle at 0% 100%, var(--terracotta) 2px, transparent 2px),
+    radial-gradient(circle at 100% 100%, var(--terracotta) 2px, transparent 2px),
+    linear-gradient(0deg, var(--clay-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--clay-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* 3: Mural stripe */
+.pattern-mural {
+  background: repeating-linear-gradient(
+    to right,
+    var(--terracotta) 0px, var(--terracotta) 16px,
+    var(--cobalt) 16px, var(--cobalt) 32px,
+    var(--marigold) 32px, var(--marigold) 48px,
+    var(--sage) 48px, var(--sage) 64px
+  );
+}
+
+/* 4: Textile weave */
+.pattern-textile {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--terracotta) 0px, var(--terracotta) 8px,
+    var(--marigold) 8px, var(--marigold) 16px,
+    var(--cobalt) 16px, var(--cobalt) 24px,
+    var(--cream) 24px, var(--cream) 32px
+  );
+}
+
+/* 5: Diagonal cobalt stripes */
+.pattern-diagonal {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--marigold) 0px, var(--marigold) 8px,
+    var(--adobe) 8px, var(--adobe) 16px,
+    var(--cobalt) 16px, var(--cobalt) 24px,
+    var(--adobe) 24px, var(--adobe) 32px
+  );
+}
+
+/* 6: Dot grid marigold */
+.pattern-dots {
+  background-color: var(--marigold);
+  background-image:
+    radial-gradient(circle, var(--espresso) 3px, transparent 3px),
+    radial-gradient(circle, var(--warm-white) 2px, transparent 2px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+.card-body {
+  padding: 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card-body h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--dark-clay);
+  margin-bottom: 12px;
+}
+.card-body .desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 24px;
+  flex: 1;
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+.card-meta span {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+}
+.card-meta .price {
+  color: var(--marigold);
+  font-size: 1rem;
+}
+.skill-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 2px solid var(--marigold);
+  color: var(--marigold);
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── CALENDAR ── */
+.calendar-section {
+  background: var(--warm-white);
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.cal-card {
+  background: var(--cream);
+  border: 2px solid var(--clay-border);
+  padding: 24px;
+  text-align: center;
+}
+.cal-date {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 2.5rem;
+  color: var(--marigold);
+  line-height: 1;
+}
+.cal-month {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 12px;
+}
+.cal-name {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--dark-clay);
+  margin-bottom: 4px;
+}
+.cal-time {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.85rem;
+  color: var(--warm-gray);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── PRIVATE SESSIONS ── */
+.private-section {
+  text-align: center;
+}
+.private-section .desc {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  font-size: 1.1rem;
+}
+.btn-primary {
+  display: inline-block;
+  background: var(--marigold);
+  color: var(--espresso);
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  border: none;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: var(--marigold-bright);
+  transform: translateY(-2px);
+}
+.btn-secondary {
+  display: inline-block;
+  background: transparent;
+  color: var(--cobalt);
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 14px 38px;
+  border: 2px solid var(--cobalt);
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-secondary:hover {
+  background: var(--cobalt);
+  color: var(--cream);
+  transform: translateY(-2px);
+}
+
+/* ── GIFT CERTIFICATE ── */
+.gift-section {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 96px 32px;
+  text-align: center;
+}
+.gift-box {
+  border: 3px solid var(--espresso);
+  border-image: repeating-linear-gradient(
+    90deg,
+    var(--terracotta) 0px, var(--terracotta) 8px,
+    var(--marigold) 8px, var(--marigold) 16px,
+    var(--cobalt) 16px, var(--cobalt) 24px,
+    var(--cream) 24px, var(--cream) 32px
+  ) 3;
+  padding: 64px 48px;
+  background: var(--warm-white);
+}
+.gift-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 2.5rem;
+  letter-spacing: 0.03em;
+  color: var(--espresso);
+  margin-bottom: 16px;
+}
+.gift-box p {
+  margin-bottom: 32px;
+  font-size: 1.1rem;
+}
+.gift-sun {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--marigold);
+  margin: 0 auto 32px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gift-sun::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 3px solid var(--espresso);
+}
+.gift-sun::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: var(--terracotta);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--espresso);
+  color: var(--adobe);
+  padding: 64px 32px 32px;
+}
+footer .mural-band { margin-bottom: 64px; }
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--marigold);
+  margin-bottom: 16px;
+}
+footer h4 {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--marigold);
+  margin-bottom: 16px;
+}
+footer p, footer a {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.95rem;
+  color: var(--warm-gray);
+  line-height: 1.8;
+  text-decoration: none;
+}
+footer a:hover { color: var(--adobe); }
+.footer-bottom {
+  max-width: 1200px;
+  margin: 48px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--dark-clay);
+  text-align: center;
+}
+.footer-bottom p {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.8rem;
+  color: var(--warm-gray);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .page-header h1 { font-size: 3rem; }
+  .class-grid { grid-template-columns: 1fr; }
+  .calendar-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+  .nav-inner { flex-direction: column; gap: 16px; }
+  .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .gift-box { padding: 40px 24px; }
+}
+@media (max-width: 480px) {
+  .page-header h1 { font-size: 2.2rem; }
+  .section { padding: 64px 16px; }
+  .gift-section { padding: 64px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">LA MASA SAGRADA</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="breads.html">Breads</a></li>
+      <li><a href="custom.html">Custom Orders</a></li>
+      <li><a href="story.html">Our Story</a></li>
+      <li><a href="classes.html" class="active">Classes</a></li>
+      <li><a href="wholesale.html">Wholesale</a></li>
+      <li><a href="visit.html">Visit</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="mural-band"></div>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <h1>Classes</h1>
+  <p>Learn the ancient craft of bread-making from our master bakers. Hands in dough, heart in tradition.</p>
+</header>
+
+<div class="papel-picado papel-picado--marigold"></div>
+
+<!-- WORKSHOP CARD GRID -->
+<section class="section">
+  <h2 class="section-title">Workshops</h2>
+  <div class="class-grid">
+
+    <div class="class-card">
+      <div class="card-pattern pattern-papel"></div>
+      <div class="card-body">
+        <h3>Sourdough Fundamentals</h3>
+        <p class="desc">Master the living art of sourdough — from cultivating your own starter to shaping and scoring a perfect boule. You'll leave with a thriving starter and the confidence to bake at home.</p>
+        <div class="card-meta">
+          <span class="price">$95</span>
+          <span>4 Hours</span>
+          <span class="skill-badge">Beginner</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="class-card">
+      <div class="card-pattern pattern-talavera"></div>
+      <div class="card-body">
+        <h3>Pan Dulce Workshop</h3>
+        <p class="desc">Explore the sweet traditions of Mexican bakery — conchas, cuernos, polvorones, and more. Learn the techniques passed down through generations of panaderos.</p>
+        <div class="card-meta">
+          <span class="price">$85</span>
+          <span>3 Hours</span>
+          <span class="skill-badge">All Levels</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="class-card">
+      <div class="card-pattern pattern-mural"></div>
+      <div class="card-body">
+        <h3>Pastry Basics</h3>
+        <p class="desc">Croissants, puff pastry, and laminated doughs demystified. Understand the science of butter and flour to create flaky, golden layers every time.</p>
+        <div class="card-meta">
+          <span class="price">$110</span>
+          <span>5 Hours</span>
+          <span class="skill-badge">Intermediate</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="class-card">
+      <div class="card-pattern pattern-textile"></div>
+      <div class="card-body">
+        <h3>Bread Sculpture</h3>
+        <p class="desc">Transform dough into art. Learn decorative shaping techniques — braids, wheat sheaves, and sculpted forms for celebrations and Day of the Dead altars.</p>
+        <div class="card-meta">
+          <span class="price">$75</span>
+          <span>3 Hours</span>
+          <span class="skill-badge">All Levels</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="class-card">
+      <div class="card-pattern pattern-diagonal"></div>
+      <div class="card-body">
+        <h3>Fermentation Lab</h3>
+        <p class="desc">Go deep into the science of fermentation. Temperature, hydration, timing — learn to read your dough and develop complex flavors through long, slow processes.</p>
+        <div class="card-meta">
+          <span class="price">$120</span>
+          <span>6 Hours</span>
+          <span class="skill-badge">Advanced</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="class-card">
+      <div class="card-pattern pattern-dots"></div>
+      <div class="card-body">
+        <h3>Kids Baking</h3>
+        <p class="desc">Little hands, big creations! Children ages 6–12 learn to make simple breads, fun shapes, and sweet treats in a playful, flour-dusted environment.</p>
+        <div class="card-meta">
+          <span class="price">$45</span>
+          <span>2 Hours</span>
+          <span class="skill-badge">Ages 6–12</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="papel-picado papel-picado--terracotta"></div>
+
+<!-- SEASONAL CALENDAR -->
+<section class="calendar-section">
+  <div class="section" style="padding-bottom: 96px;">
+    <h2 class="section-title">Upcoming Dates</h2>
+    <div class="calendar-grid">
+
+      <div class="cal-card">
+        <div class="cal-date">15</div>
+        <div class="cal-month">February 2026</div>
+        <div class="cal-name">Sourdough Fundamentals</div>
+        <div class="cal-time">9:00 AM – 1:00 PM</div>
+      </div>
+
+      <div class="cal-card">
+        <div class="cal-date">22</div>
+        <div class="cal-month">February 2026</div>
+        <div class="cal-name">Pan Dulce Workshop</div>
+        <div class="cal-time">10:00 AM – 1:00 PM</div>
+      </div>
+
+      <div class="cal-card">
+        <div class="cal-date">1</div>
+        <div class="cal-month">March 2026</div>
+        <div class="cal-name">Kids Baking</div>
+        <div class="cal-time">10:00 AM – 12:00 PM</div>
+      </div>
+
+      <div class="cal-card">
+        <div class="cal-date">8</div>
+        <div class="cal-month">March 2026</div>
+        <div class="cal-name">Pastry Basics</div>
+        <div class="cal-time">9:00 AM – 2:00 PM</div>
+      </div>
+
+      <div class="cal-card">
+        <div class="cal-date">15</div>
+        <div class="cal-month">March 2026</div>
+        <div class="cal-name">Bread Sculpture</div>
+        <div class="cal-time">1:00 PM – 4:00 PM</div>
+      </div>
+
+      <div class="cal-card">
+        <div class="cal-date">22</div>
+        <div class="cal-month">March 2026</div>
+        <div class="cal-name">Fermentation Lab</div>
+        <div class="cal-time">9:00 AM – 3:00 PM</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="papel-picado papel-picado--cobalt"></div>
+
+<!-- PRIVATE GROUP SESSIONS -->
+<section class="section private-section">
+  <h2 class="section-title">Private Group Sessions</h2>
+  <p class="desc">Gather your friends, family, or team for an exclusive baking experience. Our private sessions accommodate groups of 6–20 and can be tailored to any skill level or theme — birthday parties, team-building, date nights, or corporate events. Our bakers design a custom curriculum just for you.</p>
+  <a href="#" class="btn-primary">Book a Private Session</a>
+</section>
+
+<div class="papel-picado papel-picado--marigold"></div>
+
+<!-- GIFT CERTIFICATE -->
+<section class="gift-section">
+  <div class="gift-box">
+    <div class="gift-sun"></div>
+    <h2>Give the Gift of Baking</h2>
+    <p>A La Masa Sagrada gift certificate is an invitation to learn, create, and taste. Available in any amount — perfect for the bread lover, the curious cook, or anyone who deserves a morning with their hands in dough.</p>
+    <a href="#" class="btn-primary">Purchase Gift Certificate</a>
+  </div>
+</section>
+
+<div class="papel-picado papel-picado--terracotta"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="mural-band"></div>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">LA MASA SAGRADA</div>
+      <p>Bread is memory. Bread is community. Every loaf tells a story — come learn to tell yours.</p>
+    </div>
+    <div>
+      <h4>Navigate</h4>
+      <p>
+        <a href="index.html">Home</a><br>
+        <a href="breads.html">Breads &amp; Pastries</a><br>
+        <a href="custom.html">Custom Orders</a><br>
+        <a href="story.html">Our Story</a><br>
+        <a href="classes.html">Classes</a><br>
+        <a href="wholesale.html">Wholesale</a><br>
+        <a href="visit.html">Visit</a>
+      </p>
+    </div>
+    <div>
+      <h4>Visit Us</h4>
+      <p>
+        742 Calle de Tradición<br>
+        Austin, TX 78702<br><br>
+        Tue–Sat: 7:00 AM – 6:00 PM<br>
+        Sun: 8:00 AM – 2:00 PM<br>
+        Mon: Closed
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 La Masa Sagrada. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

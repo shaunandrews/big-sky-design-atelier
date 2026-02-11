@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE BIOGRAPHY — КРАСНЫЙ ПОРТНОЙ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream: #F5F0E8; --cream-light: #FAF7F2; --cream-warm: #EDE7DB;
+  --red: #CC1A1A; --red-dark: #991111; --red-light: #E84242;
+  --black: #1A1A1A; --black-soft: #2D2D2D; --charcoal: #444444;
+  --pencil: #888880; --rule: #D4CFC5;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Source Serif 4', 'Georgia', serif;
+  --font-accent: 'Playfair Display', 'Georgia', serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+}
+
+body { background: var(--cream); color: var(--black); font-family: var(--font-body); font-size: 1.05rem; line-height: 1.65; overflow-x: hidden; }
+
+nav { background: var(--cream); border-bottom: 3px solid var(--black); padding: 18px 60px; display: flex; justify-content: space-between; align-items: center; position: relative; }
+nav::after { content: ''; position: absolute; bottom: -6px; left: 0; right: 0; height: 1px; background: var(--red); }
+.nav-brand { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--black); text-decoration: none; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-family: var(--font-display); font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; color: var(--charcoal); text-decoration: none; }
+.nav-links a.active { color: var(--red); position: relative; }
+.nav-links a.active::after { content: ''; position: absolute; bottom: -4px; left: -4px; right: -4px; height: 3px; background: var(--red); transform: rotate(-3deg); }
+
+/* HERO */
+.hero { position: relative; padding: 100px 60px 80px; overflow: hidden; }
+.hero-label { font-family: var(--font-display); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; color: var(--red); margin-bottom: 16px; }
+.hero h1 { font-family: var(--font-display); font-size: 7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.0; color: var(--black); }
+.hero h1 span { color: var(--red); }
+.hero-sub { font-family: var(--font-accent); font-size: 1.5rem; font-style: italic; color: var(--charcoal); margin-top: 20px; max-width: 650px; }
+.hero-diagonal { position: absolute; top: 50px; right: -20px; width: 260px; height: 50px; background: var(--red); transform: rotate(-12deg); }
+
+/* PORTRAIT + BIO */
+.bio-section {
+  padding: 0 60px 80px;
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 60px;
+  max-width: 1200px;
+}
+
+/* Rodchenko-style geometric portrait placeholder */
+.portrait {
+  position: relative;
+  width: 400px;
+  height: 520px;
+  background: var(--cream-warm);
+  border: 3px solid var(--black);
+  overflow: hidden;
+}
+.portrait::before {
+  content: '';
+  position: absolute;
+  top: -6px; left: -6px; right: -6px; bottom: -6px;
+  border: 1px solid var(--red);
+  pointer-events: none;
+  z-index: 2;
+}
+.portrait-circle {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 220px;
+  background: var(--black);
+  clip-path: circle(50%);
+}
+.portrait-wedge {
+  position: absolute;
+  bottom: 40px;
+  left: 60px;
+  width: 120px;
+  height: 200px;
+  background: var(--red);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.portrait-bar {
+  position: absolute;
+  bottom: 100px;
+  right: -20px;
+  width: 200px;
+  height: 30px;
+  background: var(--black);
+  transform: rotate(-12deg);
+}
+.portrait-label {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--pencil);
+}
+.portrait-dots {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: radial-gradient(circle, var(--black) 1px, transparent 1px);
+  background-size: 8px 8px;
+  opacity: 0.06;
+}
+
+.bio-text h2 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+.bio-text h2 span { color: var(--red); }
+.bio-text .bio-subtitle {
+  font-family: var(--font-accent);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--charcoal);
+  margin-bottom: 28px;
+}
+.bio-text p {
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--black-soft);
+}
+.bio-text .bio-quote {
+  font-family: var(--font-accent);
+  font-size: 1.6rem;
+  font-style: italic;
+  color: var(--black);
+  padding: 24px 0 24px 32px;
+  border-left: 4px solid var(--red);
+  margin: 32px 0;
+  line-height: 1.4;
+}
+
+/* WEDGE DIVIDER */
+.wedge-divider { width: 100%; height: 60px; background: var(--red); clip-path: polygon(0 0, 100% 30%, 100% 100%, 0 70%); }
+
+/* PHILOSOPHY */
+.philosophy {
+  padding: 80px 60px;
+  background: var(--cream-warm);
+  position: relative;
+}
+.philosophy::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--black); }
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+}
+.philosophy-item {
+  position: relative;
+  padding-left: 24px;
+}
+.philosophy-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--red);
+}
+.philosophy-item h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.philosophy-item p {
+  font-size: 0.95rem;
+  color: var(--charcoal);
+  line-height: 1.7;
+}
+
+/* WORKSHOP */
+.workshop {
+  padding: 80px 60px;
+}
+.workshop h2 {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+.workshop h2 span { color: var(--red); }
+.workshop-sub {
+  font-family: var(--font-accent);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--charcoal);
+  margin-bottom: 40px;
+}
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 1200px;
+}
+.tool-card {
+  border: 2px solid var(--black);
+  padding: 24px;
+  background: var(--cream-light);
+  position: relative;
+}
+.tool-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.tool-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+.tool-name {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+.tool-desc {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--charcoal);
+  line-height: 1.5;
+}
+
+/* TIMELINE */
+.timeline-section {
+  padding: 80px 60px;
+  background: var(--black);
+  color: var(--cream-light);
+  position: relative;
+  overflow: hidden;
+}
+.timeline-section::before {
+  content: 'ХРОНОЛОГИЯ';
+  position: absolute;
+  top: 20px;
+  right: 60px;
+  font-family: var(--font-display);
+  font-size: 6rem;
+  font-weight: 700;
+  color: var(--black-soft);
+  opacity: 0.4;
+  line-height: 1;
+}
+.timeline-section h2 {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--cream-light);
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+.timeline-section h2 span { color: var(--red); }
+.timeline-sub {
+  font-family: var(--font-accent);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--pencil);
+  margin-bottom: 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.timeline {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  padding-left: 60px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 28px;
+  width: 4px;
+  height: 100%;
+  background: var(--red);
+}
+.timeline-entry {
+  position: relative;
+  padding: 0 0 48px 40px;
+}
+.timeline-entry::before {
+  content: '';
+  position: absolute;
+  left: -40px;
+  top: 6px;
+  width: 20px;
+  height: 20px;
+  background: var(--red);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.timeline-year {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.timeline-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--cream-light);
+  margin-bottom: 8px;
+}
+.timeline-desc {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--cream-warm);
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+/* FOOTER */
+footer { background: var(--black); color: var(--cream-warm); padding: 48px 60px; display: flex; justify-content: space-between; align-items: center; border-top: 4px solid var(--red); }
+footer .footer-brand { font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; }
+footer .footer-tagline { font-family: var(--font-accent); font-size: 0.85rem; font-style: italic; color: var(--pencil); }
+
+@media (max-width: 900px) {
+  nav { padding: 14px 24px; }
+  .hero { padding: 60px 24px 60px; }
+  .hero h1 { font-size: 3.5rem; }
+  .hero-diagonal { display: none; }
+  .bio-section { padding: 0 24px 60px; grid-template-columns: 1fr; gap: 32px; }
+  .portrait { width: 100%; max-width: 400px; height: 400px; }
+  .philosophy { padding: 48px 24px; }
+  .philosophy-grid { grid-template-columns: 1fr; }
+  .workshop { padding: 48px 24px; }
+  .tools-grid { grid-template-columns: repeat(2, 1fr); }
+  .timeline-section { padding: 48px 24px; }
+  .timeline-section::before { font-size: 3rem; right: 24px; }
+  footer { padding: 32px 24px; flex-direction: column; gap: 8px; }
+}
+@media (max-width: 500px) {
+  .hero h1 { font-size: 2.5rem; }
+  .tools-grid { grid-template-columns: 1fr; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.7rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">КРАСНЫЙ ПОРТНОЙ</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Manifesto</a></li>
+    <li><a href="services.html">Programme</a></li>
+    <li><a href="fabrics.html">Materials</a></li>
+    <li><a href="pricing.html">Plan</a></li>
+    <li><a href="about.html" class="active">Biography</a></li>
+    <li><a href="contact.html">Dispatch</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-diagonal"></div>
+  <div class="hero-label">Биография — Official Biography Document No. 12</div>
+  <h1>THE <span>BIOGRAPHY</span></h1>
+  <p class="hero-sub">The revolutionary is not born — the revolutionary is trained, tested, and tempered at the bench.</p>
+</section>
+
+<!-- PORTRAIT + BIO -->
+<section class="bio-section">
+  <div class="portrait">
+    <div class="portrait-dots"></div>
+    <div class="portrait-circle"></div>
+    <div class="portrait-wedge"></div>
+    <div class="portrait-bar"></div>
+    <div class="portrait-label">Portrait — Rodchenko Style Composition</div>
+  </div>
+  <div class="bio-text">
+    <h2>MASTER <span>TAILOR</span></h2>
+    <div class="bio-subtitle">Thirty years at the bench. Every stitch a conviction.</div>
+    <p>The craft was inherited — not as birthright, but as obligation. Three generations of tailors before him cut cloth on the same wooden bench that now anchors the workshop. The tools have changed; the principles have not.</p>
+    <p>Trained first under his grandfather's exacting eye in the traditional methods of hand-tailoring — the full canvas, the pad-stitched lapel, the invisible hand that shapes cloth into architecture. Then apprenticed at the houses of Savile Row, where precision is religion and fit is the only truth.</p>
+    <p>After fifteen years of building garments for others' labels, the decision was made: establish an atelier where the old methods could be practiced without compromise, where every client receives the full weight of the tradition.</p>
+    <div class="bio-quote">
+      "A suit built properly is a suit that outlives its owner. That is the only acceptable standard."
+    </div>
+    <p>Today the workshop operates as it always has — one tailor, one client, one garment at a time. No production lines. No shortcuts. No apologies.</p>
+  </div>
+</section>
+
+<div class="wedge-divider"></div>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy">
+  <div class="philosophy-grid">
+    <div class="philosophy-item">
+      <h3>Hand over Machine</h3>
+      <p>Where the hand can do the work, the hand does the work. Machine stitching is used only where it provides structural superiority. The lapel is pad-stitched by hand. The buttonholes are cut and bound by hand. This is not nostalgia — it is engineering.</p>
+    </div>
+    <div class="philosophy-item">
+      <h3>Fit as Architecture</h3>
+      <p>A garment is a building that moves. The chest canvas is the foundation. The shoulder is the beam. The drape of the cloth is controlled by internal structure invisible to the wearer — felt only as the sensation of clothing that simply works.</p>
+    </div>
+    <div class="philosophy-item">
+      <h3>Material Honesty</h3>
+      <p>We do not disguise cheap cloth with clever construction. The fabric must earn its place. Every bolt is inspected by hand, draped under natural light, and tested for recovery and resilience before it enters the workshop.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORKSHOP & TOOLS -->
+<section class="workshop">
+  <h2>THE <span>WORKSHOP</span></h2>
+  <p class="workshop-sub">Instruments of the revolution — the tools that build conviction</p>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-icon">✂</div>
+      <div class="tool-name">Shears</div>
+      <div class="tool-desc">12-inch Wilkinson tailor's shears, hand-forged Sheffield steel. The same pair for twenty-two years, sharpened monthly.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📏</div>
+      <div class="tool-name">Measure</div>
+      <div class="tool-desc">Linen tape measure, metric and imperial. The body is measured twenty-six times. Each number tells a story about posture and habit.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🪡</div>
+      <div class="tool-name">Needles</div>
+      <div class="tool-desc">John James betweens, size 8 and 9. The pad stitch requires 3,000 individual hand stitches per lapel. Precision is patience.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">♨</div>
+      <div class="tool-name">Press Iron</div>
+      <div class="tool-desc">Gravity-feed steam iron on vacuum table. The iron shapes cloth into three dimensions — it is the tailor's most transformative tool.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📐</div>
+      <div class="tool-name">Square & Curve</div>
+      <div class="tool-desc">French curve, L-square, and hip curve in acrylic. Pattern drafting is geometry — the body translated into flat planes.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🖊</div>
+      <div class="tool-name">Tailor's Chalk</div>
+      <div class="tool-desc">Wax-based marking chalk in white and blue. Every cut line, dart, and seam allowance is hand-marked on cloth before the shears touch it.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🧵</div>
+      <div class="tool-name">Thread</div>
+      <div class="tool-desc">Gütermann silk finishing thread, Coats cotton basting thread. Hand-stitching uses silk; it melds with the cloth rather than fighting it.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📋</div>
+      <div class="tool-name">The Bench</div>
+      <div class="tool-desc">Six-foot hardwood cutting bench, built 1952. Waist height. The tailor stands — never sits — while cutting. Posture matters in precision.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <h2>REVOLUTIONARY <span>TIMELINE</span></h2>
+  <p class="timeline-sub">A chronology of formation, training, and establishment</p>
+  <div class="timeline">
+    <div class="timeline-entry">
+      <div class="timeline-year">1988</div>
+      <div class="timeline-title">First Thread</div>
+      <div class="timeline-desc">At age twelve, begins apprenticeship under grandfather Mikhail. Learns to thread a needle blindfolded, press a seam with a flatiron, and identify cloth by touch alone.</div>
+    </div>
+    <div class="timeline-entry">
+      <div class="timeline-year">1994</div>
+      <div class="timeline-title">The Academy</div>
+      <div class="timeline-desc">Enrolls in formal tailoring program. Studies pattern drafting, anatomy, textile science. Graduates top of class with a bespoke three-piece suit as final examination.</div>
+    </div>
+    <div class="timeline-entry">
+      <div class="timeline-year">1997</div>
+      <div class="timeline-title">Savile Row</div>
+      <div class="timeline-desc">Apprenticeship on the Row. Three years under master coat-makers. Learns the English house style — structured shoulder, clean chest, suppressed waist. Completes 200+ garments.</div>
+    </div>
+    <div class="timeline-entry">
+      <div class="timeline-year">2003</div>
+      <div class="timeline-title">Italian Interlude</div>
+      <div class="timeline-desc">Studies Neapolitan soft construction in Naples. The spalla camicia, the unstructured shoulder, the shirt-sleeve head. A different philosophy — equally valid, equally demanding.</div>
+    </div>
+    <div class="timeline-entry">
+      <div class="timeline-year">2008</div>
+      <div class="timeline-title">The Workshop Opens</div>
+      <div class="timeline-desc">Красный Портной established. A single room, a bench, a pressing station, and a conviction: bespoke tailoring must be accessible without being diminished.</div>
+    </div>
+    <div class="timeline-entry">
+      <div class="timeline-year">2015</div>
+      <div class="timeline-title">Expansion</div>
+      <div class="timeline-desc">Workshop moves to current location. Dedicated fitting room, expanded fabric library. Client roster grows to 400+ active patterns on file.</div>
+    </div>
+    <div class="timeline-entry">
+      <div class="timeline-year">2024</div>
+      <div class="timeline-title">The Present</div>
+      <div class="timeline-desc">Thirty-six years since first thread. Over 2,000 garments completed. The revolution continues — one stitch at a time.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">КРАСНЫЙ ПОРТНОЙ — The Red Tailor</div>
+  <div class="footer-tagline">Every Stitch a Declaration. Every Suit a Revolution.</div>
+</footer>
+
+</body>
+</html>

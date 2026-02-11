@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sell & Trade — Reel Noir Records</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --color-cream: #FAF7F2;
+  --color-white: #FFFFFF;
+  --color-paper: #F0EDE6;
+  --color-black: #1A1A1A;
+  --color-ink: #2D2D2D;
+  --color-charcoal: #4A4A4A;
+  --color-vermillion: #D4230E;
+  --color-vermillion-dark: #A81B0B;
+  --color-smoke: #E8E5DE;
+  --color-shadow-deep: rgba(26,26,26,0.20);
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Space Mono', 'SF Mono', monospace;
+  --tracking-wide: 0.08em;
+  --tracking-ultra: 0.2em;
+  --grid-margin: clamp(24px, 5vw, 80px);
+  --max-width: 1400px;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* NAV */
+.nav {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px var(--grid-margin);
+  border-bottom: 2px solid var(--color-black);
+  position: relative;
+  z-index: 100;
+}
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-black);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--color-charcoal);
+  text-decoration: none;
+  position: relative;
+}
+.nav-links a:hover { color: var(--color-vermillion); }
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: var(--color-vermillion);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-links .active { color: var(--color-vermillion); }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--grid-margin);
+}
+
+/* HERO — Case file header */
+.hero {
+  padding: 80px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; right: -40px;
+  width: 300px; height: 300px;
+  background: var(--color-vermillion);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  opacity: 0.08;
+}
+.hero-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-ultra);
+  color: var(--color-vermillion);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-label::before {
+  content: '';
+  width: 40px; height: 2px;
+  background: var(--color-vermillion);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  color: var(--color-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  margin-bottom: 24px;
+}
+.hero h1 span {
+  display: inline-block;
+}
+.hero h1 span:nth-child(odd) {
+  transform: translateY(-0.05em) rotate(-2deg);
+  color: var(--color-vermillion);
+}
+.hero h1 span:nth-child(even) {
+  transform: translateY(0.1em) rotate(1deg);
+}
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  color: var(--color-charcoal);
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+/* CASE FILE STAMP */
+.stamp {
+  display: inline-block;
+  border: 3px solid var(--color-vermillion);
+  padding: 8px 20px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-vermillion);
+  transform: rotate(-3deg);
+  margin-top: 24px;
+}
+
+/* EVIDENCE SECTIONS */
+.section {
+  padding: 64px 0;
+  position: relative;
+}
+.section + .section {
+  border-top: 1px solid var(--color-smoke);
+}
+.section-number {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--color-black);
+  margin-bottom: 32px;
+  position: relative;
+}
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px; height: 3px;
+  background: var(--color-vermillion);
+  margin-top: 12px;
+}
+
+/* WHAT WE'RE LOOKING FOR — Evidence board */
+.evidence-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.evidence-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-smoke);
+  padding: 32px 28px;
+  position: relative;
+  box-shadow: 10px 5px 0 var(--color-shadow-deep);
+}
+.evidence-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--color-black);
+}
+.evidence-card.hot::before {
+  background: var(--color-vermillion);
+}
+.evidence-tag {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--color-smoke);
+}
+.evidence-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-black);
+  margin-bottom: 12px;
+}
+.evidence-card p {
+  font-size: 0.9rem;
+  color: var(--color-charcoal);
+  line-height: 1.6;
+}
+.evidence-card .priority {
+  display: inline-block;
+  background: var(--color-vermillion);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  padding: 4px 10px;
+  margin-top: 16px;
+  transform: rotate(-1deg);
+}
+
+/* GRADING STANDARDS — Dossier style */
+.dossier {
+  background: var(--color-white);
+  border: 1px solid var(--color-smoke);
+  padding: 48px;
+  box-shadow: 12px 6px 0 var(--color-shadow-deep);
+  position: relative;
+}
+.dossier::before {
+  content: 'CLASSIFIED';
+  position: absolute;
+  top: 16px; right: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-ultra);
+  color: var(--color-vermillion);
+  opacity: 0.5;
+}
+.grade-row {
+  display: grid;
+  grid-template-columns: 80px 160px 1fr;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-smoke);
+  align-items: baseline;
+}
+.grade-row:last-child { border-bottom: none; }
+.grade-code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-black);
+}
+.grade-code.top { color: var(--color-vermillion); }
+.grade-name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  color: var(--color-black);
+}
+.grade-desc {
+  font-size: 0.875rem;
+  color: var(--color-charcoal);
+  line-height: 1.5;
+}
+
+/* Halftone overlay */
+.halftone-bg {
+  position: relative;
+}
+.halftone-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--color-black) 1px, transparent 1px);
+  background-size: 8px 8px;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* BRING-IN GUIDELINES — Case notes */
+.case-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 32px;
+}
+.case-note {
+  position: relative;
+  padding-left: 24px;
+}
+.case-note::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--color-black);
+}
+.case-note.red::before {
+  background: var(--color-vermillion);
+}
+.case-note h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-black);
+  margin-bottom: 12px;
+}
+.case-note ul {
+  list-style: none;
+}
+.case-note li {
+  font-size: 0.9rem;
+  color: var(--color-charcoal);
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--color-smoke);
+  position: relative;
+  padding-left: 16px;
+}
+.case-note li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--color-vermillion);
+  font-weight: 700;
+}
+
+/* APPOINTMENT BOOKING — Interrogation room */
+.interrogation {
+  background: var(--color-black);
+  color: var(--color-cream);
+  padding: 64px;
+  position: relative;
+  margin-top: 48px;
+  clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%);
+}
+.interrogation::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 8px,
+    rgba(250,247,242,0.04) 8px, rgba(250,247,242,0.04) 12px
+  );
+  pointer-events: none;
+}
+.interrogation .section-title {
+  color: var(--color-cream);
+}
+.interrogation .section-title::after {
+  background: var(--color-vermillion);
+}
+.interrogation .section-number {
+  color: var(--color-smoke);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 32px;
+  position: relative;
+  z-index: 1;
+}
+.form-group { display: flex; flex-direction: column; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-smoke);
+  margin-bottom: 8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(250,247,242,0.08);
+  border: 1px solid rgba(250,247,242,0.2);
+  border-radius: 0;
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-cream);
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--color-vermillion);
+  box-shadow: inset 0 0 0 1px var(--color-vermillion);
+}
+.form-group textarea { min-height: 120px; resize: vertical; }
+.form-group select option { background: var(--color-black); color: var(--color-cream); }
+.btn-submit {
+  display: inline-block;
+  background: var(--color-vermillion);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0;
+  padding: 16px 40px;
+  cursor: pointer;
+  margin-top: 24px;
+  box-shadow: 8px 4px 0 rgba(250,247,242,0.1);
+  position: relative;
+  z-index: 1;
+}
+.btn-submit:hover {
+  background: var(--color-vermillion-dark);
+}
+
+/* DIAGONAL DIVIDER */
+.diagonal-divider {
+  height: 80px;
+  background: var(--color-paper);
+  clip-path: polygon(0 0, 100% 40%, 100% 100%, 0 60%);
+  margin: 0 calc(var(--grid-margin) * -1);
+}
+
+/* CREDITS FOOTER */
+.credits-footer {
+  background: var(--color-black);
+  color: var(--color-cream);
+  text-align: center;
+  padding: 80px var(--grid-margin) 48px;
+  position: relative;
+}
+.credits-footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--color-vermillion);
+}
+.credits-line {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  margin-bottom: 12px;
+}
+.credits-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-cream);
+  margin-bottom: 8px;
+}
+.credits-divider {
+  width: 40px; height: 2px;
+  background: var(--color-vermillion);
+  margin: 24px auto;
+}
+.credits-footer a {
+  color: var(--color-smoke);
+  text-decoration: none;
+}
+.credits-footer a:hover { color: var(--color-vermillion); }
+.credits-legal {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-charcoal);
+  margin-top: 40px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .case-notes { grid-template-columns: 1fr; gap: 32px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .grade-row { grid-template-columns: 60px 1fr; gap: 8px; }
+  .grade-desc { grid-column: 1 / -1; }
+  .interrogation { padding: 48px 24px; clip-path: none; }
+  .dossier { padding: 24px; }
+  .hero h1 { font-size: clamp(2rem, 8vw, 3rem); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-brand">Reel Noir Records</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Shop</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="sell-trade.html" class="active">Sell & Trade</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero container">
+  <div class="hero-label">Case File No. 1963</div>
+  <h1><span>Sell </span> <span>& </span> <span>Trade</span></h1>
+  <p class="hero-sub">We buy collections. We trade rarities. We give every record the investigation it deserves — provenance checked, condition graded, value assessed. No stone left unturned.</p>
+  <div class="stamp">Now Accepting Walk-Ins</div>
+</header>
+
+<!-- WHAT WE'RE LOOKING FOR -->
+<section class="section container">
+  <div class="section-number">Exhibit A — Subjects of Interest</div>
+  <h2 class="section-title">What We're Looking For</h2>
+  <div class="evidence-board">
+    <div class="evidence-card hot">
+      <div class="evidence-tag">Genre / 001</div>
+      <h3>Jazz — Hard Bop & Modal</h3>
+      <p>Blue Note pressings, Prestige originals, Impulse! gatefolds. First pressings with deep groove labels. The holy grail: Van Gelder stamps.</p>
+      <span class="priority">High Priority</span>
+    </div>
+    <div class="evidence-card">
+      <div class="evidence-tag">Genre / 002</div>
+      <h3>Soul & Funk — Deep Cuts</h3>
+      <p>Northern soul 45s, Stax/Volt originals, private press funk. Library records with break beats. The deeper the cut, the better.</p>
+    </div>
+    <div class="evidence-card hot">
+      <div class="evidence-tag">Genre / 003</div>
+      <h3>Psych & Garage — 60s/70s</h3>
+      <p>Original pressings from the golden era. Nuggets-adjacent obscurities. Vertigo swirl labels. Krautrock first editions.</p>
+      <span class="priority">High Priority</span>
+    </div>
+    <div class="evidence-card">
+      <div class="evidence-tag">Genre / 004</div>
+      <h3>Classic Rock — Early Pressings</h3>
+      <p>UK originals with laminated covers. Matrix numbers that tell stories. Mono mixes preferred. Beatles butcher covers welcome.</p>
+    </div>
+    <div class="evidence-card">
+      <div class="evidence-tag">Genre / 005</div>
+      <h3>Hip-Hop — Golden Era</h3>
+      <p>12" singles with instrumentals. Def Jam originals. Promo copies. Sealed copies of classics. White labels from '88–'96.</p>
+    </div>
+    <div class="evidence-card hot">
+      <div class="evidence-tag">Genre / 006</div>
+      <h3>Soundtracks & Scores</h3>
+      <p>Film noir scores, Morricone originals, Blaxploitation soundtracks. Library music from De Wolfe, Bruton, KPM. This is our namesake.</p>
+      <span class="priority">High Priority</span>
+    </div>
+  </div>
+</section>
+
+<!-- GRADING STANDARDS -->
+<section class="section container halftone-bg">
+  <div class="section-number">Exhibit B — Forensic Analysis</div>
+  <h2 class="section-title">Grading Standards</h2>
+  <p style="max-width:600px; margin-bottom:32px; color:var(--color-charcoal); font-size:0.95rem;">We follow Goldmine grading. Every record is examined under direct light, played through on reference equipment, and graded on both media and sleeve. No guesswork — only evidence.</p>
+  <div class="dossier">
+    <div class="grade-row">
+      <div class="grade-code top">M</div>
+      <div class="grade-name">Mint</div>
+      <div class="grade-desc">Unplayed. Sealed or as-new. Perfect in every way. Factory perfection only — no excuses.</div>
+    </div>
+    <div class="grade-row">
+      <div class="grade-code top">NM</div>
+      <div class="grade-name">Near Mint</div>
+      <div class="grade-desc">Nearly perfect. Possibly opened but unplayed, or played once with care. No visible marks under direct light.</div>
+    </div>
+    <div class="grade-row">
+      <div class="grade-code">VG+</div>
+      <div class="grade-name">Very Good Plus</div>
+      <div class="grade-desc">Shows some signs of play — light marks that don't affect playback. Sleeve has minor wear. The sweet spot for collectors.</div>
+    </div>
+    <div class="grade-row">
+      <div class="grade-code">VG</div>
+      <div class="grade-name">Very Good</div>
+      <div class="grade-desc">Consistent surface noise in quiet passages. Visible groove wear. Sleeve shows clear handling. Still very playable.</div>
+    </div>
+    <div class="grade-row">
+      <div class="grade-code">G+</div>
+      <div class="grade-name">Good Plus</div>
+      <div class="grade-desc">Significant wear — plays through but with notable noise. Sleeve may have splits, writing, or tape. Budget bin territory.</div>
+    </div>
+    <div class="grade-row">
+      <div class="grade-code">G</div>
+      <div class="grade-name">Good</div>
+      <div class="grade-desc">Heavy wear. Plays without skipping but with constant surface noise. Sleeve damaged. Placeholder until upgrade found.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BRING-IN GUIDELINES -->
+<section class="section container">
+  <div class="section-number">Exhibit C — Rules of Engagement</div>
+  <h2 class="section-title">Bring-In Guidelines</h2>
+  <div class="case-notes">
+    <div class="case-note red">
+      <h3>Walk-Ins Welcome</h3>
+      <ul>
+        <li>Bring up to 25 records for same-day assessment</li>
+        <li>We'll review and make an offer on the spot</li>
+        <li>Cash or store credit — your choice</li>
+        <li>Store credit earns 20% bonus value</li>
+        <li>All genres considered, all conditions reviewed</li>
+      </ul>
+    </div>
+    <div class="case-note">
+      <h3>What to Bring</h3>
+      <ul>
+        <li>Records in their original sleeves when possible</li>
+        <li>Any provenance info — where you got them, how stored</li>
+        <li>Reasonable expectations — we check Discogs, we know the market</li>
+        <li>A love for the music — we're collectors too</li>
+      </ul>
+    </div>
+    <div class="case-note">
+      <h3>Large Collections (25+)</h3>
+      <ul>
+        <li>Book an appointment for focused evaluation</li>
+        <li>We can visit your location for 100+ records</li>
+        <li>Estate collections handled with care and discretion</li>
+        <li>Full inventory provided after assessment</li>
+      </ul>
+    </div>
+    <div class="case-note red">
+      <h3>What We Don't Take</h3>
+      <ul>
+        <li>Records with deep scratches that skip</li>
+        <li>Water-damaged or moldy sleeves</li>
+        <li>Bootlegs presented as originals</li>
+        <li>Reader's Digest box sets (sorry, grandma)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT BOOKING -->
+<section class="interrogation">
+  <div class="container">
+    <div class="section-number">Exhibit D — Schedule an Investigation</div>
+    <h2 class="section-title">Book an Appointment</h2>
+    <p style="max-width:550px; color:var(--color-smoke); font-size:0.95rem; margin-bottom:16px; position:relative; z-index:1;">Got a big collection? Inherited a crate of unknowns? Book a session. We'll clear the decks, put the coffee on, and give your records the interrogation they deserve.</p>
+    <form class="form-grid">
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" placeholder="(555) 000-0000">
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label for="count">Approx. Number of Records</label>
+        <select id="count">
+          <option>25 – 50</option>
+          <option>50 – 100</option>
+          <option>100 – 250</option>
+          <option>250 – 500</option>
+          <option>500+</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="genres">Primary Genres</label>
+        <input type="text" id="genres" placeholder="Jazz, Rock, Soul, etc.">
+      </div>
+      <div class="form-group">
+        <label for="preference">Payout Preference</label>
+        <select id="preference">
+          <option>Cash</option>
+          <option>Store Credit (20% bonus)</option>
+          <option>Combination</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label for="notes">Case Notes</label>
+        <textarea id="notes" placeholder="Tell us about your collection — where it came from, how it was stored, any highlights you know of..."></textarea>
+      </div>
+      <div class="form-group">
+        <button type="submit" class="btn-submit">Submit Case File ↗</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- CREDITS FOOTER -->
+<footer class="credits-footer">
+  <div class="credits-line">A Production Of</div>
+  <div class="credits-title">Reel Noir Records</div>
+  <div class="credits-divider"></div>
+  <div class="credits-line">237 North Michigan Avenue, Chicago IL 60601</div>
+  <div class="credits-line" style="margin-top:4px;">Mon–Sat 10am–8pm &nbsp;·&nbsp; Sun 11am–6pm</div>
+  <div class="credits-divider"></div>
+  <div class="credits-line">
+    <a href="index.html">Shop</a> &nbsp;·&nbsp;
+    <a href="events.html">Events</a> &nbsp;·&nbsp;
+    <a href="sell-trade.html">Sell & Trade</a> &nbsp;·&nbsp;
+    <a href="about.html">About</a> &nbsp;·&nbsp;
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="credits-legal">© 2026 Reel Noir Records. All rights reserved. Every record tells a story.</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story — LA MASA SAGRADA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── Reset ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ── Palette ── */
+:root {
+  --cream:           #FDF6EC;
+  --warm-white:      #FFF9F0;
+  --adobe:           #F5E6D0;
+  --tile-bg:         #E8DCC8;
+  --espresso:        #2C1810;
+  --dark-clay:       #4A3228;
+  --warm-gray:       #8B7D6B;
+  --clay-border:     #C4A882;
+  --terracotta:      #C44B28;
+  --terracotta-deep: #9E3A1E;
+  --cobalt:          #1B4F8A;
+  --cobalt-deep:     #143D6B;
+  --marigold:        #E8A917;
+  --marigold-bright: #F5BD1F;
+  --sage:            #6B8E5A;
+  --chile-red:       #D4342E;
+  --masa-gold:       #D4A043;
+}
+
+body {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  background: var(--cream);
+  color: var(--dark-clay);
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+/* ── Utility ── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.narrow    { max-width: 800px; margin: 0 auto; }
+
+/* ══════════════════════════════════════════
+   NAV
+   ══════════════════════════════════════════ */
+nav {
+  background: var(--cream);
+  border-bottom: 1px solid var(--clay-border);
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 1.3rem;
+  color: var(--espresso); text-decoration: none;
+  letter-spacing: 0.03em;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700; font-size: 0.85rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--espresso); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--terracotta); }
+.nav-links a.active {
+  color: var(--terracotta);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 3px;
+}
+.mural-band {
+  height: 8px;
+  background: linear-gradient(to right,
+    var(--terracotta) 0% 25%,
+    var(--cobalt) 25% 50%,
+    var(--marigold) 50% 75%,
+    var(--sage) 75% 100%);
+}
+
+/* ══════════════════════════════════════════
+   HERO / PAGE HEADER
+   ══════════════════════════════════════════ */
+.page-hero {
+  min-height: 50vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 96px 24px 80px;
+  background: var(--adobe);
+  position: relative;
+}
+.page-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900; font-size: 5.5rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--espresso);
+  line-height: 1.1;
+}
+.page-hero .subtitle {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic; font-size: 1.3rem;
+  color: var(--dark-clay); margin-top: 16px;
+}
+/* Decorative sun above title */
+.hero-sun {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--marigold); position: relative;
+  margin-bottom: 32px;
+}
+.hero-sun::before {
+  content: ''; position: absolute; inset: 8px;
+  border-radius: 50%; border: 3px solid var(--espresso);
+}
+.hero-sun::after {
+  content: ''; position: absolute; inset: 16px;
+  border-radius: 50%; background: var(--terracotta);
+}
+
+/* ── Papel Picado (reusable) ── */
+.papel-picado-bottom { position: relative; padding-bottom: 32px; }
+.papel-picado-bottom::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 24px;
+  background:
+    linear-gradient(315deg, var(--cream) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(45deg, var(--cream) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+}
+.pp-terracotta::after { background-color: var(--terracotta); }
+.pp-cobalt::after    { background-color: var(--cobalt); }
+.pp-marigold::after  { background-color: var(--marigold); }
+
+.papel-picado-top { position: relative; padding-top: 32px; }
+.papel-picado-top::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 24px;
+  background:
+    linear-gradient(135deg, var(--cream) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(225deg, var(--cream) 33.33%, transparent 33.33%) 0 0;
+  background-size: 24px 24px;
+}
+.pp-top-terracotta::before { background-color: var(--terracotta); }
+.pp-top-cobalt::before    { background-color: var(--cobalt); }
+.pp-top-marigold::before  { background-color: var(--marigold); }
+
+/* ══════════════════════════════════════════
+   PULL QUOTE
+   ══════════════════════════════════════════ */
+.pull-quote {
+  padding: 64px 24px;
+  text-align: center;
+}
+.pull-quote blockquote {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900; font-size: 3.5rem;
+  color: var(--espresso); line-height: 1.2;
+  max-width: 1000px; margin: 0 auto;
+  border: 3px solid var(--espresso);
+  border-image: repeating-linear-gradient(90deg,
+    var(--terracotta) 0 8px, var(--marigold) 8px 16px,
+    var(--cobalt) 16px 24px, var(--cream) 24px 32px) 3;
+  padding: 48px;
+}
+.pull-quote cite {
+  display: block; margin-top: 24px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600; font-size: 0.85rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--warm-gray); font-style: normal;
+}
+
+/* ══════════════════════════════════════════
+   MURAL NARRATIVE SECTIONS
+   ══════════════════════════════════════════ */
+.narrative-section {
+  padding: 96px 24px;
+}
+.narrative-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.narrative-grid.reverse .narrative-text { order: 2; }
+.narrative-grid.reverse .narrative-art { order: 1; }
+
+.narrative-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 2.5rem;
+  color: var(--espresso); margin-bottom: 24px;
+  letter-spacing: 0.03em;
+}
+.narrative-text h2::after {
+  content: ''; display: block;
+  width: 60px; height: 4px;
+  background: var(--terracotta);
+  margin-top: 16px;
+}
+.narrative-text p {
+  margin-bottom: 16px;
+  color: var(--dark-clay);
+}
+.narrative-text .meta {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 400; font-size: 0.85rem;
+  color: var(--warm-gray); text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── CSS Illustration Panels ── */
+.narrative-art {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 400px;
+  position: relative;
+}
+
+/* Panel 1: Grandmother in kitchen — abstract */
+.art-abuela {
+  width: 320px; height: 380px; position: relative;
+}
+/* Table / counter */
+.art-abuela .counter {
+  position: absolute; bottom: 0; left: 10%; right: 10%;
+  height: 80px; background: var(--cobalt);
+  border-radius: 4px 4px 0 0;
+}
+/* Mixing bowl */
+.art-abuela .bowl {
+  position: absolute; bottom: 60px; left: 50%;
+  transform: translateX(-50%);
+  width: 80px; height: 50px;
+  background: var(--marigold); border-radius: 0 0 50% 50%;
+}
+/* Figure body */
+.art-abuela .body {
+  position: absolute; bottom: 100px; left: 50%;
+  transform: translateX(-50%);
+  width: 100px; height: 140px;
+  background: var(--terracotta); border-radius: 8px 8px 0 0;
+}
+/* Apron */
+.art-abuela .apron {
+  position: absolute; bottom: 100px; left: 50%;
+  transform: translateX(-50%);
+  width: 70px; height: 90px;
+  background: var(--warm-white); border-radius: 4px;
+}
+/* Head */
+.art-abuela .head {
+  position: absolute; bottom: 240px; left: 50%;
+  transform: translateX(-50%);
+  width: 60px; height: 60px;
+  background: var(--masa-gold); border-radius: 50%;
+}
+/* Hair */
+.art-abuela .hair {
+  position: absolute; bottom: 270px; left: 50%;
+  transform: translateX(-50%);
+  width: 68px; height: 40px;
+  background: var(--espresso); border-radius: 50% 50% 0 0;
+}
+/* Steam wisps */
+.art-abuela .steam1, .art-abuela .steam2, .art-abuela .steam3 {
+  position: absolute; border-radius: 50%;
+  background: var(--clay-border); opacity: 0.5;
+}
+.art-abuela .steam1 { width: 20px; height: 20px; bottom: 130px; left: 30%; }
+.art-abuela .steam2 { width: 14px; height: 14px; bottom: 150px; left: 35%; }
+.art-abuela .steam3 { width: 10px; height: 10px; bottom: 165px; left: 28%; }
+/* Decorative marigolds */
+.art-abuela .flor1, .art-abuela .flor2 {
+  position: absolute; width: 24px; height: 24px;
+  background: var(--marigold); border-radius: 50%;
+}
+.art-abuela .flor1 { top: 20px; right: 20px; }
+.art-abuela .flor2 { top: 50px; right: 50px; }
+
+/* Panel 2: Journey — mountains and road */
+.art-journey {
+  width: 320px; height: 380px; position: relative;
+  overflow: hidden;
+}
+/* Sky */
+.art-journey .sky {
+  position: absolute; top: 0; left: 0; right: 0; height: 55%;
+  background: linear-gradient(180deg, var(--cobalt) 0%, #5A8CB8 100%);
+}
+/* Sun */
+.art-journey .sun {
+  position: absolute; top: 40px; right: 50px;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--marigold);
+}
+.art-journey .sun::before {
+  content: ''; position: absolute; inset: 6px;
+  border-radius: 50%; border: 2px solid var(--espresso);
+}
+/* Mountains */
+.art-journey .mtn1 {
+  position: absolute; bottom: 40%; left: -20px;
+  width: 0; height: 0;
+  border-left: 120px solid transparent;
+  border-right: 120px solid transparent;
+  border-bottom: 160px solid var(--sage);
+}
+.art-journey .mtn2 {
+  position: absolute; bottom: 40%; right: -40px;
+  width: 0; height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-bottom: 180px solid #5A7A4A;
+}
+/* Ground */
+.art-journey .ground {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 45%;
+  background: var(--adobe);
+}
+/* Road */
+.art-journey .road {
+  position: absolute; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 40px; height: 170px;
+  background: var(--warm-gray);
+}
+.art-journey .road::before {
+  content: ''; position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 4px; height: 100%;
+  background: repeating-linear-gradient(180deg,
+    var(--marigold) 0 10px, transparent 10px 20px);
+}
+/* Cactus */
+.art-journey .cactus {
+  position: absolute; bottom: 45%; left: 25%;
+  width: 16px; height: 60px; background: var(--sage);
+  border-radius: 8px 8px 0 0;
+}
+.art-journey .cactus::before {
+  content: ''; position: absolute; top: 15px; left: -14px;
+  width: 14px; height: 30px; background: var(--sage);
+  border-radius: 8px 0 0 8px;
+}
+.art-journey .cactus::after {
+  content: ''; position: absolute; top: 8px; right: -12px;
+  width: 12px; height: 24px; background: var(--sage);
+  border-radius: 0 8px 8px 0;
+}
+
+/* Panel 3: Community oven — abstract */
+.art-oven-panel {
+  width: 320px; height: 380px; position: relative;
+}
+/* Oven dome */
+.art-oven-panel .dome {
+  position: absolute; bottom: 60px; left: 50%;
+  transform: translateX(-50%);
+  width: 200px; height: 120px;
+  background: var(--terracotta);
+  border-radius: 100px 100px 0 0;
+}
+/* Oven opening */
+.art-oven-panel .opening {
+  position: absolute; bottom: 60px; left: 50%;
+  transform: translateX(-50%);
+  width: 80px; height: 70px;
+  background: var(--espresso);
+  border-radius: 40px 40px 0 0;
+}
+/* Fire glow */
+.art-oven-panel .fire {
+  position: absolute; bottom: 60px; left: 50%;
+  transform: translateX(-50%);
+  width: 50px; height: 40px;
+  background: var(--marigold);
+  border-radius: 50% 50% 0 0;
+}
+/* Base */
+.art-oven-panel .base {
+  position: absolute; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 260px; height: 60px;
+  background: var(--cobalt);
+  border-radius: 4px;
+}
+/* Smoke */
+.art-oven-panel .smoke1, .art-oven-panel .smoke2, .art-oven-panel .smoke3 {
+  position: absolute; border-radius: 50%;
+  background: var(--clay-border); opacity: 0.4;
+}
+.art-oven-panel .smoke1 { width: 30px; height: 30px; top: 60px; left: 48%; }
+.art-oven-panel .smoke2 { width: 22px; height: 22px; top: 35px; left: 52%; }
+.art-oven-panel .smoke3 { width: 16px; height: 16px; top: 15px; left: 46%; }
+/* People silhouettes */
+.art-oven-panel .person1, .art-oven-panel .person2, .art-oven-panel .person3 {
+  position: absolute; bottom: 60px;
+}
+.art-oven-panel .person1 {
+  left: 10px; width: 30px; height: 80px;
+  background: var(--cobalt-deep); border-radius: 8px 8px 0 0;
+}
+.art-oven-panel .person1::before {
+  content: ''; position: absolute; top: -20px; left: 50%;
+  transform: translateX(-50%); width: 22px; height: 22px;
+  background: var(--masa-gold); border-radius: 50%;
+}
+.art-oven-panel .person2 {
+  right: 10px; width: 30px; height: 90px;
+  background: var(--terracotta-deep); border-radius: 8px 8px 0 0;
+}
+.art-oven-panel .person2::before {
+  content: ''; position: absolute; top: -20px; left: 50%;
+  transform: translateX(-50%); width: 22px; height: 22px;
+  background: var(--masa-gold); border-radius: 50%;
+}
+.art-oven-panel .person3 {
+  right: 55px; width: 26px; height: 70px;
+  background: var(--sage); border-radius: 8px 8px 0 0;
+}
+.art-oven-panel .person3::before {
+  content: ''; position: absolute; top: -18px; left: 50%;
+  transform: translateX(-50%); width: 20px; height: 20px;
+  background: var(--masa-gold); border-radius: 50%;
+}
+
+/* ══════════════════════════════════════════
+   TIMELINE
+   ══════════════════════════════════════════ */
+.timeline-section {
+  padding: 96px 24px;
+  background: var(--warm-white);
+}
+.timeline-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 2.8rem;
+  text-align: center; color: var(--espresso);
+  margin-bottom: 64px; letter-spacing: 0.03em;
+}
+.timeline {
+  position: relative;
+  max-width: 800px; margin: 0 auto;
+  padding: 0 24px;
+}
+/* Vertical line */
+.timeline::before {
+  content: ''; position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  background: repeating-linear-gradient(180deg,
+    var(--terracotta) 0 8px, var(--marigold) 8px 16px,
+    var(--cobalt) 16px 24px, var(--cream) 24px 32px);
+}
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  align-items: center;
+  margin-bottom: 64px;
+}
+.timeline-item:last-child { margin-bottom: 0; }
+
+/* Sun medallion node */
+.timeline-node {
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2;
+}
+.timeline-node .sun-medallion {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--marigold); position: relative;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 6px var(--warm-white);
+}
+.timeline-node .sun-medallion::before {
+  content: ''; position: absolute; inset: 6px;
+  border-radius: 50%; border: 2px solid var(--espresso);
+}
+.timeline-node .sun-medallion::after {
+  content: ''; position: absolute; inset: 12px;
+  border-radius: 50%; background: var(--terracotta);
+}
+.timeline-year {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700; font-size: 0.75rem;
+  color: var(--cream); position: relative; z-index: 3;
+  letter-spacing: 0.02em;
+}
+
+.timeline-content {
+  padding: 32px;
+  background: var(--cream);
+  border: 2px solid var(--clay-border);
+  border-radius: 4px;
+  transform: rotate(-0.5deg);
+}
+.timeline-item:nth-child(even) .timeline-content { transform: rotate(0.5deg); }
+
+.timeline-content h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 700; font-size: 1.3rem;
+  color: var(--espresso); margin-bottom: 8px;
+}
+.timeline-content p {
+  font-size: 1rem; color: var(--dark-clay);
+}
+
+.timeline-item:nth-child(odd) .timeline-content { grid-column: 1; grid-row: 1; text-align: right; }
+.timeline-item:nth-child(odd) .timeline-node    { grid-column: 2; grid-row: 1; }
+.timeline-item:nth-child(odd) .timeline-spacer   { grid-column: 3; grid-row: 1; }
+
+.timeline-item:nth-child(even) .timeline-spacer  { grid-column: 1; grid-row: 1; }
+.timeline-item:nth-child(even) .timeline-node    { grid-column: 2; grid-row: 1; }
+.timeline-item:nth-child(even) .timeline-content { grid-column: 3; grid-row: 1; }
+
+/* ══════════════════════════════════════════
+   SOURCING PHILOSOPHY
+   ══════════════════════════════════════════ */
+.sourcing-section {
+  padding: 96px 24px;
+}
+.sourcing-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 2.8rem;
+  text-align: center; color: var(--espresso);
+  margin-bottom: 16px; letter-spacing: 0.03em;
+}
+.sourcing-subtitle {
+  text-align: center;
+  font-style: italic; color: var(--warm-gray);
+  margin-bottom: 64px; font-size: 1.1rem;
+}
+.sourcing-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+.source-card {
+  background: var(--warm-white);
+  border: 2px solid var(--clay-border);
+  padding: 40px 32px;
+  text-align: center;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.source-card:hover {
+  border-color: var(--espresso);
+  transform: translateY(-4px);
+}
+.source-card:nth-child(1) { border-top: 6px solid var(--terracotta); transform: rotate(-0.5deg); }
+.source-card:nth-child(2) { border-top: 6px solid var(--cobalt); }
+.source-card:nth-child(3) { border-top: 6px solid var(--marigold); transform: rotate(0.5deg); }
+
+/* Mini medallion for cards */
+.source-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  margin: 0 auto 24px; position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.source-icon::before {
+  content: ''; position: absolute; inset: 4px;
+  border-radius: 50%; border: 2px solid var(--espresso);
+}
+.source-card:nth-child(1) .source-icon { background: var(--terracotta); }
+.source-card:nth-child(2) .source-icon { background: var(--cobalt); }
+.source-card:nth-child(3) .source-icon { background: var(--marigold); }
+
+.source-card h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 700; font-size: 1.3rem;
+  color: var(--espresso); margin-bottom: 16px;
+}
+.source-card p {
+  font-size: 1rem; color: var(--dark-clay); line-height: 1.7;
+}
+.source-partner {
+  margin-top: 16px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600; font-size: 0.8rem;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--warm-gray);
+}
+
+/* ══════════════════════════════════════════
+   THE OVEN — SUN MEDALLION CENTERPIECE
+   ══════════════════════════════════════════ */
+.oven-section {
+  padding: 96px 24px;
+  background: var(--adobe);
+  text-align: center;
+}
+.oven-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 2.8rem;
+  color: var(--espresso); margin-bottom: 48px;
+  letter-spacing: 0.03em;
+}
+
+/* Large sun medallion */
+.oven-medallion {
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: var(--marigold);
+  margin: 0 auto 48px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow:
+    0 0 0 12px var(--adobe),
+    0 0 0 16px var(--terracotta),
+    0 0 0 28px var(--adobe),
+    0 0 0 32px var(--cobalt),
+    0 0 0 44px var(--adobe),
+    0 0 0 48px var(--marigold);
+}
+.oven-medallion::before {
+  content: ''; position: absolute; inset: 16px;
+  border-radius: 50%; border: 4px solid var(--espresso);
+}
+.oven-medallion::after {
+  content: ''; position: absolute; inset: 32px;
+  border-radius: 50%; background: var(--terracotta);
+}
+/* Inner glow */
+.oven-medallion-inner {
+  position: relative; z-index: 2;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--marigold-bright);
+  border: 2px solid var(--espresso);
+}
+
+/* Lines extending left and right */
+.oven-line-container {
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 48px; gap: 24px;
+  max-width: 600px; margin: 0 auto 48px;
+}
+.oven-line {
+  flex: 1; height: 3px;
+  background: repeating-linear-gradient(90deg,
+    var(--terracotta) 0 8px, var(--marigold) 8px 16px,
+    var(--cobalt) 16px 24px, transparent 24px 32px);
+}
+
+.oven-text {
+  max-width: 700px; margin: 0 auto;
+}
+.oven-text p {
+  font-size: 1.15rem; color: var(--dark-clay);
+  margin-bottom: 16px; line-height: 1.8;
+}
+.oven-text .poetic {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400; font-style: italic;
+  font-size: 1.4rem; color: var(--espresso);
+  margin: 32px 0;
+  line-height: 1.6;
+}
+
+/* ══════════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════════ */
+footer {
+  background: var(--espresso);
+  color: var(--adobe);
+  padding: 0;
+}
+footer .mural-band { margin-bottom: 0; }
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 64px 24px 48px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 1.4rem;
+  color: var(--marigold); margin-bottom: 16px;
+}
+footer p { font-size: 0.95rem; line-height: 1.7; color: var(--adobe); }
+footer h4 {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700; font-size: 0.85rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--marigold); margin-bottom: 16px;
+}
+footer ul { list-style: none; }
+footer ul li { margin-bottom: 8px; }
+footer ul a {
+  color: var(--adobe); text-decoration: none;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.95rem; transition: color 0.2s;
+}
+footer ul a:hover { color: var(--marigold); }
+.footer-bottom {
+  max-width: 1200px; margin: 0 auto;
+  padding: 24px;
+  border-top: 1px solid var(--dark-clay);
+  text-align: center;
+}
+.footer-bottom p {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.8rem; color: var(--warm-gray);
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .page-hero h1 { font-size: 3.2rem; }
+  .pull-quote blockquote { font-size: 2.2rem; padding: 32px; }
+  .narrative-grid { grid-template-columns: 1fr; gap: 40px; }
+  .narrative-grid.reverse .narrative-text { order: 1; }
+  .narrative-grid.reverse .narrative-art  { order: 2; }
+  .timeline-item {
+    grid-template-columns: 40px 1fr;
+    gap: 0;
+  }
+  .timeline::before { left: 20px; }
+  .timeline-item:nth-child(odd) .timeline-content,
+  .timeline-item:nth-child(even) .timeline-content {
+    grid-column: 2; grid-row: 1; text-align: left;
+  }
+  .timeline-item:nth-child(odd) .timeline-node,
+  .timeline-item:nth-child(even) .timeline-node {
+    grid-column: 1; grid-row: 1; align-self: start;
+  }
+  .timeline-spacer { display: none; }
+  .timeline-node .sun-medallion { width: 40px; height: 40px; }
+  .timeline-year { font-size: 0.6rem; }
+  .sourcing-grid { grid-template-columns: 1fr; max-width: 500px; }
+  .source-card:nth-child(1), .source-card:nth-child(3) { transform: none; }
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.75rem; letter-spacing: 0.1em; }
+  .oven-medallion {
+    width: 140px; height: 140px;
+    box-shadow:
+      0 0 0 8px var(--adobe),
+      0 0 0 11px var(--terracotta),
+      0 0 0 20px var(--adobe),
+      0 0 0 23px var(--cobalt);
+  }
+}
+@media (max-width: 480px) {
+  .page-hero h1 { font-size: 2.5rem; }
+  .pull-quote blockquote { font-size: 1.8rem; padding: 24px; }
+  .nav-inner { flex-direction: column; height: auto; padding: 16px 24px; gap: 12px; }
+  .narrative-art { min-height: 300px; }
+  .art-abuela, .art-journey, .art-oven-panel { width: 260px; height: 320px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════ NAV ════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">LA MASA SAGRADA</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Breads</a></li>
+      <li><a href="custom.html">Custom</a></li>
+      <li><a href="story.html" class="active">Our Story</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="wholesale.html">Wholesale</a></li>
+      <li><a href="visit.html">Visit</a></li>
+    </ul>
+  </div>
+  <div class="mural-band"></div>
+</nav>
+
+<!-- ════ PAGE HEADER ════ -->
+<section class="page-hero papel-picado-bottom pp-terracotta">
+  <div class="hero-sun"></div>
+  <h1>Our Story</h1>
+  <p class="subtitle">Three generations of hands in the masa</p>
+</section>
+
+<!-- ════ PULL QUOTE 1 ════ -->
+<section class="pull-quote">
+  <blockquote>
+    "Every loaf carries the memory of the hands that shaped it."
+    <cite>— Abuela Consuelo, 1962</cite>
+  </blockquote>
+</section>
+
+<!-- ════ NARRATIVE 1: ABUELA ════ -->
+<section class="narrative-section">
+  <div class="narrative-grid">
+    <div class="narrative-text">
+      <p class="meta">Oaxaca, 1958</p>
+      <h2>Abuela's Kitchen</h2>
+      <p>It began the way all sacred things begin — quietly, in a small kitchen with clay walls and a wood-fired comal. Consuelo Reyes woke before the sun every morning to grind corn by hand, mixing water and lime with the patience of someone who understood that bread is never rushed.</p>
+      <p>Her pan de yema was legendary in the village of San Bartolo Coyotepec. Neighbors would follow the scent of anise and orange blossom down the cobblestone callejón to her doorstep. She never measured anything. "The masa tells you what it needs," she would say, pressing her thumb into the dough the way her own mother had taught her.</p>
+      <p>Those recipes — scrawled in pencil on the backs of prayer cards and tucked between the pages of a water-stained Bible — would travel north with her daughter decades later, across a border and into a new life. But the hands remembered.</p>
+    </div>
+    <div class="narrative-art">
+      <div class="art-abuela">
+        <div class="hair"></div>
+        <div class="head"></div>
+        <div class="body"></div>
+        <div class="apron"></div>
+        <div class="counter"></div>
+        <div class="bowl"></div>
+        <div class="steam1"></div>
+        <div class="steam2"></div>
+        <div class="steam3"></div>
+        <div class="flor1"></div>
+        <div class="flor2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Papel Picado Divider ── -->
+<div class="papel-picado-bottom pp-cobalt" style="padding-bottom:0;height:24px;position:relative;"></div>
+<div style="height:32px;"></div>
+
+<!-- ════ NARRATIVE 2: THE JOURNEY ════ -->
+<section class="narrative-section">
+  <div class="narrative-grid reverse">
+    <div class="narrative-text">
+      <p class="meta">The Journey North, 1987</p>
+      <h2>Seeds Carried in Pockets</h2>
+      <p>Rosa Reyes — Consuelo's youngest daughter — arrived in the Pacific Northwest with two suitcases, a six-year-old son named Miguel, and a bundle of prayer cards wrapped in a cotton rebozo. She carried dried chiles, vanilla beans, and piloncillo packed between folded clothes. She carried the memory of her mother's hands.</p>
+      <p>Those first years were spent in the kitchens of others — washing dishes, prepping line stations, learning the rhythms of American restaurant life. But late at night, in a studio apartment that smelled of cilantro and longing, Rosa would make conchas for Miguel. The same recipe. The same gentle folding.</p>
+      <p>"We bake to remember," she told him. "Every concha is a letter home."</p>
+    </div>
+    <div class="narrative-art">
+      <div class="art-journey">
+        <div class="sky"></div>
+        <div class="sun"></div>
+        <div class="mtn2"></div>
+        <div class="mtn1"></div>
+        <div class="ground"></div>
+        <div class="road"></div>
+        <div class="cactus"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Papel Picado Divider ── -->
+<div class="papel-picado-bottom pp-marigold" style="padding-bottom:0;height:24px;position:relative;"></div>
+<div style="height:32px;"></div>
+
+<!-- ════ NARRATIVE 3: THE COMMUNITY OVEN ════ -->
+<section class="narrative-section">
+  <div class="narrative-grid">
+    <div class="narrative-text">
+      <p class="meta">A New Home, 1998</p>
+      <h2>The Community Oven</h2>
+      <p>Miguel grew up between two worlds — the scent of his mother's kitchen and the sourdough starters of the Pacific Northwest. He apprenticed at artisan bakeries, studied fermentation, and traveled to learn from bakers in France and Japan. But he always came back to masa.</p>
+      <p>In 1998, with callused hands and his grandmother's prayer cards framed above the register, Miguel opened La Masa Sagrada in a converted garage on Hawthorne Street. The name came to him in a dream: <em>the sacred dough</em>.</p>
+      <p>The garage had one oven, room for twelve customers, and a hand-painted sign that Rosa made on a Sunday afternoon. By the second week, the line stretched to the corner. By the second month, the neighbors were bringing their own pans for Rosa to fill with leftover bolillos.</p>
+      <p>The oven wasn't just an oven. It was a gathering place. A hearth for a community that had been waiting for exactly this.</p>
+    </div>
+    <div class="narrative-art">
+      <div class="art-oven-panel">
+        <div class="smoke3"></div>
+        <div class="smoke2"></div>
+        <div class="smoke1"></div>
+        <div class="dome"></div>
+        <div class="opening"></div>
+        <div class="fire"></div>
+        <div class="base"></div>
+        <div class="person1"></div>
+        <div class="person2"></div>
+        <div class="person3"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PULL QUOTE 2 ════ -->
+<section class="pull-quote" style="background: var(--warm-white);">
+  <blockquote>
+    "We don't just feed the neighborhood — we are the neighborhood."
+    <cite>— Miguel Reyes, Founder</cite>
+  </blockquote>
+</section>
+
+<!-- ── Papel Picado Divider ── -->
+<div class="papel-picado-bottom pp-terracotta" style="padding-bottom:0;height:24px;position:relative;"></div>
+<div style="height:32px;"></div>
+
+<!-- ════ TIMELINE ════ -->
+<section class="timeline-section">
+  <h2>A Living History</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <h3>The Garage on Hawthorne</h3>
+        <p>Miguel opens La Masa Sagrada in a 400-square-foot converted garage with one oven, his grandmother's recipes, and a hand-painted sign. The line forms on day one.</p>
+      </div>
+      <div class="timeline-node">
+        <div class="sun-medallion">
+          <span class="timeline-year">1998</span>
+        </div>
+      </div>
+      <div class="timeline-spacer"></div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-spacer"></div>
+      <div class="timeline-node">
+        <div class="sun-medallion">
+          <span class="timeline-year">2004</span>
+        </div>
+      </div>
+      <div class="timeline-content">
+        <h3>The First Real Storefront</h3>
+        <p>After six years outgrowing the garage, Miguel signs a lease on Division Street. Three ovens, a proper display case, and a mosaic mural by a local artist grace the new home.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <h3>James Beard Nomination</h3>
+        <p>La Masa Sagrada is recognized as an Outstanding Bakery semifinalist. Rosa cries. Miguel frames the letter next to Abuela Consuelo's prayer cards.</p>
+      </div>
+      <div class="timeline-node">
+        <div class="sun-medallion">
+          <span class="timeline-year">2012</span>
+        </div>
+      </div>
+      <div class="timeline-spacer"></div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-spacer"></div>
+      <div class="timeline-node">
+        <div class="sun-medallion">
+          <span class="timeline-year">2018</span>
+        </div>
+      </div>
+      <div class="timeline-content">
+        <h3>The Teaching Kitchen</h3>
+        <p>Miguel opens a second location with a dedicated teaching kitchen and community space. Classes sell out within hours. Abuela Consuelo's techniques are now taught to hundreds each year.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <h3>Three Generations Strong</h3>
+        <p>Miguel's daughter Sofía joins the bakery full-time, bringing new recipes that bridge Oaxacan tradition with modern technique. The prayer cards now share wall space with Sofía's culinary school diploma.</p>
+      </div>
+      <div class="timeline-node">
+        <div class="sun-medallion">
+          <span class="timeline-year">2024</span>
+        </div>
+      </div>
+      <div class="timeline-spacer"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Papel Picado Divider ── -->
+<div class="papel-picado-bottom pp-cobalt" style="padding-bottom:0;height:24px;position:relative;"></div>
+<div style="height:32px;"></div>
+
+<!-- ════ SOURCING PHILOSOPHY ════ -->
+<section class="sourcing-section">
+  <h2>Where It Comes From</h2>
+  <p class="sourcing-subtitle">We know every hand that touches our ingredients before ours do.</p>
+
+  <div class="sourcing-grid">
+    <div class="source-card">
+      <div class="source-icon"></div>
+      <h3>Heirloom Corn</h3>
+      <p>Our masa begins with heritage maize varieties grown by small farmers in Oaxaca's Central Valley. We nixtamalize in-house daily, grinding on volcanic stone metates — the same method Abuela Consuelo used.</p>
+      <p class="source-partner">Partner: Colectivo Maíz Criollo, Oaxaca</p>
+    </div>
+    <div class="source-card">
+      <div class="source-icon"></div>
+      <h3>Pacific Northwest Flour</h3>
+      <p>Our wheat flour is stone-milled from grain grown within 200 miles of the bakery. The terroir of the Willamette Valley gives our sourdoughs their distinctive character — earthy, sweet, alive.</p>
+      <p class="source-partner">Partner: Camas Country Mill, Junction City</p>
+    </div>
+    <div class="source-card">
+      <div class="source-icon"></div>
+      <h3>Spices &amp; Botanicals</h3>
+      <p>Canela from Veracruz, vanilla from Papantla, piloncillo from Michoacán. Our chocolate comes from single-origin cacao processed by women's cooperatives in Tabasco.</p>
+      <p class="source-partner">Partner: Cacao Prieto &amp; Rancho Canela</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PULL QUOTE 3 ════ -->
+<section class="pull-quote">
+  <blockquote>
+    "The oven is the oldest gathering place. Older than the church, older than the plaza."
+    <cite>— Rosa Reyes</cite>
+  </blockquote>
+</section>
+
+<!-- ── Papel Picado Divider ── -->
+<div class="papel-picado-bottom pp-marigold" style="padding-bottom:0;height:24px;position:relative;"></div>
+
+<!-- ════ THE OVEN ════ -->
+<section class="oven-section papel-picado-top pp-top-terracotta">
+  <h2>The Oven</h2>
+
+  <div style="margin-bottom: 80px;">
+    <div class="oven-medallion">
+      <div class="oven-medallion-inner"></div>
+    </div>
+  </div>
+
+  <div class="oven-line-container">
+    <div class="oven-line"></div>
+    <div style="width:16px;"></div>
+    <div class="oven-line"></div>
+  </div>
+
+  <div class="oven-text">
+    <p class="poetic">She breathes in flour and breathes out gold. She has a mouth of fire and a heart of stone and clay. She has fed this neighborhood for twenty-six years without once asking for thanks.</p>
+    <p>Our original brick oven was built by hand in 2004 by Maestro Arturo Méndez, a third-generation horno builder from Puebla. Every brick was laid with the same care you'd give to setting a table for family. The interior curves were shaped by hand — no two ovens Arturo built were identical.</p>
+    <p>The oven holds 120 loaves at a time. She reaches 700°F at her peak. She cools slowly through the day, and each temperature stage bakes something different: bolillos at dawn, conchas mid-morning, pan de muerto in the low afternoon heat.</p>
+    <p>We call her <em>La Abuela</em>. Because she is warm, and patient, and she feeds everyone who comes to her.</p>
+    <p class="poetic">The oven does not distinguish between stranger and neighbor. She only knows hunger, and she answers it.</p>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="mural-band"></div>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">LA MASA SAGRADA</div>
+      <p>Three generations of hands in the masa. Baking bread that remembers where it came from.</p>
+      <p style="margin-top:16px; font-family: 'Source Sans 3', sans-serif; font-size: 0.85rem; color: var(--warm-gray);">
+        Tue–Sat 7am–6pm<br>Sun 8am–3pm<br>Mon Closed
+      </p>
+    </div>
+    <div>
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Breads &amp; Pastries</a></li>
+        <li><a href="custom.html">Custom Orders</a></li>
+        <li><a href="story.html">Our Story</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="wholesale.html">Wholesale</a></li>
+        <li><a href="visit.html">Visit</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Find Us</h4>
+      <p>3847 SE Division Street<br>Portland, OR 97202</p>
+      <p style="margin-top:12px;">(503) 555-MASA</p>
+      <p style="margin-top:4px;">hola@lamasasagrada.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 La Masa Sagrada. Every loaf tells a story.</p>
+  </div>
+</footer>
+
+</body>
+</html>

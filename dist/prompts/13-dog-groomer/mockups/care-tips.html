@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Care Tips — BLOK & BORSTEL</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FFFFFF;
+  --off-white: #F5F5F0;
+  --mondrian-red: #D40920;
+  --mondrian-yellow: #FCBA04;
+  --mondrian-blue: #1356A2;
+  --black: #1A1A1A;
+  --text-primary: #1A1A1A;
+  --text-on-red: #FFFFFF;
+  --text-on-blue: #FFFFFF;
+  --text-on-yellow: #1A1A1A;
+  --gray: #888880;
+  --light-gray: #D4D0C8;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--text-primary); }
+.wrapper { max-width: 1400px; margin: 0 auto; }
+
+/* NAV */
+nav {
+  background: var(--black);
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto auto auto auto 60px;
+  gap: 4px;
+}
+nav .logo {
+  background: var(--black); padding: 16px 24px;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem;
+  color: var(--white); letter-spacing: 0.15em; text-transform: uppercase;
+  display: flex; align-items: center; text-decoration: none; white-space: nowrap;
+}
+nav a.nav-link {
+  background: var(--black); padding: 16px 20px;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.85rem;
+  color: var(--white); letter-spacing: 0.15em; text-transform: uppercase;
+  text-decoration: none; display: flex; align-items: center; white-space: nowrap;
+}
+nav a.nav-link:hover { background: var(--mondrian-red); }
+nav a.nav-link.active { background: var(--mondrian-red); }
+nav .nav-accent { background: var(--mondrian-yellow); }
+
+/* HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr 1fr;
+  grid-template-rows: 100px 60px;
+  gap: 4px; background: var(--black); border: 4px solid var(--black);
+}
+.hero > * { background: var(--white); padding: 24px; }
+.hero-title {
+  grid-row: 1/3; display: flex; flex-direction: column; justify-content: center;
+}
+.hero-title h1 {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 3.5rem;
+  text-transform: uppercase; letter-spacing: 0.08em; line-height: 1;
+}
+.hero-title p { margin-top: 12px; color: var(--gray); line-height: 1.6; }
+
+/* DIVIDERS */
+.divider { display: grid; gap: 4px; background: var(--black); height: 24px; border: 4px solid var(--black); }
+.divider-1 { grid-template-columns: 3fr 1fr 2fr; }
+.divider-1 > :nth-child(1) { background: var(--white); }
+.divider-1 > :nth-child(2) { background: var(--mondrian-yellow); }
+.divider-1 > :nth-child(3) { background: var(--white); }
+.divider-2 { grid-template-columns: 1fr 4fr 1fr; }
+.divider-2 > :nth-child(1) { background: var(--mondrian-red); }
+.divider-2 > :nth-child(2) { background: var(--white); }
+.divider-2 > :nth-child(3) { background: var(--mondrian-blue); }
+.divider-3 { grid-template-columns: 2fr 1fr 3fr; }
+.divider-3 > :nth-child(1) { background: var(--white); }
+.divider-3 > :nth-child(2) { background: var(--mondrian-blue); }
+.divider-3 > :nth-child(3) { background: var(--white); }
+
+/* TIP NUMERAL */
+.tip-num {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 4rem; line-height: 1; color: var(--black);
+}
+
+/* SECTION: COAT TYPE TIPS */
+.section-coat {
+  display: grid;
+  grid-template-columns: 1fr 3fr 2fr;
+  grid-template-rows: 60px auto auto auto;
+  gap: 4px; background: var(--black); border: 4px solid var(--black);
+  position: relative;
+}
+.section-coat::before {
+  content: ''; position: absolute; width: 12px; height: 12px;
+  background: var(--mondrian-red); top: -2px; left: -2px; z-index: 10;
+}
+.section-coat > * { background: var(--white); padding: 24px; }
+
+/* SECTION: BREED SIZE */
+.section-size {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr 1fr;
+  grid-template-rows: 60px auto auto;
+  gap: 4px; background: var(--black); border: 4px solid var(--black);
+  position: relative;
+}
+.section-size::after {
+  content: ''; position: absolute; width: 12px; height: 12px;
+  background: var(--mondrian-yellow); bottom: -2px; right: -2px; z-index: 10;
+}
+.section-size > * { background: var(--white); padding: 24px; }
+
+/* SECTION: SEASONAL */
+.section-season {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr;
+  grid-template-rows: 60px auto auto auto;
+  gap: 4px; background: var(--black); border: 4px solid var(--black);
+  position: relative;
+}
+.section-season::before {
+  content: ''; position: absolute; width: 12px; height: 12px;
+  background: var(--mondrian-blue); top: -2px; right: -2px; z-index: 10;
+}
+.section-season > * { background: var(--white); padding: 24px; }
+
+.section-label {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.2rem;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  display: flex; align-items: center;
+}
+
+.tip-title {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+.tip-body { font-size: 0.95rem; line-height: 1.6; color: var(--text-primary); }
+
+.pull-quote {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.1rem;
+  line-height: 1.5; padding: 32px;
+}
+
+/* FOOTER */
+footer {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 3fr;
+  grid-template-rows: auto;
+  gap: 4px; background: var(--black); border: 4px solid var(--black);
+}
+footer > * { padding: 24px; }
+.footer-brand { background: var(--black); color: var(--white); font-family: 'Space Grotesk', sans-serif; }
+.footer-brand h3 { font-weight: 700; font-size: 1rem; letter-spacing: 0.15em; text-transform: uppercase; }
+.footer-brand p { font-family: 'Inter', sans-serif; font-size: 0.85rem; margin-top: 8px; opacity: 0.7; }
+.footer-yellow { background: var(--mondrian-yellow); }
+.footer-blue { background: var(--mondrian-blue); color: var(--text-on-blue); font-family: 'Inter', sans-serif; font-size: 0.85rem; line-height: 1.8; }
+.footer-nav { background: var(--black); color: var(--white); font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; }
+.footer-nav a { color: var(--white); text-decoration: none; display: block; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-weight: 500; }
+.footer-nav a:hover { color: var(--mondrian-yellow); }
+.footer-copy {
+  grid-column: 1/-1; background: var(--black); color: var(--white);
+  font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem;
+  letter-spacing: 0.1em; padding: 8px 24px; text-align: right;
+}
+
+@media (max-width: 768px) {
+  nav { grid-template-columns: 1fr; }
+  nav .nav-accent { display: none; }
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .hero-title { grid-row: auto; }
+  .hero-title h1 { font-size: 2.5rem; }
+  .section-coat { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .section-size { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .section-season { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  footer { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .hero-title h1 { font-size: 2rem; }
+  .section-coat, .section-size, .section-season { grid-template-columns: 1fr; }
+  .tip-num { font-size: 3rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<nav>
+  <a class="logo" href="index.html">BLOK &amp; BORSTEL</a>
+  <span></span>
+  <a class="nav-link" href="index.html">Home</a>
+  <a class="nav-link" href="services.html">Services</a>
+  <a class="nav-link" href="gallery.html">Gallery</a>
+  <a class="nav-link" href="booking.html">Book</a>
+  <a class="nav-link active" href="care-tips.html">Care Tips</a>
+  <a class="nav-link" href="contact.html">Contact</a>
+  <span class="nav-accent"></span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-title">
+    <h1>Care Tips</h1>
+    <p>Grooming wisdom distilled into geometric principles. Each tip is a composition in itself — structured, balanced, essential.</p>
+  </div>
+  <div style="background:var(--mondrian-red);padding:24px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--text-on-red);font-size:2rem;">12</div>
+  <div style="background:var(--white);padding:24px;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gray);display:flex;align-items:center;">Essential Tips</div>
+  <div style="background:var(--mondrian-blue);"></div>
+  <div style="background:var(--mondrian-yellow);padding:24px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.1em;display:flex;align-items:center;">3 Categories</div>
+  <div style="background:var(--white);"></div>
+</section>
+
+<div class="divider divider-1"><span></span><span></span><span></span></div>
+
+<!-- COAT TYPE TIPS -->
+<section class="section-coat">
+  <!-- Header row -->
+  <div class="section-label" style="background:var(--mondrian-red);color:var(--text-on-red);grid-column:1/-1;">By Coat Type</div>
+
+  <!-- Tip 1 -->
+  <div style="display:flex;align-items:flex-start;justify-content:center;"><span class="tip-num">01</span></div>
+  <div>
+    <div class="tip-title">Double-Coat De-Shedding</div>
+    <div class="tip-body">Breeds with double coats (Huskies, Golden Retrievers, Shepherds) shed their undercoat seasonally. Brush 3–4 times weekly during shedding season with an undercoat rake. Never shave a double coat — it disrupts the natural thermal regulation and may not grow back correctly.</div>
+  </div>
+  <div class="pull-quote" style="background:var(--mondrian-yellow);color:var(--text-on-yellow);">"A shaved double coat is a Mondrian with the grid lines removed — it loses all structure."</div>
+
+  <!-- Tip 2 -->
+  <div style="display:flex;align-items:flex-start;justify-content:center;"><span class="tip-num">02</span></div>
+  <div>
+    <div class="tip-title">Wire Coat Maintenance</div>
+    <div class="tip-body">Wire-haired breeds (Schnauzers, Terriers, Wirehaired Dachshunds) need hand-stripping every 6–8 weeks to maintain coat texture. Clipping softens the wire coat over time. Use a stripping knife or stone, working in the direction of hair growth.</div>
+  </div>
+  <div style="background:var(--off-white);"></div>
+
+  <!-- Tip 3 -->
+  <div style="display:flex;align-items:flex-start;justify-content:center;"><span class="tip-num">03</span></div>
+  <div>
+    <div class="tip-title">Curly Coat Detangling</div>
+    <div class="tip-body">Poodles, Bichons, and Doodles have continuously growing coats that mat easily. Brush daily with a slicker brush, working in sections from the skin outward. Use a detangling spray for stubborn knots. Professional grooming every 4–6 weeks prevents matting.</div>
+  </div>
+  <div class="pull-quote" style="background:var(--mondrian-blue);color:var(--text-on-blue);">"Every curl is a rectangle waiting to be discovered."</div>
+
+  <!-- Tip 4 -->
+  <div style="display:flex;align-items:flex-start;justify-content:center;"><span class="tip-num">04</span></div>
+  <div>
+    <div class="tip-title">Smooth Coat Care</div>
+    <div class="tip-body">Short-haired breeds (Beagles, Boxers, Dalmatians) benefit from weekly brushing with a rubber curry brush. This removes loose hair, distributes natural oils, and stimulates the skin. Bathe only when necessary — over-bathing strips essential oils.</div>
+  </div>
+  <div style="background:var(--white);"></div>
+</section>
+
+<div class="divider divider-2"><span></span><span></span><span></span></div>
+
+<!-- BREED SIZE TIPS -->
+<section class="section-size">
+  <!-- Header -->
+  <div class="section-label" style="background:var(--mondrian-blue);color:var(--text-on-blue);grid-column:1/-1;">By Breed Size</div>
+
+  <!-- Tip 5 -->
+  <div>
+    <div style="display:flex;align-items:flex-start;gap:16px;">
+      <span class="tip-num">05</span>
+      <div>
+        <div class="tip-title">Small Breeds: Nail Geometry</div>
+        <div class="tip-body">Small dogs' nails grow faster relative to wear. Trim every 2 weeks. Use guillotine-style clippers for small nails. Cut at a 45° angle, avoiding the quick. If nails click on hard floors, they're overdue.</div>
+      </div>
+    </div>
+  </div>
+  <div class="pull-quote" style="background:var(--mondrian-yellow);color:var(--text-on-yellow);">"The click of long nails on tile is the sound of chaos."</div>
+  <div>
+    <div style="display:flex;align-items:flex-start;gap:16px;">
+      <span class="tip-num">06</span>
+      <div>
+        <div class="tip-title">Small Breeds: Dental Planes</div>
+        <div class="tip-body">Small breeds are prone to dental overcrowding and tartar buildup. Brush teeth daily with enzymatic dog toothpaste. Dental chews help, but aren't a substitute. Professional cleaning annually recommended.</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--mondrian-red);"></div>
+
+  <!-- Tip 7 & 8 -->
+  <div>
+    <div style="display:flex;align-items:flex-start;gap:16px;">
+      <span class="tip-num">07</span>
+      <div>
+        <div class="tip-title">Large Breeds: Joint-Friendly Bathing</div>
+        <div class="tip-body">Large dogs can't always stand comfortably in a tub. Use a walk-in shower or outdoor setup. Non-slip mats are essential. Support their weight during drying — wet large dogs are heavy and anxious. Limit bath time to 15 minutes.</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--off-white);"></div>
+  <div>
+    <div style="display:flex;align-items:flex-start;gap:16px;">
+      <span class="tip-num">08</span>
+      <div>
+        <div class="tip-title">Large Breeds: Ear Architecture</div>
+        <div class="tip-body">Floppy-eared large breeds (Labs, Spaniels, Bassets) trap moisture and debris. Clean ears weekly with veterinary ear solution. Dry ears thoroughly after swimming or bathing. Watch for head shaking or odor — signs of infection.</div>
+      </div>
+    </div>
+  </div>
+  <div class="pull-quote" style="background:var(--mondrian-blue);color:var(--text-on-blue);">"Healthy ears are the right angles of canine well-being."</div>
+</section>
+
+<div class="divider divider-3"><span></span><span></span><span></span></div>
+
+<!-- SEASONAL TIPS -->
+<section class="section-season">
+  <!-- Header -->
+  <div class="section-label" style="background:var(--mondrian-yellow);color:var(--text-on-yellow);grid-column:1/-1;">By Season</div>
+
+  <!-- Tip 9 -->
+  <div style="display:flex;align-items:flex-start;justify-content:center;"><span class="tip-num">09</span></div>
+  <div>
+    <div class="tip-title">Spring: The Great Shed</div>
+    <div class="tip-body">Spring triggers massive shedding in double-coated breeds. Increase brushing to daily. Schedule a professional de-shedding treatment. This is also prime allergy season — regular baths with hypoallergenic shampoo reduce allergen load on the coat.</div>
+  </div>
+  <div class="pull-quote" style="background:var(--mondrian-red);color:var(--text-on-red);">"Spring shedding is nature's way of decomposing last year's composition."</div>
+  <div style="background:var(--off-white);"></div>
+
+  <!-- Tip 10 -->
+  <div style="display:flex;align-items:flex-start;justify-content:center;"><span class="tip-num">10</span></div>
+  <div>
+    <div class="tip-title">Summer: Sun & Heat Protection</div>
+    <div class="tip-body">Never shave a dog for summer — their coat provides UV protection and insulation. Keep long-haired breeds trimmed (not shaved). Apply pet-safe sunscreen to exposed skin (nose, ear tips, belly). Schedule walks for early morning or evening. Always provide fresh water.</div>
+  </div>
+  <div style="background:var(--white);"></div>
+  <div style="background:var(--mondrian-blue);"></div>
+
+  <!-- Tip 11 -->
+  <div style="display:flex;align-items:flex-start;justify-content:center;"><span class="tip-num">11</span></div>
+  <div>
+    <div class="tip-title">Autumn: Coat Preparation</div>
+    <div class="tip-body">Autumn is when the winter undercoat begins growing. Increase brushing to prevent the new growth from tangling with the old coat. A professional grooming session in early autumn sets the foundation for a healthy winter coat. Check for foxtails and burrs after outdoor walks.</div>
+  </div>
+  <div style="background:var(--off-white);"></div>
+  <div style="background:var(--mondrian-yellow);"></div>
+
+  <!-- Tip 12 -->
+  <div style="display:flex;align-items:flex-start;justify-content:center;"><span class="tip-num">12</span></div>
+  <div>
+    <div class="tip-title">Winter: Paw & Skin Care</div>
+    <div class="tip-body">Winter dries out skin and pads. Use a paw balm before and after walks. Trim fur between paw pads to prevent ice ball accumulation. Wipe paws after walks to remove road salt (toxic if licked). Consider a humidifier indoors. Reduce bathing frequency to prevent dry skin.</div>
+  </div>
+  <div class="pull-quote" style="background:var(--mondrian-yellow);color:var(--text-on-yellow);">"Winter care is the black grid line — invisible support holding everything together."</div>
+  <div style="background:var(--white);"></div>
+</section>
+
+<div class="divider divider-1"><span></span><span></span><span></span></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <h3>BLOK &amp; BORSTEL</h3>
+    <p>Neo-Plastic grooming since 2024.</p>
+  </div>
+  <div class="footer-yellow"></div>
+  <div class="footer-blue">Mon–Fri 9–6<br>Sat 10–4<br>Sun Closed</div>
+  <div class="footer-nav">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="booking.html">Book</a>
+    <a href="care-tips.html">Care Tips</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 BLOK &amp; BORSTEL — Every groom is a composition</div>
+</footer>
+
+</div>
+</body>
+</html>
